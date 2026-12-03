@@ -85,6 +85,88 @@
   --color-rmigray-800: #231f20;
 }
 
+/* Type tokens, productive set: the type for data screens (search, detail,
+   comparison) and the shared header, footer and modals. Modelled on IBM
+   Carbon's productive type set. One `text-<name>` class sets the size, line
+   height, letter spacing and weight together; a colour class stays separate.
+   A separate `font-*`, `leading-*` or `tracking-*` class still overrides one
+   value, which is how emphasis (weight 500) is applied.
+
+   `static`: Tailwind normally writes a theme variable into the page only when
+   a class uses it. The charts (d3) cannot use classes and read these values
+   as CSS variables instead, so every type variable is always written.
+
+   heading-06, heading-07 and code-01 have no use on these pages yet. */
+@theme static {
+  --text-label-01: 0.75rem;
+  --text-label-01--line-height: 1rem;
+  --text-label-01--letter-spacing: 0.32px;
+  --text-label-01--font-weight: 400;
+  --text-helper-text-01: 0.75rem;
+  --text-helper-text-01--line-height: 1rem;
+  --text-helper-text-01--letter-spacing: 0.32px;
+  --text-helper-text-01--font-weight: 400;
+  --text-legal-01: 0.75rem;
+  --text-legal-01--line-height: 1rem;
+  --text-legal-01--letter-spacing: 0.32px;
+  --text-legal-01--font-weight: 400;
+  --text-code-01: 0.75rem;
+  --text-code-01--line-height: 1rem;
+  --text-code-01--letter-spacing: 0.32px;
+  --text-code-01--font-weight: 400;
+  --text-body-compact-01: 0.875rem;
+  --text-body-compact-01--line-height: 1.125rem;
+  --text-body-compact-01--letter-spacing: 0.16px;
+  --text-body-compact-01--font-weight: 400;
+  --text-body-01: 0.875rem;
+  --text-body-01--line-height: 1.25rem;
+  --text-body-01--letter-spacing: 0.16px;
+  --text-body-01--font-weight: 400;
+  --text-heading-compact-01: 0.875rem;
+  --text-heading-compact-01--line-height: 1.125rem;
+  --text-heading-compact-01--letter-spacing: 0.16px;
+  --text-heading-compact-01--font-weight: 600;
+  --text-heading-01: 0.875rem;
+  --text-heading-01--line-height: 1.25rem;
+  --text-heading-01--letter-spacing: 0.16px;
+  --text-heading-01--font-weight: 600;
+  --text-heading-03: 1.25rem;
+  --text-heading-03--line-height: 1.5rem;
+  --text-heading-03--letter-spacing: 0px;
+  --text-heading-03--font-weight: 500;
+  --text-heading-04: 2rem;
+  --text-heading-04--line-height: 2.25rem;
+  --text-heading-04--letter-spacing: 0px;
+  --text-heading-04--font-weight: 300;
+  --text-heading-05: 2.625rem;
+  --text-heading-05--line-height: 3.125rem;
+  --text-heading-05--letter-spacing: 0px;
+  --text-heading-05--font-weight: 400;
+  --text-heading-06: 2.625rem;
+  --text-heading-06--line-height: 3.125rem;
+  --text-heading-06--letter-spacing: 0px;
+  --text-heading-06--font-weight: 300;
+  --text-heading-07: 3.375rem;
+  --text-heading-07--line-height: 4rem;
+  --text-heading-07--letter-spacing: 0px;
+  --text-heading-07--font-weight: 300;
+  --text-micro-01: 0.625rem;
+  --text-micro-01--line-height: 1rem;
+  --text-micro-01--letter-spacing: 0.32px;
+  --text-micro-01--font-weight: 500;
+}
+
+/* The eyebrow: a small uppercase label above a group or section. Uppercase
+   can't live in a --text-* theme token, so it is a utility with the same name
+   pattern and the same values. */
+@utility text-eyebrow-01 {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0.32px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
 /* Height of EnvironmentBanner, which only non-production builds show. Things
    that stick to the top of the screen sit below it. */
 :root {
