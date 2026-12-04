@@ -1645,6 +1645,72 @@ describe("scalar cells that are blank or invalid (#1115)", () => {
   });
 });
 
+describe("template links for a new pathway (#1005)", () => {
+  const FOLDER_AND_FILE = "https://iea.org/2024/10/weo-2024.pdf";
+  const FILE_ONLY = "https://iea.org/reports/weo-2024";
+  const NO_YEAR = "https://iea.org/data-and-statistics";
+  const create = (yearCell: string) => {
+    const report = new Report();
+    const doc = buildDoc(
+      { mode: "new", file: "T.json", id: "T", templateFile: "t.json" },
+      {
+        "Name of Pathway": "Scenario (S)",
+        "Description": "A short description.",
+        "Sectors": "Power",
+        "Regions": "TH",
+        "Pathway Type": "Exploratory",
+        "Year of Publication": yearCell,
+      },
+      EMPTY_SUB,
+      null,
+      {
+        publication: {
+          year: 2024,
+          links: [
+            { url: FOLDER_AND_FILE },
+            { url: FILE_ONLY },
+            { url: NO_YEAR },
+          ],
+        },
+      },
+      report,
+    );
+    const links = (doc.publication as { links: { url: string }[] }).links;
+    return { urls: links.map((l) => l.url), notes: report.lines.join("\n") };
+  };
+
+  it("lists every link it rewrites, for someone to check", () => {
+    const { urls, notes } = create("2025");
+    expect(urls[1]).toBe("https://iea.org/reports/weo-2025");
+    expect(notes).toContain(
+      `T/publication.links: rewrote "${FILE_ONLY}" -> "https://iea.org/reports/weo-2025" -- check it resolves`,
+    );
+  });
+
+  it("flags a rewritten link that still mentions the template's year", () => {
+    const { urls, notes } = create("2025");
+    // Only the first occurrence changes: here, the folder date.
+    expect(urls[0]).toBe("https://iea.org/2025/10/weo-2024.pdf");
+    expect(notes).toContain(
+      `rewrote "${FOLDER_AND_FILE}" -> "https://iea.org/2025/10/weo-2024.pdf" (it still mentions 2024) -- check it resolves`,
+    );
+  });
+
+  it("lists a link copied unchanged from another edition's template", () => {
+    const { urls, notes } = create("2025");
+    expect(urls[2]).toBe(NO_YEAR);
+    expect(notes).toContain(
+      `T/publication.links: kept "${NO_YEAR}" from the 2024 template unchanged -- check it is right for 2025`,
+    );
+  });
+
+  it("says nothing about links when the template is the same edition", () => {
+    const { urls, notes } = create("2024");
+    expect(urls).toEqual([FOLDER_AND_FILE, FILE_ONLY, NO_YEAR]);
+    expect(notes).not.toContain("publication.links");
+  });
+});
+
 describe("a sub-sheet with no rows for a pathway (#1106)", () => {
   const EXISTING = {
     id: "T",

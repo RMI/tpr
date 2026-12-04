@@ -2278,14 +2278,38 @@ function buildPublicationForNew(
   const oldYear = pub.year as number | undefined;
   if (title) pub.title = { ...(pub.title as Json), full: title };
   if (year !== undefined) pub.year = year;
-  // Bump any year in the link URLs to match (WEO 2024 -> 2025).
-  if (oldYear && year && Array.isArray(pub.links)) {
+  /*
+    Links come from the template, which is another edition when the years
+    differ. The first occurrence of the template's year in each URL is bumped
+    (WEO 2024 -> 2025), but that is a guess: in `/2024/10/weo-2024.pdf` it
+    changes the folder date and not the file name, and replacing every
+    occurrence would be wrong too, since a folder date is not the edition
+    year. So every link of a new pathway from another edition is listed in the
+    report, rewritten or not, for someone to check it resolves (#1005).
+  */
+  if (oldYear && year && oldYear !== year && Array.isArray(pub.links)) {
+    const from = String(oldYear);
+    const to = String(year);
     pub.links = (
       pub.links as Array<{ url?: string; description?: string }>
-    ).map((l) => ({
-      ...l,
-      url: l.url?.replace(String(oldYear), String(year)),
-    }));
+    ).map((l) => {
+      const url = l.url;
+      if (!url) return l;
+      if (!url.includes(from)) {
+        report.note(
+          `${id}/publication.links: kept "${url}" from the ${from} template unchanged -- check it is right for ${to}`,
+        );
+        return l;
+      }
+      const rewritten = url.replace(from, to);
+      const leftover = rewritten.includes(from)
+        ? ` (it still mentions ${from})`
+        : "";
+      report.note(
+        `${id}/publication.links: rewrote "${url}" -> "${rewritten}"${leftover} -- check it resolves`,
+      );
+      return { ...l, url: rewritten };
+    });
   }
   if (!template)
     report.note(
