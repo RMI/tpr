@@ -1790,7 +1790,11 @@ export function parseSectorGroups(cell: string): Record<string, string[]> {
   parts.push(cell.slice(start));
   let sector = "";
   for (const part of parts) {
-    const labelled = /^\s*([^:[\]]+):\s*(.*)$/s.exec(part);
+    // `Label:` starts a sector group only when the label is a sector (#1004).
+    // Otherwise the colon belongs to the item -- `Gas: CCGT` -- which used to
+    // become a group for a sector named "Gas" that nothing then read.
+    const match = /^\s*([^:[\]]+):\s*(.*)$/s.exec(part);
+    const labelled = match && normalizeSector(match[1]) ? match : null;
     if (labelled) sector = labelled[1].trim();
     const items = (labelled ? labelled[2] : part)
       .replace(/[[\]]/g, "")
@@ -1823,13 +1827,24 @@ function buildSectors(
         .filter((s): s is string => s !== null),
     ),
   ];
-  // A list that names no sector can only belong to a single-sector pathway.
+  // Items with no sector label can only belong to a single-sector pathway --
+  // there, even when the cell also has labelled groups (#1004: in
+  // `Coal; Power: [Gas, Solar]`, Coal used to be dropped without a note).
   const unlabelled = techGroups[""] ?? [];
   if (unlabelled.length > 0 && declared.length > 1)
     report.note(
-      `${id}/sectors: Technology coverage names no sector but the pathway has ${declared.length} -- ` +
-        `write it as "Sector: [a, b]"; those technologies were dropped`,
+      `${id}/sectors: Technology coverage has item(s) with no sector label {${unlabelled.join(", ")}} ` +
+        `but the pathway has ${declared.length} sectors -- write them as "Sector: [a, b]"; ` +
+        `those technologies were dropped`,
     );
+  for (const [label, items] of Object.entries(techGroups)) {
+    const s = normalizeSector(label);
+    if (s && !declared.includes(s))
+      report.note(
+        `${id}/sectors: Technology coverage lists ${s} {${items.join(", ")}}, a sector ` +
+          `the pathway does not declare -- dropped`,
+      );
+  }
   const out: Array<{ name: string; technologies: string[] }> = [];
   const seen = new Set<string>();
   for (const rawName of splitList(sectorsCell)) {
@@ -1841,8 +1856,10 @@ function buildSectors(
     if (seen.has(name)) continue;
     seen.add(name);
     const technologies: string[] = [];
-    const rawTechs =
-      techBySector[name] ?? (declared.length === 1 ? unlabelled : []);
+    const rawTechs = [
+      ...(techBySector[name] ?? []),
+      ...(declared.length === 1 ? unlabelled : []),
+    ];
     for (const rawTech of rawTechs) {
       const tech = normalizeTechnology(rawTech);
       if (tech && technologyBelongsToSector(tech, name) === "yes") {

@@ -1420,11 +1420,74 @@ describe("per-sector list cells (Technology coverage, Metric)", () => {
     );
     const notes = report.lines.join("\n");
     expect(notes).toContain(
-      "Technology coverage names no sector but the pathway has 2",
+      "Technology coverage has item(s) with no sector label {Coal, Gas} but the pathway has 2 sectors",
     );
     expect(notes).toContain(
       "T/sectors: no technologies could be read from Technology coverage",
     );
+  });
+
+  describe("mixed and colon-containing cells (#1004)", () => {
+    const sectorsOf = (sectors: string, tech: string) => {
+      const report = new Report();
+      const doc = buildDoc(
+        { mode: "update", file: "T.json" },
+        { "Sectors": sectors, "Technology coverage": tech },
+        EMPTY_SUB,
+        { id: "T" },
+        null,
+        report,
+      );
+      return {
+        sectors: doc.sectors as { name: string; technologies: string[] }[],
+        notes: report.lines.join("\n"),
+      };
+    };
+
+    it("treats Label: as a sector only when it is one", () => {
+      expect(parseSectorGroups("Gas: CCGT; Solar")).toEqual({
+        "": ["Gas: CCGT", "Solar"],
+      });
+      expect(parseSectorGroups("Power: [Gas: CCGT, Solar]")).toEqual({
+        Power: ["Gas: CCGT", "Solar"],
+      });
+    });
+
+    it("reports a colon-containing item rather than losing it silently", () => {
+      const { sectors, notes } = sectorsOf("Power", "Gas: CCGT; Solar");
+      expect(sectors[0].technologies).toEqual(["Solar"]);
+      expect(notes).toContain(
+        'T/sectors.Power: technology "Gas: CCGT" not valid for sector -- dropped',
+      );
+    });
+
+    it("gives unlabelled items to a single-sector pathway alongside labelled ones", () => {
+      const { sectors, notes } = sectorsOf(
+        "Power",
+        "Coal; Power: [Gas, Solar]",
+      );
+      expect(sectors[0].technologies).toEqual(["Gas", "Solar", "Coal"]);
+      expect(notes).not.toContain("dropped");
+    });
+
+    it("notes unlabelled items it cannot place in a multi-sector pathway", () => {
+      const { sectors, notes } = sectorsOf(
+        "Power; Steel",
+        "Coal; Power: [Gas]",
+      );
+      expect(sectors.map((s) => s.name)).toEqual(["Power", "Steel"]);
+      expect(sectors[0].technologies).toEqual(["Gas"]);
+      expect(notes).toContain(
+        "T/sectors: Technology coverage has item(s) with no sector label {Coal} but the pathway has 2 sectors",
+      );
+    });
+
+    it("notes a labelled group for a sector the pathway does not declare", () => {
+      const { notes } = sectorsOf("Power", "Power: [Gas]; Steel: [EAF]");
+      expect(notes).toContain(
+        "T/sectors: Technology coverage lists Steel {EAF}, a sector the pathway does not declare -- dropped",
+      );
+    });
   });
 });
 
