@@ -1738,6 +1738,52 @@ describe("scalar cells that are blank or invalid (#1115)", () => {
     );
   });
 
+  it.each(["N/A", "n/a", "NULL"])(
+    "reads %j as a blank cell, not an invalid one",
+    (cell) => {
+      // Update: kept, and said to be blank rather than invalid.
+      const upd = update({ "Modeled Temperature Increase": cell });
+      expect(upd.doc.modelTempIncrease).toBe(1.5);
+      expect(upd.notes).toContain(
+        `T: Modeled Temperature Increase is blank ("${cell}") -- kept existing modelTempIncrease 1.5`,
+      );
+      // New pathway: an optional field is left out, with no error.
+      const created = create({
+        "Modeled Temperature Increase": cell,
+        "Start Year of Model": cell,
+        "Net Zero Reached": cell,
+      });
+      expect(created.errors).toEqual([]);
+      expect(created.doc).not.toHaveProperty("modelTempIncrease");
+      expect(created.doc).not.toHaveProperty("modelYearStart");
+      expect(created.doc).not.toHaveProperty("modelYearNetzero");
+      // A required one is still an error.
+      expect(create({ "Pathway Type": cell }).errors).toEqual([
+        `T: Pathway Type is blank ("${cell}") -- a new pathway takes pathwayType from the workbook only`,
+      ]);
+    },
+  );
+
+  it.each([
+    "Not reached by 2100",
+    "Not reached within the model horizon",
+    "NOT REACHED.",
+  ])("removes the net-zero year for %j too", (cell) => {
+    const { doc, notes, errors } = update({ "Net Zero Reached": cell });
+    expect(doc).not.toHaveProperty("modelYearNetzero");
+    expect(notes).toContain(
+      `T: Net Zero Reached says "${cell}" -- removed modelYearNetzero 2050`,
+    );
+    expect(errors).toEqual([]);
+  });
+
+  it("does not read a word merely starting with 'not reached' as one", () => {
+    // \b: "Not reachedX" is a typo to report, not a statement.
+    const { doc, notes } = update({ "Net Zero Reached": "Not reachedX" });
+    expect(doc.modelYearNetzero).toBe(2050);
+    expect(notes).toContain('"Not reachedX" is not a valid Net Zero Reached');
+  });
+
   it("removes the net-zero year when the workbook says Not reached", () => {
     const { doc, notes, errors } = update({
       "Net Zero Reached": "Not reached",

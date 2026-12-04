@@ -2241,13 +2241,15 @@ export function buildDoc(
     requiredForNew = false,
   ): T | undefined => {
     const raw = (meta[column] ?? "").trim();
-    const parsed = raw ? parse(raw) : undefined;
+    // Blank as the rest of the importer reads it: empty, NULL or n/a.
+    const blank = isAbsent(raw);
+    const parsed = blank ? undefined : parse(raw);
     if (parsed !== undefined) return parsed;
-    const what = raw
+    const what = !blank
       ? `"${raw}" is not a valid ${column}`
-      : `${column} is blank`;
+      : `${column} is blank${raw ? ` ("${raw}")` : ""}`;
     if (target.mode === "new") {
-      if (raw || requiredForNew)
+      if (!blank || requiredForNew)
         report.error(
           `${id}: ${what} -- a new pathway takes ${field} from the workbook only`,
         );
@@ -2258,7 +2260,7 @@ export function buildDoc(
       report.note(
         `${id}: ${what} -- kept existing ${field} ${JSON.stringify(kept)}`,
       );
-    else if (raw) report.note(`${id}: ${what} -- ${field} left out`);
+    else if (!blank) report.note(`${id}: ${what} -- ${field} left out`);
     return kept;
   };
   const pathwayType = scalar(
@@ -2274,10 +2276,12 @@ export function buildDoc(
   );
   const modelYearEnd = scalar("End Year of Model", "modelYearEnd", parseYear);
   // "Not reached" is a value, not a bad cell: the pathway has no net-zero year,
-  // so the field goes, even on an update whose file had one.
+  // so the field goes, even on an update whose file had one. Matched as a
+  // prefix, so "Not reached by 2100" or "Not reached within the model
+  // horizon" say the same; otherwise an update kept its old year.
   const netzeroCell = (meta["Net Zero Reached"] ?? "").trim();
   let modelYearNetzero: number | undefined;
-  if (/^not reached\.?$/i.test(netzeroCell)) {
+  if (/^not reached\b/i.test(netzeroCell)) {
     if (existing?.modelYearNetzero !== undefined)
       report.note(
         `${id}: Net Zero Reached says "${netzeroCell}" -- removed modelYearNetzero ${String(existing.modelYearNetzero)}`,
