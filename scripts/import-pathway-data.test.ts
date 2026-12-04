@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -33,6 +34,7 @@ import {
   duplicateTargets,
   allowedGeographies,
   pickCoreDriversRow,
+  validateBuiltDocs,
 } from "./import-pathway-data.ts";
 
 /** A pathway with no sub-sheet rows. */
@@ -2083,6 +2085,67 @@ describe("metric list", () => {
     // Not covered, and availability-only metrics, are not search metrics.
     expect(notes).not.toContain('"Capacity"');
     expect(notes).not.toContain("Technology cost");
+  });
+});
+
+describe("validateBuiltDocs: what schema:check would reject (#1128 I6)", () => {
+  // Read with fs: importing src/data/pathwayMetadata.ts can OOM a worker.
+  const FILE =
+    "src/data/philippines-department-of-energy/PHDOE-REFERENCE-2023.json";
+  const load = () =>
+    JSON.parse(readFileSync(FILE, "utf8")) as Record<string, unknown>;
+  const check = (doc: Record<string, unknown>) => {
+    const report = new Report();
+    validateBuiltDocs([{ file: FILE, doc }], report);
+    return report.errors;
+  };
+
+  it("passes a committed file as it is", () => {
+    expect(check(load())).toEqual([]);
+  });
+
+  it("passes an update rebuilt from a committed file with no sub-sheet rows", () => {
+    const existing = load();
+    const doc = buildDoc(
+      { mode: "update", file: FILE },
+      {
+        Sectors: (existing.sectors as { name: string }[])
+          .map((s) => s.name)
+          .join("; "),
+        Regions: "PH",
+      },
+      EMPTY_SUB,
+      existing,
+      null,
+      new Report(),
+    );
+    expect(check(doc)).toEqual([]);
+  });
+
+  it("reports a schema violation as an error naming the file", () => {
+    const errors = check({ ...load(), pathwayType: "Visionary" });
+    expect(errors.length).toBeGreaterThan(0);
+    expect(errors[0]).toMatch(new RegExp(`^${FILE}: schema: `));
+  });
+
+  it("reports a scope violation as an error naming the file", () => {
+    // A kept key feature for a sector the rebuilt pathway no longer declares:
+    // schema-valid, but validateScopedEntries rejects it.
+    const doc = load();
+    const keyFeatures = doc.keyFeatures as Record<string, unknown[]>;
+    doc.keyFeatures = {
+      ...keyFeatures,
+      emissionsTrajectory: [
+        ...keyFeatures.emissionsTrajectory,
+        { sector: "Steel", geography: "PH", value: "Minor decrease" },
+      ],
+    };
+    const errors = check(doc);
+    expect(errors).toHaveLength(1);
+    expect(errors[0]).toContain(`${FILE}: scope: `);
+    expect(errors[0]).toContain(
+      'sector "Steel" is not a sector this pathway declares',
+    );
   });
 });
 

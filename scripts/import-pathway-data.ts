@@ -40,6 +40,10 @@ import {
   isForbiddenKeyFeatureSector,
   type KeyFeatureKey,
 } from "../src/utils/keyFeatureRules.ts";
+import { validateFilesBySchema } from "../src/utils/validateData.ts";
+import { validateScopedEntries } from "../src/utils/validateScopes.ts";
+import { commonSchemas } from "../src/schema/common/index.ts";
+import type { PathwayMetadataV2 } from "../src/types/pathwayMetadata.v2.d.ts";
 import countryCodeSchema from "../src/schema/common/countryCode.v1.json" with { type: "json" };
 import pathwayMetadataV2Schema from "../src/schema/pathwayMetadata.v2.json" with { type: "json" };
 import sectorSchema from "../src/schema/common/sector.v1.json" with { type: "json" };
@@ -2496,6 +2500,31 @@ export function duplicateTargets(
     );
 }
 
+/**
+ * Check every built file the way `schema:check` will (#1128 I6): the JSON
+ * schema, then the cross-field scope rules (validateScopedEntries). Each
+ * problem is an authoring error, so a file that would fail the check is never
+ * written. Before this ran, the importer could write data-availability rows
+ * the scope rules reject -- "Capacity" for Steel, a "Global; Unspecified"
+ * geography -- and kept sub-sheet values (#1106) that no longer fit the
+ * rebuilt sectors.
+ */
+export function validateBuiltDocs(
+  pending: readonly { file: string; doc: Json }[],
+  report: Report,
+): void {
+  const { valid, invalid } = validateFilesBySchema(
+    pending.map(({ file, doc }) => ({ name: file, data: doc })),
+    [pathwayMetadataV2Schema],
+    commonSchemas,
+  );
+  for (const { name, errors } of invalid)
+    for (const e of errors) report.error(`${name}: schema: ${e}`);
+  for (const { name, data } of valid)
+    for (const e of validateScopedEntries(data as PathwayMetadataV2))
+      report.error(`${name}: scope: ${e}`);
+}
+
 export function orphanSubRows(
   metadata: Row[],
   subSheets: Record<string, Row[]>,
@@ -2610,6 +2639,8 @@ async function main() {
       `Unmatched Excel rows (${unmatched.length}): ${unmatched.join(" ;; ")}`,
     );
   }
+  // Last, so it sees each file exactly as it would be written.
+  validateBuiltDocs(pending, report);
   const orphans = orphanSubRows(sheets.metadata, {
     key_features: sheets.keyFeatures,
     core_drivers: sheets.coreDrivers,
