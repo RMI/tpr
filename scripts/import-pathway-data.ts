@@ -2253,8 +2253,19 @@ export function buildDoc(
       .replace(/\s*\([^)]*\)/g, "")
       .replace(/\s*\[[A-Z]{2}\]/g, "")
       .trim();
+    // #1128 I9: a new pathway has no name or description to fall back on, and
+    // a blank cell used to give `{full: "", short: ""}` and the description ".".
+    if (!full)
+      report.error(
+        pathwayName
+          ? `${id}: Name of Pathway "${pathwayName}" is only a code -- a new pathway needs a full name`
+          : `${id}: Name of Pathway is blank -- a new pathway needs one`,
+      );
     name = { full, short: code };
-    const desc = ensurePeriod(meta["Description"] ?? "");
+    const rawDesc = (meta["Description"] ?? "").trim();
+    if (isAbsent(rawDesc))
+      report.error(`${id}: Description is blank -- a new pathway needs one`);
+    const desc = ensurePeriod(rawDesc);
     withinLimit(desc, 100, `${id}/description`, report);
     description = desc;
     publication = buildPublicationForNew(

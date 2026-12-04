@@ -1735,6 +1735,71 @@ describe("scalar cells that are blank or invalid (#1115)", () => {
   });
 });
 
+describe("a new pathway's name and description (#1128 I9)", () => {
+  const create = (cells: Record<string, string>) => {
+    const report = new Report();
+    const doc = buildDoc(
+      { mode: "new", file: "T.json", id: "T", templateFile: "t.json" },
+      {
+        "Name of Pathway": "Current Policies Scenario (CPS)",
+        "Description": "A short description.",
+        "Sectors": "Power",
+        "Regions": "TH",
+        "Pathway Type": "Exploratory",
+        ...cells,
+      },
+      EMPTY_SUB,
+      null,
+      null,
+      report,
+    );
+    return { doc, errors: report.errors };
+  };
+
+  it("takes both from the workbook", () => {
+    const { doc, errors } = create({});
+    expect(errors).toEqual([]);
+    expect(doc.name).toEqual({
+      full: "Current Policies Scenario",
+      short: "CPS",
+    });
+    expect(doc.description).toBe("A short description.");
+  });
+
+  it("refuses a blank name", () => {
+    expect(create({ "Name of Pathway": "" }).errors).toEqual([
+      "T: Name of Pathway is blank -- a new pathway needs one",
+    ]);
+  });
+
+  it("refuses a name that is only a code", () => {
+    expect(create({ "Name of Pathway": "(CPS)" }).errors).toEqual([
+      'T: Name of Pathway "(CPS)" is only a code -- a new pathway needs a full name',
+    ]);
+  });
+
+  it.each(["", "  ", "NULL"])("refuses a blank description %j", (cell) => {
+    expect(create({ Description: cell }).errors).toEqual([
+      "T: Description is blank -- a new pathway needs one",
+    ]);
+  });
+
+  it("leaves an update's own name and description alone", () => {
+    const report = new Report();
+    const doc = buildDoc(
+      { mode: "update", file: "T.json" },
+      { "Sectors": "Power", "Name of Pathway": "", "Description": "" },
+      EMPTY_SUB,
+      { id: "T", name: { full: "Kept", short: "K" }, description: "Kept." },
+      null,
+      report,
+    );
+    expect(report.errors).toEqual([]);
+    expect(doc.name).toEqual({ full: "Kept", short: "K" });
+    expect(doc.description).toBe("Kept.");
+  });
+});
+
 describe("template links for a new pathway (#1005)", () => {
   const FOLDER_AND_FILE = "https://iea.org/2024/10/weo-2024.pdf";
   const FILE_ONLY = "https://iea.org/reports/weo-2024";
