@@ -1460,6 +1460,7 @@ export function buildDependencies(
 ): Array<Record<string, string>> {
   const deps: Array<Record<string, string>> = [];
   const seen = new Set<string>();
+  const blankEvidence: string[] = [];
   for (const row of rows) {
     const sector = normalizeSector(row["Sector"] ?? "");
     if (!sector) {
@@ -1490,9 +1491,25 @@ export function buildDependencies(
         `${id}/dependencies "${name}" (${sector})`,
         report,
       );
-      const evidence =
-        matchEnum(row[`${column}_Evidence type`] ?? "", EVIDENCE_TYPES) ??
-        "No evidence";
+      // #1128 I8: a blank evidence cell defaults to "No evidence" and is
+      // listed; a value outside the vocabulary is an authoring error, since
+      // recording "No evidence" would contradict what the author wrote.
+      const rawEvidence = (row[`${column}_Evidence type`] ?? "").trim();
+      let evidence: string;
+      if (isAbsent(rawEvidence)) {
+        evidence = "No evidence";
+        blankEvidence.push(`${name} (${sector})`);
+      } else {
+        const hit = matchEnum(rawEvidence, EVIDENCE_TYPES);
+        if (!hit) {
+          report.error(
+            `${id}/dependencies "${name}" (${sector}): evidence type "${rawEvidence}" is not one of ` +
+              `${EVIDENCE_TYPES.join(", ")} -- fix the cell in the workbook`,
+          );
+          continue;
+        }
+        evidence = hit;
+      }
       const key = `${name}\u0000${sector}\u0000${description}`;
       if (seen.has(key)) continue;
       seen.add(key);
@@ -1504,6 +1521,10 @@ export function buildDependencies(
       });
     }
   }
+  if (blankEvidence.length > 0)
+    report.note(
+      `${id}/dependencies: blank evidence type read as "No evidence" for ${blankEvidence.join(", ")}`,
+    );
   return deps;
 }
 

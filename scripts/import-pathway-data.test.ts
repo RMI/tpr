@@ -952,6 +952,7 @@ describe("not applicable in core drivers and dependencies (#1105)", () => {
           "Technology": value,
           "Technology_Evidence type": "Anecdotal",
           "Policy Strategy": "Feed-in tariffs",
+          "Policy Strategy_Evidence type": "Qualitative",
         },
       ],
       new Set(["Power"]),
@@ -1021,6 +1022,64 @@ describe("not applicable in core drivers and dependencies (#1105)", () => {
         value: ["Not applicable at this scope level"],
       }),
     ]);
+  });
+});
+
+describe("dependency evidence type (#1128 I8)", () => {
+  const build = (evidence: Record<string, string>) => {
+    const report = new Report();
+    const deps = buildDependencies(
+      [
+        {
+          "Sector": "Power",
+          "Technology": "Cheap batteries",
+          "Policy Strategy": "Feed-in tariffs",
+          ...evidence,
+        },
+      ],
+      new Set(["Power"]),
+      report,
+      "T",
+    );
+    return { deps, report };
+  };
+
+  it("takes a valid evidence type, ignoring case, with no note", () => {
+    const { deps, report } = build({
+      "Technology_Evidence type": "anecdotal",
+      "Policy Strategy_Evidence type": "Quantitative",
+    });
+    expect(deps.map((d) => d.evidence_type)).toEqual([
+      "Quantitative",
+      "Anecdotal",
+    ]);
+    expect(report.lines).toEqual([]);
+    expect(report.errors).toEqual([]);
+  });
+
+  it("reads a blank evidence type as No evidence, and lists the rows", () => {
+    const { deps, report } = build({
+      "Policy Strategy_Evidence type": "Qualitative",
+    });
+    expect(deps.find((d) => d.dependency_name === "Technology")).toMatchObject({
+      evidence_type: "No evidence",
+    });
+    expect(report.lines).toEqual([
+      '  - T/dependencies: blank evidence type read as "No evidence" for Technology (Power)',
+    ]);
+    expect(report.errors).toEqual([]);
+  });
+
+  it("refuses a mistyped evidence type instead of recording No evidence", () => {
+    const { deps, report } = build({
+      "Technology_Evidence type": "Anecdotl",
+      "Policy Strategy_Evidence type": "Qualitative",
+    });
+    expect(report.errors).toEqual([
+      'T/dependencies "Technology" (Power): evidence type "Anecdotl" is not one of ' +
+        "Quantitative, Qualitative, Anecdotal, No evidence -- fix the cell in the workbook",
+    ]);
+    expect(deps.map((d) => d.dependency_name)).toEqual(["Policy strategy"]);
   });
 });
 
