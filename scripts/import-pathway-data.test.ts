@@ -630,6 +630,110 @@ describe("buildKeyFeatures", () => {
   });
 });
 
+describe("not applicable in core drivers and dependencies (#1105)", () => {
+  const SPELLINGS = [
+    "not applicable",
+    "Not applicable.",
+    " NOT APPLICABLE ",
+    "Not Applicable",
+    "Not applicable at this scope level",
+    "not applicable at this scope level.",
+  ];
+
+  it.each(SPELLINGS)("reads core driver %j as null, silently", (value) => {
+    const report = new Report();
+    const drivers = buildCoreDrivers(
+      { "Policy": value, "Technology costs": "Falling solar costs" },
+      report,
+      "T",
+    );
+    expect(drivers.policies).toBeNull();
+    expect(drivers.technologyCosts).toBe("Falling solar costs.");
+    expect(report.lines).toEqual([]);
+    expect(report.errors).toEqual([]);
+  });
+
+  it.each(SPELLINGS)("writes no dependency row for %j, silently", (value) => {
+    const report = new Report();
+    const deps = buildDependencies(
+      [
+        {
+          "Sector": "Power",
+          "Technology": value,
+          "Technology_Evidence type": "Anecdotal",
+          "Policy Strategy": "Feed-in tariffs",
+        },
+      ],
+      new Set(["Power"]),
+      report,
+      "T",
+    );
+    expect(deps.map((d) => d.dependency_name)).toEqual(["Policy strategy"]);
+    expect(report.lines).toEqual([]);
+    expect(report.errors).toEqual([]);
+  });
+
+  it("drops longer not-applicable prose too, but names the text in a note", () => {
+    const report = new Report();
+    const drivers = buildCoreDrivers(
+      { Policy: "Not applicable: no policy modelled" },
+      report,
+      "T",
+    );
+    const deps = buildDependencies(
+      [{ Sector: "Power", Technology: "Not applicable, see notes" }],
+      new Set(["Power"]),
+      report,
+      "T",
+    );
+    expect(drivers.policies).toBeNull();
+    expect(deps).toEqual([]);
+    expect(report.lines.join("\n")).toContain(
+      'T/coreDrivers.policies: "Not applicable: no policy modelled" read as not applicable',
+    );
+    expect(report.lines.join("\n")).toContain(
+      'T/dependencies "Technology" (Power): "Not applicable, see notes" read as not applicable',
+    );
+  });
+
+  it("keeps prose that merely mentions not applicable later on", () => {
+    const report = new Report();
+    const drivers = buildCoreDrivers(
+      { Policy: "Carbon pricing; subsidies are not applicable" },
+      report,
+      "T",
+    );
+    expect(drivers.policies).toBe(
+      "Carbon pricing; subsidies are not applicable.",
+    );
+  });
+
+  it("leaves key features' scope sentinel alone", () => {
+    // Key features still use the narrow isAbsent: 0023's sentinel is an
+    // authored value there.
+    expect(isAbsent("Not applicable at this scope level")).toBe(false);
+    const report = new Report();
+    const kf = buildKeyFeatures(
+      [
+        {
+          "Key features sector scope": "Power",
+          "Key features regional scope": "TH",
+          "Policy types": "Not applicable at this scope level",
+        },
+      ],
+      new Set(["Power"]),
+      new Set(["TH"]),
+      report,
+      "T",
+    );
+    expect(kf.policyTypes).toEqual([
+      expect.objectContaining({
+        value: ["Not applicable at this scope level"],
+      }),
+    ]);
+  });
+});
+
 describe("data-availability cell parsing", () => {
   it("unwraps `Sector: [..]` and splits segments on ; or ,", () => {
     const bad = new Set<string>();

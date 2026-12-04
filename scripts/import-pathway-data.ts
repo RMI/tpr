@@ -818,6 +818,39 @@ export function isAbsent(raw: string): boolean {
   return l === "" || l === "null" || l === "n/a";
 }
 
+/**
+ * The spellings of "not applicable" that mean "no value" in a core-driver or
+ * dependency cell (#1105): the bare marker, and 0023's scope sentinel. Compared
+ * lower-cased and without a trailing full stop.
+ */
+const NOT_APPLICABLE_SPELLINGS = new Set([
+  NOT_APPLICABLE_CELL,
+  "not applicable at this scope level",
+]);
+
+/**
+ * Whether a free-text core-driver or dependency cell says "not applicable".
+ *
+ * Unlike key features, these fields have no sentinel value: a null core driver
+ * already means "not a core driver", and a dependency that does not apply has
+ * no row at all. So any cell that starts with "not applicable" is absent here
+ * (#1105), and must not reach the data as prose. `extra` is true when the cell
+ * goes on past a known spelling ("Not applicable: no aviation modelled"), so
+ * the caller can note the text it is dropping. Key features keep the narrow
+ * {@link isAbsent}.
+ */
+export function notApplicableProse(raw: string): {
+  absent: boolean;
+  extra: boolean;
+} {
+  const l = raw.trim().toLowerCase();
+  if (!/^not applicable\b/.test(l)) return { absent: false, extra: false };
+  return {
+    absent: true,
+    extra: !NOT_APPLICABLE_SPELLINGS.has(l.replace(/\.$/, "")),
+  };
+}
+
 export function matchEnum(
   raw: string,
   options: readonly string[],
@@ -1283,7 +1316,13 @@ export function buildCoreDrivers(
   const out: Record<string, string | null> = {};
   for (const [column, field] of CORE_DRIVER_COLUMNS) {
     const raw = row?.[column] ?? "";
-    if (isAbsent(raw)) {
+    const na = notApplicableProse(raw);
+    if (na.extra) {
+      report.note(
+        `${id}/coreDrivers.${field}: "${raw.trim()}" read as not applicable -- text dropped`,
+      );
+    }
+    if (isAbsent(raw) || na.absent) {
       out[field] = null;
       continue;
     }
@@ -1318,7 +1357,13 @@ export function buildDependencies(
     }
     for (const [column, name] of DEPENDENCY_COLUMNS) {
       const prose = row[column] ?? "";
-      if (isAbsent(prose)) continue;
+      const na = notApplicableProse(prose);
+      if (na.extra) {
+        report.note(
+          `${id}/dependencies "${name}" (${sector}): "${prose.trim()}" read as not applicable -- row dropped`,
+        );
+      }
+      if (isAbsent(prose) || na.absent) continue;
       const description = ensurePeriod(prose);
       withinLimit(
         description,
