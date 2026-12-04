@@ -1,5 +1,5 @@
 /* AUTO-GENERATED FILE. DO NOT EDIT.
-   Created by scripts/build-timeseries-index.ts */
+   Created by scripts/build-timeseries-files.ts */
 export type TimeseriesIndexItem = {
   datasetId: string;
   label?: string;
