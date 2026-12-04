@@ -633,28 +633,53 @@ function ngfsTargets(): Record<string, Target> {
   );
 }
 
-/** Publisher label (any sheet's spelling) -> canonical group used in the key. */
+/**
+ * Publisher label (any sheet's spelling) -> canonical group used in the key.
+ *
+ * Checked in order; the first group with a matching pattern wins (AGF before
+ * SDSN). Every pattern is anchored: an acronym matches only as a whole word,
+ * a name only as a whole phrase, and the bare short labels the sheets use
+ * (`ACE`, `CER`, ...) only as the entire cell (#1113). Plain substrings used to
+ * let another publisher's row through -- "U.S. Department of Energy (DOE)"
+ * keyed as PHDOE, and any label containing "iea", "jrc" or "sdsn" -- and since
+ * scenario codes like REF and BAU repeat across publishers, such a row
+ * overwrote an unrelated pathway.
+ */
+const PUBLISHER_PATTERNS: ReadonlyArray<[string, readonly RegExp[]]> = [
+  ["AGF", [/\basean green future\b/, /\bagf\b/]],
+  ["IEA", [/\binternational energy agency\b/, /\biea\b/]],
+  ["ACE", [/\basean cent(?:re|er) for energy\b/, /^ace$/]],
+  ["CER", [/\bcanada energy regulator\b/, /^cer$/]],
+  ["IET", [/\btrottier\b/, /^iet$/]],
+  ["CCC", [/\bclimate change committee\b/, /^ccc$/]],
+  ["NESO", [/\bnational energy system operator\b/, /^neso$/]],
+  // The Philippines must be named: "Department of Energy" alone is any
+  // country's (#1113).
+  ["PHDOE", [/\bphilippines?\b/]],
+  ["JRC", [/\bjoint research cent(?:re|er)\b/, /\bjrc\b/]],
+  ["JETP", [/\bjetp\b/]],
+  [
+    "SDSN",
+    [
+      /\bsustainable development solutions network\b/,
+      /\bsdsn\b/,
+      /\bclimateworks\b/,
+    ],
+  ],
+  [
+    "CGS",
+    [/\bcent(?:re|er) for global sustainability\b/, /\bcgs\b/, /\biesr\b/],
+  ],
+  ["NGFS", [/\bgreening the financial system\b/, /\bngfs\b/]],
+  ["UTS", [/\buniversity of technology sydney\b/, /\buts[- ]isf\b/]],
+  ["TZ", [/\btransitionzero\b/]],
+  ["EREA", [/\brenewable energy authority\b/, /\berea\b/]],
+];
+
 export function publisherGroup(label: string): string | null {
-  const l = label.toLowerCase();
-  if (l.includes("green future") || l.includes("agf")) return "AGF";
-  if (l.includes("iea") || l.includes("international energy")) return "IEA";
-  if (l.includes("asean centre") || l === "ace") return "ACE";
-  if (l.includes("canada energy regulator") || l === "cer") return "CER";
-  if (l.includes("trottier") || l === "iet") return "IET";
-  if (l.includes("climate change committee") || l === "ccc") return "CCC";
-  if (l.includes("national energy system operator") || l === "neso")
-    return "NESO";
-  if (l.includes("philippines") || l.includes("department of energy"))
-    return "PHDOE";
-  if (l.includes("joint research") || l.includes("jrc")) return "JRC";
-  if (l.includes("jetp")) return "JETP";
-  if (l.includes("sdsn") || l.includes("climateworks")) return "SDSN";
-  if (l.includes("global sustainability") || l.includes("iesr")) return "CGS";
-  if (l.includes("greening the financial") || l.includes("ngfs")) return "NGFS";
-  if (l.includes("technology sydney") || /\buts[- ]isf\b/.test(l)) return "UTS";
-  if (l.includes("transitionzero")) return "TZ";
-  if (l.includes("renewable energy authority") || /\berea\b/.test(l))
-    return "EREA";
+  const l = label.trim().toLowerCase().replace(/\s+/g, " ");
+  for (const [group, patterns] of PUBLISHER_PATTERNS)
+    if (patterns.some((p) => p.test(l))) return group;
   return null;
 }
 
@@ -2235,6 +2260,38 @@ function rowKey(row: Row): string | null {
  * metadata sheet (a year-less WEO title, a changed code) would otherwise lose
  * a pathway's key features or drivers without a word.
  */
+/**
+ * Metadata rows that would write the same file, one error per file (#1113).
+ *
+ * Each would be built and written in turn, the last silently winning -- and
+ * with scenario codes like REF repeated across publishers, the rows need not
+ * even be the same pathway. Grouped by file rather than key so that two keys
+ * mapped onto one file are caught too.
+ */
+export function duplicateTargets(
+  metadata: Row[],
+  targets: Record<string, Target> = TARGETS,
+): string[] {
+  const byFile = new Map<string, { key: string; labels: string[] }>();
+  for (const row of metadata) {
+    const key = rowKey(row);
+    const target = key === null ? undefined : targets[key];
+    if (!key || !target) continue;
+    const label = `"${row["Name of Publisher"] ?? ""} | ${row["Name of Pathway"] ?? ""}"`;
+    const hit = byFile.get(target.file);
+    if (hit) hit.labels.push(label);
+    else byFile.set(target.file, { key, labels: [label] });
+  }
+  return [...byFile]
+    .filter(([, { labels }]) => labels.length > 1)
+    .map(
+      ([file, { key, labels }]) =>
+        `metadata: ${labels.length} rows resolve to ${file} (key ${key}): ` +
+        `${labels.join(", ")} -- only one row may import into a file; ` +
+        "fix the publisher or pathway name of the others",
+    );
+}
+
 export function orphanSubRows(
   metadata: Row[],
   subSheets: Record<string, Row[]>,
@@ -2288,6 +2345,8 @@ async function main() {
   // Written only once every pathway has been built without an error, so a
   // workbook with mistakes leaves src/data untouched rather than half-imported.
   const pending: { file: string; doc: Json }[] = [];
+
+  for (const e of duplicateTargets(sheets.metadata)) report.error(e);
 
   report.section("Per-pathway");
   for (const meta of sheets.metadata) {

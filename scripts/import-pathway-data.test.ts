@@ -30,6 +30,7 @@ import {
   orphanSubRows,
   loadTargetFiles,
   readSheet,
+  duplicateTargets,
 } from "./import-pathway-data.ts";
 
 /** A pathway with no sub-sheet rows. */
@@ -163,6 +164,101 @@ describe("publisherGroup", () => {
       ),
     ).toBe("EREA");
     expect(publisherGroup("Some Unknown Org")).toBeNull();
+  });
+
+  it("maps the publisher names the data files carry", () => {
+    for (const [label, group] of [
+      ["European Commission, Joint Research Centre", "JRC"],
+      ["Philippines Department of Energy", "PHDOE"],
+      ["Department of Energy (DOE), Philippines", "PHDOE"],
+      [
+        "Sustainable Development Solutions Network and ClimateWorks Centre",
+        "SDSN",
+      ],
+      [
+        "Center for Global Sustainability and Institute for Essential Services Reform",
+        "CGS",
+      ],
+      [
+        "Network of Central Banks and Supervisors for Greening the Financial System",
+        "NGFS",
+      ],
+      [
+        "Institute for Sustainable Futures, University of Technology Sydney",
+        "UTS",
+      ],
+      [
+        "Electricity and Renewable Energy Authority in Viet Nam, Danish Energy Agency",
+        "EREA",
+      ],
+      ["  International   Energy Agency ", "IEA"],
+    ])
+      expect(publisherGroup(label), label).toBe(group);
+  });
+
+  it("does not match another publisher by a loose substring (#1113)", () => {
+    for (const label of [
+      // Any country's energy department used to key as the Philippines'.
+      "U.S. Department of Energy (DOE)",
+      "Department of Energy",
+      // Acronyms used to match inside other words.
+      "Hieatt Institute",
+      "JRCC Consulting",
+      "Grace Energy",
+      "CERN",
+    ])
+      expect(publisherGroup(label), label).toBeNull();
+  });
+
+  it("no longer sends the US DOE's REF row to the Philippines pathway", () => {
+    expect(
+      canonicalKey("U.S. Department of Energy (DOE)", "Reference case (REF)"),
+    ).toBeNull();
+    expect(
+      canonicalKey("Philippines Department of Energy", "Reference case (REF)"),
+    ).toBe("PHDOE:REF:");
+  });
+});
+
+describe("duplicateTargets (#1113)", () => {
+  const meta = (publisher: string, pathway: string) => ({
+    "Name of Publisher": publisher,
+    "Name of Pathway": pathway,
+  });
+
+  it("is quiet when every row has its own file", () => {
+    expect(
+      duplicateTargets([
+        meta("Philippines Department of Energy", "Reference (REF)"),
+        meta("Philippines Department of Energy", "Clean Energy (CES1)"),
+        meta("Unknown Org", "Reference (REF)"),
+      ]),
+    ).toEqual([]);
+  });
+
+  it("names every row that resolves to the same file", () => {
+    const errors = duplicateTargets([
+      meta("Philippines Department of Energy", "Reference (REF)"),
+      meta("DOE Philippines", "Reference case (REF)"),
+    ]);
+    expect(errors).toHaveLength(1);
+    expect(errors[0]).toContain("2 rows resolve to");
+    expect(errors[0]).toContain("(key PHDOE:REF:)");
+    expect(errors[0]).toContain(
+      '"Philippines Department of Energy | Reference (REF)", "DOE Philippines | Reference case (REF)"',
+    );
+  });
+
+  it("catches two keys mapped onto one file", () => {
+    const errors = duplicateTargets(
+      [meta("CCC", "Balanced Pathway (BP)"), meta("NESO", "Holistic (HT)")],
+      {
+        "CCC:BP:": { mode: "update", file: "same.json" },
+        "NESO:HT:": { mode: "update", file: "same.json" },
+      },
+    );
+    expect(errors).toHaveLength(1);
+    expect(errors[0]).toContain("2 rows resolve to same.json");
   });
 });
 
