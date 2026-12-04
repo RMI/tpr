@@ -40,10 +40,22 @@ export async function run(dir: string) {
   const jsonFiles = await getJsonFilesRecursive(dir);
   console.log(`Checking ${jsonFiles.length} JSON file(s) under ${dir}`);
 
+  // A file that does not parse is reported like any other problem, so one
+  // run lists every broken file instead of stopping at the first with a stack
+  // trace. It is fatal in every mode: see shouldFail.
   const entries: FileEntry[] = [];
+  const unparseable: CheckProblem[] = [];
   for (const file of jsonFiles) {
     const raw = await fs.readFile(file, "utf8");
-    entries.push({ name: file, data: JSON.parse(raw) });
+    try {
+      entries.push({ name: file, data: JSON.parse(raw) as unknown });
+    } catch (e) {
+      unparseable.push({
+        name: file,
+        errors: [`not valid JSON: ${(e as Error).message}`],
+        unparseable: true,
+      });
+    }
   }
 
   // Only the current document schemas route files. A file whose $schema names
@@ -100,24 +112,32 @@ export async function run(dir: string) {
 
   const crossFileProblems = [...scopeProblems, ...timeseriesProblems];
   const badNames = new Set(crossFileProblems.map((p) => p.name));
-  const problems: CheckProblem[] = [...invalid, ...crossFileProblems].map(
-    (p) => ({ ...p, timeseries: isTimeseriesProblem(p, timeseriesProblems) }),
-  );
+  const problems: CheckProblem[] = [
+    ...unparseable,
+    ...[...invalid, ...crossFileProblems].map((p) => ({
+      ...p,
+      timeseries: isTimeseriesProblem(p, timeseriesProblems),
+    })),
+  ];
   return {
     dir,
     validCount: valid.filter((r) => !badNames.has(r.name)).length,
     invalid: problems,
     unroutableCount: problems.filter((p) => p.unroutable).length,
     timeseriesCount: problems.filter((p) => p.timeseries).length,
+    unparseableCount: unparseable.length,
   };
 }
 
 /**
- * A problem with one file. `timeseries` marks an invalid timeseries file,
- * which -- like an unroutable one -- fails the check in every mode: see
- * shouldFail.
+ * A problem with one file. `timeseries` marks an invalid timeseries file and
+ * `unparseable` a file that is not JSON at all; like an unroutable one, both
+ * fail the check in every mode: see shouldFail.
  */
-export type CheckProblem = ValidationProblem & { timeseries?: boolean };
+export type CheckProblem = ValidationProblem & {
+  timeseries?: boolean;
+  unparseable?: boolean;
+};
 
 function isRecord(v: unknown): v is Record<string, unknown> {
   return typeof v === "object" && v !== null && !Array.isArray(v);
@@ -148,16 +168,20 @@ function isTimeseriesProblem(
  *   scripts/build-timeseries-files.ts publishes every one, so an invalid file
  *   would either go out as it is -- to production too -- or stop the build
  *   with a stack trace (#1118). Leniency would only hide which.
+ * - A file that is not valid JSON. Vite cannot import it, so it breaks the
+ *   app build outright, and build:timeseries stops on it too (#1121).
  */
 export function shouldFail(opts: {
   strict: boolean;
   invalid: number;
   unroutable: number;
   timeseries: number;
+  unparseable: number;
 }): boolean {
   return (
     opts.unroutable > 0 ||
     opts.timeseries > 0 ||
+    opts.unparseable > 0 ||
     (opts.strict && opts.invalid > 0)
   );
 }
@@ -177,6 +201,7 @@ async function main() {
   let totalInvalid = 0;
   let totalUnroutable = 0;
   let totalTimeseries = 0;
+  let totalUnparseable = 0;
   let filesWithIssues = 0;
 
   const results = await Promise.all(dirs.map(run));
@@ -187,6 +212,7 @@ async function main() {
     totalInvalid += r.invalid.length;
     totalUnroutable += r.unroutableCount;
     totalTimeseries += r.timeseriesCount;
+    totalUnparseable += r.unparseableCount;
 
     if (r.invalid.length === 0) {
       console.log(`✔ ${r.dir}: OK (${r.validCount} items)`);
@@ -207,7 +233,8 @@ async function main() {
       const file = p.name;
       const errs = p.errors.slice(0, 50);
       // Always an error: see shouldFail.
-      const level = p.unroutable || p.timeseries ? "error" : annotate;
+      const level =
+        p.unroutable || p.timeseries || p.unparseable ? "error" : annotate;
       for (const e of errs) {
         console.log(`::${level} file=${file}::${e}`);
       }
@@ -240,6 +267,7 @@ async function main() {
       `| Files with issues | ${filesWithIssues} |`,
       `| Files no schema accepts (always fatal) | ${totalUnroutable} |`,
       `| Invalid timeseries files (always fatal) | ${totalTimeseries} |`,
+      `| Files that are not valid JSON (always fatal) | ${totalUnparseable} |`,
       `| Annotation level | ${annotate.toUpperCase()} |`,
       ``,
       filesWithIssues > 0
@@ -266,12 +294,19 @@ async function main() {
     );
   }
 
+  if (totalUnparseable > 0) {
+    console.error(
+      `✖ ${totalUnparseable} file(s) are not valid JSON. The app build cannot import them, so this fails the check even when invalid data is allowed.`,
+    );
+  }
+
   if (
     shouldFail({
       strict,
       invalid: totalInvalid,
       unroutable: totalUnroutable,
       timeseries: totalTimeseries,
+      unparseable: totalUnparseable,
     })
   ) {
     process.exit(1);
