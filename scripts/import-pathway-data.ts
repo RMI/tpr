@@ -2189,14 +2189,28 @@ export function buildDoc(
     "data_availability",
     "dataAvailability",
     sub.dataAvailability.length > 0,
-    () =>
-      buildDataAvailability(
+    () => {
+      const built = buildDataAvailability(
         sub.dataAvailability,
         declaredSectors,
         geoAllowed,
         report,
         id,
-      ) ?? undefined,
+      );
+      if (built) return built;
+      // Rows, but none usable -- all for an undeclared sector, say. Dropping
+      // the field would erase the file's block without a word, and it is
+      // optional, so validation would not notice. Keep it and say so instead;
+      // if it no longer fits the pathway, validateBuiltDocs refuses it.
+      const kept = existing?.dataAvailability;
+      if (target.mode === "update" && kept !== undefined) {
+        report.note(
+          `${id}: no usable data_availability rows -- kept existing dataAvailability`,
+        );
+        return kept;
+      }
+      return undefined;
+    },
   ) as Json | undefined;
   reportUnlistedMetrics(metric, dataAvailability, report, id);
 

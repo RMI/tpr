@@ -2031,6 +2031,37 @@ describe("a sub-sheet with no rows for a pathway (#1106)", () => {
       "T: no dependencies rows -- dependencies left empty",
     );
   });
+
+  describe("data_availability rows, none usable", () => {
+    // Every row is for Steel, which the pathway (Sectors: Power) does not
+    // declare, so buildDataAvailability skips them all and returns null.
+    const STEEL_ONLY = {
+      ...EMPTY_SUB,
+      dataAvailability: [
+        {
+          "Sector": "Steel",
+          "Metric": "Capacity",
+          "Sector segment": "",
+          "Granularity": "",
+        },
+      ],
+    };
+
+    it("keeps an update's existing dataAvailability, and says so", () => {
+      const report = new Report();
+      const doc = buildDoc(UPDATE, META, STEEL_ONLY, EXISTING, null, report);
+      expect(doc.dataAvailability).toEqual(EXISTING.dataAvailability);
+      expect(report.lines.join("\n")).toContain(
+        "T: no usable data_availability rows -- kept existing dataAvailability",
+      );
+    });
+
+    it("leaves a new pathway without one", () => {
+      const report = new Report();
+      const doc = buildDoc(NEW, META, STEEL_ONLY, null, null, report);
+      expect(doc).not.toHaveProperty("dataAvailability");
+    });
+  });
 });
 
 describe("metric list", () => {
