@@ -52,12 +52,16 @@ if (unroutable.length > 0 && isViteDev()) {
   );
 }
 
-// 3) Validate against the v2 metadata schema.
+// 3) Validate against the v2 metadata schema. On the dev server, name any
+//    pathway that fails it, and say whether it is shown: without
+//    VITE_INCLUDE_INVALID=true it silently disappears from the app otherwise.
+//    PR previews and the main deploy set that flag; production does not.
 export const pathwayMetadata: PathwayMetadataType[] = assembleData(
   entries,
   pathwayMetadataSchema,
   commonSchemas,
   {
     includeInvalid: decideIncludeInvalid(),
+    warn: isViteDev() ? console.warn : undefined,
   },
 );

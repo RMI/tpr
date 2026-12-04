@@ -28,7 +28,9 @@ Every file declares its schema with its own `$schema` key: `pathwayMetadata.v2.j
 
 A file that names any other schema, including a v1 one or a shared fragment under `src/schema/common/`, or has no `$schema` at all, **always fails `npm run schema:check`**, locally and in CI, with `no schema preloaded for $schema "…"` (or `… is a shared fragment, not a document schema`, or `missing or non-string "$schema"`) as an error annotation on the file. The site never loads such a file: it is not shown as invalid, it is simply missing from the app. When you run `npm run dev`, the browser console lists any such files.
 
-That is stricter than an ordinary schema error, on purpose. In CI, `VITE_INCLUDE_INVALID` is `true` for every PR and push except those to `production` and `next` (#449), so a file that fails validation is only a warning there, and can still be previewed in the app. A file with the wrong `$schema` cannot be previewed at all, so it gets no such leniency.
+That is stricter than an ordinary schema error, on purpose. In CI, `VITE_INCLUDE_INVALID` is `true` for every PR and push except those to `production` and `next` (#449, #1117). It is set for both `npm run schema:check` and the build, so a pathway file that fails validation is only a warning there, and it is still shown in the PR preview and on the main deploy. For PRs into `production` or `next`, and pushes to them, the check fails on it, and the build leaves it out. A file with the wrong `$schema` cannot be shown at all, so it gets no such leniency. Neither does a timeseries file (see [Timeseries files](#timeseries-files)).
+
+Locally, `npm run schema:check` is strict unless you set `VITE_INCLUDE_INVALID=true`. `npm run dev` names every pathway file that fails validation in the browser console. It shows them only when `VITE_INCLUDE_INVALID=true` is set; otherwise they are missing from the app, as in production.
 
 The `.v1` in the names under `src/schema/common/` is the version of that shared definition, not of the document format — the v2 schemas use them.
 

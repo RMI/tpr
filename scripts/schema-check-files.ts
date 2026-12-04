@@ -135,10 +135,12 @@ function isTimeseriesProblem(
 /**
  * Whether the check fails.
  *
- * Schema errors fail only in strict mode: CI runs lenient everywhere but
- * `production` and `next` so an invalid pathway can still be previewed with
- * VITE_INCLUDE_INVALID (#449). Two kinds of file get nothing from that
- * leniency, so they fail in every mode:
+ * Schema errors fail only in strict mode. CI runs lenient everywhere but
+ * `production` and `next` (#449), and node-build_release.yml sets
+ * VITE_INCLUDE_INVALID under the same condition, so the PR preview and the main
+ * deploy this check lets through really show the invalid pathway (#1117).
+ * Production and next fail here instead. Two kinds of file get nothing from
+ * that leniency, so they fail in every mode:
  *
  * - A file no schema accepts. The app loads only documents on the current
  *   schemas, so it can never be shown, valid or not.
