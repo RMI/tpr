@@ -9,8 +9,9 @@
  * already in `pathwayTimeseries.v2.json` format. This script does not convert
  * anything. It is the gate between the two repos: every file must pass the v2
  * schema and the cross-file checks in src/utils/validateTimeseries.ts (geography
- * declared by the pathway's metadata, segments belonging to the row's sector)
- * against the metadata already in src/data.
+ * and sector declared by the pathway's metadata, segments, metric and
+ * technology belonging to the row's sector) against the metadata already in
+ * src/data.
  *
  * Where each file goes:
  *   - an existing src/data timeseries with the same `id` is overwritten in
@@ -34,7 +35,7 @@ import { validateFilesBySchema } from "../src/utils/validateData.ts";
 import {
   PATHWAY_TIMESERIES_V2_ID,
   validateTimeseries,
-  type MetadataGeographyById,
+  type MetadataScopeById,
 } from "../src/utils/validateTimeseries.ts";
 import { PATHWAY_METADATA_V2_ID } from "../src/utils/validateScopes.ts";
 import pathwayMetadataV2Schema from "../src/schema/pathwayMetadata.v2.json" with { type: "json" };
@@ -50,8 +51,8 @@ type Json = Record<string, unknown>;
 
 /** What src/data already holds, as far as an import needs to know. */
 export interface Corpus {
-  /** Each pathway's declared geography, by pathway id. */
-  metadataGeographyById: MetadataGeographyById;
+  /** Each pathway's declared geography and sectors, by pathway id. */
+  metadataScopeById: MetadataScopeById;
   /** Where each pathway's metadata file lives, by pathway id. */
   metadataPathById: ReadonlyMap<string, string>;
   /** Existing timeseries files, by dataset `id`. */
@@ -128,7 +129,7 @@ export function planImport(
     const doc = record.data as PathwayTimeseriesV2;
     // Every check runs before the file is skipped, so one run lists every
     // problem rather than the first one found.
-    const problems = validateTimeseries(doc, corpus.metadataGeographyById);
+    const problems = validateTimeseries(doc, corpus.metadataScopeById);
     const earlier = seenIds.get(doc.id);
     if (earlier) problems.push(`id "${doc.id}" is also used by ${earlier}`);
     else seenIds.set(doc.id, record.name);
@@ -258,9 +259,12 @@ async function jsonFilesUnder(dir: string): Promise<string[]> {
 
 /** Read src/data into the shape {@link planImport} needs. */
 export async function readCorpus(dir = DATA_DIR): Promise<Corpus> {
-  const metadataGeographyById = new Map<
+  const metadataScopeById = new Map<
     string,
-    PathwayMetadataV2["geography"]
+    {
+      geography: PathwayMetadataV2["geography"];
+      sectors: PathwayMetadataV2["sectors"];
+    }
   >();
   const metadataPathById = new Map<string, string>();
   const timeseriesById = new Map<string, { path: string; doc: Json }>();
@@ -278,17 +282,17 @@ export async function readCorpus(dir = DATA_DIR): Promise<Corpus> {
     // stays occupied, and schema:check reports it.
     const schema = String(doc.$schema ?? "");
     if (schema === PATHWAY_METADATA_V2_ID) {
-      metadataGeographyById.set(
-        String(doc.id),
-        doc.geography as PathwayMetadataV2["geography"],
-      );
+      metadataScopeById.set(String(doc.id), {
+        geography: doc.geography as PathwayMetadataV2["geography"],
+        sectors: doc.sectors as PathwayMetadataV2["sectors"],
+      });
       metadataPathById.set(String(doc.id), path);
     } else if (schema === PATHWAY_TIMESERIES_V2_ID) {
       timeseriesById.set(String(doc.id), { path, doc });
     }
   }
   return {
-    metadataGeographyById,
+    metadataScopeById,
     metadataPathById,
     timeseriesById,
     occupiedPaths,

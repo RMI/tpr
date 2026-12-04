@@ -199,7 +199,9 @@ A `*_timeseries.json` file holds the benchmark data series for one or more pathw
 
 **`sectorSegment` lists the segments of the row's sector that the value covers**, from the same vocabulary as `dataAvailability` (`src/schema/common/sectorSegment.v1.json`). Unlike there, the sentinels (`Unspecified`, `Not covered`, `No information`) are not allowed: a timeseries row is actual data, so it always covers a known part of the value chain.
 
-`npm run schema:check` enforces both rules against the metadata files, since JSON Schema alone cannot look into another file.
+**`sector`, `metric` and `technology` must be ones the site can publish.** The row's sector must be one that every pathway the file serves lists in its `sectors`, and the taxonomy in `src/utils/timeseriesTaxonomy.ts` must define the metric (and any non-null technology) for that sector. `npm run build:timeseries` looks every row up there to write the CSV download, so a row it cannot look up would stop the build. Today only Power defines metrics, so a Steel or Aviation row is rejected even when the pathway covers that sector, until its metrics are added to the taxonomy.
+
+`npm run schema:check` enforces these three rules against the metadata files, since JSON Schema alone cannot look into another file. Unlike a pathway file, an invalid timeseries file fails the check everywhere, CI included: the build publishes every timeseries file it finds, so there is no way to preview one while keeping it off the live site.
 
 **Timeseries files come from [RMI/tpr_benchmark_data_preparation](https://github.com/RMI/tpr_benchmark_data_preparation)**, which writes one v2 JSON file per dataset. Bring them in with:
 
@@ -207,7 +209,7 @@ A `*_timeseries.json` file holds the benchmark data series for one or more pathw
 npx ts-node --esm scripts/import-benchmark-data.ts --in <prep-repo-output-dir> --dry-run
 ```
 
-Drop `--dry-run` to write. The importer converts nothing: every file must already pass the v2 schema and both rules above, and any error blocks the whole import, listing every problem. A file whose `id` matches an existing timeseries overwrites it in place; a new one is written next to its first pathway's metadata, and never onto a path another file already holds. Writes are all-or-nothing too: if one fails, the files already written are restored. Existing files missing from the input are reported and left alone. Then run `npm run build:timeseries` and `npm run schema:check`. The prep repo can run the same command with `--dry-run` to check its output against this repo before handing it over.
+Drop `--dry-run` to write. The importer converts nothing: every file must already pass the v2 schema and the three rules above, and any error blocks the whole import, listing every problem. A file whose `id` matches an existing timeseries overwrites it in place; a new one is written next to its first pathway's metadata, and never onto a path another file already holds. Writes are all-or-nothing too: if one fails, the files already written are restored. Existing files missing from the input are reported and left alone. Then run `npm run build:timeseries` and `npm run schema:check`. The prep repo can run the same command with `--dry-run` to check its output against this repo before handing it over.
 
 ## Creating new pathway files
 

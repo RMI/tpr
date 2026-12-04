@@ -10,7 +10,6 @@ import {
   type WriteFs,
 } from "./import-benchmark-data.ts";
 import { Report } from "./import-pathway-data.ts";
-import type { PathwayMetadataV2 } from "../src/types/pathwayMetadata.v2.d.ts";
 // A real publication block: publishers are a closed list in the schema.
 import ieaSteps from "../src/data/iea/IEA-STEPS-2024_timeseries.json" with { type: "json" };
 
@@ -42,8 +41,17 @@ const file = (over: Record<string, unknown> = {}, rows = [row()]) => ({
 });
 
 const corpus = (existing = false): Corpus => ({
-  metadataGeographyById: new Map<string, PathwayMetadataV2["geography"]>([
-    ["IEA-X", { global: true, regions: { "Southeast Asia": ["TH", "VN"] } }],
+  metadataScopeById: new Map([
+    [
+      "IEA-X",
+      {
+        geography: {
+          global: true,
+          regions: { "Southeast Asia": ["TH", "VN"] },
+        },
+        sectors: [{ name: "Power", technologies: [] }],
+      },
+    ],
   ]),
   metadataPathById: new Map([["IEA-X", "src/data/iea/IEA-X.json"]]),
   occupiedPaths: new Set([
@@ -147,6 +155,11 @@ describe("planImport", () => {
       "a sentinel segment",
       [row({ sectorSegment: ["Unspecified"] })],
       /is not allowed/,
+    ],
+    [
+      "a sector the pathway does not declare, with no metrics (#1118)",
+      [row({ sector: "steel", sectorSegment: ["Steelmaking"] })],
+      /sector "steel" \(Steel\) is not a sector pathway IEA-X declares/,
     ],
     [
       "a v1-shaped row with no sectorSegment",

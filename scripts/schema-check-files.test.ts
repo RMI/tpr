@@ -5,21 +5,71 @@ import { join } from "node:path";
 import { run, shouldFail } from "./schema-check-files.ts";
 import v2Minimal from "../testdata/valid/pathwayMetadata_v2_minimal.json" with { type: "json" };
 
+const TIMESERIES_V2 =
+  "http://pathways.rmi.org/schema/pathwayTimeseries.v2.json";
+
+/** v2Minimal, but covering Power, so a Power timeseries can serve it. */
+const powerPathway = {
+  ...v2Minimal,
+  sectors: [{ name: "Power", technologies: [] }],
+};
+
+const powerRow = (over: Record<string, unknown> = {}) => ({
+  year: 2030,
+  geography: "South East Asia",
+  sector: "power",
+  sectorSegment: ["Power generation"],
+  technology: "solar",
+  metric: "capacity",
+  value: 1,
+  unit: "GW",
+  ...over,
+});
+
+const timeseries = (rows: unknown[]) => ({
+  $schema: TIMESERIES_V2,
+  id: "pathway-v2-minimal_timeseries",
+  pathwayId: [v2Minimal.id],
+  name: "Test series",
+  description: "A test series.",
+  publication: v2Minimal.publication,
+  pathwayName: "Test",
+  emissionsScope: "CO2",
+  data: rows,
+});
+
 describe("shouldFail", () => {
   it("fails on schema errors only in strict mode (#449)", () => {
-    expect(shouldFail({ strict: true, invalid: 1, unroutable: 0 })).toBe(true);
-    expect(shouldFail({ strict: false, invalid: 1, unroutable: 0 })).toBe(
-      false,
-    );
+    expect(
+      shouldFail({ strict: true, invalid: 1, unroutable: 0, timeseries: 0 }),
+    ).toBe(true);
+    expect(
+      shouldFail({ strict: false, invalid: 1, unroutable: 0, timeseries: 0 }),
+    ).toBe(false);
   });
 
   it("fails on a file no schema accepts in every mode", () => {
-    expect(shouldFail({ strict: false, invalid: 1, unroutable: 1 })).toBe(true);
-    expect(shouldFail({ strict: true, invalid: 1, unroutable: 1 })).toBe(true);
+    expect(
+      shouldFail({ strict: false, invalid: 1, unroutable: 1, timeseries: 0 }),
+    ).toBe(true);
+    expect(
+      shouldFail({ strict: true, invalid: 1, unroutable: 1, timeseries: 0 }),
+    ).toBe(true);
+  });
+
+  it("fails on an invalid timeseries file in every mode (#1118)", () => {
+    expect(
+      shouldFail({ strict: false, invalid: 1, unroutable: 0, timeseries: 1 }),
+    ).toBe(true);
+    expect(
+      shouldFail({ strict: true, invalid: 1, unroutable: 0, timeseries: 1 }),
+    ).toBe(true);
   });
 
   it("passes a clean run", () => {
-    expect(shouldFail({ strict: true, invalid: 0, unroutable: 0 })).toBe(false);
+    expect(
+      shouldFail({ strict: true, invalid: 0, unroutable: 0, timeseries: 0 }),
+    ).toBe(false);
   });
 });
 
@@ -65,5 +115,72 @@ describe("run", () => {
     });
     expect(result.invalid).toHaveLength(1);
     expect(result.unroutableCount).toBe(0);
+  });
+
+  it("passes a valid metadata file with a valid timeseries", async () => {
+    const result = await inTempDir({
+      "p.json": powerPathway,
+      "p_timeseries.json": timeseries([powerRow()]),
+    });
+    expect(result.invalid).toEqual([]);
+    expect(result.validCount).toBe(2);
+  });
+
+  it("counts a timeseries row the build cannot publish as fatal (#1118)", async () => {
+    const result = await inTempDir({
+      "p.json": powerPathway,
+      "p_timeseries.json": timeseries([
+        powerRow({
+          sector: "steel",
+          sectorSegment: ["Steelmaking"],
+          technology: null,
+        }),
+      ]),
+    });
+    expect(result.invalid.map((p) => p.errors)).toEqual([
+      [
+        '/data/0/sector sector "steel" (Steel) is not a sector pathway pathway-v2-minimal declares',
+        '/data/0/metric "capacity" is not a metric the taxonomy defines for Steel',
+      ],
+    ]);
+    expect(result.timeseriesCount).toBe(1);
+  });
+
+  it("counts a schema-invalid timeseries as fatal too (#1117's electricVehicles row)", async () => {
+    const result = await inTempDir({
+      "p.json": powerPathway,
+      "p_timeseries.json": timeseries([
+        powerRow({ technology: "electricVehicles" }),
+      ]),
+    });
+    expect(result.invalid).toHaveLength(1);
+    expect(result.timeseriesCount).toBe(1);
+    expect(
+      shouldFail({
+        strict: false,
+        invalid: result.invalid.length,
+        unroutable: result.unroutableCount,
+        timeseries: result.timeseriesCount,
+      }),
+    ).toBe(true);
+  });
+
+  it("keeps an invalid metadata file lenient, and still checks its timeseries against it", async () => {
+    const result = await inTempDir({
+      "p.json": { ...powerPathway, pathwayType: "Nonsense" },
+      "p_timeseries.json": timeseries([powerRow()]),
+    });
+    expect(result.invalid.map((p) => p.name)).toEqual([
+      expect.stringMatching(/p\.json$/),
+    ]);
+    expect(result.timeseriesCount).toBe(0);
+    expect(
+      shouldFail({
+        strict: false,
+        invalid: result.invalid.length,
+        unroutable: result.unroutableCount,
+        timeseries: result.timeseriesCount,
+      }),
+    ).toBe(false);
   });
 });

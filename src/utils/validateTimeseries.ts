@@ -2,9 +2,9 @@
  * Cross-file checks for v2 timeseries files (#915).
  *
  * `pathwayTimeseries.v2.json` validates each row's *shape*: a non-blank
- * geography string and a list of known segment names. Two rules need more than
- * draft-07 can see, so they live here, run from `scripts/schema-check-files.ts`
- * and from `scripts/import-benchmark-data.ts`:
+ * geography string and a list of known segment names. Three rules need more
+ * than draft-07 can see, so they live here, run from
+ * `scripts/schema-check-files.ts` and from `scripts/import-benchmark-data.ts`:
  *
  * - **Geography is the publication's own label.** A row's `geography` must be
  *   one the pathway's metadata declares — `Global`, a region label, or a
@@ -15,6 +15,13 @@
  * - **Segments belong to the row's sector.** `sectorSegment` uses the same
  *   vocabulary as dataAvailability, but without its sentinels: a timeseries row
  *   is actual data, so it always covers a known part of the value chain.
+ * - **The row's sector, metric and technology are ones the build can publish
+ *   (#1118).** `scripts/build-timeseries-files.ts` looks every row up in the
+ *   taxonomy to write the CSV download, and stops the build on a key it does
+ *   not know. So the sector must be one every pathway the file serves declares,
+ *   and the metric and technology must be defined for that sector. This uses
+ *   the build's own `get*Definition` lookups, so the two cannot drift: Steel
+ *   defines no metrics yet, so a Steel row fails here rather than in the build.
  *
  * The metadata lives in other files, which is the other reason this cannot be a
  * schema rule. Errors use the AJV-like `<instancePath> <message>` form. A
@@ -29,8 +36,12 @@ import {
   UNSPECIFIED,
 } from "./validateScopes.ts";
 import {
+  getMetricDefinition,
+  getSectorDefinition,
+  getTechnologyDefinition,
   SECTORS_BY_KEY,
   segmentBelongsToSector,
+  UnknownTaxonomyError,
   UNSEGMENTED,
 } from "./timeseriesTaxonomy.ts";
 
@@ -38,11 +49,41 @@ import {
 export const PATHWAY_TIMESERIES_V2_ID =
   "http://pathways.rmi.org/schema/pathwayTimeseries.v2.json";
 
-/** A pathway's declared geography (from its v2 metadata), keyed by pathway id. */
-export type MetadataGeographyById = ReadonlyMap<
+/**
+ * What a pathway's v2 metadata declares about its coverage, keyed by pathway
+ * id. Callers may build it from metadata that failed its own schema, so both
+ * fields are read defensively.
+ */
+export type MetadataScopeById = ReadonlyMap<
   string,
-  PathwayMetadataV2["geography"] | null | undefined
+  {
+    geography: PathwayMetadataV2["geography"] | null | undefined;
+    sectors: PathwayMetadataV2["sectors"] | null | undefined;
+  }
 >;
+
+/** The sector names a pathway declares, tolerating a malformed `sectors`. */
+function declaredSectorNames(
+  sectors: PathwayMetadataV2["sectors"] | null | undefined,
+): Set<string> {
+  if (!Array.isArray(sectors)) return new Set();
+  return new Set(
+    sectors.flatMap((s) =>
+      s && typeof s === "object" && typeof s.name === "string" ? [s.name] : [],
+    ),
+  );
+}
+
+/** Whether a taxonomy lookup the build makes would succeed. */
+function knownToTaxonomy(lookup: () => unknown): boolean {
+  try {
+    lookup();
+    return true;
+  } catch (e) {
+    if (e instanceof UnknownTaxonomyError) return false;
+    throw e;
+  }
+}
 
 const SEGMENT_SENTINELS: ReadonlySet<string> = new Set([
   UNSPECIFIED,
@@ -75,6 +116,9 @@ function declaredCountriesByName(
   ];
   const byName = new Map<string, string>();
   for (const code of codes) {
+    // The metadata may have failed its own schema (schema-check-files.ts
+    // passes it in anyway), and Intl throws on anything that is not a code.
+    if (typeof code !== "string" || !/^[A-Z]{2}$/.test(code)) continue;
     const name = REGION_NAMES.of(code);
     if (name && name !== code) byName.set(name.toLowerCase(), code);
   }
@@ -83,21 +127,26 @@ function declaredCountriesByName(
 
 export function validateTimeseries(
   doc: PathwayTimeseriesV2,
-  metadataGeographyById: MetadataGeographyById,
+  metadataScopeById: MetadataScopeById,
 ): string[] {
   const errors: string[] = [];
 
   doc.pathwayId.forEach((id, i) => {
-    if (!metadataGeographyById.has(id))
+    if (!metadataScopeById.has(id))
       errors.push(`/pathwayId/${i} "${id}" is not the id of any pathway`);
   });
-  const declaredBy = doc.pathwayId
-    .filter((id) => metadataGeographyById.has(id))
-    .map((id) => ({
-      id,
-      declared: declaredGeographies(metadataGeographyById.get(id)),
-      countryByName: declaredCountriesByName(metadataGeographyById.get(id)),
-    }));
+  const declaredBy = doc.pathwayId.flatMap((id) => {
+    const scope = metadataScopeById.get(id);
+    if (!scope) return [];
+    return [
+      {
+        id,
+        declared: declaredGeographies(scope.geography),
+        countryByName: declaredCountriesByName(scope.geography),
+        sectors: declaredSectorNames(scope.sectors),
+      },
+    ];
+  });
 
   // message -> first path and how many rows repeat it
   const repeated = new Map<string, { path: string; count: number }>();
@@ -119,6 +168,7 @@ export function validateTimeseries(
     }
 
     const sectorName = SECTORS_BY_KEY[row.sector]?.displayName;
+    checkTaxonomy(row, i, sectorName);
     row.sectorSegment.forEach((segment, j) => {
       const path = `/data/${i}/sectorSegment/${j}`;
       if (SEGMENT_SENTINELS.has(segment))
@@ -135,6 +185,47 @@ export function validateTimeseries(
         report(path, `"${segment}" is not a segment of ${sectorName}`);
     });
   });
+
+  // #1118: what build-timeseries-files.ts needs to publish the row.
+  function checkTaxonomy(
+    row: PathwayTimeseriesV2["data"][number],
+    i: number,
+    sectorName: string | undefined,
+  ) {
+    // sectorName comes from SECTORS_BY_KEY, the table getSectorDefinition
+    // reads; asking the lookup itself keeps this tied to what the build does.
+    if (
+      sectorName === undefined ||
+      !knownToTaxonomy(() => getSectorDefinition(row.sector))
+    ) {
+      report(
+        `/data/${i}/sector`,
+        `sector "${row.sector}" has no timeseries taxonomy, so its rows cannot be published`,
+      );
+      return;
+    }
+    for (const { id, sectors } of declaredBy)
+      if (!sectors.has(sectorName))
+        report(
+          `/data/${i}/sector`,
+          `sector "${row.sector}" (${sectorName}) is not a sector pathway ${id} declares`,
+        );
+    if (!knownToTaxonomy(() => getMetricDefinition(row.sector, row.metric)))
+      report(
+        `/data/${i}/metric`,
+        `"${row.metric}" is not a metric the taxonomy defines for ${sectorName}`,
+      );
+    if (
+      row.technology !== null &&
+      !knownToTaxonomy(() =>
+        getTechnologyDefinition(row.sector, row.technology as string),
+      )
+    )
+      report(
+        `/data/${i}/technology`,
+        `"${row.technology}" is not a technology the taxonomy defines for ${sectorName}`,
+      );
+  }
 
   for (const [message, { path, count }] of repeated)
     errors.push(
