@@ -219,7 +219,7 @@
   },
   "coreDrivers": {
     "policies": "Wider, more binding instruments than the reference pathway drive supply and demand. >50% renewables in generation by 2050, 19 GW offshore wind by 2050 and nuclear 1.2 GW by 2032, 2.4 GW by 2035, and 4.8 GW by 2050. A 40-year coal plant life is a retirement rule, removing 3,600 MW. 5% biodiesel from 2026, 50% EV penetration by 2040, 10% energy savings on oil products and electricity in 2040–2050 via more efficiency.",
-    "emissionsTargets": "not applicable.",
+    "emissionsTargets": null,
     "technologyCosts": "Unit costs drive the build, using the 2022 National Renewable Energy Laboratory database and fuel costs. The renewables capital cost learning curve keeps the blended generation rate growth well below the reference pathway rate. Costs also shape the renewable mix within the renewables target, with solar and onshore wind ending below reference levels as offshore wind displaces some lower-capacity-factor capacity. Nuclear is an exogenous assumption, not cost-driven.",
     "investmentChange": "Low-carbon investment takes a larger share of GDP than in the reference pathway, though it still declines over time as capital costs fall.",
     "macroeconomicDrivers": "The macroeconomic and socioeconomic assumptions are identical to the other pathways in this plan. Sustained high real GDP growth, with sectoral and household income growth and population as demand predictors. Demand differs here from the reference pathway through efficiency and electrification.",

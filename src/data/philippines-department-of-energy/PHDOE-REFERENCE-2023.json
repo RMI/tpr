@@ -218,7 +218,7 @@
   },
   "coreDrivers": {
     "policies": "≥35% renewable energy generation target by 2030 and 50% by 2040.",
-    "emissionsTargets": "not applicable.",
+    "emissionsTargets": null,
     "technologyCosts": "Unit technology costs drive capacity expansion, as the power outlook is a least-cost build. New-build options are costed from the 2022 National Renewable Energy Laboratory database, with separate fuel costs, and the model selects among fossil, renewable, hydro, storage and nuclear options. Declining renewables capital costs explain why the blended generation rate rises only slightly. Solar and onshore wind dominate the build as the cheapest options within the Competitive Renewable Energy Zone.",
     "investmentChange": "Low-carbon technology investment falls as a share of GDP over the horizon even as absolute volumes rise, because clean technology capital costs decline. Renewables and other low-carbon investment averages the lowest GDP share of the three pathways, declining over time as most renewables capacity arrives after 2030. Cumulative investment over 2023–2050 is substantial, with power accounting for a large part, most of it in renewables.",
     "macroeconomicDrivers": "As a reference pathway, with no emissions target and only current policy, macroeconomic assumptions are the main driver. Sustained high GDP growth roughly doubles GHG emissions and more than doubles final energy use. Demand is driven by sectoral and household income growth and population.",

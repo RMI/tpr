@@ -155,7 +155,7 @@
     "investmentChange": null,
     "macroeconomicDrivers": "The pathway follows projections based on the Shared Socioeconomic Pathway 2. Strong electrification and efficiency assumptions further drive electricity demand growth. The resulting electricity demand is twice as high in 2050 in this pathway than in the corresponding EPP and OEPP pathways.",
     "behavioralShifts": null,
-    "otherDrivers": "not applicable."
+    "otherDrivers": null
   },
   "dependencies": [
     {

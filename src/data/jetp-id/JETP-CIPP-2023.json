@@ -140,7 +140,7 @@
     "technologyCosts": "Technology-level costs drive the least-cost supply optimization and support the modeled build-out of low-carbon generation. Falling utility-scale solar PV and onshore wind costs make these technologies the least expensive options for power generation.",
     "investmentChange": "Solar and wind cumulative investment is nearly US$25B/y by 2030 and almost US$80B/y by 2040. Coal flexibility and repurposing can require up to US$10B and bioenergy/hydrogen repurposing represents an average of more than US$7B/y in 2046–2050.",
     "macroeconomicDrivers": "Estimates from the Ministry of Energy and Mineral Resources point to 6% GDP growth annually until 2030, 7% from 2030 to 2040, and then a convergence to high-income countries between 2040 and 2050. Electricity demand is assumed to grow at 6.0% annually including captive connections.",
-    "behavioralShifts": "not applicable.",
+    "behavioralShifts": null,
     "otherDrivers": "Grid integration and system flexibility are major additional drivers: transmission follows the state roadmap to 2030, large-island interconnection starts from 2029, coal flexible utilization is explicitly included, and storage grows to 38 GW by 2050."
   },
   "dependencies": [
@@ -169,12 +169,6 @@
       "evidence_type": "Qualitative"
     },
     {
-      "dependency_name": "Consumer and client behavior",
-      "dependency_description": "not applicable.",
-      "sector": "Power",
-      "evidence_type": "No evidence"
-    },
-    {
       "dependency_name": "Infrastructure and logistics",
       "dependency_description": "The pathway outcome depends on power transmission/distribution expansion, large-island interconnections, grid-scale energy storage and operational flexibility to integrate 38 GW variable RE by 2030 and 309 GW by 2050. It identifies grid forecasting, merit-order dispatch, new substations and transmission capacity, energy storage and ancillary services, demand response, and digitalization as required over time.",
       "sector": "Power",
@@ -191,12 +185,6 @@
       "dependency_description": "Resource and supply-chain availability are material for solar/wind, bioenergy feedstock, land availability and local manufacturing. The pathway identifies renewable supply-chain enhancement and land constraints for VRE, with LCR reform and supply-chain development used to manage costs and deployment.",
       "sector": "Power",
       "evidence_type": "Qualitative"
-    },
-    {
-      "dependency_name": "Environmental impacts and ecosystem services",
-      "dependency_description": "not applicable.",
-      "sector": "Power",
-      "evidence_type": "No evidence"
     },
     {
       "dependency_name": "Labor availability",
