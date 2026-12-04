@@ -35,6 +35,7 @@ import {
   allowedGeographies,
   pickCoreDriversRow,
   validateBuiltDocs,
+  reportUnrecognizedRows,
 } from "./import-pathway-data.ts";
 
 /** A pathway with no sub-sheet rows. */
@@ -2146,6 +2147,42 @@ describe("validateBuiltDocs: what schema:check would reject (#1128 I6)", () => {
     expect(errors[0]).toContain(
       'sector "Steel" is not a sector this pathway declares',
     );
+  });
+});
+
+describe("reportUnrecognizedRows (#993)", () => {
+  const UNMATCHED = ["Some Org | Plan (P) (key=?)"];
+  const ORPHANS = ["key_features: IEA | STEPS (key=IEA:STEPS:)"];
+
+  it("is quiet when every row was placed", () => {
+    const report = new Report();
+    reportUnrecognizedRows([], [], false, report);
+    expect(report.errors).toEqual([]);
+    expect(report.lines).toEqual([]);
+  });
+
+  it("stops the import on unrecognised rows by default, one error per kind", () => {
+    const report = new Report();
+    reportUnrecognizedRows(UNMATCHED, ORPHANS, false, report);
+    expect(report.errors).toEqual([
+      "1 workbook metadata row(s) with no TARGETS entry: Some Org | Plan (P) (key=?)" +
+        " -- add a TARGETS entry, or fix the publisher or pathway name," +
+        " or re-run with --allow-unmatched to skip them",
+      "1 sub-sheet row(s) matching no metadata row: key_features: IEA | STEPS (key=IEA:STEPS:)" +
+        " -- fix the publisher or pathway name to match the metadata row," +
+        " or re-run with --allow-unmatched to skip them",
+    ]);
+    expect(report.lines).toEqual([]);
+  });
+
+  it("lists and skips them with --allow-unmatched", () => {
+    const report = new Report();
+    reportUnrecognizedRows(UNMATCHED, ORPHANS, true, report);
+    expect(report.errors).toEqual([]);
+    expect(report.lines).toEqual([
+      "  - 1 workbook metadata row(s) with no TARGETS entry: Some Org | Plan (P) (key=?) -- not imported (--allow-unmatched)",
+      "  - 1 sub-sheet row(s) matching no metadata row: key_features: IEA | STEPS (key=IEA:STEPS:) -- not imported (--allow-unmatched)",
+    ]);
   });
 });
 

@@ -6,6 +6,12 @@
  *   npx ts-node --esm scripts/import-pathway-data.ts --dry-run
  *   npx ts-node --esm scripts/import-pathway-data.ts
  *   npx ts-node --esm scripts/import-pathway-data.ts --xlsx other.xlsx --sheet-prefix pathway_
+ *   npx ts-node --esm scripts/import-pathway-data.ts --dry-run --allow-unmatched
+ *
+ * A workbook row the import cannot place -- a metadata row with no TARGETS
+ * entry, or a sub-sheet row matching no metadata row -- stops the import (#993).
+ * `--allow-unmatched` lists and skips such rows instead, for a workbook that
+ * holds pathways not ready to import.
  *
  * Then run `npm run schema:check` and prettier over the written src/data JSON.
  *
@@ -22,9 +28,8 @@
  *
  * TARGETS lists every pathway metadata file in src/data -- updates to existing
  * files, and the files new pathways create from a template. So the next import
- * overwrites any hand edit to these files: correct the workbook instead. A
- * workbook row with no TARGETS entry is listed in the report as unmatched and
- * not imported. Region memberships come from each pathway's Regions cell.
+ * overwrites any hand edit to these files: correct the workbook instead. Region
+ * memberships come from each pathway's Regions cell.
  *
  * The workbook has no column for `sectors[].segments` or
  * `dataAvailability.overall`, so an update does not carry them over (#1128).
@@ -2529,6 +2534,45 @@ export function validateBuiltDocs(
       report.error(`${name}: scope: ${e}`);
 }
 
+/**
+ * Workbook rows the import cannot place (#993): metadata rows with no TARGETS
+ * entry, and sub-sheet rows that match no metadata row. Skipping them with
+ * only a report line made a pathway easy to miss -- a typo in a code, a
+ * publisher spelled differently, or a pathway not yet set up -- so by default
+ * each kind is an authoring error and nothing is written. `--allow-unmatched`
+ * is for a workbook that deliberately holds pathways not ready to import: the
+ * rows are then listed and skipped, as before.
+ */
+export function reportUnrecognizedRows(
+  unmatched: readonly string[],
+  orphans: readonly string[],
+  allowUnmatched: boolean,
+  report: Report,
+): void {
+  const kinds: Array<[string, readonly string[], string]> = [
+    [
+      "workbook metadata row(s) with no TARGETS entry",
+      unmatched,
+      "add a TARGETS entry, or fix the publisher or pathway name",
+    ],
+    [
+      "sub-sheet row(s) matching no metadata row",
+      orphans,
+      "fix the publisher or pathway name to match the metadata row",
+    ],
+  ];
+  for (const [what, rows, fix] of kinds) {
+    if (rows.length === 0) continue;
+    const list = `${rows.length} ${what}: ${rows.join(" ;; ")}`;
+    if (allowUnmatched)
+      report.note(`${list} -- not imported (--allow-unmatched)`);
+    else
+      report.error(
+        `${list} -- ${fix}, or re-run with --allow-unmatched to skip them`,
+      );
+  }
+}
+
 export function orphanSubRows(
   metadata: Row[],
   subSheets: Record<string, Row[]>,
@@ -2553,6 +2597,7 @@ export function orphanSubRows(
 async function main() {
   const args = process.argv.slice(2);
   const dryRun = args.includes("--dry-run");
+  const allowUnmatched = args.includes("--allow-unmatched");
   const getArg = (flag: string, def: string) => {
     const i = args.indexOf(flag);
     return i >= 0 && args[i + 1] ? args[i + 1] : def;
@@ -2638,11 +2683,6 @@ async function main() {
     `${dryRun ? "Would update" : "Updated"} ${updated} file(s), ` +
       `${dryRun ? "would create" : "created"} ${created} new file(s).`,
   );
-  if (unmatched.length > 0) {
-    report.note(
-      `Unmatched Excel rows (${unmatched.length}): ${unmatched.join(" ;; ")}`,
-    );
-  }
   // Last, so it sees each file exactly as it would be written.
   validateBuiltDocs(pending, report);
   const orphans = orphanSubRows(sheets.metadata, {
@@ -2651,11 +2691,7 @@ async function main() {
     dependencies: sheets.dependencies,
     data_availability: sheets.dataAvailability,
   });
-  if (orphans.length > 0) {
-    report.note(
-      `Sub-sheet rows with no matching metadata row, not imported (${orphans.length}): ${orphans.join(" ;; ")}`,
-    );
-  }
+  reportUnrecognizedRows(unmatched, orphans, allowUnmatched, report);
   console.info(report.lines.join("\n"));
 
   if (report.errors.length > 0) {
