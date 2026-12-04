@@ -1427,6 +1427,34 @@ export function buildKeyFeatures(
   return fields;
 }
 
+/**
+ * The one core_drivers row a pathway takes (#1128 I10). Repeats that agree on
+ * every driver are harmless and noted; rows that disagree are an authoring
+ * error naming the columns, since reading only the first, as this once did,
+ * ignored the others without a word.
+ */
+export function pickCoreDriversRow(
+  rows: Row[],
+  report: Report,
+  key: string,
+): Row | undefined {
+  if (rows.length <= 1) return rows[0];
+  const cell = (row: Row, column: string) => (row[column] ?? "").trim();
+  const differing = CORE_DRIVER_COLUMNS.map(([column]) => column).filter(
+    (column) => rows.some((row) => cell(row, column) !== cell(rows[0], column)),
+  );
+  if (differing.length === 0)
+    report.note(
+      `${key}: ${rows.length} identical core_drivers rows -- read once`,
+    );
+  else
+    report.error(
+      `${key}: ${rows.length} core_drivers rows disagree on ${differing.join(", ")} -- ` +
+        "a pathway takes one core_drivers row; merge them in the workbook",
+    );
+  return rows[0];
+}
+
 export function buildCoreDrivers(
   row: Row | undefined,
   report: Report,
@@ -2544,7 +2572,7 @@ async function main() {
 
     const sub = {
       keyFeatures: kfByKey.get(key) ?? [],
-      coreDrivers: (cdByKey.get(key) ?? [])[0],
+      coreDrivers: pickCoreDriversRow(cdByKey.get(key) ?? [], report, key),
       dependencies: depByKey.get(key) ?? [],
       dataAvailability: daByKey.get(key) ?? [],
     };

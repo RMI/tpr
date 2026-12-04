@@ -32,6 +32,7 @@ import {
   readSheet,
   duplicateTargets,
   allowedGeographies,
+  pickCoreDriversRow,
 } from "./import-pathway-data.ts";
 
 /** A pathway with no sub-sheet rows. */
@@ -1022,6 +1023,64 @@ describe("not applicable in core drivers and dependencies (#1105)", () => {
         value: ["Not applicable at this scope level"],
       }),
     ]);
+  });
+});
+
+describe("more than one core_drivers row (#1128 I10)", () => {
+  const row = (cells: Record<string, string>) => ({
+    "Name of Pathway": "Scenario (S)",
+    "Policy": "Carbon pricing",
+    "Technology costs": "Falling solar costs",
+    ...cells,
+  });
+
+  it("takes a single row, or none, without a word", () => {
+    const report = new Report();
+    expect(pickCoreDriversRow([row({})], report, "K")).toEqual(row({}));
+    expect(pickCoreDriversRow([], report, "K")).toBeUndefined();
+    expect(report.lines).toEqual([]);
+    expect(report.errors).toEqual([]);
+  });
+
+  it("reads identical repeats once, and says so", () => {
+    const report = new Report();
+    const picked = pickCoreDriversRow(
+      [row({}), row({ Policy: " Carbon pricing " }), row({})],
+      report,
+      "K",
+    );
+    expect(picked).toEqual(row({}));
+    expect(report.lines).toEqual([
+      "  - K: 3 identical core_drivers rows -- read once",
+    ]);
+    expect(report.errors).toEqual([]);
+  });
+
+  it("refuses rows that disagree, naming the columns", () => {
+    const report = new Report();
+    pickCoreDriversRow(
+      [
+        row({}),
+        row({ Policy: "Subsidies" }),
+        row({ "Technology costs": "", "Behavioral shifts": "Less driving" }),
+      ],
+      report,
+      "K",
+    );
+    expect(report.errors).toEqual([
+      "K: 3 core_drivers rows disagree on Policy, Technology costs, Behavioral shifts -- " +
+        "a pathway takes one core_drivers row; merge them in the workbook",
+    ]);
+  });
+
+  it("ignores columns that are not drivers", () => {
+    const report = new Report();
+    pickCoreDriversRow(
+      [row({}), row({ "Name of Pathway": "Scenario (S) " })],
+      report,
+      "K",
+    );
+    expect(report.errors).toEqual([]);
   });
 });
 
