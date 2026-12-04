@@ -1861,11 +1861,17 @@ export function parseSectorGroups(cell: string): Record<string, string[]> {
   parts.push(cell.slice(start));
   let sector = "";
   for (const part of parts) {
-    // `Label:` starts a sector group only when the label is a sector (#1004).
-    // Otherwise the colon belongs to the item -- `Gas: CCGT` -- which used to
-    // become a group for a sector named "Gas" that nothing then read.
+    // `Label:` starts a group when the label is a sector, or when what follows
+    // is a list -- bracketed, or several comma-separated items. A group under
+    // a label that is not a sector (`Electricity: [Solar PV, Wind]`) is kept
+    // under that label, for the caller to report and drop: its items must not
+    // join the previous sector's. Only a lone item after the colon -- `Gas:
+    // CCGT` -- is read as one item whose text contains a colon (#1004).
     const match = /^\s*([^:[\]]+):\s*(.*)$/s.exec(part);
-    const labelled = match && normalizeSector(match[1]) ? match : null;
+    const labelled =
+      match && (normalizeSector(match[1]) || /[[,]/.test(match[2]))
+        ? match
+        : null;
     if (labelled) sector = labelled[1].trim();
     const items = (labelled ? labelled[2] : part)
       .replace(/[[\]]/g, "")
@@ -1909,8 +1915,14 @@ function buildSectors(
         `those technologies were dropped`,
     );
   for (const [label, items] of Object.entries(techGroups)) {
+    if (label === "") continue;
     const s = normalizeSector(label);
-    if (s && !declared.includes(s))
+    if (!s)
+      report.note(
+        `${id}/sectors: Technology coverage groups {${items.join(", ")}} under "${label}", ` +
+          `which is not a sector -- dropped; label them with the sector they belong to`,
+      );
+    else if (!declared.includes(s))
       report.note(
         `${id}/sectors: Technology coverage lists ${s} {${items.join(", ")}}, a sector ` +
           `the pathway does not declare -- dropped`,

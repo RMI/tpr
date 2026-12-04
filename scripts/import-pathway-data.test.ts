@@ -1640,6 +1640,35 @@ describe("per-sector list cells (Technology coverage, Metric)", () => {
         "T/sectors: Technology coverage lists Steel {EAF}, a sector the pathway does not declare -- dropped",
       );
     });
+
+    it("keeps a list under a non-sector label apart from the previous sector", () => {
+      expect(
+        parseSectorGroups("Power: [Coal]; Electricity: [Solar PV, Wind]"),
+      ).toEqual({ Power: ["Coal"], Electricity: ["Solar PV", "Wind"] });
+      // Unbracketed, but still a list.
+      expect(
+        parseSectorGroups("Power: Coal; Electricity: Solar, Wind"),
+      ).toEqual({ Power: ["Coal"], Electricity: ["Solar", "Wind"] });
+    });
+
+    it("reports and drops such a group instead of filing it under a sector", () => {
+      const { sectors, notes } = sectorsOf(
+        "Power",
+        "Power: [Coal]; Electricity: [Solar, Wind]",
+      );
+      // Wind is a Power technology, but the author put it elsewhere.
+      expect(sectors[0].technologies).toEqual(["Coal"]);
+      expect(notes).toContain(
+        'T/sectors: Technology coverage groups {Solar, Wind} under "Electricity", ' +
+          "which is not a sector -- dropped; label them with the sector they belong to",
+      );
+    });
+
+    it("still reads a lone colon-containing item as one item", () => {
+      expect(parseSectorGroups("Power: [Coal]; Gas: CCGT")).toEqual({
+        Power: ["Coal", "Gas: CCGT"],
+      });
+    });
   });
 });
 
