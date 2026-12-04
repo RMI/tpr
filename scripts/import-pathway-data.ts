@@ -29,6 +29,7 @@
 import { promises as fs } from "node:fs";
 import { fileURLToPath } from "node:url";
 import ExcelJS from "exceljs";
+import { commitWrites } from "./commit-writes.ts";
 import isoCountries from "i18n-iso-countries";
 import {
   availabilityMetricsForSector,
@@ -2632,8 +2633,14 @@ async function main() {
     return;
   }
   if (dryRun) return;
-  for (const { file, doc } of pending)
-    await fs.writeFile(file, `${JSON.stringify(doc, null, 2)}\n`);
+  // All or nothing (#1128 I7): a missing publisher folder is created, and a
+  // failed write puts back every file already written.
+  await commitWrites(
+    pending.map(({ file, doc }) => ({
+      path: file,
+      text: `${JSON.stringify(doc, null, 2)}\n`,
+    })),
+  );
   console.info(
     '\nRun `npm run schema:check` and `npx prettier --write "src/data/**/*.json"` next.',
   );
