@@ -1241,6 +1241,20 @@ type ScopedEntry = {
   value: string | string[];
 };
 
+/** A key-feature value as one string: sorted, so a list's order is ignored. */
+function showValue(value: ScopedEntry["value"]): string {
+  return Array.isArray(value)
+    ? `[${[...value].sort().join(", ")}]`
+    : `"${value}"`;
+}
+
+function sameKeyFeatureValue(
+  a: ScopedEntry["value"],
+  b: ScopedEntry["value"],
+): boolean {
+  return showValue(a) === showValue(b);
+}
+
 /**
  * Build the 11 scoped keyFeatures arrays from this pathway's key_features rows.
  * Emits every resolvable (sector, geography) scope. Entries whose sector or
@@ -1263,10 +1277,11 @@ export function buildKeyFeatures(
   id: string,
 ): Record<string, ScopedEntry[]> {
   const fields: Record<string, ScopedEntry[]> = {};
-  const seen: Record<string, Set<string>> = {};
+  // field -> "<sector>\0<geography>" -> the value first given there.
+  const seen: Record<string, Map<string, ScopedEntry["value"]>> = {};
   for (const field of Object.values(KF_COLUMN_TO_FIELD)) {
     fields[field] = [];
-    seen[field] = new Set();
+    seen[field] = new Map();
   }
   const badSectors = new Set<string>();
   const badGeos = new Set<string>();
@@ -1274,6 +1289,8 @@ export function buildKeyFeatures(
   // "<column>\0<sector>" -> the geographies of rows with a value there.
   const forbidden = new Map<string, string[]>();
   let dupScopes = 0;
+  // "<field>\0<sector>\0<geography>" -> every distinct value given there.
+  const conflicts = new Map<string, string[]>();
 
   for (const row of rows) {
     const rawSector = row["Key features sector scope"] ?? "";
@@ -1331,11 +1348,23 @@ export function buildKeyFeatures(
         else badValues.add(`${field}:"${raw}"`);
       }
       if (value === null) continue;
-      if (seen[field].has(scopeKey)) {
-        dupScopes++;
+      const first = seen[field].get(scopeKey);
+      if (first !== undefined) {
+        // The same value twice is harmless and collapses. Different values at
+        // one scope are refused (#1114): keeping the first, as this once did,
+        // picked a winner by row order and hid the case from validateScopes,
+        // which rejects it deliberately.
+        if (sameKeyFeatureValue(first, value)) {
+          dupScopes++;
+          continue;
+        }
+        const key = `${field}\u0000${scopeKey}`;
+        const values = conflicts.get(key) ?? [showValue(first)];
+        if (!values.includes(showValue(value))) values.push(showValue(value));
+        conflicts.set(key, values);
         continue;
       }
-      seen[field].add(scopeKey);
+      seen[field].set(scopeKey, value);
       fields[field].push({ sector, geography, value });
     }
   }
@@ -1354,8 +1383,18 @@ export function buildKeyFeatures(
     parts.push(
       `${badValues.size} off-enum value(s) dropped {${[...badValues].join(", ")}}`,
     );
-  if (dupScopes) parts.push(`${dupScopes} duplicate-scope value(s) collapsed`);
+  if (dupScopes)
+    parts.push(`${dupScopes} identical duplicate-scope value(s) collapsed`);
   if (parts.length > 1) report.note(`${id}: ${parts.join("; ")}`);
+
+  for (const [key, values] of conflicts) {
+    const [field, sector, geography] = key.split("\u0000");
+    report.error(
+      `${id}/keyFeatures.${field}: rows at sector "${sector}", geography` +
+        ` "${geography}" give different values {${values.join(" vs ")}} -- one` +
+        ` scope takes one value; fix or remove the extra row(s)`,
+    );
+  }
 
   // One error per column and sector, naming its rows, rather than one per cell:
   // a pathway can have dozens of Power rows.

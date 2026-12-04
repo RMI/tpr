@@ -805,6 +805,88 @@ describe("buildKeyFeatures", () => {
     expect(report.errors).toEqual([]);
     expect(kf.electrification).toHaveLength(2);
   });
+
+  describe("two rows at one scope (#1114)", () => {
+    const at = (geography: string, cells: Record<string, string>) => ({
+      "Key features sector scope": "Power",
+      "Key features regional scope": geography,
+      ...cells,
+    });
+    const build = (rows: Record<string, string>[]) => {
+      const report = new Report();
+      const kf = buildKeyFeatures(rows, SECTORS, GEOS, report, "T");
+      return { kf, report };
+    };
+
+    it("refuses different values, naming field, scope and both values", () => {
+      const { report } = build([
+        at("TH", { "Emissions trajectory": "Moderate decrease" }),
+        at("TH", { "Emissions trajectory": "Significant decrease" }),
+      ]);
+      expect(report.errors).toEqual([
+        'T/keyFeatures.emissionsTrajectory: rows at sector "Power", geography' +
+          ' "TH" give different values {"Moderate decrease" vs "Significant decrease"}' +
+          " -- one scope takes one value; fix or remove the extra row(s)",
+      ]);
+    });
+
+    it("names every distinct value once, in one error per field and scope", () => {
+      const { report } = build([
+        at("TH", { "Emissions trajectory": "Moderate decrease" }),
+        at("TH", { "Emissions trajectory": "Minor decrease" }),
+        at("TH", { "Emissions trajectory": "Moderate decrease" }),
+        at("TH", { "Emissions trajectory": "Significant decrease" }),
+      ]);
+      expect(report.errors).toHaveLength(1);
+      expect(report.errors[0]).toContain(
+        '{"Moderate decrease" vs "Minor decrease" vs "Significant decrease"}',
+      );
+    });
+
+    it("refuses list values that differ, but not the same list reordered", () => {
+      const differ = build([
+        at("TH", { "Policy types": "Carbon price; Subsidies" }),
+        at("TH", { "Policy types": "Carbon price" }),
+      ]);
+      expect(differ.report.errors[0]).toContain(
+        "{[Carbon price, Subsidies] vs [Carbon price]}",
+      );
+
+      const reordered = build([
+        at("TH", { "Policy types": "Carbon price; Subsidies" }),
+        at("TH", { "Policy types": "Subsidies, Carbon price" }),
+      ]);
+      expect(reordered.report.errors).toEqual([]);
+      expect(reordered.kf.policyTypes).toHaveLength(1);
+    });
+
+    it("collapses the same value twice, and says so", () => {
+      const { kf, report } = build([
+        at("TH", { "Emissions trajectory": "Moderate decrease" }),
+        at("TH", { "Emissions trajectory": "moderate decrease" }),
+      ]);
+      expect(report.errors).toEqual([]);
+      expect(kf.emissionsTrajectory).toHaveLength(1);
+      expect(report.lines.join("\n")).toContain(
+        "1 identical duplicate-scope value(s) collapsed",
+      );
+    });
+
+    it("leaves other scopes and fields of the same rows alone", () => {
+      const { kf, report } = build([
+        at("TH", {
+          "Emissions trajectory": "Moderate decrease",
+          "Policy types": "Carbon price",
+        }),
+        at("TH", { "Emissions trajectory": "Minor decrease" }),
+        at("VN", { "Emissions trajectory": "Minor decrease" }),
+      ]);
+      expect(report.errors).toHaveLength(1);
+      expect(report.errors[0]).toContain('geography "TH"');
+      expect(kf.policyTypes).toHaveLength(1);
+      expect(kf.emissionsTrajectory.map((e) => e.geography)).toContain("VN");
+    });
+  });
 });
 
 describe("not applicable in core drivers and dependencies (#1105)", () => {
