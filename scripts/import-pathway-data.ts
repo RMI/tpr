@@ -1214,6 +1214,14 @@ export function resolveGeography(
   if (/^[A-Z]{2}$/.test(up) && allowed.has(up)) return up;
   const alias = GEO_ALIASES[t.toLowerCase()];
   if (alias && allowed.has(alias)) return alias;
+  // A country written by name ("China") or alpha-3 code ("USA") where the
+  // pathway declares it by its ISO2 code: the same scope, so the row keeps it
+  // rather than being dropped with a note (#1128 I13).
+  const named = countryNamedBy(
+    t,
+    [...allowed].filter((a) => /^[A-Z]{2}$/.test(a)),
+  );
+  if (named) return named;
   // Last resort: match ignoring case, punctuation and spacing, so a key-feature
   // token like "Rest Sub Saharan Africa" resolves to a declared region labeled
   // "Rest Sub-Saharan Africa". Genuine word differences ("Other" vs "Rest") do

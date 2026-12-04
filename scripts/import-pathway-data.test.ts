@@ -31,6 +31,7 @@ import {
   loadTargetFiles,
   readSheet,
   duplicateTargets,
+  allowedGeographies,
 } from "./import-pathway-data.ts";
 
 /** A pathway with no sub-sheet rows. */
@@ -456,6 +457,36 @@ describe("buildGeography", () => {
     );
     expect(resolveGeography("th", allowed)).toBe("TH");
     expect(resolveGeography("EFTA", allowed)).toBeNull();
+  });
+  it("resolves a declared country written by name or alpha-3 to its ISO2 key (#1128 I13)", () => {
+    const allowed = new Set(["Asia", "CN", "VN", "US", "across regions"]);
+    expect(resolveGeography("China", allowed)).toBe("CN");
+    expect(resolveGeography(" vietnam ", allowed)).toBe("VN");
+    expect(resolveGeography("USA", allowed)).toBe("US");
+    // Only countries the pathway declares: India is a country, but not here.
+    expect(resolveGeography("India", allowed)).toBeNull();
+    // A declared key still wins over a name lookup.
+    expect(resolveGeography("Asia", allowed)).toBe("Asia");
+  });
+  it("keeps a key-feature row whose scope names a declared country (#1128 I13)", () => {
+    const report = new Report();
+    const kf = buildKeyFeatures(
+      [
+        {
+          "Key features sector scope": "Power",
+          "Key features regional scope": "China",
+          "Emissions trajectory": "Moderate decrease",
+        },
+      ],
+      new Set(["Power"]),
+      allowedGeographies({ country: { CN: ["CN"] } }),
+      report,
+      "T",
+    );
+    expect(kf.emissionsTrajectory).toEqual([
+      { sector: "Power", geography: "CN", value: "Moderate decrease" },
+    ]);
+    expect(report.lines.join("\n")).not.toContain("unresolved geographies");
   });
   it("reads `LA: [LA]` as the country it is, not a region named after it", () => {
     // The cookbook's mandated notation for an individually projected country.
