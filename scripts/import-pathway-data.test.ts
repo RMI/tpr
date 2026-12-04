@@ -1166,6 +1166,111 @@ describe("per-sector list cells (Technology coverage, Metric)", () => {
   });
 });
 
+describe("a sub-sheet with no rows for a pathway (#1106)", () => {
+  const EXISTING = {
+    id: "T",
+    keyFeatures: {
+      policyTypes: [
+        { sector: "Power", geography: "TH", value: ["Carbon price"] },
+      ],
+    },
+    coreDrivers: { policies: "Carbon pricing.", technologyCosts: null },
+    dependencies: [
+      {
+        dependency_name: "Technology",
+        dependency_description: "Cheap batteries.",
+        sector: "Power",
+        evidence_type: "Anecdotal",
+      },
+    ],
+    dataAvailability: { overall: null, byMetric: [] },
+  };
+  const META = { Sectors: "Power" };
+  const UPDATE = { mode: "update", file: "T.json" } as const;
+  const NEW = {
+    mode: "new",
+    file: "T.json",
+    id: "T",
+    templateFile: "t.json",
+  } as const;
+
+  it("keeps an update's existing values for every empty sheet, and says so", () => {
+    const report = new Report();
+    const doc = buildDoc(UPDATE, META, EMPTY_SUB, EXISTING, null, report);
+    expect(doc.keyFeatures).toEqual(EXISTING.keyFeatures);
+    expect(doc.coreDrivers).toEqual(EXISTING.coreDrivers);
+    expect(doc.dependencies).toEqual(EXISTING.dependencies);
+    expect(doc.dataAvailability).toEqual(EXISTING.dataAvailability);
+    const notes = report.lines.join("\n");
+    for (const [sheet, field] of [
+      ["key_features", "keyFeatures"],
+      ["core_drivers", "coreDrivers"],
+      ["dependencies", "dependencies"],
+      ["data_availability", "dataAvailability"],
+    ])
+      expect(notes).toContain(`T: no ${sheet} rows -- kept existing ${field}`);
+    expect(report.errors).toEqual([]);
+  });
+
+  it("rebuilds only the sheets that do have rows", () => {
+    const report = new Report();
+    const doc = buildDoc(
+      UPDATE,
+      META,
+      {
+        ...EMPTY_SUB,
+        coreDrivers: { "Policy": "", "Technology costs": "Falling costs" },
+      },
+      EXISTING,
+      null,
+      report,
+    );
+    expect(doc.coreDrivers).toMatchObject({
+      policies: null,
+      technologyCosts: "Falling costs.",
+    });
+    expect(doc.keyFeatures).toEqual(EXISTING.keyFeatures);
+    expect(doc.dependencies).toEqual(EXISTING.dependencies);
+    expect(report.lines.join("\n")).not.toContain("no core_drivers rows");
+  });
+
+  it("leaves a new pathway empty, and says so per sheet", () => {
+    const report = new Report();
+    const doc = buildDoc(NEW, META, EMPTY_SUB, null, null, report);
+    expect(
+      Object.values(doc.keyFeatures as Record<string, unknown[]>).every(
+        (entries) => entries.length === 0,
+      ),
+    ).toBe(true);
+    expect(
+      Object.values(doc.coreDrivers as Record<string, unknown>).every(
+        (v) => v === null,
+      ),
+    ).toBe(true);
+    expect(doc.dependencies).toEqual([]);
+    expect(doc.dataAvailability).toBeUndefined();
+    const notes = report.lines.join("\n");
+    expect(notes).toContain(
+      "T: no key_features rows -- keyFeatures left empty",
+    );
+    expect(notes).toContain(
+      "T: no core_drivers rows -- coreDrivers left empty",
+    );
+    expect(notes).toContain(
+      "T: no dependencies rows -- dependencies left empty",
+    );
+  });
+
+  it("leaves an update empty when its file has nothing to keep", () => {
+    const report = new Report();
+    const doc = buildDoc(UPDATE, META, EMPTY_SUB, { id: "T" }, null, report);
+    expect(doc.dependencies).toEqual([]);
+    expect(report.lines.join("\n")).toContain(
+      "T: no dependencies rows -- dependencies left empty",
+    );
+  });
+});
+
 describe("metric list", () => {
   const sub = EMPTY_SUB;
   const update = (metricCell: string, existing: Record<string, unknown>) => {

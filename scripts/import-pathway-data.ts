@@ -1927,32 +1927,69 @@ export function buildDoc(
         : fromWorkbook;
 
   const geoAllowed = allowedGeographies(geography ?? undefined);
-  if (sub.keyFeatures.length === 0)
-    report.note(`${id}: no key_features rows -- keyFeatures left empty`);
-  const keyFeatures = buildKeyFeatures(
-    sub.keyFeatures,
-    declaredSectors,
-    geoAllowed,
-    report,
-    id,
+
+  /*
+    Each sub-sheet is rebuilt only when it has rows for this pathway (#1106).
+    No rows at all means the sheet says nothing about the pathway -- most often
+    a differently spelled publisher or pathway code, which orphanSubRows only
+    notes -- not that the pathway has no key features, drivers or dependencies.
+    An update keeps what its file already carries, as dataAvailability always
+    has, rather than writing empty arrays and null drivers over it. Each case is
+    reported per sheet, so a sheet that silently stopped matching shows up.
+  */
+  const keepExisting = <T>(
+    sheet: string,
+    field: string,
+    hasRows: boolean,
+    build: () => T,
+  ): T => {
+    if (hasRows) return build();
+    const kept = existing?.[field];
+    if (target.mode === "update" && kept !== undefined) {
+      report.note(`${id}: no ${sheet} rows -- kept existing ${field}`);
+      return kept as T;
+    }
+    report.note(`${id}: no ${sheet} rows -- ${field} left empty`);
+    return build();
+  };
+  const keyFeatures = keepExisting(
+    "key_features",
+    "keyFeatures",
+    sub.keyFeatures.length > 0,
+    () =>
+      buildKeyFeatures(
+        sub.keyFeatures,
+        declaredSectors,
+        geoAllowed,
+        report,
+        id,
+      ),
   );
-  const coreDrivers = buildCoreDrivers(sub.coreDrivers, report, id);
-  const dependencies = buildDependencies(
-    sub.dependencies,
-    declaredSectors,
-    report,
-    id,
+  const coreDrivers = keepExisting(
+    "core_drivers",
+    "coreDrivers",
+    sub.coreDrivers !== undefined,
+    () => buildCoreDrivers(sub.coreDrivers, report, id),
   );
-  // Rebuilt from the sheet when it has rows for this pathway; otherwise
-  // whatever the file already carries is kept.
-  const dataAvailability =
-    buildDataAvailability(
-      sub.dataAvailability,
-      declaredSectors,
-      geoAllowed,
-      report,
-      id,
-    ) ?? (existing?.dataAvailability as Json | undefined);
+  const dependencies = keepExisting(
+    "dependencies",
+    "dependencies",
+    sub.dependencies.length > 0,
+    () => buildDependencies(sub.dependencies, declaredSectors, report, id),
+  );
+  const dataAvailability = keepExisting(
+    "data_availability",
+    "dataAvailability",
+    sub.dataAvailability.length > 0,
+    () =>
+      buildDataAvailability(
+        sub.dataAvailability,
+        declaredSectors,
+        geoAllowed,
+        report,
+        id,
+      ) ?? undefined,
+  ) as Json | undefined;
   reportUnlistedMetrics(metric, dataAvailability, report, id);
 
   // pathwayDescription from the Excel "Pathway Overview"; keep existing otherwise.
