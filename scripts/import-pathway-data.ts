@@ -9,22 +9,26 @@
  *
  * Then run `npm run schema:check` and prettier over the written src/data JSON.
  *
- * This is a development tool, not a runtime path. It writes files in place and
- * prints a report of everything it could not map cleanly (unresolved scopes,
- * enum/vocabulary mismatches) rather than emitting anything that would fail
- * `npm run schema:check`. Over-length prose is an authoring error that blocks
- * the import: the limits are the cookbook's (tpr-tpc decision 0028), and text
- * over one would otherwise be lost.
+ * This is a development tool, not a runtime path. It prints a report of
+ * everything it could not map cleanly (unresolved scopes, enum/vocabulary
+ * mismatches), and stops on authoring errors -- over-length prose (the
+ * cookbook's limits, tpr-tpc decision 0028), conflicting rows, Excel error
+ * cells, and any built file that `npm run schema:check` would reject
+ * (validateBuiltDocs). When there are none it writes every file, or none
+ * (commitWrites).
  *
  * Sheet names are parameterized (`--sheet-prefix`, default `draft_`) because the
  * final `pathway_*` sheets are not populated yet; switch the prefix once they are.
  *
- * Scope of the current workbook: 75 pathways -- IEA (WEO 2025 and 2024), ACE,
- * UN SDSN/CW (Thailand, Myanmar, Laos, Singapore, Malaysia, Philippines),
- * Philippines DOE, CGS/IESR, JETP-ID, JRC, UTS-ISF, TransitionZero, EREA/DEA
- * and NGFS (21, one per scenario and model). Rows without a TARGETS entry are
- * listed in the report as unmatched and not imported. Region memberships come
- * from each pathway's Regions cell.
+ * TARGETS lists every pathway metadata file in src/data -- updates to existing
+ * files, and the files new pathways create from a template. So the next import
+ * overwrites any hand edit to these files: correct the workbook instead. A
+ * workbook row with no TARGETS entry is listed in the report as unmatched and
+ * not imported. Region memberships come from each pathway's Regions cell.
+ *
+ * The workbook has no column for `sectors[].segments` or
+ * `dataAvailability.overall`, so an update does not carry them over (#1128).
+ * No file uses either today; one that starts to needs a column first.
  */
 import { promises as fs } from "node:fs";
 import { fileURLToPath } from "node:url";
