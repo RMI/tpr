@@ -1961,12 +1961,21 @@ export function buildDoc(
     report,
     id,
   ) as Geography | null;
-  if (!geography)
-    geography =
-      (existing?.geography as Geography) ??
-      (template?.geography as Geography) ??
-      null;
-  else if (existing?.geography) {
+  if (!geography) {
+    // A blank Regions cell (#1115): an update keeps its own geography and says
+    // so; a new pathway must not take the template's, which is another
+    // scenario's coverage.
+    if (target.mode === "new") {
+      report.error(
+        `${id}: Regions is blank -- a new pathway takes geography from the workbook only`,
+      );
+      geography = null;
+    } else {
+      geography = (existing?.geography as Geography | undefined) ?? null;
+      if (geography)
+        report.note(`${id}: Regions is blank -- kept existing geography`);
+    }
+  } else if (existing?.geography) {
     const before = JSON.stringify(existing.geography);
     const after = JSON.stringify(geography);
     if (before !== after) {
@@ -2114,28 +2123,74 @@ export function buildDoc(
       (existing?.pathwayDescription as string | null | undefined) ?? null;
   }
 
-  // Scalars: take from Excel where valid, else keep existing/template.
-  const pathwayType = (PATHWAY_TYPES as readonly string[]).includes(
-    meta["Pathway Type"] ?? "",
-  )
-    ? meta["Pathway Type"]
-    : (existing?.pathwayType ?? template?.pathwayType);
-  const modelYearStart =
-    parseYear(meta["Start Year of Model"] ?? "") ??
-    (existing?.modelYearStart as number | undefined) ??
-    (template?.modelYearStart as number | undefined);
-  const modelYearEnd =
-    parseYear(meta["End Year of Model"] ?? "") ??
-    (existing?.modelYearEnd as number | undefined) ??
-    (template?.modelYearEnd as number | undefined);
-  const netzero = parseYear(meta["Net Zero Reached"] ?? "");
-  const modelYearNetzero =
-    (netzero && netzero >= 2030 ? netzero : undefined) ??
-    (existing?.modelYearNetzero as number | undefined);
-  const modelTempIncrease =
-    parseTemp(meta["Modeled Temperature Increase"] ?? "") ??
-    (existing?.modelTempIncrease as number | undefined) ??
-    (template?.modelTempIncrease as number | undefined);
+  /*
+    Scalars (#1115): the workbook's value when the cell is valid. Otherwise an
+    update keeps its own value and the report says so; it used to happen
+    silently, so an edit that failed to parse looked like no edit. A new
+    pathway has no value of its own, and the template's belongs to another
+    scenario -- inheriting it gave new files a sibling's temperature and
+    net-zero year -- so an invalid cell is an error, a blank required one too,
+    and a blank optional one leaves the field out.
+  */
+  const scalar = <T>(
+    column: string,
+    field: string,
+    parse: (raw: string) => T | undefined,
+    requiredForNew = false,
+  ): T | undefined => {
+    const raw = (meta[column] ?? "").trim();
+    const parsed = raw ? parse(raw) : undefined;
+    if (parsed !== undefined) return parsed;
+    const what = raw
+      ? `"${raw}" is not a valid ${column}`
+      : `${column} is blank`;
+    if (target.mode === "new") {
+      if (raw || requiredForNew)
+        report.error(
+          `${id}: ${what} -- a new pathway takes ${field} from the workbook only`,
+        );
+      return undefined;
+    }
+    const kept = existing?.[field] as T | undefined;
+    if (kept !== undefined)
+      report.note(
+        `${id}: ${what} -- kept existing ${field} ${JSON.stringify(kept)}`,
+      );
+    else if (raw) report.note(`${id}: ${what} -- ${field} left out`);
+    return kept;
+  };
+  const pathwayType = scalar(
+    "Pathway Type",
+    "pathwayType",
+    (raw) => matchEnum(raw, PATHWAY_TYPES) ?? undefined,
+    true,
+  );
+  const modelYearStart = scalar(
+    "Start Year of Model",
+    "modelYearStart",
+    parseYear,
+  );
+  const modelYearEnd = scalar("End Year of Model", "modelYearEnd", parseYear);
+  // "Not reached" is a value, not a bad cell: the pathway has no net-zero year,
+  // so the field goes, even on an update whose file had one.
+  const netzeroCell = (meta["Net Zero Reached"] ?? "").trim();
+  let modelYearNetzero: number | undefined;
+  if (/^not reached\.?$/i.test(netzeroCell)) {
+    if (existing?.modelYearNetzero !== undefined)
+      report.note(
+        `${id}: Net Zero Reached says "${netzeroCell}" -- removed modelYearNetzero ${String(existing.modelYearNetzero)}`,
+      );
+  } else {
+    modelYearNetzero = scalar("Net Zero Reached", "modelYearNetzero", (raw) => {
+      const year = parseYear(raw);
+      return year !== undefined && year >= 2030 ? year : undefined;
+    });
+  }
+  const modelTempIncrease = scalar(
+    "Modeled Temperature Increase",
+    "modelTempIncrease",
+    parseTemp,
+  );
 
   // Publication / name / description.
   let publication: unknown;

@@ -1275,6 +1275,9 @@ describe("character limits (tpr-tpc decision 0028)", () => {
       "Name of publication": "World Energy Outlook 2025",
       "Description": "A short description.",
       "Pathway Overview": "An overview.",
+      // Required of a new pathway since #1115; not under test here.
+      "Regions": "TH",
+      "Pathway Type": "Exploratory",
       ...over,
     });
     const newDoc = (over: Record<string, string> = {}) =>
@@ -1422,6 +1425,160 @@ describe("per-sector list cells (Technology coverage, Metric)", () => {
     expect(notes).toContain(
       "T/sectors: no technologies could be read from Technology coverage",
     );
+  });
+});
+
+describe("scalar cells that are blank or invalid (#1115)", () => {
+  const EXISTING = {
+    id: "T",
+    pathwayType: "Normative",
+    geography: { country: { TH: ["TH"] } },
+    modelYearStart: 2020,
+    modelYearEnd: 2050,
+    modelYearNetzero: 2050,
+    modelTempIncrease: 1.5,
+  };
+  // Another scenario's values: a new pathway must not inherit any of them.
+  const TEMPLATE = { ...EXISTING, id: "SIBLING" };
+  const VALID = {
+    "Sectors": "Power",
+    "Regions": "VN",
+    "Pathway Type": "Exploratory",
+    "Start Year of Model": "2021",
+    "End Year of Model": "2060",
+    "Net Zero Reached": "2055",
+    "Modeled Temperature Increase": "1.8",
+    "Name of Pathway": "Scenario (S)",
+    "Description": "A short description.",
+  };
+  const update = (cells: Record<string, string>) => {
+    const report = new Report();
+    const doc = buildDoc(
+      { mode: "update", file: "T.json" },
+      { ...VALID, ...cells },
+      EMPTY_SUB,
+      EXISTING,
+      null,
+      report,
+    );
+    return { doc, notes: report.lines.join("\n"), errors: report.errors };
+  };
+  const create = (cells: Record<string, string>) => {
+    const report = new Report();
+    const doc = buildDoc(
+      { mode: "new", file: "T.json", id: "T", templateFile: "t.json" },
+      { ...VALID, ...cells },
+      EMPTY_SUB,
+      null,
+      TEMPLATE,
+      report,
+    );
+    return { doc, notes: report.lines.join("\n"), errors: report.errors };
+  };
+
+  it("takes valid cells as they are, with no fallback note", () => {
+    const { doc, notes, errors } = update({});
+    expect(doc).toMatchObject({
+      pathwayType: "Exploratory",
+      modelYearStart: 2021,
+      modelYearEnd: 2060,
+      modelYearNetzero: 2055,
+      modelTempIncrease: 1.8,
+    });
+    expect(notes).not.toMatch(/kept existing|left out|is not a valid/);
+    expect(errors).toEqual([]);
+  });
+
+  it("matches the pathway type case-insensitively", () => {
+    expect(update({ "Pathway Type": "normative" }).doc.pathwayType).toBe(
+      "Normative",
+    );
+    expect(create({ "Pathway Type": " PREDICTIVE " }).doc.pathwayType).toBe(
+      "Predictive",
+    );
+  });
+
+  it.each([
+    ["Pathway Type", "Visionary", "pathwayType", "Normative"],
+    ["Modeled Temperature Increase", "4.5", "modelTempIncrease", 1.5],
+    ["Net Zero Reached", "2025", "modelYearNetzero", 2050],
+    ["Start Year of Model", "soon", "modelYearStart", 2020],
+  ] as const)(
+    "an update keeps its own value for an invalid %s cell, and says so",
+    (column, cell, field, kept) => {
+      const { doc, notes, errors } = update({ [column]: cell });
+      expect(doc[field]).toEqual(kept);
+      expect(notes).toContain(
+        `T: "${cell}" is not a valid ${column} -- kept existing ${field} ${JSON.stringify(kept)}`,
+      );
+      expect(errors).toEqual([]);
+    },
+  );
+
+  it("an update keeps its own value for a blank cell, and says so", () => {
+    const { doc, notes } = update({ "Modeled Temperature Increase": "" });
+    expect(doc.modelTempIncrease).toBe(1.5);
+    expect(notes).toContain(
+      "T: Modeled Temperature Increase is blank -- kept existing modelTempIncrease 1.5",
+    );
+  });
+
+  it("removes the net-zero year when the workbook says Not reached", () => {
+    const { doc, notes, errors } = update({
+      "Net Zero Reached": "Not reached",
+    });
+    expect(doc).not.toHaveProperty("modelYearNetzero");
+    expect(notes).toContain(
+      'T: Net Zero Reached says "Not reached" -- removed modelYearNetzero 2050',
+    );
+    expect(errors).toEqual([]);
+    expect(
+      create({ "Net Zero Reached": "not reached" }).doc,
+    ).not.toHaveProperty("modelYearNetzero");
+  });
+
+  it("an update keeps its geography for a blank Regions cell, and says so", () => {
+    const { doc, notes } = update({ Regions: "" });
+    expect(doc.geography).toEqual(EXISTING.geography);
+    expect(notes).toContain("T: Regions is blank -- kept existing geography");
+  });
+
+  it("a new pathway inherits nothing from its template", () => {
+    const { doc, errors } = create({
+      "Modeled Temperature Increase": "",
+      "Net Zero Reached": "",
+      "Start Year of Model": "",
+      "End Year of Model": "",
+    });
+    expect(errors).toEqual([]);
+    for (const field of [
+      "modelTempIncrease",
+      "modelYearNetzero",
+      "modelYearStart",
+      "modelYearEnd",
+    ])
+      expect(doc, field).not.toHaveProperty(field);
+  });
+
+  it.each([
+    ["Modeled Temperature Increase", "4.5"],
+    ["Net Zero Reached", "2025"],
+    ["Pathway Type", "Visionary"],
+  ])("a new pathway with an invalid %s cell is an error", (column, cell) => {
+    expect(create({ [column]: cell }).errors).toEqual([
+      expect.stringContaining(`T: "${cell}" is not a valid ${column}`),
+    ]);
+  });
+
+  it("a new pathway needs a Pathway Type and Regions", () => {
+    expect(create({ "Pathway Type": "" }).errors).toEqual([
+      "T: Pathway Type is blank -- a new pathway takes pathwayType from the workbook only",
+    ]);
+    const blankRegions = create({ Regions: "" });
+    expect(blankRegions.errors).toEqual([
+      "T: Regions is blank -- a new pathway takes geography from the workbook only",
+    ]);
+    expect(blankRegions.doc.geography).toBeNull();
   });
 });
 
