@@ -77,6 +77,11 @@ If a feature does not vary, give it **one entry at the widest scope that applies
 
 An empty array means nothing is recorded at any scope. That is different from an entry whose `value` is `"No information"`, which is a deliberate statement that this scope has no data.
 
+Two values need particular care:
+
+- **Some feature–sector pairs cannot exist.** `electrification` has no `Power` entry, because power is already electricity. `npm run schema:check` rejects any entry at such a pair, so leave it out entirely — no value, not even `"No information"`; the site then says the feature does not apply to Power. For a Power-only pathway that leaves `electrification` as an empty array. The list of such pairs is `FORBIDDEN_KEY_FEATURE_SECTORS` in [`src/utils/keyFeatureRules.ts`](../utils/keyFeatureRules.ts).
+- **`"Not applicable at this scope level"`** says the value is recorded at a different scope, not at this one — for example, per sector rather than `across sectors`. It is not an answer: the site skips the entry and falls back to the next scope, as if the entry were missing. Every feature except `emissionsTrajectory` and `energyDemand` accepts it. In `policyTypes` and `newTechnologiesIncluded` it stands for the whole entry: an array that contains it is skipped even if it holds other values too, so give it alone (`["Not applicable at this scope level"]`).
+
 ### sectors carry their segments, and how the scope sentinels are spelled
 
 `sectors[]` entries take an optional `segments` list alongside `technologies` — which
@@ -264,7 +269,7 @@ new_pathway_metadata <-
       emissionsTrajectory = scoped("Moderate decrease"),
       energyEfficiency = scoped("Moderate improvement"),
       energyDemand = scoped("Minor increase"),
-      electrification = scoped("Significant increase"),
+      electrification = list(), # Power only: electrification cannot apply to it
       policyTypes = scoped(I(c("Carbon price"))),
       technologyCostTrend = scoped("Decrease"),
       emissionsScope = scoped("CO2"),
