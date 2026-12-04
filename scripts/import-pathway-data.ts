@@ -712,7 +712,18 @@ interface Sheets {
   dataAvailability: Row[];
 }
 
-/** Flatten one ExcelJS cell value to trimmed text. */
+/** A cell value that has no text to import, and why. */
+class UnreadableCell extends Error {}
+
+/**
+ * Flatten one ExcelJS cell value to trimmed text.
+ *
+ * Throws {@link UnreadableCell} for a value that has no text to import: an
+ * Excel error (`#N/A`, `#REF!`, ...), held directly or as a formula's cached
+ * result, or an object shape this function does not know. Both used to fall
+ * through to `String(value)`, i.e. "[object Object]", which `ensurePeriod`
+ * then turned into a valid-looking "[object Object]." in the data (#1112).
+ */
 function cellText(value: ExcelJS.CellValue): string {
   if (value === null || value === undefined) return "";
   if (typeof value === "string") return value.trim();
@@ -721,17 +732,20 @@ function cellText(value: ExcelJS.CellValue): string {
   if (value instanceof Date) return String(value.getFullYear());
   if (typeof value === "object") {
     const v = value as Record<string, unknown>;
+    if ("error" in v)
+      throw new UnreadableCell(`Excel error ${String(v.error)}`);
     if (Array.isArray(v.richText)) {
       return v.richText
         .map((r) => (r as { text?: string }).text ?? "")
         .join("")
         .trim();
     }
-    if ("text" in v && typeof v.text === "string") return v.text.trim();
+    // A hyperlink's text is a string, or rich text when the link is styled.
+    if ("text" in v) return cellText(v.text as ExcelJS.CellValue);
     if ("result" in v) return cellText(v.result as ExcelJS.CellValue);
-    if ("formula" in v) return "";
+    if ("formula" in v || "sharedFormula" in v) return "";
   }
-  return String(value).trim();
+  throw new UnreadableCell(`unreadable cell value ${JSON.stringify(value)}`);
 }
 
 /**
@@ -739,15 +753,31 @@ function cellText(value: ExcelJS.CellValue): string {
  * prose instruction, row 2 is the field name -- so field names come from row 2
  * and data from row 3 on. `CHECK *` and blank-header helper columns are dropped.
  * The final `pathway_*` sheets carry a single header row; `headerRow` handles that.
+ *
+ * A cell with no text to import ({@link cellText}) is an authoring error naming
+ * sheet, cell and column, and reads as blank so the rest is still checked.
  */
-function readSheet(
+export function readSheet(
   ws: ExcelJS.Worksheet | undefined,
   headerRow: number,
+  report: Report,
 ): Row[] {
   if (!ws) return [];
+  const read = (cell: ExcelJS.Cell, header: string | null): string => {
+    try {
+      return cellText(cell.value);
+    } catch (e) {
+      if (!(e instanceof UnreadableCell)) throw e;
+      const column = header === null ? "header" : `column "${header}"`;
+      report.error(
+        `${ws.name}!${cell.address} (${column}): ${e.message} -- fix the cell in the workbook`,
+      );
+      return "";
+    }
+  };
   const headers: Record<number, string> = {};
   ws.getRow(headerRow).eachCell({ includeEmpty: true }, (cell, col) => {
-    const h = cellText(cell.value);
+    const h = read(cell, null);
     if (h && !h.startsWith("CHECK")) headers[col] = h;
   });
   const rows: Row[] = [];
@@ -756,7 +786,7 @@ function readSheet(
     const rec: Row = {};
     let any = false;
     for (const [colStr, header] of Object.entries(headers)) {
-      const text = cellText(row.getCell(Number(colStr)).value);
+      const text = read(row.getCell(Number(colStr)), header);
       rec[header] = text;
       if (text) any = true;
     }
@@ -765,20 +795,37 @@ function readSheet(
   return rows;
 }
 
-async function readWorkbook(path: string, prefix: string): Promise<Sheets> {
+async function readWorkbook(
+  path: string,
+  prefix: string,
+  report: Report,
+): Promise<Sheets> {
   const wb = new ExcelJS.Workbook();
   await wb.xlsx.readFile(path);
   // Draft sheets: two header rows. Final `pathway_` sheets: one.
   const headerRow = prefix === TWO_HEADER_ROW_PREFIX ? 2 : 1;
   const sheet = (base: string) => wb.getWorksheet(`${prefix}${base}`);
   return {
-    metadata: readSheet(sheet(SHEET_BASENAMES.metadata), headerRow),
-    keyFeatures: readSheet(sheet(SHEET_BASENAMES.keyFeatures), headerRow),
-    coreDrivers: readSheet(sheet(SHEET_BASENAMES.coreDrivers), headerRow),
-    dependencies: readSheet(sheet(SHEET_BASENAMES.dependencies), headerRow),
+    metadata: readSheet(sheet(SHEET_BASENAMES.metadata), headerRow, report),
+    keyFeatures: readSheet(
+      sheet(SHEET_BASENAMES.keyFeatures),
+      headerRow,
+      report,
+    ),
+    coreDrivers: readSheet(
+      sheet(SHEET_BASENAMES.coreDrivers),
+      headerRow,
+      report,
+    ),
+    dependencies: readSheet(
+      sheet(SHEET_BASENAMES.dependencies),
+      headerRow,
+      report,
+    ),
     dataAvailability: readSheet(
       sheet(SHEET_BASENAMES.dataAvailability),
       headerRow,
+      report,
     ),
   };
 }
@@ -2222,7 +2269,7 @@ async function main() {
   void outRoot; // targets carry explicit paths; --out reserved for future use.
 
   const report = new Report();
-  const sheets = await readWorkbook(xlsx, prefix);
+  const sheets = await readWorkbook(xlsx, prefix, report);
   report.note(
     `Read ${xlsx} sheets ${prefix}{metadata,key_features,core_drivers,dependencies,data_availability}: ` +
       `${sheets.metadata.length} pathways, ${sheets.keyFeatures.length} key-feature rows, ` +

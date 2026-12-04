@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import ExcelJS from "exceljs";
 import {
   Report,
   publisherGroup,
@@ -28,6 +29,7 @@ import {
   parseSectorGroups,
   orphanSubRows,
   loadTargetFiles,
+  readSheet,
 } from "./import-pathway-data.ts";
 
 /** A pathway with no sub-sheet rows. */
@@ -37,6 +39,85 @@ const EMPTY_SUB = {
   dependencies: [],
   dataAvailability: [],
 };
+
+describe("readSheet: cells with no text to import (#1112)", () => {
+  /** A one-header-row sheet: a Name column and a Policy column, one data row. */
+  const sheetWith = (policy: ExcelJS.CellValue) => {
+    const ws = new ExcelJS.Workbook().addWorksheet("pathway_core_drivers");
+    ws.addRow(["Name", "Policy"]);
+    ws.addRow(["Scenario (S)", null]);
+    ws.getCell("B2").value = policy;
+    return ws;
+  };
+  const read = (policy: ExcelJS.CellValue) => {
+    const report = new Report();
+    const rows = readSheet(sheetWith(policy), 1, report);
+    return { rows, errors: report.errors };
+  };
+
+  it.each([
+    ["directly", { error: "#N/A" }, "#N/A"],
+    [
+      "as a formula's cached result",
+      { formula: "VLOOKUP(A2,X!A:B,2,0)", result: { error: "#REF!" } },
+      "#REF!",
+    ],
+  ])(
+    "makes an Excel error held %s an authoring error naming the cell",
+    (_how, value, code) => {
+      const { rows, errors } = read(value as ExcelJS.CellValue);
+      expect(errors).toEqual([
+        `pathway_core_drivers!B2 (column "Policy"): Excel error ${code} -- fix the cell in the workbook`,
+      ]);
+      // Read as blank, never as "[object Object]".
+      expect(rows).toEqual([{ Name: "Scenario (S)", Policy: "" }]);
+    },
+  );
+
+  it("makes an unknown value shape an authoring error too", () => {
+    const { rows, errors } = read({
+      mystery: 1,
+    } as unknown as ExcelJS.CellValue);
+    expect(errors).toEqual([
+      'pathway_core_drivers!B2 (column "Policy"): unreadable cell value {"mystery":1} -- fix the cell in the workbook',
+    ]);
+    expect(rows[0].Policy).toBe("");
+  });
+
+  it("reads the cell shapes it knows, with no error", () => {
+    for (const [value, text] of [
+      ["  Carbon price  ", "Carbon price"],
+      [2050, "2050"],
+      [{ richText: [{ text: "Carbon " }, { text: "price" }] }, "Carbon price"],
+      [{ text: "IEA", hyperlink: "https://iea.org" }, "IEA"],
+      [
+        {
+          text: { richText: [{ text: "styled " }, { text: "link" }] },
+          hyperlink: "https://iea.org",
+        },
+        "styled link",
+      ],
+      [{ formula: "A1", result: "Computed" }, "Computed"],
+      [{ formula: "A1" }, ""],
+    ] as const) {
+      const { rows, errors } = read(value as unknown as ExcelJS.CellValue);
+      expect(errors, JSON.stringify(value)).toEqual([]);
+      expect(rows[0].Policy, JSON.stringify(value)).toBe(text);
+    }
+  });
+
+  it("names a header cell that holds an error", () => {
+    const ws = new ExcelJS.Workbook().addWorksheet("pathway_metadata");
+    ws.addRow(["Name", null]);
+    ws.getCell("B1").value = { error: "#NAME?" };
+    ws.addRow(["Scenario (S)", "x"]);
+    const report = new Report();
+    readSheet(ws, 1, report);
+    expect(report.errors).toEqual([
+      "pathway_metadata!B1 (header): Excel error #NAME? -- fix the cell in the workbook",
+    ]);
+  });
+});
 
 describe("publisherGroup", () => {
   it("maps each sheet's spelling to one group", () => {
