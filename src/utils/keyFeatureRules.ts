@@ -68,8 +68,8 @@ export function isForbiddenKeyFeatureSector(
 /**
  * Is this cell the scope-level sentinel? True for the scalar, and for any array
  * containing it: the sentinel describes the cell, so an array that mixes it with
- * real values is still a skipped cell rather than a partial answer. (Rejecting
- * that mix is the validator's job, in PR 2.)
+ * real values is still a skipped cell rather than a partial answer, and
+ * validateScopes rejects that mix so it never reaches the data.
  */
 export function isScopeLevelNotApplicable(value: unknown): boolean {
   return Array.isArray(value)

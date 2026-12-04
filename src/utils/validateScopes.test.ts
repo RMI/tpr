@@ -328,6 +328,44 @@ describe("validateScopedEntries — forbidden field × sector", () => {
   });
 });
 
+describe("validateScopedEntries — the scope-level sentinel stands alone", () => {
+  const SENTINEL = "Not applicable at this scope level";
+  const policyTypes = (value: unknown) =>
+    validateScopedEntries(
+      pathway({
+        keyFeatures: {
+          policyTypes: [{ sector: "Power", geography: "SG", value }],
+        } as unknown as PathwayMetadataV2["keyFeatures"],
+      }),
+    );
+
+  it("rejects it beside a real value, which would never be shown", () => {
+    const errors = policyTypes([SENTINEL, "Carbon pricing"]);
+    expect(errors).toHaveLength(1);
+    expect(errors[0]).toMatch(
+      /^\/keyFeatures\/policyTypes\/0\/value "Not applicable at this scope level" must stand alone/,
+    );
+  });
+
+  it("accepts it alone, and real values without it", () => {
+    expect(policyTypes([SENTINEL])).toEqual([]);
+    expect(policyTypes(["Carbon pricing"])).toEqual([]);
+  });
+
+  it("accepts it as a scalar value", () => {
+    const errors = validateScopedEntries(
+      pathway({
+        keyFeatures: {
+          policyAmbition: [
+            { sector: "Power", geography: "SG", value: SENTINEL },
+          ],
+        } as unknown as PathwayMetadataV2["keyFeatures"],
+      }),
+    );
+    expect(errors).toEqual([]);
+  });
+});
+
 describe("validateScopedEntries — one value per scope", () => {
   const dup = (geography: string, value: string) => ({
     sector: "Power",
