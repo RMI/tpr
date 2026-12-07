@@ -16,6 +16,13 @@ updates:
       # Only bump past v9 when semantic-release moves to writer v9.
       - dependency-name: "conventional-changelog-conventionalcommits"
         versions: [">=10"]
+      # semantic-release 26 requires Node >=26.13 (CI uses .nvmrc, Node 22)
+      # and depends on beta @semantic-release/* plugins plus
+      # conventional-changelog-writer v9 (see the note above). Dependabot
+      # will not announce 26.x while this is here; remove it when CI moves
+      # to Node 26 and those plugins are GA.
+      - dependency-name: "semantic-release"
+        versions: [">=26"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
