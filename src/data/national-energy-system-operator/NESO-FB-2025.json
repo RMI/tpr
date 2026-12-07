@@ -234,12 +234,12 @@
   },
   "coreDrivers": {
     "policies": "Carbon prices follow the base UK and EU forecasts, which are lower than in the net zero pathways and slow decarbonisation. The Future Homes Standard is delayed, so new builds stop installing gas boilers only from 2031, and there is no wider boiler phase-out. Efficiency grants are low at about £1,200 per home. Battery electric vehicle uptake falls short of the Zero Emission Vehicle mandate.",
-    "emissionsTargets": "not applicable.",
+    "emissionsTargets": null,
     "technologyCosts": "Technology costs only affect the demand side. Heat pump capital costs fall just 10% by 2030, so heat pumps stay costly, grants are less effective and uptake is held back. Power capacity is not cost-optimised and is instead set by rules based on the current project pipeline.",
-    "investmentChange": "not applicable.",
+    "investmentChange": null,
     "macroeconomicDrivers": "Forecasts of population, housing and economic output drive demand and are the same across all pathways in this report. Data centre growth is the lowest in this report, at the bottom of the 30 to 71 TWh range of data centre demand. Emissions from sectors not modelled in detail follow a slower trajectory from earlier NESO scenarios rather than the Climate Change Committee's Balanced Pathway.",
     "behavioralShifts": "This pathway has the lowest consumer engagement in this report. Consumers place little importance on efficiency when replacing appliances, and take-up of demand-side response and smart tariffs is minimal, with 9 GW of vehicle-to-grid in 2050. Comfort-maximising behaviour means 40% of homes use air conditioning by 2050. As a result, consumer demand in 2050 is the highest in this report at 947 TWh.",
-    "otherDrivers": "not applicable."
+    "otherDrivers": null
   },
   "dependencies": [
     {

@@ -4400,7 +4400,7 @@
   },
   "coreDrivers": {
     "policies": "The pathway is aligned with current and legislated policies: the pathway includes policies legislated as of June 2024 with no additional pledged targets.",
-    "emissionsTargets": "not applicable.",
+    "emissionsTargets": null,
     "technologyCosts": "Technology learning rates are endogenously developed in the model, based on learning curve literature. The overall technology cost trend decreases based on the adoption of individual technologies and their unit costs.",
     "investmentChange": "Annual power-sector investment increases by 40% through 2050, with wind and solar accounting for around two-thirds of total investment, while fossil-fuel power investment remains material. However, GDP doubles over the same period, meaning that power-sector investment declines as a share of GDP.",
     "macroeconomicDrivers": "Population and GDP assumptions are shared across the GECO scenarios and set the activity baseline. Inputs combine World Bank, IMF, OECD/SSP2, EU Ageing Report, and JRC-IIASA sources.",

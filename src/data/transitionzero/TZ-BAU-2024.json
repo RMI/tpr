@@ -661,9 +661,9 @@
     "policies": "Minimum renewables shares are imposed for Brunei, Indonesia, Malaysia, and the Philippines. Minimum hydro, solar, and wind capacities (Cambodia, Lao PDR, Myanmar, Singapore, Vietnam) and coal caps (Myanmar, Vietnam) are imposed, several binding exactly in 2035. With no grid expansion, every country must meet these constraints from domestic resources, so they shape each national mix directly.",
     "emissionsTargets": "Absolute emissions caps are imposed as model constraints. Indonesia's power emissions peak at 290 MtCO2e by 2030 and Singapore's at 60 MtCO2e. However, results are only provided for 2035 when Indonesia emits 236.9 Mt and Singapore 24.0 Mt.",
     "technologyCosts": "The model minimizes total system cost using DEA technology-catalogue capex and O&M (Vietnam/Indonesia average applied to all countries), so unit costs decide what is built beyond the policy minimums. Falling costs for solar and lithium-ion batteries make battery storage the least-cost balancing option when the grid is fixed. BAU builds 68.0 GW of storage, the most of any pathway in this report.",
-    "investmentChange": "not applicable.",
+    "investmentChange": null,
     "macroeconomicDrivers": "Electricity demand growth is an exogenous driver common to all four TZ-APG pathways and does not differentiate them. Country CAGRs for 2023–2035 range from 1.6% (Myanmar) to 8.1% (Cambodia). Sources are national plans (Cambodia PDMP, Indonesia JETP CIPP, Philippines PDP, Singapore Energy 2050 Committee, Thailand PDP, Vietnam PDP) and, for Brunei, Lao PDR, Malaysia and Myanmar, TransitionZero estimates are based on historical trends and World Bank, IMF, and IIASA population and GDP projections.",
-    "behavioralShifts": "not applicable.",
+    "behavioralShifts": null,
     "otherDrivers": "Grid topology is the defining assumption: BAU freezes the 31 existing domestic and cross-border routes at current capacity. This blocks resource sharing, so balancing falls on local storage (68.0 GW) and gas (138.7 GW), and fixed Lao exports flow mainly to Thailand."
   },
   "dependencies": [
@@ -678,24 +678,6 @@
       "dependency_description": "BAU keeps today's bilateral, largely unidirectional trade from export-dedicated plants under long-term offtake agreements, so it needs no new market rules. The report's calls for market design, grid codes and technical standards (APG phase 3) concern regional integration, not this status-quo grid.",
       "sector": "Power",
       "evidence_type": "Anecdotal"
-    },
-    {
-      "dependency_name": "Market and economics",
-      "dependency_description": "not applicable.",
-      "sector": "Power",
-      "evidence_type": "No evidence"
-    },
-    {
-      "dependency_name": "Public acceptance",
-      "dependency_description": "not applicable.",
-      "sector": "Power",
-      "evidence_type": "No evidence"
-    },
-    {
-      "dependency_name": "Consumer and client behavior",
-      "dependency_description": "not applicable.",
-      "sector": "Power",
-      "evidence_type": "No evidence"
     },
     {
       "dependency_name": "Infrastructure and logistics",
@@ -714,18 +696,6 @@
       "dependency_description": "RE build is capped by node-level technical potentials, and without new links each country relies on domestic resources. Singapore's very limited RE potential leaves it dependent on gas (10.8 GW CCGT) and the existing Malaysian link (5.4 TWh). Fuel is priced as one ASEAN-wide marginal cost, so import dependence (Singapore imports 100% of its fossil fuel) is not reflected in costs.",
       "sector": "Power",
       "evidence_type": "Quantitative"
-    },
-    {
-      "dependency_name": "Environmental impacts and ecosystem services",
-      "dependency_description": "not applicable.",
-      "sector": "Power",
-      "evidence_type": "No evidence"
-    },
-    {
-      "dependency_name": "Labor availability",
-      "dependency_description": "not applicable.",
-      "sector": "Power",
-      "evidence_type": "No evidence"
     }
   ],
   "dataAvailability": {

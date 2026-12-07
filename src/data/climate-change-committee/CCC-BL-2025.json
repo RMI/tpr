@@ -225,12 +225,12 @@
   },
   "coreDrivers": {
     "policies": "The Baseline models no further climate policy. Low-carbon technologies stay at today's stock shares and efficiencies, and sector baselines exclude savings from any policy beyond what is already being realised today. As a consecuence, the vehicle fleet keeps today's powertrain split, new homes use gas heating, and new low-carbon power only replaces retiring low-carbon plants.",
-    "emissionsTargets": "not applicable.",
-    "technologyCosts": "not applicable.",
-    "investmentChange": "not applicable.",
+    "emissionsTargets": null,
+    "technologyCosts": null,
+    "investmentChange": null,
     "macroeconomicDrivers": "Projected population, GDP, a warming climate and fuel prices push emissions up about 16% above 2023 by 2050, mainly via surface transport and aviation demand rising with population and GDP.",
-    "behavioralShifts": "not applicable.",
-    "otherDrivers": "not applicable."
+    "behavioralShifts": null,
+    "otherDrivers": null
   },
   "dependencies": []
 }

@@ -320,9 +320,9 @@
     "policies": "The pathway implements the same policy drivers as in Reference Scenario: Clean Electricity Regulations, carbon prices, Clean Fuel Regulations, ZEV mandate, clean-technology/hydrogen/CCUS tax credits. In NZ50 they are no longer the binding drivers: the report notes the carbon price path to 2030 is insufficient for the 2030 target, so the emissions constraint does most of the work.",
     "emissionsTargets": "National net-zero constraint on total CO2e in 2050 plus a 40% cut vs 2005 by 2030, mirroring the two legislated federal targets; reductions are allocated across provinces at least cost, so some provinces go net-negative while others stay positive.",
     "technologyCosts": "Least-cost optimisation under the net-zero constraint selects the mix: SMRs (34.6 GW by 2050) and wind (97 GW) as main new generation under central SMR cost projections, blue and biomass-CCS hydrogen over electrolysis, and DAC only from the 2040s because of very high cost. The marginal abatement cost of the last tonne is $880/t CO2e versus $1,100/t in CEO 2021, reflecting lower technology costs. NZ50PS tests pessimistic SMR costs.",
-    "investmentChange": "not applicable.",
+    "investmentChange": null,
     "macroeconomicDrivers": "Same GDP and Statistics Canada medium population growth as REF drive service demand, but NZ50 uses CER Global Net-Zero export prices, lowering export demand: crude oil production falls 93% by 2050 versus growth in REF. This export-price assumption is a key differentiator from REF alongside the emissions constraint.",
-    "behavioralShifts": "not applicable.",
+    "behavioralShifts": null,
     "otherDrivers": "A finite biomass resource caps bioenergy at about 1,000 PJ and, as net zero approaches, diverts it from combustion to negative-emission uses (BECCS power and hydrogen, biochar from syngas), which drives the post-2040 mix of the power, buildings and hydrogen sectors."
   },
   "dependencies": [
@@ -375,12 +375,6 @@
       "evidence_type": "Qualitative"
     },
     {
-      "dependency_name": "Environmental impacts and ecosystem services",
-      "dependency_description": "not applicable.",
-      "sector": "Power",
-      "evidence_type": "No evidence"
-    },
-    {
       "dependency_name": "Labor availability",
       "dependency_description": "A build-out 'equivalent or larger than' 1960-1990 needs workers for construction and operation of grids, competing with hundreds of thousands needed for retrofits and heat pumps; the report says ambitious objectives are unlikely at this pace without aggressive workforce strategies.",
       "sector": "Power",
@@ -393,58 +387,16 @@
       "evidence_type": "Qualitative"
     },
     {
-      "dependency_name": "Regulatory framework",
-      "dependency_description": "not applicable.",
-      "sector": "Steel",
-      "evidence_type": "No evidence"
-    },
-    {
       "dependency_name": "Market and economics",
       "dependency_description": "For high-emitting industries including steel, the open choice between zero-carbon processes and CCS depends on carbon-price certainty and on financing of independent CCS infrastructure, which currently constrain the sector; global competitive pressures will impose many changes.",
       "sector": "Steel",
       "evidence_type": "Qualitative"
     },
     {
-      "dependency_name": "Public acceptance",
-      "dependency_description": "not applicable.",
-      "sector": "Steel",
-      "evidence_type": "No evidence"
-    },
-    {
-      "dependency_name": "Consumer and client behavior",
-      "dependency_description": "not applicable.",
-      "sector": "Steel",
-      "evidence_type": "No evidence"
-    },
-    {
       "dependency_name": "Infrastructure and logistics",
       "dependency_description": "NZ50 scales industrial CCS to 44.5 Mt and industrial hydrogen to 413 PJ by 2050 economy-wide; any steel share depends on shared CO2 transport and storage and on hydrogen supply networks, though the steel share is not reported.",
       "sector": "Steel",
       "evidence_type": "Quantitative"
-    },
-    {
-      "dependency_name": "Technology",
-      "dependency_description": "not applicable.",
-      "sector": "Steel",
-      "evidence_type": "No evidence"
-    },
-    {
-      "dependency_name": "Resource availability",
-      "dependency_description": "not applicable.",
-      "sector": "Steel",
-      "evidence_type": "No evidence"
-    },
-    {
-      "dependency_name": "Environmental impacts and ecosystem services",
-      "dependency_description": "not applicable.",
-      "sector": "Steel",
-      "evidence_type": "No evidence"
-    },
-    {
-      "dependency_name": "Labor availability",
-      "dependency_description": "not applicable.",
-      "sector": "Steel",
-      "evidence_type": "No evidence"
     }
   ],
   "dataAvailability": {

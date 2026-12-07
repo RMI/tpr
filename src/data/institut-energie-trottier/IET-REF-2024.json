@@ -309,12 +309,12 @@
   },
   "coreDrivers": {
     "policies": "Carbon price rise to $170/t CO2e in 2030, then is indexed to inflation. Draft Clean Electricity Regulations version from November 2023 is included and pushes gas and coal out of power. Clean Fuel Regulations double transport biofuel use by 2030. ZEV sales represent 60% in 2030, and 100% in 2035, electrifies 95.4% of road passenger demand by 2050. Investment Tax Credits support Clean-technology, hydrogen and CCUS expansion and ZEV incentives.",
-    "emissionsTargets": "not applicable.",
+    "emissionsTargets": null,
     "technologyCosts": "North American TIMES Energy Model minimises total energy-system cost to 2060, so technology unit costs decide build-out within the policy constraints. Falling costs drive electrification beyond the mandates: hydrogen trucks penetrate after 2040 'as costs decrease', and more cost-effective generation pushes electricity demand to ~3,000 PJ by 2050 even without a GHG cap. Gas keeps a large share of industry and buildings because it remains cheapest absent a constraint.",
-    "investmentChange": "not applicable.",
+    "investmentChange": null,
     "macroeconomicDrivers": "GDP and population growth (Statistics Canada medium-growth) drive service demand; REF uses CER Current Policies export prices, keeping crude oil production ~18% above 2021 through 2050. As the pathway without an emissions constraint, these macro and export-price assumptions are its dominant driver alongside existing policy.",
-    "behavioralShifts": "not applicable.",
-    "otherDrivers": "not applicable."
+    "behavioralShifts": null,
+    "otherDrivers": null
   },
   "dependencies": [
     {
@@ -366,12 +366,6 @@
       "evidence_type": "Anecdotal"
     },
     {
-      "dependency_name": "Environmental impacts and ecosystem services",
-      "dependency_description": "not applicable.",
-      "sector": "Power",
-      "evidence_type": "No evidence"
-    },
-    {
       "dependency_name": "Labor availability",
       "dependency_description": "Expanding generation and grids competes for workers with building retrofits and heat-pump installation; the report warns of labour shortages, and Hydro-Québec's plan alone needs ~35,000 construction workers (11% of Quebec's). REF's slower build-out keeps this below the net-zero pathways.",
       "sector": "Power",
@@ -384,58 +378,16 @@
       "evidence_type": "Quantitative"
     },
     {
-      "dependency_name": "Regulatory framework",
-      "dependency_description": "not applicable.",
-      "sector": "Steel",
-      "evidence_type": "No evidence"
-    },
-    {
       "dependency_name": "Market and economics",
       "dependency_description": "Without a net-zero constraint, few economical opportunities exist in industry and natural gas use rises; uncertainty over the carbon price and over financing of CCS infrastructure limits investment in steel decarbonisation options.",
       "sector": "Steel",
       "evidence_type": "Qualitative"
     },
     {
-      "dependency_name": "Public acceptance",
-      "dependency_description": "not applicable.",
-      "sector": "Steel",
-      "evidence_type": "No evidence"
-    },
-    {
-      "dependency_name": "Consumer and client behavior",
-      "dependency_description": "not applicable.",
-      "sector": "Steel",
-      "evidence_type": "No evidence"
-    },
-    {
       "dependency_name": "Infrastructure and logistics",
       "dependency_description": "REF keeps industrial CCS near today's level (2.5 Mt economy-wide), so steel does not depend on new CO2 transport or hydrogen networks in this pathway.",
       "sector": "Steel",
       "evidence_type": "Quantitative"
-    },
-    {
-      "dependency_name": "Technology",
-      "dependency_description": "not applicable.",
-      "sector": "Steel",
-      "evidence_type": "No evidence"
-    },
-    {
-      "dependency_name": "Resource availability",
-      "dependency_description": "not applicable.",
-      "sector": "Steel",
-      "evidence_type": "No evidence"
-    },
-    {
-      "dependency_name": "Environmental impacts and ecosystem services",
-      "dependency_description": "not applicable.",
-      "sector": "Steel",
-      "evidence_type": "No evidence"
-    },
-    {
-      "dependency_name": "Labor availability",
-      "dependency_description": "not applicable.",
-      "sector": "Steel",
-      "evidence_type": "No evidence"
     }
   ],
   "dataAvailability": {

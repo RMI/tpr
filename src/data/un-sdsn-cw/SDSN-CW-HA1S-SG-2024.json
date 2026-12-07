@@ -139,8 +139,8 @@
   "coreDrivers": {
     "policies": "Fossil fuel phaseout, aggressive solar and import targets, gas to hydrogen conversion, CCS, and full road electrification drive HA1.",
     "emissionsTargets": "There is no rigid emissions target, but the assumptions are designed to achieve near-zero emissions by 2050.",
-    "technologyCosts": "not applicable.",
-    "investmentChange": "not applicable.",
+    "technologyCosts": null,
+    "investmentChange": null,
     "macroeconomicDrivers": "Shared Socioeconomic Pathway 2 (SSP2) macroeconomic and growth assumptions expand demand and GDP.",
     "behavioralShifts": "Smart-meter response and a modeled shift to fully electric road vehicles reduce end-use energy intensity.",
     "otherDrivers": "HA1 focuses on hydrogen power generation as the leading technology for decarbonization."
