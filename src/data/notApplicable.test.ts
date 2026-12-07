@@ -34,7 +34,11 @@ type Metadata = {
 };
 
 describe("src/data not-applicable prose (#1105)", () => {
+  // Timeseries files are left out before parsing, as pathwayMetadata.ts's glob
+  // leaves them out: they hold no core drivers or dependencies, and together
+  // they are some 55 MB. timeseriesNaming.test.ts keeps the suffix exact.
   const docs = jsonFiles(DATA_DIR)
+    .filter((file) => !file.endsWith("_timeseries.json"))
     .map((file) => ({
       file: relative(DATA_DIR, file),
       data: JSON.parse(readFileSync(file, "utf8")) as Metadata,
