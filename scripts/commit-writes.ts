@@ -14,22 +14,18 @@ export interface WriteFs {
   writeFile(path: string, text: string): Promise<void>;
   removeFile(path: string): Promise<void>;
   /**
-   * Create a folder and any missing parents, returning the folders it created,
-   * outermost first. Optional: without it, a missing folder fails the write.
+   * Folder operations, so a target in a folder that does not exist yet can be
+   * written. Optional: without them, a missing folder fails the write. One
+   * object rather than separate optional methods, so a WriteFs that can make
+   * folders can always remove them again on rollback.
    */
-  makeDir?(path: string): Promise<string[]>;
-  /** Remove an empty folder {@link makeDir} created. */
-  removeDir?(path: string): Promise<void>;
-}
-
-async function exists(path: string): Promise<boolean> {
-  try {
-    await fs.stat(path);
-    return true;
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code === "ENOENT") return false;
-    throw error;
-  }
+  dirs?: {
+    exists(path: string): Promise<boolean>;
+    /** Create one folder whose parent exists -- never several at once. */
+    make(path: string): Promise<void>;
+    /** Remove an empty folder `make` created. */
+    remove(path: string): Promise<void>;
+  };
 }
 
 export const nodeFs: WriteFs = {
@@ -46,18 +42,22 @@ export const nodeFs: WriteFs = {
   },
   writeFile: (path, text) => fs.writeFile(path, text),
   removeFile: (path) => fs.rm(path, { force: true }),
-  makeDir: async (path) => {
-    const missing: string[] = [];
-    for (let p = path; !(await exists(p)); p = dirname(p)) {
-      missing.unshift(p);
-      if (dirname(p) === p) break;
-    }
-    if (missing.length > 0) await fs.mkdir(path, { recursive: true });
-    return missing;
+  dirs: {
+    exists: async (path) => {
+      try {
+        await fs.stat(path);
+        return true;
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code === "ENOENT") return false;
+        throw error;
+      }
+    },
+    // Neither is recursive: `make` creates exactly the folder it is given, so
+    // each one is recorded before the next is attempted, and `remove` only
+    // ever removes a folder emptied by the rollback, refusing anything else.
+    make: (path) => fs.mkdir(path).then(() => undefined),
+    remove: (path) => fs.rmdir(path),
   },
-  // Not recursive: it only ever removes a folder emptied by the rollback, and
-  // refuses one that holds anything else.
-  removeDir: (path) => fs.rmdir(path),
 };
 
 /**
@@ -83,9 +83,22 @@ export async function commitWrites(
   try {
     // A target in a folder that does not exist yet (a new publisher) used to
     // stop the import with ENOENT after earlier files were written (#1128 I7).
-    if (io.makeDir)
-      for (const dir of new Set(staged.map(({ path }) => dirname(path))))
-        madeDirs.push(...(await io.makeDir(dir)));
+    // Folders are made one level at a time, outermost first, and each is
+    // recorded as soon as it exists: if a deeper one then fails, the rollback
+    // still removes the ones already made.
+    const { dirs } = io;
+    if (dirs)
+      for (const dir of new Set(staged.map(({ path }) => dirname(path)))) {
+        const missing: string[] = [];
+        for (let p = dir; !(await dirs.exists(p)); p = dirname(p)) {
+          missing.unshift(p);
+          if (dirname(p) === p) break;
+        }
+        for (const p of missing) {
+          await dirs.make(p);
+          madeDirs.push(p);
+        }
+      }
     for (const [i, { path, text }] of staged.entries()) {
       touched.push(i); // before the write: a failed write may still have changed the file
       await io.writeFile(path, text);
@@ -104,7 +117,7 @@ export async function commitWrites(
     // Innermost first, so each is empty by the time it is removed.
     for (const dir of madeDirs.reverse()) {
       try {
-        await io.removeDir?.(dir);
+        await io.dirs?.remove(dir); // always present: only `dirs` made them
       } catch {
         unrestored.push(`${dir}/`);
       }

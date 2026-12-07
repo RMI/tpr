@@ -61,17 +61,64 @@ describe("commitWrites: folders for new targets (#1128 I7)", () => {
     }
   });
 
+  /** In-memory folders: "." exists; `make` fails for the paths in `failOn`. */
+  const memoryDirs = (failOn: string[] = []) => {
+    const present = new Set(["."]);
+    const log: string[] = [];
+    const dirs: NonNullable<WriteFs["dirs"]> = {
+      exists: async (path) => present.has(path),
+      make: async (path) => {
+        if (failOn.includes(path)) throw new Error(`cannot make ${path}`);
+        present.add(path);
+        log.push(`make ${path}`);
+      },
+      remove: async (path) => {
+        present.delete(path);
+        log.push(`remove ${path}`);
+      },
+    };
+    return { dirs, present, log };
+  };
+
+  it("makes folders one level at a time, outermost first", async () => {
+    const { dirs, log } = memoryDirs();
+    await commitWrites([{ path: "pub/sub/P.json", text: "{}" }], {
+      readFile: async () => null,
+      writeFile: async () => {},
+      removeFile: async () => {},
+      dirs,
+    });
+    expect(log).toEqual(["make pub", "make pub/sub"]);
+  });
+
+  it("removes the folders already made when a deeper one fails", async () => {
+    // Comment on #1152: a recursive mkdir that made `pub` and then failed on
+    // `pub/sub` reported nothing made, so the rollback left `pub` behind.
+    const { dirs, present, log } = memoryDirs(["pub/sub"]);
+    await expect(
+      commitWrites([{ path: "pub/sub/P.json", text: "{}" }], {
+        readFile: async () => null,
+        writeFile: async () => {},
+        removeFile: async () => {},
+        dirs,
+      }),
+    ).rejects.toThrow("cannot make pub/sub");
+    expect(log).toEqual(["make pub", "remove pub"]);
+    expect([...present]).toEqual(["."]);
+  });
+
   it("names a folder it could not remove", async () => {
+    const { dirs } = memoryDirs();
+    dirs.remove = async () => {
+      throw new Error("busy");
+    };
     const io: WriteFs = {
       readFile: async () => null,
       writeFile: async () => {
         throw new Error("disk full");
       },
       removeFile: async () => {},
-      makeDir: async (path) => [path],
-      removeDir: async () => {
-        throw new Error("busy");
-      },
+      dirs,
     };
     await expect(
       commitWrites([{ path: "pub/P.json", text: "{}" }], io),
