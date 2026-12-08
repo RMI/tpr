@@ -10,12 +10,16 @@
       "type": "string",
       "enum": [
         "ASEAN Centre for Energy",
+        "Canada Energy Regulator",
         "Indonesia Just Energy Transition Partnership Secretariat",
+        "Institut de l'énergie Trottier, Polytechnique Montréal",
         "Center for Global Sustainability and Institute for Essential Services Reform",
+        "Climate Change Committee",
         "Electricity and Renewable Energy Authority in Viet Nam, Danish Energy Agency",
         "European Commission, Joint Research Centre",
         "Institute for Sustainable Futures, University of Technology Sydney",
         "International Energy Agency",
+        "National Energy System Operator",
         "Network of Central Banks and Supervisors for Greening the Financial System",
         "Philippines Department of Energy",
         "Sustainable Development Solutions Network and ClimateWorks Centre",
@@ -27,10 +31,14 @@
       "type": "string",
       "enum": [
         "ACE",
+        "CER",
+        "CCC",
         "IEA",
+        "IET",
         "CGS, IESR",
         "JETP ID",
         "JRC",
+        "NESO",
         "NGFS",
         "UN SDSN, CW",
         "UTS ISF",
@@ -64,6 +72,36 @@
                   "const": "Indonesia Just Energy Transition Partnership Secretariat"
                 },
                 "short": { "const": "JETP ID" }
+              },
+              "required": ["full", "short"]
+            },
+            {
+              "properties": {
+                "full": { "const": "Canada Energy Regulator" },
+                "short": { "const": "CER" }
+              },
+              "required": ["full", "short"]
+            },
+            {
+              "properties": {
+                "full": { "const": "Climate Change Committee" },
+                "short": { "const": "CCC" }
+              },
+              "required": ["full", "short"]
+            },
+            {
+              "properties": {
+                "full": { "const": "National Energy System Operator" },
+                "short": { "const": "NESO" }
+              },
+              "required": ["full", "short"]
+            },
+            {
+              "properties": {
+                "full": {
+                  "const": "Institut de l'énergie Trottier, Polytechnique Montréal"
+                },
+                "short": { "const": "IET" }
               },
               "required": ["full", "short"]
             },

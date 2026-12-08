@@ -1,4 +1,3 @@
-import React from "react";
 import DropdownFacetShell from "./DropdownFacetShell";
 import NumericRange from "./NumericRange";
 

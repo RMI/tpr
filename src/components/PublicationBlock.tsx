@@ -1,4 +1,3 @@
-import React from "react";
 import { ExternalLink } from "lucide-react";
 import { PublicationType } from "../types";
 import AdditionalInfoBox from "./AdditionalInfoBox";
