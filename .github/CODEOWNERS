@@ -1,0 +1,14 @@
+# Who reviews what (#1160). The rulesets on main, next and production already
+# require a code owner's approval; this file says who that is.
+#
+# The last matching line wins, so the developers are listed on the content
+# lines too: that way one developer's approval covers a release PR that
+# touches both code and content.
+#
+# Add @htbarton to the content lines once Hannah has write access (#1167).
+
+*               @RMI/pbtar @jacobvjk
+
+/src/data/      @Antoine-Lalechere @RMI/pbtar @jacobvjk
+/src/content/   @Antoine-Lalechere @RMI/pbtar @jacobvjk
+/docs/content/  @Antoine-Lalechere @RMI/pbtar @jacobvjk
