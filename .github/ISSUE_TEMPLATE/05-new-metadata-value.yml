@@ -34,12 +34,16 @@ body:
     id: current-value
     attributes:
       label: Current value
-      description: For a rename or removal, exactly as it is written today.
+      description: For a rename or removal, exactly as it is written today. Write "none" when adding a value.
+    validations:
+      required: true
   - type: input
     id: new-value
     attributes:
       label: New value
-      description: For an addition or rename, exactly as it should be written.
+      description: For an addition or rename, exactly as it should be written. Write "none" when removing a value.
+    validations:
+      required: true
   - type: input
     id: position
     attributes:
@@ -49,7 +53,9 @@ body:
     id: definition
     attributes:
       label: Explanation for the tooltip
-      description: What the value means, in one or two sentences.
+      description: What the value means, in one or two sentences. Write "none" when removing a value.
+    validations:
+      required: true
   - type: textarea
     id: reason
     attributes:

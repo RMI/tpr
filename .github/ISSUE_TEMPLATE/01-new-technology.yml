@@ -65,7 +65,9 @@ body:
     id: position
     attributes:
       label: Place in the charts
-      description: Which technology should it sit next to in the stacked chart and the legend? E.g. "after Nuclear".
+      description: Which technology should it sit next to in the stacked chart and the legend? E.g. "after Nuclear", or "no preference".
+    validations:
+      required: true
   - type: input
     id: colour
     attributes:
@@ -75,7 +77,7 @@ body:
     id: source-names
     attributes:
       label: Names in the source data
-      description: For each publication with benchmark data, what the source calls it, e.g. "WEO 2025 - Hydrogen and ammonia". This lets the benchmark preparation map the data to the new technology. Write "None" if only pathway descriptions use it.
+      description: What each publication with benchmark data calls it, e.g. "WEO 2025 - Hydrogen and ammonia". Used to map the data. Write "None" if only pathway descriptions use it.
     validations:
       required: true
   - type: textarea

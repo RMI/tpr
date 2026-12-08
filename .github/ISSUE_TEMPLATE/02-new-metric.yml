@@ -74,12 +74,16 @@ body:
     id: caption
     attributes:
       label: Short chart caption
-      description: A few words shown with the chart, e.g. "Generation capacity by technology/fuel".
+      description: A few words shown with the chart, e.g. "Generation capacity by technology/fuel". Write "not charted" if it is only in the table.
+    validations:
+      required: true
   - type: input
     id: position
     attributes:
       label: Place in the list of charts
-      description: Today's order for Power is Technology Mix, Absolute Emissions, Emissions Intensity, Capacity, Generation. E.g. "after Capacity".
+      description: Today's order for Power is Technology Mix, Absolute Emissions, Emissions Intensity, Capacity, Generation. E.g. "after Capacity", or "not charted".
+    validations:
+      required: true
   - type: input
     id: segments
     attributes:
@@ -91,7 +95,7 @@ body:
     id: source-names
     attributes:
       label: Names in the source data
-      description: For each publication with benchmark data, what the source calls it and in what unit, e.g. "CCC - Emissions - direct emissions total, MtCO2e". This lets the benchmark preparation map the data to the new metric. Write "None" if there is no benchmark data for it yet.
+      description: What each publication with benchmark data calls it, and its unit, e.g. "CCC - Emissions - direct emissions total, MtCO2e". Used to map the data. Write "None" if there is none yet.
     validations:
       required: true
   - type: textarea

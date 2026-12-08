@@ -23,13 +23,14 @@ body:
       description: One or two sentences for the sector tooltip. Say what is included, e.g. "Steel making, both primary and secondary. Can include upstream and downstream activities."
     validations:
       required: true
-  - type: textarea
+  - type: upload
     id: items
     attributes:
       label: Segments, technologies and metrics
-      description: Drag the spreadsheet into this box to attach it.
+      description: The spreadsheet, as an Excel or CSV file.
     validations:
       required: true
+      accept: ".xlsx,.csv"
   - type: dropdown
     id: charts
     attributes:
