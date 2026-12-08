@@ -7532,22 +7532,10 @@
       "evidence_type": "Quantitative"
     },
     {
-      "dependency_name": "Regulatory framework",
-      "dependency_description": "not applicable.",
-      "sector": "Power",
-      "evidence_type": "No evidence"
-    },
-    {
       "dependency_name": "Market and economics",
       "dependency_description": "Power investment averages US$1,010B/y over 2025–2050 (1.56x Current Policies), including US$807B/y for grids, and must be financed. A 2050 carbon price of US$1,076/tCO2 erodes unabated fossil plant profitability. (2010 $).",
       "sector": "Power",
       "evidence_type": "Quantitative"
-    },
-    {
-      "dependency_name": "Public acceptance",
-      "dependency_description": "not applicable.",
-      "sector": "Power",
-      "evidence_type": "No evidence"
     },
     {
       "dependency_name": "Consumer and client behavior",
@@ -7580,34 +7568,16 @@
       "evidence_type": "Qualitative"
     },
     {
-      "dependency_name": "Labor availability",
-      "dependency_description": "not applicable.",
-      "sector": "Power",
-      "evidence_type": "No evidence"
-    },
-    {
       "dependency_name": "Policy strategy",
       "dependency_description": "Steel decarbonisation in Low Demand (GCAM) is steered only through economy-wide carbon pricing (1076 US$2010/tCO2 in 2050) and emissions constraints; no steel-specific industrial policy is described. Steel emissions change by -97% over 2020-2050.",
       "sector": "Steel",
       "evidence_type": "Quantitative"
     },
     {
-      "dependency_name": "Regulatory framework",
-      "dependency_description": "not applicable.",
-      "sector": "Steel",
-      "evidence_type": "No evidence"
-    },
-    {
       "dependency_name": "Market and economics",
       "dependency_description": "At 1076 US$2010/tCO2 in 2050, fossil ironmaking costs more, favouring electricity (5.4 EJ) and hydrogen (4.5 EJ) in steel in 2050. No steel investment or unit-cost data are reported, so financing needs cannot be quantified.",
       "sector": "Steel",
       "evidence_type": "Quantitative"
-    },
-    {
-      "dependency_name": "Public acceptance",
-      "dependency_description": "not applicable.",
-      "sector": "Steel",
-      "evidence_type": "No evidence"
     },
     {
       "dependency_name": "Consumer and client behavior",
@@ -7628,34 +7598,10 @@
       "evidence_type": "Quantitative"
     },
     {
-      "dependency_name": "Resource availability",
-      "dependency_description": "not applicable.",
-      "sector": "Steel",
-      "evidence_type": "No evidence"
-    },
-    {
-      "dependency_name": "Environmental impacts and ecosystem services",
-      "dependency_description": "not applicable.",
-      "sector": "Steel",
-      "evidence_type": "No evidence"
-    },
-    {
-      "dependency_name": "Labor availability",
-      "dependency_description": "not applicable.",
-      "sector": "Steel",
-      "evidence_type": "No evidence"
-    },
-    {
       "dependency_name": "Policy strategy",
       "dependency_description": "The only policy acting on aviation in Low Demand (GCAM) is the carbon price on transport fuel (1076 US$2010/tCO2 in 2050); no aviation mandate such as SAF blending is represented. Passenger aviation goes from 5993 to 9111 bn pkm over 2020-2050.",
       "sector": "Aviation",
       "evidence_type": "Quantitative"
-    },
-    {
-      "dependency_name": "Regulatory framework",
-      "dependency_description": "not applicable.",
-      "sector": "Aviation",
-      "evidence_type": "No evidence"
     },
     {
       "dependency_name": "Market and economics",
@@ -7664,46 +7610,10 @@
       "evidence_type": "Quantitative"
     },
     {
-      "dependency_name": "Public acceptance",
-      "dependency_description": "not applicable.",
-      "sector": "Aviation",
-      "evidence_type": "No evidence"
-    },
-    {
       "dependency_name": "Consumer and client behavior",
       "dependency_description": "Low Demand (GCAM) assumes behavioural cuts in travel, so 2050 passenger aviation is 9111 vs 10296 bn pkm in Net Zero 2050 (-12%). Demand restraint is a main mitigation route for aviation here.",
       "sector": "Aviation",
       "evidence_type": "Quantitative"
-    },
-    {
-      "dependency_name": "Infrastructure and logistics",
-      "dependency_description": "not applicable.",
-      "sector": "Aviation",
-      "evidence_type": "No evidence"
-    },
-    {
-      "dependency_name": "Technology",
-      "dependency_description": "not applicable.",
-      "sector": "Aviation",
-      "evidence_type": "No evidence"
-    },
-    {
-      "dependency_name": "Resource availability",
-      "dependency_description": "not applicable.",
-      "sector": "Aviation",
-      "evidence_type": "No evidence"
-    },
-    {
-      "dependency_name": "Environmental impacts and ecosystem services",
-      "dependency_description": "not applicable.",
-      "sector": "Aviation",
-      "evidence_type": "No evidence"
-    },
-    {
-      "dependency_name": "Labor availability",
-      "dependency_description": "not applicable.",
-      "sector": "Aviation",
-      "evidence_type": "No evidence"
     }
   ],
   "dataAvailability": {

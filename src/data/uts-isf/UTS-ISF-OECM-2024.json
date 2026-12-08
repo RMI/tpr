@@ -2410,10 +2410,10 @@
   "coreDrivers": {
     "policies": null,
     "emissionsTargets": "The pathway is constrained by a 1.5°C climate target and a 2020–2050 carbon budget between 400 and 500 GtCO2. Sector pathways are derived to fit that budget: energy-related CO2 across all sectors falls to about zero by 2050 in all 21 geographies, power reaches zero carbon intensity, and all emissions intensities fall to near zero.",
-    "technologyCosts": "not applicable.",
-    "investmentChange": "not applicable.",
-    "macroeconomicDrivers": "not applicable.",
-    "behavioralShifts": "not applicable.",
+    "technologyCosts": null,
+    "investmentChange": null,
+    "macroeconomicDrivers": null,
+    "behavioralShifts": null,
     "otherDrivers": "End-use electrification is a central driver. Electricity replaces fossil fuels in transport and heat, while efficiency constrains total demand, requiring rapid expansion and decarbonization of power supply."
   },
   "dependencies": [
@@ -2458,18 +2458,6 @@
       "dependency_description": "The pathway relies on energy storage, virtual-power-plant capabilities, and hydrogen-based flexibility to integrate high variable-renewable shares. These technologies still require further development and lower costs to continue scaling, especially hydrogen.",
       "sector": "Power",
       "evidence_type": "Qualitative"
-    },
-    {
-      "dependency_name": "Resource availability",
-      "dependency_description": "not applicable.",
-      "sector": "Power",
-      "evidence_type": "No evidence"
-    },
-    {
-      "dependency_name": "Environmental impacts and ecosystem services",
-      "dependency_description": "not applicable.",
-      "sector": "Power",
-      "evidence_type": "No evidence"
     },
     {
       "dependency_name": "Labor availability",

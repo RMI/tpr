@@ -2031,12 +2031,12 @@
   },
   "coreDrivers": {
     "policies": "STEPS incorporates a broader policy set than the accompanying CPS with policies formally tabled but not yet legislated, and includes official strategy documents that indicate a \"direction of travel\" (e.g., power sector development plans, transport/buildings regulatory reform plans), with time-bound policies assumed to be prolonged rather than lapsing. However, it does not assume aspirational goals (e.g., NDCs, Paris Agreement) are met in full.",
-    "emissionsTargets": "not applicable.",
+    "emissionsTargets": null,
     "technologyCosts": "Falling unit costs for solar PV and battery storage continue to support their expansion, with faster and deeper cost declines feeding through to materially higher deployment than the more conservative CPS pathway. The same is seen for innovative low-carbon technology costs (e.g., steel, electrolyzers, fuel cells) which fall further and faster than in CPS.",
     "investmentChange": "Low-emissions share of total energy investment rises by almost ten percentage points to about 75% in 2035, as spending shifts to grids and storage, end-use electrification and efficiency. Total investment stabilizes near US$3.6 trillion in 2035 and stays broadly flat to 2050.",
     "macroeconomicDrivers": "Population and GDP growth are common assumptions across all three WEO–2025 scenarios (global GDP CAGR 2024–2050 = 2.6%, population rising from 8.09 to 9.57 billion).",
-    "behavioralShifts": "not applicable.",
-    "otherDrivers": "not applicable."
+    "behavioralShifts": null,
+    "otherDrivers": null
   },
   "dependencies": [
     {

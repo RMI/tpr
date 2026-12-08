@@ -1,7 +1,9 @@
 import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import ExcelJS from "exceljs";
 import {
   Report,
   publisherGroup,
@@ -28,6 +30,12 @@ import {
   parseSectorGroups,
   orphanSubRows,
   loadTargetFiles,
+  readSheet,
+  duplicateTargets,
+  allowedGeographies,
+  pickCoreDriversRow,
+  validateBuiltDocs,
+  reportUnrecognizedRows,
 } from "./import-pathway-data.ts";
 
 /** A pathway with no sub-sheet rows. */
@@ -37,6 +45,85 @@ const EMPTY_SUB = {
   dependencies: [],
   dataAvailability: [],
 };
+
+describe("readSheet: cells with no text to import (#1112)", () => {
+  /** A one-header-row sheet: a Name column and a Policy column, one data row. */
+  const sheetWith = (policy: ExcelJS.CellValue) => {
+    const ws = new ExcelJS.Workbook().addWorksheet("pathway_core_drivers");
+    ws.addRow(["Name", "Policy"]);
+    ws.addRow(["Scenario (S)", null]);
+    ws.getCell("B2").value = policy;
+    return ws;
+  };
+  const read = (policy: ExcelJS.CellValue) => {
+    const report = new Report();
+    const rows = readSheet(sheetWith(policy), 1, report);
+    return { rows, errors: report.errors };
+  };
+
+  it.each([
+    ["directly", { error: "#N/A" }, "#N/A"],
+    [
+      "as a formula's cached result",
+      { formula: "VLOOKUP(A2,X!A:B,2,0)", result: { error: "#REF!" } },
+      "#REF!",
+    ],
+  ])(
+    "makes an Excel error held %s an authoring error naming the cell",
+    (_how, value, code) => {
+      const { rows, errors } = read(value as ExcelJS.CellValue);
+      expect(errors).toEqual([
+        `pathway_core_drivers!B2 (column "Policy"): Excel error ${code} -- fix the cell in the workbook`,
+      ]);
+      // Read as blank, never as "[object Object]".
+      expect(rows).toEqual([{ Name: "Scenario (S)", Policy: "" }]);
+    },
+  );
+
+  it("makes an unknown value shape an authoring error too", () => {
+    const { rows, errors } = read({
+      mystery: 1,
+    } as unknown as ExcelJS.CellValue);
+    expect(errors).toEqual([
+      'pathway_core_drivers!B2 (column "Policy"): unreadable cell value {"mystery":1} -- fix the cell in the workbook',
+    ]);
+    expect(rows[0].Policy).toBe("");
+  });
+
+  it("reads the cell shapes it knows, with no error", () => {
+    for (const [value, text] of [
+      ["  Carbon price  ", "Carbon price"],
+      [2050, "2050"],
+      [{ richText: [{ text: "Carbon " }, { text: "price" }] }, "Carbon price"],
+      [{ text: "IEA", hyperlink: "https://iea.org" }, "IEA"],
+      [
+        {
+          text: { richText: [{ text: "styled " }, { text: "link" }] },
+          hyperlink: "https://iea.org",
+        },
+        "styled link",
+      ],
+      [{ formula: "A1", result: "Computed" }, "Computed"],
+      [{ formula: "A1" }, ""],
+    ] as const) {
+      const { rows, errors } = read(value as unknown as ExcelJS.CellValue);
+      expect(errors, JSON.stringify(value)).toEqual([]);
+      expect(rows[0].Policy, JSON.stringify(value)).toBe(text);
+    }
+  });
+
+  it("names a header cell that holds an error", () => {
+    const ws = new ExcelJS.Workbook().addWorksheet("pathway_metadata");
+    ws.addRow(["Name", null]);
+    ws.getCell("B1").value = { error: "#NAME?" };
+    ws.addRow(["Scenario (S)", "x"]);
+    const report = new Report();
+    readSheet(ws, 1, report);
+    expect(report.errors).toEqual([
+      "pathway_metadata!B1 (header): Excel error #NAME? -- fix the cell in the workbook",
+    ]);
+  });
+});
 
 describe("publisherGroup", () => {
   it("maps each sheet's spelling to one group", () => {
@@ -88,6 +175,101 @@ describe("publisherGroup", () => {
       ),
     ).toBe("EREA");
     expect(publisherGroup("Some Unknown Org")).toBeNull();
+  });
+
+  it("maps the publisher names the data files carry", () => {
+    for (const [label, group] of [
+      ["European Commission, Joint Research Centre", "JRC"],
+      ["Philippines Department of Energy", "PHDOE"],
+      ["Department of Energy (DOE), Philippines", "PHDOE"],
+      [
+        "Sustainable Development Solutions Network and ClimateWorks Centre",
+        "SDSN",
+      ],
+      [
+        "Center for Global Sustainability and Institute for Essential Services Reform",
+        "CGS",
+      ],
+      [
+        "Network of Central Banks and Supervisors for Greening the Financial System",
+        "NGFS",
+      ],
+      [
+        "Institute for Sustainable Futures, University of Technology Sydney",
+        "UTS",
+      ],
+      [
+        "Electricity and Renewable Energy Authority in Viet Nam, Danish Energy Agency",
+        "EREA",
+      ],
+      ["  International   Energy Agency ", "IEA"],
+    ])
+      expect(publisherGroup(label), label).toBe(group);
+  });
+
+  it("does not match another publisher by a loose substring (#1113)", () => {
+    for (const label of [
+      // Any country's energy department used to key as the Philippines'.
+      "U.S. Department of Energy (DOE)",
+      "Department of Energy",
+      // Acronyms used to match inside other words.
+      "Hieatt Institute",
+      "JRCC Consulting",
+      "Grace Energy",
+      "CERN",
+    ])
+      expect(publisherGroup(label), label).toBeNull();
+  });
+
+  it("no longer sends the US DOE's REF row to the Philippines pathway", () => {
+    expect(
+      canonicalKey("U.S. Department of Energy (DOE)", "Reference case (REF)"),
+    ).toBeNull();
+    expect(
+      canonicalKey("Philippines Department of Energy", "Reference case (REF)"),
+    ).toBe("PHDOE:REF:");
+  });
+});
+
+describe("duplicateTargets (#1113)", () => {
+  const meta = (publisher: string, pathway: string) => ({
+    "Name of Publisher": publisher,
+    "Name of Pathway": pathway,
+  });
+
+  it("is quiet when every row has its own file", () => {
+    expect(
+      duplicateTargets([
+        meta("Philippines Department of Energy", "Reference (REF)"),
+        meta("Philippines Department of Energy", "Clean Energy (CES1)"),
+        meta("Unknown Org", "Reference (REF)"),
+      ]),
+    ).toEqual([]);
+  });
+
+  it("names every row that resolves to the same file", () => {
+    const errors = duplicateTargets([
+      meta("Philippines Department of Energy", "Reference (REF)"),
+      meta("DOE Philippines", "Reference case (REF)"),
+    ]);
+    expect(errors).toHaveLength(1);
+    expect(errors[0]).toContain("2 rows resolve to");
+    expect(errors[0]).toContain("(key PHDOE:REF:)");
+    expect(errors[0]).toContain(
+      '"Philippines Department of Energy | Reference (REF)", "DOE Philippines | Reference case (REF)"',
+    );
+  });
+
+  it("catches two keys mapped onto one file", () => {
+    const errors = duplicateTargets(
+      [meta("CCC", "Balanced Pathway (BP)"), meta("NESO", "Holistic (HT)")],
+      {
+        "CCC:BP:": { mode: "update", file: "same.json" },
+        "NESO:HT:": { mode: "update", file: "same.json" },
+      },
+    );
+    expect(errors).toHaveLength(1);
+    expect(errors[0]).toContain("2 rows resolve to same.json");
   });
 });
 
@@ -294,6 +476,36 @@ describe("buildGeography", () => {
     );
     expect(resolveGeography("th", allowed)).toBe("TH");
     expect(resolveGeography("EFTA", allowed)).toBeNull();
+  });
+  it("resolves a declared country written by name or alpha-3 to its ISO2 key (#1128 I13)", () => {
+    const allowed = new Set(["Asia", "CN", "VN", "US", "across regions"]);
+    expect(resolveGeography("China", allowed)).toBe("CN");
+    expect(resolveGeography(" vietnam ", allowed)).toBe("VN");
+    expect(resolveGeography("USA", allowed)).toBe("US");
+    // Only countries the pathway declares: India is a country, but not here.
+    expect(resolveGeography("India", allowed)).toBeNull();
+    // A declared key still wins over a name lookup.
+    expect(resolveGeography("Asia", allowed)).toBe("Asia");
+  });
+  it("keeps a key-feature row whose scope names a declared country (#1128 I13)", () => {
+    const report = new Report();
+    const kf = buildKeyFeatures(
+      [
+        {
+          "Key features sector scope": "Power",
+          "Key features regional scope": "China",
+          "Emissions trajectory": "Moderate decrease",
+        },
+      ],
+      new Set(["Power"]),
+      allowedGeographies({ country: { CN: ["CN"] } }),
+      report,
+      "T",
+    );
+    expect(kf.emissionsTrajectory).toEqual([
+      { sector: "Power", geography: "CN", value: "Moderate decrease" },
+    ]);
+    expect(report.lines.join("\n")).not.toContain("unresolved geographies");
   });
   it("reads `LA: [LA]` as the country it is, not a region named after it", () => {
     // The cookbook's mandated notation for an individually projected country.
@@ -643,6 +855,309 @@ describe("buildKeyFeatures", () => {
     expect(report.errors).toEqual([]);
     expect(kf.electrification).toHaveLength(2);
   });
+
+  describe("two rows at one scope (#1114)", () => {
+    const at = (geography: string, cells: Record<string, string>) => ({
+      "Key features sector scope": "Power",
+      "Key features regional scope": geography,
+      ...cells,
+    });
+    const build = (rows: Record<string, string>[]) => {
+      const report = new Report();
+      const kf = buildKeyFeatures(rows, SECTORS, GEOS, report, "T");
+      return { kf, report };
+    };
+
+    it("refuses different values, naming field, scope and both values", () => {
+      const { report } = build([
+        at("TH", { "Emissions trajectory": "Moderate decrease" }),
+        at("TH", { "Emissions trajectory": "Significant decrease" }),
+      ]);
+      expect(report.errors).toEqual([
+        'T/keyFeatures.emissionsTrajectory: rows at sector "Power", geography' +
+          ' "TH" give different values {"Moderate decrease" vs "Significant decrease"}' +
+          " -- one scope takes one value; fix or remove the extra row(s)",
+      ]);
+    });
+
+    it("names every distinct value once, in one error per field and scope", () => {
+      const { report } = build([
+        at("TH", { "Emissions trajectory": "Moderate decrease" }),
+        at("TH", { "Emissions trajectory": "Minor decrease" }),
+        at("TH", { "Emissions trajectory": "Moderate decrease" }),
+        at("TH", { "Emissions trajectory": "Significant decrease" }),
+      ]);
+      expect(report.errors).toHaveLength(1);
+      expect(report.errors[0]).toContain(
+        '{"Moderate decrease" vs "Minor decrease" vs "Significant decrease"}',
+      );
+    });
+
+    it("refuses list values that differ, but not the same list reordered", () => {
+      const differ = build([
+        at("TH", { "Policy types": "Carbon price; Subsidies" }),
+        at("TH", { "Policy types": "Carbon price" }),
+      ]);
+      expect(differ.report.errors[0]).toContain(
+        "{[Carbon price, Subsidies] vs [Carbon price]}",
+      );
+
+      const reordered = build([
+        at("TH", { "Policy types": "Carbon price; Subsidies" }),
+        at("TH", { "Policy types": "Subsidies, Carbon price" }),
+      ]);
+      expect(reordered.report.errors).toEqual([]);
+      expect(reordered.kf.policyTypes).toHaveLength(1);
+    });
+
+    it("collapses the same value twice, and says so", () => {
+      const { kf, report } = build([
+        at("TH", { "Emissions trajectory": "Moderate decrease" }),
+        at("TH", { "Emissions trajectory": "moderate decrease" }),
+      ]);
+      expect(report.errors).toEqual([]);
+      expect(kf.emissionsTrajectory).toHaveLength(1);
+      expect(report.lines.join("\n")).toContain(
+        "1 identical duplicate-scope value(s) collapsed",
+      );
+    });
+
+    it("leaves other scopes and fields of the same rows alone", () => {
+      const { kf, report } = build([
+        at("TH", {
+          "Emissions trajectory": "Moderate decrease",
+          "Policy types": "Carbon price",
+        }),
+        at("TH", { "Emissions trajectory": "Minor decrease" }),
+        at("VN", { "Emissions trajectory": "Minor decrease" }),
+      ]);
+      expect(report.errors).toHaveLength(1);
+      expect(report.errors[0]).toContain('geography "TH"');
+      expect(kf.policyTypes).toHaveLength(1);
+      expect(kf.emissionsTrajectory.map((e) => e.geography)).toContain("VN");
+    });
+  });
+});
+
+describe("not applicable in core drivers and dependencies (#1105)", () => {
+  const SPELLINGS = [
+    "not applicable",
+    "Not applicable.",
+    " NOT APPLICABLE ",
+    "Not Applicable",
+    "Not applicable at this scope level",
+    "not applicable at this scope level.",
+  ];
+
+  it.each(SPELLINGS)("reads core driver %j as null, silently", (value) => {
+    const report = new Report();
+    const drivers = buildCoreDrivers(
+      { "Policy": value, "Technology costs": "Falling solar costs" },
+      report,
+      "T",
+    );
+    expect(drivers.policies).toBeNull();
+    expect(drivers.technologyCosts).toBe("Falling solar costs.");
+    expect(report.lines).toEqual([]);
+    expect(report.errors).toEqual([]);
+  });
+
+  it.each(SPELLINGS)("writes no dependency row for %j, silently", (value) => {
+    const report = new Report();
+    const deps = buildDependencies(
+      [
+        {
+          "Sector": "Power",
+          "Technology": value,
+          "Technology_Evidence type": "Anecdotal",
+          "Policy Strategy": "Feed-in tariffs",
+          "Policy Strategy_Evidence type": "Qualitative",
+        },
+      ],
+      new Set(["Power"]),
+      report,
+      "T",
+    );
+    expect(deps.map((d) => d.dependency_name)).toEqual(["Policy strategy"]);
+    expect(report.lines).toEqual([]);
+    expect(report.errors).toEqual([]);
+  });
+
+  it("drops longer not-applicable prose too, but names the text in a note", () => {
+    const report = new Report();
+    const drivers = buildCoreDrivers(
+      { Policy: "Not applicable: no policy modelled" },
+      report,
+      "T",
+    );
+    const deps = buildDependencies(
+      [{ Sector: "Power", Technology: "Not applicable, see notes" }],
+      new Set(["Power"]),
+      report,
+      "T",
+    );
+    expect(drivers.policies).toBeNull();
+    expect(deps).toEqual([]);
+    expect(report.lines.join("\n")).toContain(
+      'T/coreDrivers.policies: "Not applicable: no policy modelled" read as not applicable',
+    );
+    expect(report.lines.join("\n")).toContain(
+      'T/dependencies "Technology" (Power): "Not applicable, see notes" read as not applicable',
+    );
+  });
+
+  it("keeps prose that merely mentions not applicable later on", () => {
+    const report = new Report();
+    const drivers = buildCoreDrivers(
+      { Policy: "Carbon pricing; subsidies are not applicable" },
+      report,
+      "T",
+    );
+    expect(drivers.policies).toBe(
+      "Carbon pricing; subsidies are not applicable.",
+    );
+  });
+
+  it("leaves key features' scope sentinel alone", () => {
+    // Key features still use the narrow isAbsent: 0023's sentinel is an
+    // authored value there.
+    expect(isAbsent("Not applicable at this scope level")).toBe(false);
+    const report = new Report();
+    const kf = buildKeyFeatures(
+      [
+        {
+          "Key features sector scope": "Power",
+          "Key features regional scope": "TH",
+          "Policy types": "Not applicable at this scope level",
+        },
+      ],
+      new Set(["Power"]),
+      new Set(["TH"]),
+      report,
+      "T",
+    );
+    expect(kf.policyTypes).toEqual([
+      expect.objectContaining({
+        value: ["Not applicable at this scope level"],
+      }),
+    ]);
+  });
+});
+
+describe("more than one core_drivers row (#1128 I10)", () => {
+  const row = (cells: Record<string, string>) => ({
+    "Name of Pathway": "Scenario (S)",
+    "Policy": "Carbon pricing",
+    "Technology costs": "Falling solar costs",
+    ...cells,
+  });
+
+  it("takes a single row, or none, without a word", () => {
+    const report = new Report();
+    expect(pickCoreDriversRow([row({})], report, "K")).toEqual(row({}));
+    expect(pickCoreDriversRow([], report, "K")).toBeUndefined();
+    expect(report.lines).toEqual([]);
+    expect(report.errors).toEqual([]);
+  });
+
+  it("reads identical repeats once, and says so", () => {
+    const report = new Report();
+    const picked = pickCoreDriversRow(
+      [row({}), row({ Policy: " Carbon pricing " }), row({})],
+      report,
+      "K",
+    );
+    expect(picked).toEqual(row({}));
+    expect(report.lines).toEqual([
+      "  - K: 3 identical core_drivers rows -- read once",
+    ]);
+    expect(report.errors).toEqual([]);
+  });
+
+  it("refuses rows that disagree, naming the columns", () => {
+    const report = new Report();
+    pickCoreDriversRow(
+      [
+        row({}),
+        row({ Policy: "Subsidies" }),
+        row({ "Technology costs": "", "Behavioral shifts": "Less driving" }),
+      ],
+      report,
+      "K",
+    );
+    expect(report.errors).toEqual([
+      "K: 3 core_drivers rows disagree on Policy, Technology costs, Behavioral shifts -- " +
+        "a pathway takes one core_drivers row; merge them in the workbook",
+    ]);
+  });
+
+  it("ignores columns that are not drivers", () => {
+    const report = new Report();
+    pickCoreDriversRow(
+      [row({}), row({ "Name of Pathway": "Scenario (S) " })],
+      report,
+      "K",
+    );
+    expect(report.errors).toEqual([]);
+  });
+});
+
+describe("dependency evidence type (#1128 I8)", () => {
+  const build = (evidence: Record<string, string>) => {
+    const report = new Report();
+    const deps = buildDependencies(
+      [
+        {
+          "Sector": "Power",
+          "Technology": "Cheap batteries",
+          "Policy Strategy": "Feed-in tariffs",
+          ...evidence,
+        },
+      ],
+      new Set(["Power"]),
+      report,
+      "T",
+    );
+    return { deps, report };
+  };
+
+  it("takes a valid evidence type, ignoring case, with no note", () => {
+    const { deps, report } = build({
+      "Technology_Evidence type": "anecdotal",
+      "Policy Strategy_Evidence type": "Quantitative",
+    });
+    expect(deps.map((d) => d.evidence_type)).toEqual([
+      "Quantitative",
+      "Anecdotal",
+    ]);
+    expect(report.lines).toEqual([]);
+    expect(report.errors).toEqual([]);
+  });
+
+  it("reads a blank evidence type as No evidence, and lists the rows", () => {
+    const { deps, report } = build({
+      "Policy Strategy_Evidence type": "Qualitative",
+    });
+    expect(deps.find((d) => d.dependency_name === "Technology")).toMatchObject({
+      evidence_type: "No evidence",
+    });
+    expect(report.lines).toEqual([
+      '  - T/dependencies: blank evidence type read as "No evidence" for Technology (Power)',
+    ]);
+    expect(report.errors).toEqual([]);
+  });
+
+  it("refuses a mistyped evidence type instead of recording No evidence", () => {
+    const { deps, report } = build({
+      "Technology_Evidence type": "Anecdotl",
+      "Policy Strategy_Evidence type": "Qualitative",
+    });
+    expect(report.errors).toEqual([
+      'T/dependencies "Technology" (Power): evidence type "Anecdotl" is not one of ' +
+        "Quantitative, Qualitative, Anecdotal, No evidence -- fix the cell in the workbook",
+    ]);
+    expect(deps.map((d) => d.dependency_name)).toEqual(["Policy strategy"]);
+  });
 });
 
 describe("data-availability cell parsing", () => {
@@ -927,6 +1442,9 @@ describe("character limits (tpr-tpc decision 0028)", () => {
       "Name of publication": "World Energy Outlook 2025",
       "Description": "A short description.",
       "Pathway Overview": "An overview.",
+      // Required of a new pathway since #1115; not under test here.
+      "Regions": "TH",
+      "Pathway Type": "Exploratory",
       ...over,
     });
     const newDoc = (over: Record<string, string> = {}) =>
@@ -1069,11 +1587,570 @@ describe("per-sector list cells (Technology coverage, Metric)", () => {
     );
     const notes = report.lines.join("\n");
     expect(notes).toContain(
-      "Technology coverage names no sector but the pathway has 2",
+      "Technology coverage has item(s) with no sector label {Coal, Gas} but the pathway has 2 sectors",
     );
     expect(notes).toContain(
       "T/sectors: no technologies could be read from Technology coverage",
     );
+  });
+
+  describe("mixed and colon-containing cells (#1004)", () => {
+    const sectorsOf = (sectors: string, tech: string) => {
+      const report = new Report();
+      const doc = buildDoc(
+        { mode: "update", file: "T.json" },
+        { "Sectors": sectors, "Technology coverage": tech },
+        EMPTY_SUB,
+        { id: "T" },
+        null,
+        report,
+      );
+      return {
+        sectors: doc.sectors as { name: string; technologies: string[] }[],
+        notes: report.lines.join("\n"),
+      };
+    };
+
+    it("treats Label: as a sector only when it is one", () => {
+      expect(parseSectorGroups("Gas: CCGT; Solar")).toEqual({
+        "": ["Gas: CCGT", "Solar"],
+      });
+      expect(parseSectorGroups("Power: [Gas: CCGT, Solar]")).toEqual({
+        Power: ["Gas: CCGT", "Solar"],
+      });
+    });
+
+    it("reports a colon-containing item rather than losing it silently", () => {
+      const { sectors, notes } = sectorsOf("Power", "Gas: CCGT; Solar");
+      expect(sectors[0].technologies).toEqual(["Solar"]);
+      expect(notes).toContain(
+        'T/sectors.Power: technology "Gas: CCGT" not valid for sector -- dropped',
+      );
+    });
+
+    it("gives unlabelled items to a single-sector pathway alongside labelled ones", () => {
+      const { sectors, notes } = sectorsOf(
+        "Power",
+        "Coal; Power: [Gas, Solar]",
+      );
+      expect(sectors[0].technologies).toEqual(["Gas", "Solar", "Coal"]);
+      expect(notes).not.toContain("dropped");
+    });
+
+    it("notes unlabelled items it cannot place in a multi-sector pathway", () => {
+      const { sectors, notes } = sectorsOf(
+        "Power; Steel",
+        "Coal; Power: [Gas]",
+      );
+      expect(sectors.map((s) => s.name)).toEqual(["Power", "Steel"]);
+      expect(sectors[0].technologies).toEqual(["Gas"]);
+      expect(notes).toContain(
+        "T/sectors: Technology coverage has item(s) with no sector label {Coal} but the pathway has 2 sectors",
+      );
+    });
+
+    it("notes a labelled group for a sector the pathway does not declare", () => {
+      const { notes } = sectorsOf("Power", "Power: [Gas]; Steel: [EAF]");
+      expect(notes).toContain(
+        "T/sectors: Technology coverage lists Steel {EAF}, a sector the pathway does not declare -- dropped",
+      );
+    });
+
+    it("keeps a list under a non-sector label apart from the previous sector", () => {
+      expect(
+        parseSectorGroups("Power: [Coal]; Electricity: [Solar PV, Wind]"),
+      ).toEqual({ Power: ["Coal"], Electricity: ["Solar PV", "Wind"] });
+      // Unbracketed, but still a list.
+      expect(
+        parseSectorGroups("Power: Coal; Electricity: Solar, Wind"),
+      ).toEqual({ Power: ["Coal"], Electricity: ["Solar", "Wind"] });
+    });
+
+    it("reports and drops such a group instead of filing it under a sector", () => {
+      const { sectors, notes } = sectorsOf(
+        "Power",
+        "Power: [Coal]; Electricity: [Solar, Wind]",
+      );
+      // Wind is a Power technology, but the author put it elsewhere.
+      expect(sectors[0].technologies).toEqual(["Coal"]);
+      expect(notes).toContain(
+        'T/sectors: Technology coverage groups {Solar, Wind} under "Electricity", ' +
+          "which is not a sector -- dropped; label them with the sector they belong to",
+      );
+    });
+
+    it("still reads a lone colon-containing item as one item", () => {
+      expect(parseSectorGroups("Power: [Coal]; Gas: CCGT")).toEqual({
+        Power: ["Coal", "Gas: CCGT"],
+      });
+    });
+  });
+});
+
+describe("scalar cells that are blank or invalid (#1115)", () => {
+  const EXISTING = {
+    id: "T",
+    pathwayType: "Normative",
+    geography: { country: { TH: ["TH"] } },
+    modelYearStart: 2020,
+    modelYearEnd: 2050,
+    modelYearNetzero: 2050,
+    modelTempIncrease: 1.5,
+  };
+  // Another scenario's values: a new pathway must not inherit any of them.
+  const TEMPLATE = { ...EXISTING, id: "SIBLING" };
+  const VALID = {
+    "Sectors": "Power",
+    "Regions": "VN",
+    "Pathway Type": "Exploratory",
+    "Start Year of Model": "2021",
+    "End Year of Model": "2060",
+    "Net Zero Reached": "2055",
+    "Modeled Temperature Increase": "1.8",
+    "Name of Pathway": "Scenario (S)",
+    "Description": "A short description.",
+  };
+  const update = (cells: Record<string, string>) => {
+    const report = new Report();
+    const doc = buildDoc(
+      { mode: "update", file: "T.json" },
+      { ...VALID, ...cells },
+      EMPTY_SUB,
+      EXISTING,
+      null,
+      report,
+    );
+    return { doc, notes: report.lines.join("\n"), errors: report.errors };
+  };
+  const create = (cells: Record<string, string>) => {
+    const report = new Report();
+    const doc = buildDoc(
+      { mode: "new", file: "T.json", id: "T", templateFile: "t.json" },
+      { ...VALID, ...cells },
+      EMPTY_SUB,
+      null,
+      TEMPLATE,
+      report,
+    );
+    return { doc, notes: report.lines.join("\n"), errors: report.errors };
+  };
+
+  it("takes valid cells as they are, with no fallback note", () => {
+    const { doc, notes, errors } = update({});
+    expect(doc).toMatchObject({
+      pathwayType: "Exploratory",
+      modelYearStart: 2021,
+      modelYearEnd: 2060,
+      modelYearNetzero: 2055,
+      modelTempIncrease: 1.8,
+    });
+    expect(notes).not.toMatch(/kept existing|left out|is not a valid/);
+    expect(errors).toEqual([]);
+  });
+
+  it("matches the pathway type case-insensitively", () => {
+    expect(update({ "Pathway Type": "normative" }).doc.pathwayType).toBe(
+      "Normative",
+    );
+    expect(create({ "Pathway Type": " PREDICTIVE " }).doc.pathwayType).toBe(
+      "Predictive",
+    );
+  });
+
+  it.each([
+    ["Pathway Type", "Visionary", "pathwayType", "Normative"],
+    ["Modeled Temperature Increase", "4.5", "modelTempIncrease", 1.5],
+    ["Net Zero Reached", "2025", "modelYearNetzero", 2050],
+    ["Start Year of Model", "soon", "modelYearStart", 2020],
+  ] as const)(
+    "an update keeps its own value for an invalid %s cell, and says so",
+    (column, cell, field, kept) => {
+      const { doc, notes, errors } = update({ [column]: cell });
+      expect(doc[field]).toEqual(kept);
+      expect(notes).toContain(
+        `T: "${cell}" is not a valid ${column} -- kept existing ${field} ${JSON.stringify(kept)}`,
+      );
+      expect(errors).toEqual([]);
+    },
+  );
+
+  it("an update keeps its own value for a blank cell, and says so", () => {
+    const { doc, notes } = update({ "Modeled Temperature Increase": "" });
+    expect(doc.modelTempIncrease).toBe(1.5);
+    expect(notes).toContain(
+      "T: Modeled Temperature Increase is blank -- kept existing modelTempIncrease 1.5",
+    );
+  });
+
+  it.each(["N/A", "n/a", "NULL"])(
+    "reads %j as a blank cell, not an invalid one",
+    (cell) => {
+      // Update: kept, and said to be blank rather than invalid.
+      const upd = update({ "Modeled Temperature Increase": cell });
+      expect(upd.doc.modelTempIncrease).toBe(1.5);
+      expect(upd.notes).toContain(
+        `T: Modeled Temperature Increase is blank ("${cell}") -- kept existing modelTempIncrease 1.5`,
+      );
+      // New pathway: an optional field is left out, with no error.
+      const created = create({
+        "Modeled Temperature Increase": cell,
+        "Start Year of Model": cell,
+        "Net Zero Reached": cell,
+      });
+      expect(created.errors).toEqual([]);
+      expect(created.doc).not.toHaveProperty("modelTempIncrease");
+      expect(created.doc).not.toHaveProperty("modelYearStart");
+      expect(created.doc).not.toHaveProperty("modelYearNetzero");
+      // A required one is still an error.
+      expect(create({ "Pathway Type": cell }).errors).toEqual([
+        `T: Pathway Type is blank ("${cell}") -- a new pathway takes pathwayType from the workbook only`,
+      ]);
+    },
+  );
+
+  it.each([
+    "Not reached by 2100",
+    "Not reached within the model horizon",
+    "NOT REACHED.",
+  ])("removes the net-zero year for %j too", (cell) => {
+    const { doc, notes, errors } = update({ "Net Zero Reached": cell });
+    expect(doc).not.toHaveProperty("modelYearNetzero");
+    expect(notes).toContain(
+      `T: Net Zero Reached says "${cell}" -- removed modelYearNetzero 2050`,
+    );
+    expect(errors).toEqual([]);
+  });
+
+  it("does not read a word merely starting with 'not reached' as one", () => {
+    // \b: "Not reachedX" is a typo to report, not a statement.
+    const { doc, notes } = update({ "Net Zero Reached": "Not reachedX" });
+    expect(doc.modelYearNetzero).toBe(2050);
+    expect(notes).toContain('"Not reachedX" is not a valid Net Zero Reached');
+  });
+
+  it("removes the net-zero year when the workbook says Not reached", () => {
+    const { doc, notes, errors } = update({
+      "Net Zero Reached": "Not reached",
+    });
+    expect(doc).not.toHaveProperty("modelYearNetzero");
+    expect(notes).toContain(
+      'T: Net Zero Reached says "Not reached" -- removed modelYearNetzero 2050',
+    );
+    expect(errors).toEqual([]);
+    expect(
+      create({ "Net Zero Reached": "not reached" }).doc,
+    ).not.toHaveProperty("modelYearNetzero");
+  });
+
+  it("an update keeps its geography for a blank Regions cell, and says so", () => {
+    const { doc, notes } = update({ Regions: "" });
+    expect(doc.geography).toEqual(EXISTING.geography);
+    expect(notes).toContain("T: Regions is blank -- kept existing geography");
+  });
+
+  it("a new pathway inherits nothing from its template", () => {
+    const { doc, errors } = create({
+      "Modeled Temperature Increase": "",
+      "Net Zero Reached": "",
+      "Start Year of Model": "",
+      "End Year of Model": "",
+    });
+    expect(errors).toEqual([]);
+    for (const field of [
+      "modelTempIncrease",
+      "modelYearNetzero",
+      "modelYearStart",
+      "modelYearEnd",
+    ])
+      expect(doc, field).not.toHaveProperty(field);
+  });
+
+  it.each([
+    ["Modeled Temperature Increase", "4.5"],
+    ["Net Zero Reached", "2025"],
+    ["Pathway Type", "Visionary"],
+  ])("a new pathway with an invalid %s cell is an error", (column, cell) => {
+    expect(create({ [column]: cell }).errors).toEqual([
+      expect.stringContaining(`T: "${cell}" is not a valid ${column}`),
+    ]);
+  });
+
+  it("a new pathway needs a Pathway Type and Regions", () => {
+    expect(create({ "Pathway Type": "" }).errors).toEqual([
+      "T: Pathway Type is blank -- a new pathway takes pathwayType from the workbook only",
+    ]);
+    const blankRegions = create({ Regions: "" });
+    expect(blankRegions.errors).toEqual([
+      "T: Regions is blank -- a new pathway takes geography from the workbook only",
+    ]);
+    expect(blankRegions.doc.geography).toBeNull();
+  });
+});
+
+describe("a new pathway's name and description (#1128 I9)", () => {
+  const create = (cells: Record<string, string>) => {
+    const report = new Report();
+    const doc = buildDoc(
+      { mode: "new", file: "T.json", id: "T", templateFile: "t.json" },
+      {
+        "Name of Pathway": "Current Policies Scenario (CPS)",
+        "Description": "A short description.",
+        "Sectors": "Power",
+        "Regions": "TH",
+        "Pathway Type": "Exploratory",
+        ...cells,
+      },
+      EMPTY_SUB,
+      null,
+      null,
+      report,
+    );
+    return { doc, errors: report.errors };
+  };
+
+  it("takes both from the workbook", () => {
+    const { doc, errors } = create({});
+    expect(errors).toEqual([]);
+    expect(doc.name).toEqual({
+      full: "Current Policies Scenario",
+      short: "CPS",
+    });
+    expect(doc.description).toBe("A short description.");
+  });
+
+  it("refuses a blank name", () => {
+    expect(create({ "Name of Pathway": "" }).errors).toEqual([
+      "T: Name of Pathway is blank -- a new pathway needs one",
+    ]);
+  });
+
+  it("refuses a name that is only a code", () => {
+    expect(create({ "Name of Pathway": "(CPS)" }).errors).toEqual([
+      'T: Name of Pathway "(CPS)" is only a code -- a new pathway needs a full name',
+    ]);
+  });
+
+  it.each(["", "  ", "NULL"])("refuses a blank description %j", (cell) => {
+    expect(create({ Description: cell }).errors).toEqual([
+      "T: Description is blank -- a new pathway needs one",
+    ]);
+  });
+
+  it("leaves an update's own name and description alone", () => {
+    const report = new Report();
+    const doc = buildDoc(
+      { mode: "update", file: "T.json" },
+      { "Sectors": "Power", "Name of Pathway": "", "Description": "" },
+      EMPTY_SUB,
+      { id: "T", name: { full: "Kept", short: "K" }, description: "Kept." },
+      null,
+      report,
+    );
+    expect(report.errors).toEqual([]);
+    expect(doc.name).toEqual({ full: "Kept", short: "K" });
+    expect(doc.description).toBe("Kept.");
+  });
+});
+
+describe("template links for a new pathway (#1005)", () => {
+  const FOLDER_AND_FILE = "https://iea.org/2024/10/weo-2024.pdf";
+  const FILE_ONLY = "https://iea.org/reports/weo-2024";
+  const NO_YEAR = "https://iea.org/data-and-statistics";
+  const create = (yearCell: string) => {
+    const report = new Report();
+    const doc = buildDoc(
+      { mode: "new", file: "T.json", id: "T", templateFile: "t.json" },
+      {
+        "Name of Pathway": "Scenario (S)",
+        "Description": "A short description.",
+        "Sectors": "Power",
+        "Regions": "TH",
+        "Pathway Type": "Exploratory",
+        "Year of Publication": yearCell,
+      },
+      EMPTY_SUB,
+      null,
+      {
+        publication: {
+          year: 2024,
+          links: [
+            { url: FOLDER_AND_FILE },
+            { url: FILE_ONLY },
+            { url: NO_YEAR },
+          ],
+        },
+      },
+      report,
+    );
+    const links = (doc.publication as { links: { url: string }[] }).links;
+    return { urls: links.map((l) => l.url), notes: report.lines.join("\n") };
+  };
+
+  it("lists every link it rewrites, for someone to check", () => {
+    const { urls, notes } = create("2025");
+    expect(urls[1]).toBe("https://iea.org/reports/weo-2025");
+    expect(notes).toContain(
+      `T/publication.links: rewrote "${FILE_ONLY}" -> "https://iea.org/reports/weo-2025" -- check it resolves`,
+    );
+  });
+
+  it("flags a rewritten link that still mentions the template's year", () => {
+    const { urls, notes } = create("2025");
+    // Only the first occurrence changes: here, the folder date.
+    expect(urls[0]).toBe("https://iea.org/2025/10/weo-2024.pdf");
+    expect(notes).toContain(
+      `rewrote "${FOLDER_AND_FILE}" -> "https://iea.org/2025/10/weo-2024.pdf" (it still mentions 2024) -- check it resolves`,
+    );
+  });
+
+  it("lists a link copied unchanged from another edition's template", () => {
+    const { urls, notes } = create("2025");
+    expect(urls[2]).toBe(NO_YEAR);
+    expect(notes).toContain(
+      `T/publication.links: kept "${NO_YEAR}" from the 2024 template unchanged -- check it is right for 2025`,
+    );
+  });
+
+  it("says nothing about links when the template is the same edition", () => {
+    const { urls, notes } = create("2024");
+    expect(urls).toEqual([FOLDER_AND_FILE, FILE_ONLY, NO_YEAR]);
+    expect(notes).not.toContain("publication.links");
+  });
+});
+
+describe("a sub-sheet with no rows for a pathway (#1106)", () => {
+  const EXISTING = {
+    id: "T",
+    keyFeatures: {
+      policyTypes: [
+        { sector: "Power", geography: "TH", value: ["Carbon price"] },
+      ],
+    },
+    coreDrivers: { policies: "Carbon pricing.", technologyCosts: null },
+    dependencies: [
+      {
+        dependency_name: "Technology",
+        dependency_description: "Cheap batteries.",
+        sector: "Power",
+        evidence_type: "Anecdotal",
+      },
+    ],
+    dataAvailability: { overall: null, byMetric: [] },
+  };
+  const META = { Sectors: "Power" };
+  const UPDATE = { mode: "update", file: "T.json" } as const;
+  const NEW = {
+    mode: "new",
+    file: "T.json",
+    id: "T",
+    templateFile: "t.json",
+  } as const;
+
+  it("keeps an update's existing values for every empty sheet, and says so", () => {
+    const report = new Report();
+    const doc = buildDoc(UPDATE, META, EMPTY_SUB, EXISTING, null, report);
+    expect(doc.keyFeatures).toEqual(EXISTING.keyFeatures);
+    expect(doc.coreDrivers).toEqual(EXISTING.coreDrivers);
+    expect(doc.dependencies).toEqual(EXISTING.dependencies);
+    expect(doc.dataAvailability).toEqual(EXISTING.dataAvailability);
+    const notes = report.lines.join("\n");
+    for (const [sheet, field] of [
+      ["key_features", "keyFeatures"],
+      ["core_drivers", "coreDrivers"],
+      ["dependencies", "dependencies"],
+      ["data_availability", "dataAvailability"],
+    ])
+      expect(notes).toContain(`T: no ${sheet} rows -- kept existing ${field}`);
+    expect(report.errors).toEqual([]);
+  });
+
+  it("rebuilds only the sheets that do have rows", () => {
+    const report = new Report();
+    const doc = buildDoc(
+      UPDATE,
+      META,
+      {
+        ...EMPTY_SUB,
+        coreDrivers: { "Policy": "", "Technology costs": "Falling costs" },
+      },
+      EXISTING,
+      null,
+      report,
+    );
+    expect(doc.coreDrivers).toMatchObject({
+      policies: null,
+      technologyCosts: "Falling costs.",
+    });
+    expect(doc.keyFeatures).toEqual(EXISTING.keyFeatures);
+    expect(doc.dependencies).toEqual(EXISTING.dependencies);
+    expect(report.lines.join("\n")).not.toContain("no core_drivers rows");
+  });
+
+  it("leaves a new pathway empty, and says so per sheet", () => {
+    const report = new Report();
+    const doc = buildDoc(NEW, META, EMPTY_SUB, null, null, report);
+    expect(
+      Object.values(doc.keyFeatures as Record<string, unknown[]>).every(
+        (entries) => entries.length === 0,
+      ),
+    ).toBe(true);
+    expect(
+      Object.values(doc.coreDrivers as Record<string, unknown>).every(
+        (v) => v === null,
+      ),
+    ).toBe(true);
+    expect(doc.dependencies).toEqual([]);
+    expect(doc.dataAvailability).toBeUndefined();
+    const notes = report.lines.join("\n");
+    expect(notes).toContain(
+      "T: no key_features rows -- keyFeatures left empty",
+    );
+    expect(notes).toContain(
+      "T: no core_drivers rows -- coreDrivers left empty",
+    );
+    expect(notes).toContain(
+      "T: no dependencies rows -- dependencies left empty",
+    );
+  });
+
+  it("leaves an update empty when its file has nothing to keep", () => {
+    const report = new Report();
+    const doc = buildDoc(UPDATE, META, EMPTY_SUB, { id: "T" }, null, report);
+    expect(doc.dependencies).toEqual([]);
+    expect(report.lines.join("\n")).toContain(
+      "T: no dependencies rows -- dependencies left empty",
+    );
+  });
+
+  describe("data_availability rows, none usable", () => {
+    // Every row is for Steel, which the pathway (Sectors: Power) does not
+    // declare, so buildDataAvailability skips them all and returns null.
+    const STEEL_ONLY = {
+      ...EMPTY_SUB,
+      dataAvailability: [
+        {
+          "Sector": "Steel",
+          "Metric": "Capacity",
+          "Sector segment": "",
+          "Granularity": "",
+        },
+      ],
+    };
+
+    it("keeps an update's existing dataAvailability, and says so", () => {
+      const report = new Report();
+      const doc = buildDoc(UPDATE, META, STEEL_ONLY, EXISTING, null, report);
+      expect(doc.dataAvailability).toEqual(EXISTING.dataAvailability);
+      expect(report.lines.join("\n")).toContain(
+        "T: no usable data_availability rows -- kept existing dataAvailability",
+      );
+    });
+
+    it("leaves a new pathway without one", () => {
+      const report = new Report();
+      const doc = buildDoc(NEW, META, STEEL_ONLY, null, null, report);
+      expect(doc).not.toHaveProperty("dataAvailability");
+    });
   });
 });
 
@@ -1130,6 +2207,103 @@ describe("metric list", () => {
     // Not covered, and availability-only metrics, are not search metrics.
     expect(notes).not.toContain('"Capacity"');
     expect(notes).not.toContain("Technology cost");
+  });
+});
+
+describe("validateBuiltDocs: what schema:check would reject (#1128 I6)", () => {
+  // Read with fs: importing src/data/pathwayMetadata.ts can OOM a worker.
+  const FILE =
+    "src/data/philippines-department-of-energy/PHDOE-REFERENCE-2023.json";
+  const load = () =>
+    JSON.parse(readFileSync(FILE, "utf8")) as Record<string, unknown>;
+  const check = (doc: Record<string, unknown>) => {
+    const report = new Report();
+    validateBuiltDocs([{ file: FILE, doc }], report);
+    return report.errors;
+  };
+
+  it("passes a committed file as it is", () => {
+    expect(check(load())).toEqual([]);
+  });
+
+  it("passes an update rebuilt from a committed file with no sub-sheet rows", () => {
+    const existing = load();
+    const doc = buildDoc(
+      { mode: "update", file: FILE },
+      {
+        Sectors: (existing.sectors as { name: string }[])
+          .map((s) => s.name)
+          .join("; "),
+        Regions: "PH",
+      },
+      EMPTY_SUB,
+      existing,
+      null,
+      new Report(),
+    );
+    expect(check(doc)).toEqual([]);
+  });
+
+  it("reports a schema violation as an error naming the file", () => {
+    const errors = check({ ...load(), pathwayType: "Visionary" });
+    expect(errors.length).toBeGreaterThan(0);
+    expect(errors[0]).toMatch(new RegExp(`^${FILE}: schema: `));
+  });
+
+  it("reports a scope violation as an error naming the file", () => {
+    // A kept key feature for a sector the rebuilt pathway no longer declares:
+    // schema-valid, but validateScopedEntries rejects it.
+    const doc = load();
+    const keyFeatures = doc.keyFeatures as Record<string, unknown[]>;
+    doc.keyFeatures = {
+      ...keyFeatures,
+      emissionsTrajectory: [
+        ...keyFeatures.emissionsTrajectory,
+        { sector: "Steel", geography: "PH", value: "Minor decrease" },
+      ],
+    };
+    const errors = check(doc);
+    expect(errors).toHaveLength(1);
+    expect(errors[0]).toContain(`${FILE}: scope: `);
+    expect(errors[0]).toContain(
+      'sector "Steel" is not a sector this pathway declares',
+    );
+  });
+});
+
+describe("reportUnrecognizedRows (#993)", () => {
+  const UNMATCHED = ["Some Org | Plan (P) (key=?)"];
+  const ORPHANS = ["key_features: IEA | STEPS (key=IEA:STEPS:)"];
+
+  it("is quiet when every row was placed", () => {
+    const report = new Report();
+    reportUnrecognizedRows([], [], false, report);
+    expect(report.errors).toEqual([]);
+    expect(report.lines).toEqual([]);
+  });
+
+  it("stops the import on unrecognised rows by default, one error per kind", () => {
+    const report = new Report();
+    reportUnrecognizedRows(UNMATCHED, ORPHANS, false, report);
+    expect(report.errors).toEqual([
+      "1 workbook metadata row(s) with no TARGETS entry: Some Org | Plan (P) (key=?)" +
+        " -- add a TARGETS entry, or fix the publisher or pathway name," +
+        " or re-run with --allow-unmatched to skip them",
+      "1 sub-sheet row(s) matching no metadata row: key_features: IEA | STEPS (key=IEA:STEPS:)" +
+        " -- fix the publisher or pathway name to match the metadata row," +
+        " or re-run with --allow-unmatched to skip them",
+    ]);
+    expect(report.lines).toEqual([]);
+  });
+
+  it("lists and skips them with --allow-unmatched", () => {
+    const report = new Report();
+    reportUnrecognizedRows(UNMATCHED, ORPHANS, true, report);
+    expect(report.errors).toEqual([]);
+    expect(report.lines).toEqual([
+      "  - 1 workbook metadata row(s) with no TARGETS entry: Some Org | Plan (P) (key=?) -- not imported (--allow-unmatched)",
+      "  - 1 sub-sheet row(s) matching no metadata row: key_features: IEA | STEPS (key=IEA:STEPS:) -- not imported (--allow-unmatched)",
+    ]);
   });
 });
 

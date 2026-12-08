@@ -132,12 +132,12 @@
   },
   "coreDrivers": {
     "policies": "Existing and announced efficiency targets, vehicle population growth, CCS, power import, and generation-share policies alter sector demand and supply.",
-    "emissionsTargets": "not applicable.",
-    "technologyCosts": "not applicable.",
-    "investmentChange": "not applicable.",
+    "emissionsTargets": null,
+    "technologyCosts": null,
+    "investmentChange": null,
     "macroeconomicDrivers": "Shared Socioeconomic Pathway 2 (SSP2) macroeconomic and growth assumptions expand demand and GDP.",
     "behavioralShifts": "Smart-meter demand response and modeled uptake of cleaner road vehicles reduce household and transport energy use.",
-    "otherDrivers": "not applicable."
+    "otherDrivers": null
   },
   "dependencies": [
     {
