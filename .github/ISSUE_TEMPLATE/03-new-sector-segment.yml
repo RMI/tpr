@@ -10,11 +10,27 @@ body:
       description: As it should appear on the website, e.g. "Ironmaking".
     validations:
       required: true
-  - type: input
+  - type: dropdown
     id: sector
     attributes:
       label: Sector
-      description: E.g. "Power" or "Steel".
+      description: Sector not listed? Use "Add a sector" instead.
+      options:
+        - Power
+        - Steel
+        - Aviation
+        - Agriculture
+        - Automotive
+        - Buildings
+        - Cement
+        - Chemicals
+        - Coal Mining
+        - "Gas (Upstream)"
+        - Land Use
+        - "Oil (Upstream)"
+        - Rail
+        - Shipping
+        - Other
     validations:
       required: true
   - type: textarea
