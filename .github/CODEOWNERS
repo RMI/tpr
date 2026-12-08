@@ -5,13 +5,14 @@
 # lines too: that way one developer's approval covers a release PR that
 # touches both code and content.
 #
-# Add @htbarton to the content lines once Hannah has write access (#1167).
+# Content team: Antoine Lalechere, Hannah Barton (@htbarton) and Thomas
+# (@Birdwalker5). Any one of them, or a developer, can approve a content PR.
 
 *               @RMI/pbtar @jacobvjk
 
-/src/data/      @Antoine-Lalechere @RMI/pbtar @jacobvjk
-/src/content/   @Antoine-Lalechere @RMI/pbtar @jacobvjk
-/docs/content/  @Antoine-Lalechere @RMI/pbtar @jacobvjk
+/src/data/      @Antoine-Lalechere @htbarton @Birdwalker5 @RMI/pbtar @jacobvjk
+/src/content/   @Antoine-Lalechere @htbarton @Birdwalker5 @RMI/pbtar @jacobvjk
+/docs/content/  @Antoine-Lalechere @htbarton @Birdwalker5 @RMI/pbtar @jacobvjk
 
 # The list of publishers, which CF extends when a new pathway needs one.
-/src/schema/common/publication.v1.json  @Antoine-Lalechere @RMI/pbtar @jacobvjk
+/src/schema/common/publication.v1.json  @Antoine-Lalechere @htbarton @Birdwalker5 @RMI/pbtar @jacobvjk
