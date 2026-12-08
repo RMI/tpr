@@ -12,3 +12,6 @@
 /src/data/      @Antoine-Lalechere @RMI/pbtar @jacobvjk
 /src/content/   @Antoine-Lalechere @RMI/pbtar @jacobvjk
 /docs/content/  @Antoine-Lalechere @RMI/pbtar @jacobvjk
+
+# The list of publishers, which CF extends when a new pathway needs one.
+/src/schema/common/publication.v1.json  @Antoine-Lalechere @RMI/pbtar @jacobvjk

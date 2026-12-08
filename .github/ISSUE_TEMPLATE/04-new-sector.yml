@@ -1,0 +1,54 @@
+name: Add a sector
+description: Start covering a new sector, e.g. Steel, with its segments, technologies and metrics.
+title: "Add sector: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A new sector comes with its own segments, technologies and metrics. Rather than one request for each, attach a spreadsheet with one row per item. Give each row a type (segment, technology or metric) and answer the same questions as the "Add a sector segment", "Add a technology" or "Add a metric" request.
+
+        Benchmark charts for sectors other than Power are planned in #1159.
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      description: As it should appear on the website, e.g. "Steel".
+    validations:
+      required: true
+  - type: textarea
+    id: definition
+    attributes:
+      label: Definition
+      description: One or two sentences for the sector tooltip. Say what is included, e.g. "Steel making, both primary and secondary. Can include upstream and downstream activities."
+    validations:
+      required: true
+  - type: textarea
+    id: items
+    attributes:
+      label: Segments, technologies and metrics
+      description: Drag the spreadsheet into this box to attach it.
+    validations:
+      required: true
+  - type: dropdown
+    id: charts
+    attributes:
+      label: Should the sector have benchmark charts?
+      options:
+        - "Yes"
+        - Not yet, pathway descriptions only
+    validations:
+      required: true
+  - type: input
+    id: timing
+    attributes:
+      label: When will the data be ready?
+      description: E.g. "end of 2026".
+  - type: textarea
+    id: pathways
+    attributes:
+      label: Which pathways or publications cover it?
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else

@@ -1,0 +1,36 @@
+name: Add a sector segment
+description: A part of a sector's value chain the TPR doesn't list yet, e.g. "Ironmaking" in Steel.
+title: "Add sector segment: "
+labels: ["enhancement"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      description: As it should appear on the website, e.g. "Ironmaking".
+    validations:
+      required: true
+  - type: input
+    id: sector
+    attributes:
+      label: Sector
+      description: E.g. "Power" or "Steel".
+    validations:
+      required: true
+  - type: textarea
+    id: definition
+    attributes:
+      label: Definition
+      description: One or two sentences for the tooltip. Say where the segment starts and ends, e.g. "Generation of electricity at the plant, before it reaches the grid."
+    validations:
+      required: true
+  - type: textarea
+    id: pathways
+    attributes:
+      label: Which pathways or publications need it?
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else

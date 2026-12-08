@@ -40,6 +40,11 @@ body:
     attributes:
       label: New value
       description: For an addition or rename, exactly as it should be written.
+  - type: input
+    id: position
+    attributes:
+      label: Place in the list (for an added value)
+      description: Key features are shown as a scale or list in a fixed order. E.g. "between Minor decrease and Low or no change".
   - type: textarea
     id: definition
     attributes:

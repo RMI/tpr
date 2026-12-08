@@ -1,0 +1,89 @@
+name: Add a metric
+description: The data needs a metric the TPR doesn't allow yet, e.g. "Storage capacity".
+title: "Add metric: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One request per metric. Adding a whole new sector? Use "Add a sector" instead.
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      description: As it should appear on the website, e.g. "Storage capacity".
+    validations:
+      required: true
+  - type: input
+    id: sector
+    attributes:
+      label: Sector
+      description: E.g. "Power" or "Steel".
+    validations:
+      required: true
+  - type: textarea
+    id: definition
+    attributes:
+      label: Definition
+      description: One or two sentences for the tooltip and the data download. Say what it measures.
+    validations:
+      required: true
+  - type: input
+    id: unit
+    attributes:
+      label: Unit
+      description: E.g. "GW", "TWh", "MtCO2e" or "%".
+    validations:
+      required: true
+  - type: input
+    id: range
+    attributes:
+      label: Plausible values
+      description: The lowest and highest value that would still make sense, e.g. "0 to 5000". Used to catch mistakes in the data, such as the wrong unit.
+    validations:
+      required: true
+  - type: dropdown
+    id: chart
+    attributes:
+      label: How should it be shown?
+      options:
+        - One total for the sector, like Absolute Emissions
+        - A value for each technology, like Capacity
+        - Shares of a total, like Technology Mix
+        - Not as a chart, only in the Data Availability table
+    validations:
+      required: true
+  - type: input
+    id: caption
+    attributes:
+      label: Short chart caption
+      description: A few words shown with the chart, e.g. "Generation capacity by technology/fuel".
+  - type: input
+    id: position
+    attributes:
+      label: Place in the list of charts
+      description: Today's order for Power is Technology Mix, Absolute Emissions, Emissions Intensity, Capacity, Generation. E.g. "after Capacity".
+  - type: input
+    id: segments
+    attributes:
+      label: Which parts of the sector does it cover?
+      description: For Power, one or more of Fuel extraction and processing, Power generation, Energy storage, Transmission and distribution.
+    validations:
+      required: true
+  - type: textarea
+    id: source-names
+    attributes:
+      label: Names in the source data
+      description: For each publication with benchmark data, what the source calls it and in what unit, e.g. "CCC - Emissions - direct emissions total, MtCO2e". This lets the benchmark preparation map the data to the new metric. Write "None" if there is no benchmark data for it yet.
+    validations:
+      required: true
+  - type: textarea
+    id: pathways
+    attributes:
+      label: Which pathways or publications need it?
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
