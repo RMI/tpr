@@ -2441,7 +2441,7 @@
     "technologyCosts": "REMIND is an intertemporal cost-optimising model, so unit costs decide which technologies supply the carbon-budget-constrained energy system. Falling costs make wind, solar and batteries the cheapest option, driving electrification to nearly two-thirds of final energy by 2050. Solar PV capital cost falls 66% (2025-2050), onshore wind 36%, electrolysers 82%, while fossil plant costs stay flat. The report credits renewables' faster-than-expected cost decline for the steeper cuts versus AR6.",
     "investmentChange": "Low-carbon energy-supply investment rises from 1.37% of GDP (2025) to a peak of 4.15% (2035), then eases to 2.20% (2050), led by non-fossil power, storage and grids. Nationally, renewable power investment peaks in 2026-2030 in advanced economies (EU, Germany, UK, US), and around 2040 in least developed economies as Brazil, India and Colombia, consistent with higher near-term carbon prices in richer regions.",
     "macroeconomicDrivers": "GDP and population follow the SSP2 'middle-of-the-road' trajectory (population reaches 9.6 billion and GDP US$155 trillion MER by 2050), which sets underlying energy-service and food demand. The report links continued growth in animal-protein and waste-related demand under SSP2 to the slower methane cuts in agriculture and waste.",
-    "behavioralShifts": "not applicable.",
+    "behavioralShifts": null,
     "otherDrivers": "The scenario imposes an energy-equity adjustment from outside the model. Compared with current policies, energy use per person is cut by 25% in advanced economies and raised by 25% in low-income regions. This change is phased in gradually between 2025 and 2040. Sustainability caps bind the supply side: biomass is capped to 80 EJ/yr and geological CO2 storage to 8.6 GtCO2/yr, limiting BECCS and leaving little room for fossil CCS. Optimistic methane abatement cost curves are used."
   },
   "dependencies": [
@@ -2452,22 +2452,10 @@
       "evidence_type": "Qualitative"
     },
     {
-      "dependency_name": "Regulatory framework",
-      "dependency_description": "not applicable.",
-      "sector": "Power",
-      "evidence_type": "No evidence"
-    },
-    {
       "dependency_name": "Market and economics",
       "dependency_description": "High: Carbon prices, highest in richer regions, make fossil plants uneconomic, forcing around 200 GW/yr of fossil capacity retirements in 2025-2035, about double the AR6 average, with greater asset stranding. Annual power investment rises from US$1.4 trillion (2025) to US$4.6 trillion (2035). The authors note equitable delivery would need international support including financial transfers to developing regions.",
       "sector": "Power",
       "evidence_type": "Quantitative"
-    },
-    {
-      "dependency_name": "Public acceptance",
-      "dependency_description": "not applicable.",
-      "sector": "Power",
-      "evidence_type": "No evidence"
     },
     {
       "dependency_name": "Consumer and client behavior",
@@ -2494,40 +2482,16 @@
       "evidence_type": "Quantitative"
     },
     {
-      "dependency_name": "Environmental impacts and ecosystem services",
-      "dependency_description": "not applicable.",
-      "sector": "Power",
-      "evidence_type": "No evidence"
-    },
-    {
-      "dependency_name": "Labor availability",
-      "dependency_description": "not applicable.",
-      "sector": "Power",
-      "evidence_type": "No evidence"
-    },
-    {
       "dependency_name": "Policy strategy",
       "dependency_description": "Low: No steel-specific policy is identified. Steel decarbonises under the economy-wide, regionally differentiated carbon price, and the report's policy recommendations (NDC ambition, renewables tripling, net-zero dates) are economy-wide. The shift from blast furnaces to EAF and hydrogen DRI is described as an outcome, not as following a sectoral roadmap.",
       "sector": "Steel",
       "evidence_type": "Anecdotal"
     },
     {
-      "dependency_name": "Regulatory framework",
-      "dependency_description": "not applicable.",
-      "sector": "Steel",
-      "evidence_type": "No evidence"
-    },
-    {
       "dependency_name": "Market and economics",
       "dependency_description": "Cannot assess: The economy-wide carbon price is the only economic condition reaching steel, and steel CO2 falls to zero by 2050. The report gives no steel-specific cost, profitability, green-premium or financing information, so whether economics constrain the EAF and hydrogen-DRI switch cannot be judged.",
       "sector": "Steel",
       "evidence_type": "Anecdotal"
-    },
-    {
-      "dependency_name": "Public acceptance",
-      "dependency_description": "not applicable.",
-      "sector": "Steel",
-      "evidence_type": "No evidence"
     },
     {
       "dependency_name": "Consumer and client behavior",
@@ -2546,24 +2510,6 @@
       "dependency_description": "High: Steel decarbonisation depends on hydrogen direct reduction, not yet at commercial scale: hydrogen use in steel rises from 0.15 EJ (2025) to 12.9 EJ (2050) as blast furnaces are replaced by EAF and hydrogen DRI. Industrial CCS is not allocated to steel. The report gives no technology readiness or cost milestones for hydrogen DRI.",
       "sector": "Steel",
       "evidence_type": "Quantitative"
-    },
-    {
-      "dependency_name": "Resource availability",
-      "dependency_description": "not applicable.",
-      "sector": "Steel",
-      "evidence_type": "No evidence"
-    },
-    {
-      "dependency_name": "Environmental impacts and ecosystem services",
-      "dependency_description": "not applicable.",
-      "sector": "Steel",
-      "evidence_type": "No evidence"
-    },
-    {
-      "dependency_name": "Labor availability",
-      "dependency_description": "not applicable.",
-      "sector": "Steel",
-      "evidence_type": "No evidence"
     }
   ],
   "dataAvailability": {
