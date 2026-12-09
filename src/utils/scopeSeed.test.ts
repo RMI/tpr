@@ -196,6 +196,21 @@ describe("seedGeographyFromFilters ranks by Jaccard and needs a real match (#111
     expect(seedGeographyFromFilters("TH", p)).toBe("ASEAN");
   });
 
+  it("does not open a region search on a bigger region containing it", () => {
+    // IEA 2024 for South Asia: Asia Pacific holds all eight codes but is 40
+    // countries wide (8 / 40 = 0.2). Containment only exempts a single country.
+    const p = withGeography({
+      "Asia Pacific": [
+        ...["AF", "BD", "BT", "IN", "MV", "NP", "PK", "LK"],
+        ...ASEAN,
+        ...["TL", "AU", "NZ", "CN", "JP", "KR", "MN", "KP", "TW", "FJ"],
+        ...["PG", "WS", "TO", "VU", "SB", "KI", "NR", "TV", "PW", "FM"],
+        ...["MH", "IR"],
+      ],
+    });
+    expect(seedGeographyFromFilters("South Asia", p)).toBeNull();
+  });
+
   it("accepts a partial region at exactly the cutoff, and not just below it", () => {
     // Six of the eleven plus one extra: 6 / 12 = 0.5.
     const atCutoff = withGeography({

@@ -11,7 +11,13 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { PathwayMetadataType } from "../types";
-import { seedGeographyFromFilters } from "./scopeSeed";
+import { FILTER_REGIONS, selectedGeographyToISO } from "./filterRegions";
+import { canonicalGeographyKey } from "./geographyUtils";
+import { entryISOSet } from "./keyFeatureScope";
+import {
+  MIN_GEOGRAPHY_SIMILARITY,
+  seedGeographyFromFilters,
+} from "./scopeSeed";
 
 const DATA_DIR = join(__dirname, "../data");
 
@@ -57,5 +63,35 @@ describe('seeding "Southeast Asia" into real pathways (#1116)', () => {
     ["UTS-ISF-OECM-2024", null],
   ])("%s opens on %s", (id, expected) => {
     expect(seed(id)).toBe(expected);
+  });
+});
+
+describe("seeding any filter region into any real pathway (#1116)", () => {
+  it("only ever lands on a close match or a same-named region", () => {
+    // Region requests get no containment exemption, so every seed must clear
+    // the Jaccard cutoff or carry the request's name. Lists the offenders
+    // rather than failing on the first, so a regression shows its full reach.
+    const offenders: string[] = [];
+    for (const region of Object.keys(FILTER_REGIONS)) {
+      const query = selectedGeographyToISO(region);
+      if (query.kind !== "iso") continue;
+      for (const [id, pathway] of byId) {
+        const seeded = seedGeographyFromFilters(region, pathway);
+        if (seeded === null) continue;
+        if (canonicalGeographyKey(seeded) === canonicalGeographyKey(region)) {
+          continue;
+        }
+        const set = entryISOSet(seeded, pathway) ?? new Set();
+        let shared = 0;
+        for (const code of query.iso) if (set.has(code)) shared += 1;
+        const jaccard = shared / (query.iso.size + set.size - shared);
+        if (jaccard < MIN_GEOGRAPHY_SIMILARITY) {
+          offenders.push(
+            `${region} -> ${id}: ${seeded} (${jaccard.toFixed(2)})`,
+          );
+        }
+      }
+    }
+    expect(offenders).toEqual([]);
   });
 });

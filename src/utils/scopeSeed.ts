@@ -70,8 +70,8 @@ export function seedSectorFromFilters(
 }
 
 /**
- * Minimum Jaccard similarity for a candidate that neither contains the whole
- * request nor shares its name. Inclusive.
+ * Minimum Jaccard similarity for a candidate that neither shares the request's
+ * name nor contains a single-country request. Inclusive.
  */
 export const MIN_GEOGRAPHY_SIMILARITY = 0.5;
 
@@ -115,8 +115,12 @@ function overlapScore(
  * ACE publishes the region without TL — but Jaccard scores ACE 10/11 and picks it.
  *
  * A candidate is only accepted if one of these holds:
- *  - it **contains the whole request**, so a search for Thailand still lands
- *    on a Southeast Asia region (Jaccard 1/10) rather than on nothing;
+ *  - the request is **one country and the candidate contains it**, so a
+ *    search for Thailand still lands on a Southeast Asia region (Jaccard 1/10)
+ *    rather than on Global — the smallest such region ranks first. Region
+ *    requests get no such exemption: there the containing candidates are
+ *    bigger regions (IEA 2024's Asia Pacific for South Asia, 0.20; NGFS's
+ *    Former Soviet Union for Central Asia, 0.42), the very thing #1116 is about;
  *  - its Jaccard is at least {@link MIN_GEOGRAPHY_SIMILARITY}, so a residual
  *    region (JRC's "Rest South East Asia", 0.43) or one member country (UTS's
  *    Indonesia, 0.09) is not presented as the reader's selection;
@@ -156,6 +160,7 @@ export function seedGeographyFromFilters(
     geographyScopeOverlaps(candidate, token, pathway),
   );
   const tokenKey = canonicalGeographyKey(token);
+  const singleCountry = query.iso.size === 1;
 
   // Global passes the gate unconditionally, so it is excluded from ranking
   // rather than from matching — a narrower token that also matches is always
@@ -170,7 +175,7 @@ export function seedGeographyFromFilters(
     .filter(
       (entry) =>
         entry.coverage > 0 &&
-        (entry.contains ||
+        ((singleCountry && entry.contains) ||
           entry.jaccard >= MIN_GEOGRAPHY_SIMILARITY ||
           canonicalGeographyKey(entry.candidate) === tokenKey),
     )
