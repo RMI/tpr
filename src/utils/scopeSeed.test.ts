@@ -99,7 +99,7 @@ describe("seedGeographyFromFilters", () => {
   it("maps a filter region onto the publication's own spelling", () => {
     // The case the whole mapping exists for: the filter vocabulary carries 11
     // codes including TL, ACE publishes 10 without it. Containment would reject
-    // the region; coverage scores it 10/11 and picks it.
+    // the region; Jaccard scores it 10/11 and picks it.
     expect(seedGeographyFromFilters("Southeast Asia", ace)).toBe(
       "South East Asia",
     );
@@ -152,6 +152,112 @@ describe("seedGeographyFromFilters", () => {
 
   it("declines a multi-geography selection", () => {
     expect(seedGeographyFromFilters(["TH", "VN"], pathway())).toBeNull();
+  });
+});
+
+/** The filter vocabulary's Southeast Asia, minus Timor-Leste: ACE's ten. */
+const ASEAN = ["BN", "ID", "KH", "LA", "MM", "MY", "PH", "SG", "TH", "VN"];
+
+/** A global pathway declaring exactly these regions and countries. */
+const withGeography = (
+  regions: Record<string, string[]>,
+  countries: string[] = [],
+) =>
+  pathway({
+    geography: {
+      global: true,
+      regions,
+      country: Object.fromEntries(countries.map((c) => [c, [c]])),
+    },
+  } as unknown as Partial<PathwayMetadataType>);
+
+describe("seedGeographyFromFilters ranks by Jaccard and needs a real match (#1116)", () => {
+  it("prefers the closely matching region over a bigger one containing it all", () => {
+    // IEA 2024's shape: Asia Pacific holds all 11 codes, TL included, but drags
+    // in 29 more (Jaccard 11/40); the ten-country region scores 10/11. Named
+    // ASEAN here so the name match plays no part.
+    const p = withGeography({
+      "Asia Pacific": [
+        ...ASEAN,
+        "TL",
+        ...["AU", "NZ", "CN", "JP", "KR", "IN", "BD", "PK", "LK", "NP"],
+        ...["MN", "KP", "TW", "BT", "MV", "FJ", "PG", "WS", "TO", "VU"],
+        ...["SB", "KI", "NR", "TV", "PW", "FM", "MH", "AF", "IR"],
+      ],
+      ASEAN,
+    });
+    expect(seedGeographyFromFilters("Southeast Asia", p)).toBe("ASEAN");
+  });
+
+  it("still lands a country search on a region containing it", () => {
+    // Thailand against a ten-country region is Jaccard 1/10, far below the
+    // cutoff; containing the whole request is enough on its own.
+    const p = withGeography({ ASEAN });
+    expect(seedGeographyFromFilters("TH", p)).toBe("ASEAN");
+  });
+
+  it("accepts a partial region at exactly the cutoff, and not just below it", () => {
+    // Six of the eleven plus one extra: 6 / 12 = 0.5.
+    const atCutoff = withGeography({
+      Mekong: ["BN", "KH", "LA", "MM", "PH", "SG", "MN"],
+    });
+    expect(seedGeographyFromFilters("Southeast Asia", atCutoff)).toBe("Mekong");
+
+    // One more extra: 6 / 13 ≈ 0.46.
+    const belowCutoff = withGeography({
+      Mekong: ["BN", "KH", "LA", "MM", "PH", "SG", "MN", "KP"],
+    });
+    expect(seedGeographyFromFilters("Southeast Asia", belowCutoff)).toBeNull();
+  });
+
+  it("does not open on a residual region (JRC)", () => {
+    // JRC's Rest South East Asia adds MN, KP and TW and leaves out the four
+    // countries it models separately: 6 / 14 ≈ 0.43. Nor does any single
+    // country qualify, so the page opens on its default.
+    const p = withGeography(
+      {
+        "Rest South East Asia": [
+          ...["BN", "KH", "LA", "MM", "PH", "SG"],
+          ...["MN", "KP", "TW"],
+        ],
+      },
+      ["ID", "MY", "TH", "VN"],
+    );
+    expect(seedGeographyFromFilters("Southeast Asia", p)).toBeNull();
+  });
+
+  it("does not open on one member country of a searched region (UTS)", () => {
+    const p = withGeography({}, ["ID", "US"]);
+    expect(seedGeographyFromFilters("Southeast Asia", p)).toBeNull();
+  });
+
+  it("accepts the publisher's own same-named region below the cutoff (NGFS)", () => {
+    // Spelled differently and much looser than the filter's region
+    // (4 / 17 ≈ 0.24), but it is what the publisher calls Southeast Asia.
+    const p = withGeography(
+      {
+        "South East Asia": [
+          ...["BN", "KH", "LA", "MM"],
+          ...["FJ", "PG", "WS", "TO", "VU", "SB"],
+        ],
+      },
+      ["ID"],
+    );
+    expect(seedGeographyFromFilters("Southeast Asia", p)).toBe(
+      "South East Asia",
+    );
+  });
+
+  it("still prefers a closer region over a looser same-named one", () => {
+    // The name only gets a candidate past the cutoff; ranking stays Jaccard.
+    const p = withGeography({
+      "South East Asia": [
+        ...["BN", "KH", "LA", "MM"],
+        ...["FJ", "PG", "WS", "TO", "VU", "SB"],
+      ],
+      ASEAN,
+    });
+    expect(seedGeographyFromFilters("Southeast Asia", p)).toBe("ASEAN");
   });
 });
 
