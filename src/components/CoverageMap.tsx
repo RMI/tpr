@@ -6,24 +6,16 @@ import type { Feature, Geometry } from "geojson";
 import countries from "i18n-iso-countries";
 import type { GeographyCode, PathwayMetadataType } from "../types";
 import { pathwayISOCoverage } from "../utils/geographyUtils";
-import { FILTER_REGIONS } from "../utils/filterRegions";
+import { PLANNED_COVERAGE } from "../content/coverage";
 
 export type CoverageTier = "dedicated" | "planned";
 
-// Countries we plan to add region- or country-specific pathways for next, in
-// rollout order (#1036). A country moves to "dedicated" on its own as soon as a
-// non-global pathway covers it, so this list only needs pruning, not syncing.
-export const PLANNED_COVERAGE: readonly GeographyCode[] = [
-  ...FILTER_REGIONS["European Union (EU)"],
-  "GB",
-  "CA",
-  "IN",
-  "CN",
-];
-
-// Every country a non-global pathway covers is "dedicated"; the planned list
-// fills in the rest. Countries absent from the map are covered only by global
-// pathways, which publish results for the regions inside their models.
+// Every country a non-global pathway covers is "dedicated"; the planned
+// countries (src/content/coverage.json, #1036, #1168) fill in the rest. A
+// planned country moves to "dedicated" on its own as soon as a non-global
+// pathway covers it, so that list only needs pruning, not syncing. Countries
+// absent from the map are covered only by global pathways, which publish
+// results for the regions inside their models.
 export function coverageTiers(
   pathways: readonly PathwayMetadataType[],
 ): Map<GeographyCode, CoverageTier> {

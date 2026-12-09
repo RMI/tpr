@@ -3,11 +3,8 @@ import { render, screen } from "@testing-library/react";
 import { geoContains } from "d3-geo";
 import type { Topology } from "topojson-specification";
 import worldAtlas from "world-atlas/countries-110m.json";
-import CoverageMap, {
-  coverageTiers,
-  PLANNED_COVERAGE,
-  toCountryShapes,
-} from "./CoverageMap";
+import CoverageMap, { coverageTiers, toCountryShapes } from "./CoverageMap";
+import { PLANNED_COVERAGE } from "../content/coverage";
 import { pathwayMetadata } from "../data/pathwayMetadata";
 import type { PathwayMetadataType } from "../types";
 
