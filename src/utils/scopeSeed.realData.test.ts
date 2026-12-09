@@ -13,9 +13,9 @@ import { describe, expect, it } from "vitest";
 import type { PathwayMetadataType } from "../types";
 import { FILTER_REGIONS, selectedGeographyToISO } from "./filterRegions";
 import { canonicalGeographyKey } from "./geographyUtils";
-import { entryISOSet } from "./keyFeatureScope";
 import {
   MIN_GEOGRAPHY_SIMILARITY,
+  geographyOverlap,
   seedGeographyFromFilters,
 } from "./scopeSeed";
 
@@ -40,11 +40,14 @@ const byId = new Map<string, PathwayMetadataType>(
   }),
 );
 
-const seed = (id: string) => {
+const pathwayById = (id: string) => {
   const pathway = byId.get(id);
   if (!pathway) throw new Error(`no pathway ${id} in src/data`);
-  return seedGeographyFromFilters("Southeast Asia", pathway);
+  return pathway;
 };
+
+const seed = (id: string, region = "Southeast Asia") =>
+  seedGeographyFromFilters(region, pathwayById(id));
 
 describe('seeding "Southeast Asia" into real pathways (#1116)', () => {
   it.each([
@@ -61,6 +64,10 @@ describe('seeding "Southeast Asia" into real pathways (#1116)', () => {
     ["JRC-GECO-1.5C-2025", null],
     // UTS declares Indonesia but no region; one member country is not a match.
     ["UTS-ISF-OECM-2024", null],
+    // NGFS REMIND's only containing region is Other Asia (11 / 49), and NGFS
+    // MESSAGE has no close or same-named region either.
+    ["NGFS-NZ2050-REMIND-2024", null],
+    ["NGFS-NZ2050-MESSAGE-2024", null],
   ])("%s opens on %s", (id, expected) => {
     expect(seed(id)).toBe(expected);
   });
@@ -72,19 +79,18 @@ describe("seeding any filter region into any real pathway (#1116)", () => {
     // the Jaccard cutoff or carry the request's name. Lists the offenders
     // rather than failing on the first, so a regression shows its full reach.
     const offenders: string[] = [];
+    let seededCount = 0;
     for (const region of Object.keys(FILTER_REGIONS)) {
       const query = selectedGeographyToISO(region);
       if (query.kind !== "iso") continue;
       for (const [id, pathway] of byId) {
         const seeded = seedGeographyFromFilters(region, pathway);
         if (seeded === null) continue;
+        seededCount += 1;
         if (canonicalGeographyKey(seeded) === canonicalGeographyKey(region)) {
           continue;
         }
-        const set = entryISOSet(seeded, pathway) ?? new Set();
-        let shared = 0;
-        for (const code of query.iso) if (set.has(code)) shared += 1;
-        const jaccard = shared / (query.iso.size + set.size - shared);
+        const { jaccard } = geographyOverlap(seeded, query.iso, pathway);
         if (jaccard < MIN_GEOGRAPHY_SIMILARITY) {
           offenders.push(
             `${region} -> ${id}: ${seeded} (${jaccard.toFixed(2)})`,
@@ -93,5 +99,18 @@ describe("seeding any filter region into any real pathway (#1116)", () => {
       }
     }
     expect(offenders).toEqual([]);
+    // Guards the guard: a seeder that never seeded anything would pass the
+    // check above vacuously.
+    expect(seededCount).toBeGreaterThan(0);
+  });
+
+  it.each([
+    // Pinned so the sweep cannot pass by the seeder declining everything.
+    ["North America", "IEA-STEPS-2024", "North America"],
+    ["European Union (EU)", "JRC-GECO-1.5C-2025", "EU"],
+    // IEA 2024's only containing region is its 40-country Asia Pacific.
+    ["South Asia", "IEA-STEPS-2024", null],
+  ])("%s on %s opens on %s", (region, id, expected) => {
+    expect(seed(id, region)).toBe(expected);
   });
 });

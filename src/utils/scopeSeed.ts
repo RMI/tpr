@@ -15,7 +15,7 @@ import {
   entryISOSet,
   geographyScopeOverlaps,
 } from "./keyFeatureScope";
-import { selectedGeographyToISO } from "./filterRegions";
+import { FILTER_REGIONS, selectedGeographyToISO } from "./filterRegions";
 import { ALL_AVAILABLE, type ScopeAvailability } from "./scopeAvailability";
 
 /**
@@ -75,8 +75,11 @@ export function seedSectorFromFilters(
  */
 export const MIN_GEOGRAPHY_SIMILARITY = 0.5;
 
-/** How closely a candidate's countries match what the reader asked for. */
-function overlapScore(
+/**
+ * How closely a candidate's countries match what the reader asked for.
+ * Exported so tests can check seeds against the same measure the seeder uses.
+ */
+export function geographyOverlap(
   candidate: string,
   query: Set<GeographyCode>,
   pathway: PathwayMetadataType,
@@ -160,7 +163,10 @@ export function seedGeographyFromFilters(
     geographyScopeOverlaps(candidate, token, pathway),
   );
   const tokenKey = canonicalGeographyKey(token);
-  const singleCountry = query.iso.size === 1;
+  // Decided by what the reader searched for, not by how many codes it
+  // resolves to: a filter region gets no containment exemption however small,
+  // and a country keeps it however many codes it may one day carry.
+  const countryRequest = !Object.hasOwn(FILTER_REGIONS, token);
 
   // Global passes the gate unconditionally, so it is excluded from ranking
   // rather than from matching — a narrower token that also matches is always
@@ -170,12 +176,12 @@ export function seedGeographyFromFilters(
     .map((candidate, index) => ({
       candidate,
       index,
-      ...overlapScore(candidate, query.iso, pathway),
+      ...geographyOverlap(candidate, query.iso, pathway),
     }))
     .filter(
       (entry) =>
         entry.coverage > 0 &&
-        ((singleCountry && entry.contains) ||
+        ((countryRequest && entry.contains) ||
           entry.jaccard >= MIN_GEOGRAPHY_SIMILARITY ||
           canonicalGeographyKey(entry.candidate) === tokenKey),
     )
