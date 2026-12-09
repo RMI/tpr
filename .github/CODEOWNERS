@@ -14,5 +14,5 @@
 /src/content/   @Antoine-Lalechere @htbarton @Birdwalker5 @RMI/pbtar @jacobvjk
 /docs/content/  @Antoine-Lalechere @htbarton @Birdwalker5 @RMI/pbtar @jacobvjk
 
-# The list of publishers, which CF extends when a new pathway needs one.
-/src/schema/common/publication.v1.json  @Antoine-Lalechere @htbarton @Birdwalker5 @RMI/pbtar @jacobvjk
+# Schemas stay developer-only. The publisher list will move to its own file
+# that the content team owns (#1172).
