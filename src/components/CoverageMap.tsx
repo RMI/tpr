@@ -18,9 +18,10 @@ export type CoverageTier = "dedicated" | "planned";
 // results for the regions inside their models.
 export function coverageTiers(
   pathways: readonly PathwayMetadataType[],
+  planned: readonly GeographyCode[] = PLANNED_COVERAGE,
 ): Map<GeographyCode, CoverageTier> {
   const tiers = new Map<GeographyCode, CoverageTier>();
-  for (const code of PLANNED_COVERAGE) tiers.set(code, "planned");
+  for (const code of planned) tiers.set(code, "planned");
   for (const pathway of pathways) {
     if (pathway.geography?.global) continue;
     for (const code of pathwayISOCoverage(pathway.geography)) {

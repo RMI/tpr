@@ -5,7 +5,6 @@ import type { Topology } from "topojson-specification";
 import worldAtlas from "world-atlas/countries-110m.json";
 import CoverageMap, { coverageTiers, toCountryShapes } from "./CoverageMap";
 import { PLANNED_COVERAGE } from "../content/coverage";
-import { pathwayMetadata } from "../data/pathwayMetadata";
 import type { PathwayMetadataType } from "../types";
 
 function pathway(
@@ -34,24 +33,34 @@ describe("coverageTiers", () => {
     expect(tiers.get("NG")).toBeUndefined();
   });
 
+  // The planned list and the pathways are passed in, so the content team can
+  // change coverage.json or add pathways without breaking these (#1161, #1178).
   it("marks planned countries until a dedicated pathway covers them", () => {
-    expect(PLANNED_COVERAGE).toEqual(
-      expect.arrayContaining(["DE", "GB", "CA", "IN", "CN"]),
+    const tiers = coverageTiers(
+      [pathway({ country: { GB: ["GB"] } })],
+      ["DE", "GB"],
     );
-
-    const tiers = coverageTiers([pathway({ country: { GB: ["GB"] } })]);
 
     expect(tiers.get("DE")).toBe("planned");
     expect(tiers.get("GB")).toBe("dedicated");
   });
 
-  it("covers Southeast Asia, and only the planned countries beyond it, in the shipped data", () => {
-    const tiers = coverageTiers(pathwayMetadata);
+  it("leaves countries off the map that are neither covered nor planned", () => {
+    const tiers = coverageTiers(
+      [pathway({ regions: { ASEAN: ["ID", "SG"] } })],
+      ["CN"],
+    );
 
     expect(tiers.get("ID")).toBe("dedicated");
-    expect(tiers.get("SG")).toBe("dedicated");
     expect(tiers.get("CN")).toBe("planned");
     expect(tiers.get("US")).toBeUndefined();
+  });
+
+  it("plans the countries in coverage.json by default", () => {
+    const tiers = coverageTiers([]);
+
+    for (const code of PLANNED_COVERAGE)
+      expect(tiers.get(code)).toBe("planned");
   });
 });
 

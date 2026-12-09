@@ -65,12 +65,6 @@ describe("coverage.json", () => {
     if (COVERAGE.comingAfterThat.length > 0)
       expect(COVERAGE.comingNext.length).toBeGreaterThan(0);
   });
-
-  it("still plans what the map planned before it moved here", () => {
-    expect([...PLANNED_COVERAGE].sort()).toEqual(
-      [...FILTER_REGIONS["European Union (EU)"], "GB", "CA", "IN", "CN"].sort(),
-    );
-  });
 });
 
 describe("entryCountries", () => {
@@ -139,9 +133,5 @@ describe("benchmarkSectorNames", () => {
     expect(benchmarkSectorNames(index(["power", "unknown"], "bad"))).toEqual([
       "Power",
     ]);
-  });
-
-  it("is the power sector in today's data", () => {
-    expect(sectorsText(benchmarkSectorNames())).toBe("the power sector");
   });
 });
