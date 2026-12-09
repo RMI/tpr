@@ -75,6 +75,8 @@ Both `sector` and `geography` must be something the pathway actually declares, o
 
 If a feature does not vary, give it **one entry at the widest scope that applies** — `across sectors` for a multi-sector pathway (otherwise its only sector), and `Global` for a global pathway (otherwise its region or country).
 
+**Some feature–sector pairs cannot hold a value.** `energyEfficiency` is recorded only `across sectors`: it is energy use per USD of GDP, and no pathway splits GDP out by sector. `electrification` has no `Power` entry, because power is already electricity. `npm run schema:check` rejects any entry at such a pair, so leave it out entirely — no value, not even `"No information"` or `"Not applicable at this scope level"`. The site then says the feature does not apply to that sector, and shows the `across sectors` value instead if the pathway has one. For a single-sector pathway without one, the field is an empty array. The rules live in `FORBIDDEN_KEY_FEATURE_SECTORS` and `ACROSS_SECTORS_ONLY_KEY_FEATURES` in [`src/utils/keyFeatureRules.ts`](../utils/keyFeatureRules.ts).
+
 An empty array means nothing is recorded at any scope. That is different from an entry whose `value` is `"No information"`, which is a deliberate statement that this scope has no data.
 
 ### sectors carry their segments, and how the scope sentinels are spelled
@@ -262,7 +264,7 @@ new_pathway_metadata <-
     metric = I(c("Capacity")),
     keyFeatures = list(
       emissionsTrajectory = scoped("Moderate decrease"),
-      energyEfficiency = scoped("Moderate improvement"),
+      energyEfficiency = list(), # recorded only across sectors
       energyDemand = scoped("Minor increase"),
       electrification = scoped("Significant increase"),
       policyTypes = scoped(I(c("Carbon price"))),
