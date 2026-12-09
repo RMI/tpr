@@ -373,7 +373,7 @@
     "technologyCosts": "Unit technology costs are endogenous and deployment-linked: future cost evolution is tied to deployment levels, following a non-linear learning curve.",
     "investmentChange": "Low-carbon investment rises sharply as a share of total energy investment. Oil and gas supply investment falls to US$250 billion in 2035, around 70% below today, while clean energy spending grows in all sectors with the largest increases in grids, storage, buildings, and transport.",
     "macroeconomicDrivers": "Population follows the UN medium variant, reaching 9.68 billion in 2050, and GDP grows from US$175,981 billion to US$357,510 billion (2023, PPP).",
-    "behavioralShifts": "not applicable.",
+    "behavioralShifts": null,
     "otherDrivers": "An international cooperation and burden-sharing assumption shapes the regional distribution of the pathway: achieving net-zero energy sector CO2 by 2050 \"depends on fair and effective global co-operation, with advanced economies taking the lead and reaching net zero emissions earlier in the NZE Scenario than emerging market and developing economies.\" Advanced economies reach -583 Mt CO2 in 2050 while the world total is exactly zero."
   },
   "dependencies": [

@@ -210,11 +210,11 @@
   },
   "coreDrivers": {
     "policies": "Capacity mix and renewable energy targets (31% in 2025, 40% in 2035, 70% in 2050) act as fixed floors. There is no new coal or diesel, coal is phased out by 2050 and diesel by 2045 via natural retirement. Above the policy floor, additions are chosen on cost.",
-    "emissionsTargets": "not applicable.",
+    "emissionsTargets": null,
     "technologyCosts": "OEP is a cost-optimized pathway. Although solar capex falls (US$1,291/kW in 2018 to US$632/kW in 2050), solar stays at the policy floor while gas grows to 53.4 GW. Biomass generation drops 77% and hydro use rises.",
     "investmentChange": "Cumulative power generation investment exceeds US$200B, with around US$100B in fossil fuels. This pathway experiences less investment in low-carbon technology.",
     "macroeconomicDrivers": "GDP, population, urbanization (76% in 2018 to 90% by 2060), and sectoral value added drive electricity demand to 393 TWh in 2050 (+152% vs. 2019), with services and industry making up 79% of the increase.",
-    "behavioralShifts": "not applicable.",
+    "behavioralShifts": null,
     "otherDrivers": "Maximum annual capacity additions are small hydro 100 MW, mini hydro 10 MW, biogas 10 MW and MSW 50 MW (gas, solar and large hydro unlimited). Every unit must run at least 50% of capacity (25% for hydro). These constraints sit outside cost and policy targets but shape which technologies the least-cost solution can add each period. The report itself flags the resulting biomass decline and gas over-capacity for further investigation."
   },
   "dependencies": [
@@ -271,12 +271,6 @@
       "dependency_description": "OEP's hydro output is slightly higher than EP's (94.9 vs. 87.7 TWh) because optimization raises utilisation, so drought exposure persists; the report's caveat that no sensitivity or resilience analysis was run, including on hydro availability across the two monsoon seasons, applies.",
       "sector": "Power",
       "evidence_type": "Qualitative"
-    },
-    {
-      "dependency_name": "Labor availability",
-      "dependency_description": "not applicable.",
-      "sector": "Power",
-      "evidence_type": "No evidence"
     }
   ],
   "dataAvailability": {

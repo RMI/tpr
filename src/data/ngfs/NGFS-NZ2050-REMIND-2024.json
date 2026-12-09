@@ -3270,7 +3270,7 @@
     "technologyCosts": "REMIND optimizes intertemporally over investment, O&M, fuel, and emission costs, with adjustment costs on fast scale-up. Learning cuts solar PV from US$866 to US$318/kW by 2050 here, so cost decline depends on deployment: wind and solar reach 85% of 2050 generation (Current Policies 72%). With carbon at US$749/tCO2 in 2050 (2010 $), the cost ranking tilts further to low-carbon options.",
     "investmentChange": "Low-carbon power investment moves from 0.99% of GDP (MER) in 2020 to 1.25% in 2050, an increase of 26%. Investment and GDP are solved jointly in REMIND's general equilibrium.",
     "macroeconomicDrivers": "Shared SSP2 v3.0 population and GDP drive energy and material demand: 9.64 billion people in 2050 and GDP (MER) growing 2.15%/y over 2020–2050. The assumptions are common to all NGFS scenarios; GDP differs from Current Policies only through transition costs (-3.56% in 2050).",
-    "behavioralShifts": "not applicable.",
+    "behavioralShifts": null,
     "otherDrivers": "The model switches off direct air capture and enhanced weathering, forcing deeper gross cuts and higher carbon prices (US$749/tCO2 in 2050 [2010 $]; total CCS 4,594 Mt CO2/y)."
   },
   "dependencies": [
@@ -3281,28 +3281,10 @@
       "evidence_type": "Quantitative"
     },
     {
-      "dependency_name": "Regulatory framework",
-      "dependency_description": "not applicable.",
-      "sector": "Power",
-      "evidence_type": "No evidence"
-    },
-    {
       "dependency_name": "Market and economics",
       "dependency_description": "Power investment averages US$2,570B/y over 2025–2050 (1.55x Current Policies), including US$1,135B/y for grids, and must be financed. A 2050 carbon price of US$749/tCO2 erodes unabated fossil plant profitability. (2010 $).",
       "sector": "Power",
       "evidence_type": "Quantitative"
-    },
-    {
-      "dependency_name": "Public acceptance",
-      "dependency_description": "not applicable.",
-      "sector": "Power",
-      "evidence_type": "No evidence"
-    },
-    {
-      "dependency_name": "Consumer and client behavior",
-      "dependency_description": "not applicable.",
-      "sector": "Power",
-      "evidence_type": "No evidence"
     },
     {
       "dependency_name": "Infrastructure and logistics",
@@ -3323,46 +3305,16 @@
       "evidence_type": "Qualitative"
     },
     {
-      "dependency_name": "Environmental impacts and ecosystem services",
-      "dependency_description": "not applicable.",
-      "sector": "Power",
-      "evidence_type": "No evidence"
-    },
-    {
-      "dependency_name": "Labor availability",
-      "dependency_description": "not applicable.",
-      "sector": "Power",
-      "evidence_type": "No evidence"
-    },
-    {
       "dependency_name": "Policy strategy",
       "dependency_description": "Steel decarbonisation in Net Zero 2050 (REMIND) is steered only through economy-wide carbon pricing (749 US$2010/tCO2 in 2050) and emissions constraints; no steel-specific industrial policy is described. Steel emissions change by -102% over 2020-2050.",
       "sector": "Steel",
       "evidence_type": "Quantitative"
     },
     {
-      "dependency_name": "Regulatory framework",
-      "dependency_description": "not applicable.",
-      "sector": "Steel",
-      "evidence_type": "No evidence"
-    },
-    {
       "dependency_name": "Market and economics",
       "dependency_description": "At 749 US$2010/tCO2 in 2050, fossil ironmaking costs more, favouring electricity (11.6 EJ) and hydrogen (4.0 EJ) in steel in 2050. No steel investment or unit-cost data are reported, so financing needs cannot be quantified.",
       "sector": "Steel",
       "evidence_type": "Quantitative"
-    },
-    {
-      "dependency_name": "Public acceptance",
-      "dependency_description": "not applicable.",
-      "sector": "Steel",
-      "evidence_type": "No evidence"
-    },
-    {
-      "dependency_name": "Consumer and client behavior",
-      "dependency_description": "not applicable.",
-      "sector": "Steel",
-      "evidence_type": "No evidence"
     },
     {
       "dependency_name": "Infrastructure and logistics",
@@ -3377,82 +3329,16 @@
       "evidence_type": "Quantitative"
     },
     {
-      "dependency_name": "Resource availability",
-      "dependency_description": "not applicable.",
-      "sector": "Steel",
-      "evidence_type": "No evidence"
-    },
-    {
-      "dependency_name": "Environmental impacts and ecosystem services",
-      "dependency_description": "not applicable.",
-      "sector": "Steel",
-      "evidence_type": "No evidence"
-    },
-    {
-      "dependency_name": "Labor availability",
-      "dependency_description": "not applicable.",
-      "sector": "Steel",
-      "evidence_type": "No evidence"
-    },
-    {
       "dependency_name": "Policy strategy",
       "dependency_description": "The only policy acting on aviation in Net Zero 2050 (REMIND) is the carbon price on transport fuel (749 US$2010/tCO2 in 2050); no aviation mandate such as SAF blending is represented. Passenger aviation goes from 6910 to 9350 bn pkm over 2020-2050.",
       "sector": "Aviation",
       "evidence_type": "Quantitative"
     },
     {
-      "dependency_name": "Regulatory framework",
-      "dependency_description": "not applicable.",
-      "sector": "Aviation",
-      "evidence_type": "No evidence"
-    },
-    {
       "dependency_name": "Market and economics",
       "dependency_description": "Carbon-priced fuel holds 2050 passenger aviation to 51% of the Current Policies level (9350 vs 18312 bn pkm), so demand responds through price rather than fuel switching.",
       "sector": "Aviation",
       "evidence_type": "Quantitative"
-    },
-    {
-      "dependency_name": "Public acceptance",
-      "dependency_description": "not applicable.",
-      "sector": "Aviation",
-      "evidence_type": "No evidence"
-    },
-    {
-      "dependency_name": "Consumer and client behavior",
-      "dependency_description": "not applicable.",
-      "sector": "Aviation",
-      "evidence_type": "No evidence"
-    },
-    {
-      "dependency_name": "Infrastructure and logistics",
-      "dependency_description": "not applicable.",
-      "sector": "Aviation",
-      "evidence_type": "No evidence"
-    },
-    {
-      "dependency_name": "Technology",
-      "dependency_description": "not applicable.",
-      "sector": "Aviation",
-      "evidence_type": "No evidence"
-    },
-    {
-      "dependency_name": "Resource availability",
-      "dependency_description": "not applicable.",
-      "sector": "Aviation",
-      "evidence_type": "No evidence"
-    },
-    {
-      "dependency_name": "Environmental impacts and ecosystem services",
-      "dependency_description": "not applicable.",
-      "sector": "Aviation",
-      "evidence_type": "No evidence"
-    },
-    {
-      "dependency_name": "Labor availability",
-      "dependency_description": "not applicable.",
-      "sector": "Aviation",
-      "evidence_type": "No evidence"
     }
   ],
   "dataAvailability": {
