@@ -10,8 +10,8 @@
 #
 # The owners on one line are alternatives, so the content lines name file
 # types, not whole folders: the code and tests next to the data stay
-# developer-only. Schemas stay developer-only too; the publisher list will
-# move to its own file that the content team owns (#1172).
+# developer-only. Schemas stay developer-only too, except the list of
+# publishers (#1172).
 
 *                       @RMI/pbtar @jacobvjk
 
@@ -23,3 +23,8 @@
 # benchmark data PR changes it. The required "Check generated timeseries index"
 # check fails if it doesn't match the data, so it can't carry hand edits.
 /src/data/index.gen.ts  @Antoine-Lalechere @htbarton @Birdwalker5 @RMI/pbtar @jacobvjk
+
+# The list of publishers, which the content team extends when a new pathway
+# needs one (#1172). Only this file: the rest of the publication schema stays
+# developer-only.
+/src/schema/common/publisher.v1.json  @Antoine-Lalechere @htbarton @Birdwalker5 @RMI/pbtar @jacobvjk
