@@ -7,12 +7,19 @@
 #
 # Content team: Antoine Lalechere, Hannah Barton (@htbarton) and Thomas
 # White (@Birdwalker5). Any one of them, or a developer, can approve a content PR.
+#
+# The owners on one line are alternatives, so the content lines name file
+# types, not whole folders: the code and tests next to the data stay
+# developer-only. Schemas stay developer-only too; the publisher list will
+# move to its own file that the content team owns (#1172).
 
-*               @RMI/pbtar @jacobvjk
+*                       @RMI/pbtar @jacobvjk
 
-/src/data/      @Antoine-Lalechere @htbarton @Birdwalker5 @RMI/pbtar @jacobvjk
-/src/content/   @Antoine-Lalechere @htbarton @Birdwalker5 @RMI/pbtar @jacobvjk
-/docs/content/  @Antoine-Lalechere @htbarton @Birdwalker5 @RMI/pbtar @jacobvjk
+/src/data/**/*.json     @Antoine-Lalechere @htbarton @Birdwalker5 @RMI/pbtar @jacobvjk
+/src/content/**/*.json  @Antoine-Lalechere @htbarton @Birdwalker5 @RMI/pbtar @jacobvjk
+/docs/content/          @Antoine-Lalechere @htbarton @Birdwalker5 @RMI/pbtar @jacobvjk
 
-# Schemas stay developer-only. The publisher list will move to its own file
-# that the content team owns (#1172).
+# Generated from the timeseries files by `npm run build:timeseries`, so every
+# benchmark data PR changes it. The required "Check generated timeseries index"
+# check fails if it doesn't match the data, so it can't carry hand edits.
+/src/data/index.gen.ts  @Antoine-Lalechere @htbarton @Birdwalker5 @RMI/pbtar @jacobvjk
