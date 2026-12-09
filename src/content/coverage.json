@@ -1,10 +1,8 @@
 {
   "$comment": "Where the TPR has, and plans, pathways built for specific regions and countries. The landing page and FAQ text and the coverage map are made from this file (#1168). Each name is written as it should read in a sentence, e.g. \"the United Kingdom\". A planned entry lists its countries as two-letter ISO codes (\"countries\"), or names one of the site's search-filter regions (\"filterRegion\"). The map moves a planned country to \"has pathways\" on its own once a pathway for it is added.",
-  "currentRegions": ["Southeast Asia"],
+  "currentRegions": ["Southeast Asia", "the United Kingdom", "Canada"],
   "comingNext": [
-    { "name": "the European Union", "filterRegion": "European Union (EU)" },
-    { "name": "the United Kingdom", "countries": ["GB"] },
-    { "name": "Canada", "countries": ["CA"] }
+    { "name": "the European Union", "filterRegion": "European Union (EU)" }
   ],
   "comingAfterThat": [
     { "name": "India", "countries": ["IN"] },
