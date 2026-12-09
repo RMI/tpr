@@ -135,21 +135,6 @@
         "sector": "across sectors",
         "geography": "Global",
         "value": "Significant improvement"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "Global",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "Global",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "Global",
-        "value": "Not applicable at this scope level"
       }
     ],
     "energyDemand": [

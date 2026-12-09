@@ -80,11 +80,6 @@
         "sector": "across sectors",
         "geography": "PH",
         "value": "No information"
-      },
-      {
-        "sector": "Power",
-        "geography": "PH",
-        "value": "Not applicable at this scope level"
       }
     ],
     "energyDemand": [

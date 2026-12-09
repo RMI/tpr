@@ -64,13 +64,7 @@
         "value": "Significant decrease"
       }
     ],
-    "energyEfficiency": [
-      {
-        "sector": "Power",
-        "geography": "ID",
-        "value": "No information"
-      }
-    ],
+    "energyEfficiency": [],
     "energyDemand": [
       {
         "sector": "Power",
