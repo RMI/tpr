@@ -33,3 +33,5 @@ public/data/**/*
 
 .tsbuildcache/node.tsbuildinfo
 tsconfig.app.tsbuildinfo
+# Personal Claude Code settings; shared ones are in .claude/settings.json
+.claude/settings.local.json

@@ -1,0 +1,75 @@
+---
+name: add-benchmark-data
+description: Guide a content-team member through adding or updating TPR benchmark data (the numbers behind the charts) - run the preparation pipeline, review its checks, import the result into this repository and open a pull request. Use when someone wants to add, refresh or re-import benchmark or timeseries data.
+disable-model-invocation: true
+---
+
+# Add or update benchmark data
+
+The person running this is on the content team and may not be a developer. Use plain language, explain each step before running it, and stop for their confirmation where marked. Guide: `docs/content/add-benchmark-data.md`. Background for you: "Adding or updating benchmark data" in `README.md`, and the preparation repository's README.
+
+## What this covers
+
+Running the preparation pipeline as it stands and bringing its output into the site. Typical reasons are that a developer added or changed a source in the preparation repository, a pathway description changed, or the source files on Azure were updated.
+
+**A source the pipeline doesn't read yet needs a developer:** it needs new R code. Say so and point to the "Benchmark data from a new source" issue form. Don't try to work around it.
+
+## Rules
+
+- **Never show the Azure token.** Never print `PBTA_SAS_TOKEN`, read `~/.Renviron`, or list environment variables.
+- **Change only data.** Never edit code, schemas, scripts, tests or settings in this repository, nor anything in the preparation repository (including its `data/*.csv` mappings), to make a check pass. Explain the problem and who can fix it instead.
+- Never commit to `main`, force-push, or delete branches.
+- If something unexpected happens, stop and explain it. Suggest asking a developer rather than improvising.
+
+## Steps
+
+1. **Check the setup.** Find the preparation repository: `../tpr_benchmark_data_preparation`, or ask where it is. If anything from `/content-setup` looks missing (no token, no R, no `node_modules`), suggest running that first.
+
+2. **Ask what's being added or updated,** e.g. "NESO Future Energy Scenarios 2025". You'll use this for the branch name and the pull request.
+
+3. **Start from the latest version of both repositories.**
+   - Here: `git status --short` must show no changes. If it does, stop and ask what they are. Then `git switch main`, `git pull`, and `git switch -c data/benchmark-<short-name>` (lowercase, hyphens, e.g. `data/benchmark-neso-fes-2025`).
+   - In the preparation repository: `git -C <prep> status -sb` must show `main` with no changes. Then `git -C <prep> pull`.
+
+4. **Run the preparation pipeline.** Tell the person it takes about 2–3 minutes and that Claude will ask permission to run it. Run it from the preparation repository's folder, with a 10-minute timeout:
+
+   ```sh
+   cd <prep> && LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 Rscript main.R
+   ```
+
+   It has finished when the last line says `manifest written`. If it stops early, explain the message using the "If it stops early" table in the preparation repository's README. An expired token is the most common cause.
+
+5. **Review the checks.** The run writes a new folder in `<prep>/outputs/`; use the newest one. Read its `validation_report.md`:
+   - the summary line must say **0 failed**. Otherwise stop: list the failed checks in plain language. The fix is in the preparation repository, so a developer is needed;
+   - summarise any warnings in a sentence each, so the person can judge them.
+
+   **Ask the person to open `benchmark_data_prepared.xlsx`** in that folder and look over the numbers for the publication they're adding. Wait until they confirm.
+
+6. **Check the data against the site (dry run).** This writes nothing:
+
+   ```sh
+   npx ts-node --esm scripts/import-benchmark-data.ts --in <run folder>/tpr_timeseries --dry-run
+   ```
+
+   - **Errors:** nothing can be imported until they're fixed. Explain each one using the table in `README.md` ("Adding or updating benchmark data"). Most are fixed either in the pathway's description (the workbook) or in the preparation repository.
+   - **Clean:** the report lists every file as `NEW` (a dataset the site doesn't have yet) or `UPD` (one it has). The pipeline prepares every source each time, so most files will be `UPD` with no real change. Say how many are new, name them, and **ask the person to confirm** before going on.
+   - **"Not in this import, left as they are":** datasets the site has but this run didn't produce. The import never deletes them. On an up-to-date `main` of the preparation repository there should be none; if there are, say which and suggest checking with a developer before going on.
+
+7. **Import.** Run the same command without `--dry-run`, then `npm run build:timeseries` and `npm run schema:check`.
+
+8. **Check what changed.** Run `git status --short`.
+   - Only files under `src/data/` may have changed, and the generated `src/data/index.gen.ts` counts as one of them. Anything else: stop and ask a developer.
+   - Summarise the changes by publication with `git diff --stat`.
+   - No changes at all means the site already has this data. Say so, and stop without a pull request.
+
+9. **Open a pull request.** After the person agrees:
+   - `git add src/data`
+   - `git commit -m "feat(data): <add|update> <publication> benchmark timeseries"`
+   - `git push -u origin <branch>`
+   - `gh pr create --base main --title "<same as the commit>" --body "<body>"`
+
+   Build the body from `.github/pull_request_template.md`: a sentence on what changed under "What changes", and the content checklist with "The import's dry run showed no problems" ticked.
+
+10. **Next steps for the person:**
+    - the preview link appears on the pull request after a few minutes. Check the charts and the data download for the changed pathways there, then tick "I checked the changed pathways on the preview site";
+    - another member of the content team, or a developer, approves it. Once approved, the person who opened it merges it.

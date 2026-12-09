@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx ts-node --esm scripts/import-benchmark-data.ts *)",
+      "Bash(npm run build:timeseries)",
+      "Bash(npm run schema:check)"
+    ],
+    "deny": [
+      "Read(~/.Renviron)",
+      "Edit(~/.Renviron)",
+      "Bash(Rscript *Sys.getenv()*)",
+      "Bash(env)",
+      "Bash(printenv*)"
+    ]
+  }
+}

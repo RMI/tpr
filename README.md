@@ -75,7 +75,7 @@ Neither part is edited by hand. Data people fill in a shared workbook or run a p
 
 ### Adding or updating benchmark data
 
-**Who:** the benchmark data is prepared in a separate repository, [RMI/tpr_benchmark_data_preparation](https://github.com/RMI/tpr_benchmark_data_preparation) (RMI internal), by someone with access to the raw publication files; a developer does the import.
+**Who:** the benchmark data is prepared in a separate repository, [RMI/tpr_benchmark_data_preparation](https://github.com/RMI/tpr_benchmark_data_preparation) (RMI internal), by someone with access to the raw publication files; a developer does the import. The content team can run all of the steps below with Claude Code: see [docs/content/add-benchmark-data.md](docs/content/add-benchmark-data.md).
 
 1. **Prepare the data.** Run the preparation pipeline as its README describes. It produces two things:
    - `benchmark_data_prepared.xlsx`, a workbook for checking the numbers by eye. Review it before going on.
