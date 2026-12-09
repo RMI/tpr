@@ -11,6 +11,7 @@ import {
   entryCountries,
   followedByText,
   PLANNED_COVERAGE,
+  type PlannedEntry,
   sectorsText,
 } from "./coverage";
 
@@ -36,25 +37,43 @@ describe("coverage.json", () => {
       expect(name.trim()).not.toBe("");
   });
 
-  it("gives every planned entry a name and either countries or a filter region", () => {
-    for (const entry of entries) {
-      expect(entry.name.trim(), JSON.stringify(entry)).not.toBe("");
-      expect(
-        Boolean(entry.countries) !== Boolean(entry.filterRegion),
-        `${entry.name}: give "countries" or "filterRegion", not both`,
-      ).toBe(true);
-    }
+  /** What's wrong with one planned entry, in words the content team can act on. */
+  function entryProblems(entry: PlannedEntry): string[] {
+    const problems: string[] = [];
+    const label = entry.name || JSON.stringify(entry);
+    if (!entry.name.trim()) problems.push(`${label}: give it a "name"`);
+    // An empty list counts as missing: it would plan nothing for a name the
+    // text still shows.
+    const hasCountries = (entry.countries?.length ?? 0) > 0;
+    if (hasCountries === Boolean(entry.filterRegion))
+      problems.push(
+        `${label}: give either "countries" (at least one) or "filterRegion", not both`,
+      );
+    if (entry.filterRegion && !(entry.filterRegion in FILTER_REGIONS))
+      problems.push(
+        `${label}: "${entry.filterRegion}" is not one of the site's filter regions`,
+      );
+    for (const code of entry.countries ?? [])
+      if (!isoCodes.has(code))
+        problems.push(`${label}: "${code}" is not a two-letter ISO code`);
+    return problems;
+  }
+
+  it("has no problems in its planned entries", () => {
+    expect(entries.flatMap(entryProblems)).toEqual([]);
   });
 
-  it("uses the site's filter regions and two-letter ISO country codes", () => {
-    for (const entry of entries) {
-      if (entry.filterRegion)
-        expect(Object.keys(FILTER_REGIONS), entry.name).toContain(
-          entry.filterRegion,
-        );
-      for (const code of entry.countries ?? [])
-        expect(isoCodes.has(code), `${entry.name}: "${code}"`).toBe(true);
-    }
+  it("catches the mistakes an edit could make", () => {
+    const bad: PlannedEntry[] = [
+      { name: "India", countries: [] },
+      { name: "India" },
+      { name: "India", countries: ["IN"], filterRegion: "Asia (Continental)" },
+      { name: "", countries: ["IN"] },
+      { name: "India", countries: ["XX"] },
+      { name: "Europe", filterRegion: "Europa" },
+    ];
+    for (const entry of bad)
+      expect(entryProblems(entry), JSON.stringify(entry)).toHaveLength(1);
   });
 
   it("plans each country only once", () => {
