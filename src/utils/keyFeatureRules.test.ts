@@ -310,6 +310,22 @@ describe("isForbiddenKeyFeatureSector", () => {
       false,
     );
   });
+
+  // Energy use per USD of GDP, and GDP is not split out by sector (#1108).
+  it.each(["Power", "Steel", "Aviation", "Buildings", "A sector added later"])(
+    "forbids Energy efficiency of %s",
+    (sector) => {
+      expect(isForbiddenKeyFeatureSector("energyEfficiency", sector)).toBe(
+        true,
+      );
+    },
+  );
+
+  it("allows Energy efficiency across sectors only", () => {
+    expect(
+      isForbiddenKeyFeatureSector("energyEfficiency", ACROSS_SECTORS),
+    ).toBe(false);
+  });
 });
 
 describe("a country that includes territories (#1071)", () => {

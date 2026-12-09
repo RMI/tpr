@@ -496,6 +496,20 @@ describe("FeatureItem with a resolution (#869)", () => {
     );
   });
 
+  it.each(["Power", "Buildings"])(
+    "shows Not applicable for Energy efficiency of %s with nothing across sectors (#1108)",
+    async (sector) => {
+      // The SDSN shape: a sector entry holding only the scope-level sentinel
+      // used to end the chain at "No information".
+      renderResolved("energyEfficiency", [], { sector, geography: "TH" });
+
+      expect(screen.queryByText("No information")).not.toBeInTheDocument();
+      expect(await tooltipOf("Not applicable")).toBe(
+        `Energy efficiency does not apply to the ${sector} sector.`,
+      );
+    },
+  );
+
   it("still shows No information for Electrification of another sector", async () => {
     renderResolved("electrification", [], {
       sector: "Buildings",
@@ -509,11 +523,13 @@ describe("FeatureItem with a resolution (#869)", () => {
   });
 
   it("never renders the scope-level sentinel", () => {
-    const { unmount } = renderResolved("energyEfficiency", [
+    // Not Energy efficiency: that skips Power as a forbidden sector (#1108)
+    // before the sentinel is ever read.
+    const { unmount } = renderResolved("technologyCostTrend", [
       e("Power", "TH", SENTINEL),
-      e("across sectors", "TH", "Minor improvement"),
+      e("across sectors", "TH", "Decrease"),
     ]);
-    expect(screen.getByText("Minor improvement")).toBeInTheDocument();
+    expect(screen.getByText("Decrease")).toBeInTheDocument();
     expect(screen.getByText("Across sectors · Thailand")).toBeInTheDocument();
     expect(screen.queryByText(SENTINEL)).not.toBeInTheDocument();
     unmount();

@@ -155,8 +155,9 @@ export function geographyChain(
  * technologies`: those are the pathway's answer, not an absence of one.
  *
  * A field that cannot apply to the requested sector (Electrification × Power,
- * see `FORBIDDEN_KEY_FEATURE_SECTORS`) leaves that sector out of the walk
- * without reading it, and goes on to `across sectors`. Most pathways open on
+ * Energy efficiency × any single sector; see `isForbiddenKeyFeatureSector`)
+ * leaves that sector out of the walk without reading it, and goes on to
+ * `across sectors`. Most pathways open on
  * Power, so answering "not applicable" there would hide the pathway's
  * electrification everywhere it is first seen; inheriting the across-sectors
  * value, badged and explained, shows it. A pathway with nothing across sectors
