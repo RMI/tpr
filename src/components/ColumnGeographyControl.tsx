@@ -30,11 +30,11 @@ export const SWITCH_TRACK_CLASS =
 
 /** One segment, before its state. */
 export const SEGMENT_CLASS =
-  "inline-flex h-6 items-center gap-1 rounded px-1.5 text-xs whitespace-nowrap transition-colors";
+  "inline-flex h-6 items-center gap-1 rounded px-1.5 text-label-01 whitespace-nowrap transition-colors";
 
 /** The selected segment. */
 export const SEGMENT_SELECTED_CLASS =
-  "bg-white text-bluespruce font-semibold shadow-sm ring-1 ring-bluespruce";
+  "bg-white text-bluespruce font-medium shadow-sm ring-1 ring-bluespruce";
 
 const SEGMENT_IDLE_CLASS =
   "text-rmigray-600 hover:text-bluespruce cursor-pointer";

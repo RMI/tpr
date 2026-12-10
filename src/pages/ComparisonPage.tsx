@@ -66,7 +66,7 @@ const PathwaySummaryCard: React.FC<{
       {/* Type / temp / net-zero header bar */}
       <div className="flex items-stretch">
         <div className="px-4 py-2 bg-neutral-100 flex-grow flex items-center min-w-0">
-          <span className="text-xs font-medium text-rmigray-700 uppercase truncate">
+          <span className="text-eyebrow-01 text-rmigray-700 truncate">
             {pathway.pathwayType} Pathway
           </span>
         </div>
@@ -75,7 +75,7 @@ const PathwaySummaryCard: React.FC<{
             <div
               className={`px-3 py-2 flex items-center justify-center ${getTemperatureColor(pathway.modelTempIncrease)}`}
             >
-              <span className="text-xs font-medium text-rmigray-700">
+              <span className="text-label-01 text-rmigray-700">
                 {formattedTemp}
               </span>
             </div>
@@ -83,10 +83,10 @@ const PathwaySummaryCard: React.FC<{
           {pathway.modelYearNetzero && (
             <div className="px-3 py-2 flex items-center bg-rmiblue-100">
               <div className="flex flex-col items-center">
-                <span className="text-[9px] text-rmigray-600 leading-tight whitespace-nowrap">
+                <span className="text-micro-01 leading-none text-rmigray-600 whitespace-nowrap">
                   Net Zero By
                 </span>
-                <span className="text-xs font-medium text-rmigray-700">
+                <span className="text-label-01 text-rmigray-700">
                   {pathway.modelYearNetzero}
                 </span>
               </div>
@@ -97,35 +97,36 @@ const PathwaySummaryCard: React.FC<{
 
       {/* Body */}
       <div className="p-4 flex flex-col flex-grow">
-        <h3 className="text-sm font-semibold text-bluespruce mb-1.5 leading-snug">
+        <h3 className="text-heading-compact-01 text-bluespruce mb-1.5">
           {(pathway.publication.publisher.short ??
             pathway.publication.publisher.full) +
             ": " +
             pathway.name.full +
             editionLabelSuffix(pathway, shownWith)}
         </h3>
-        <p className="text-xs text-rmigray-600 line-clamp-3 mb-3">
+        <p className="text-helper-text-01 text-rmigray-600 line-clamp-3 mb-3">
           {pathway.description}
         </p>
 
         <div className="mt-auto">
-          <div className="flex justify-between items-center mb-2 text-xs text-rmigray-500">
-            <span>
+          <div className="flex justify-between items-center mb-2 text-label-01 text-rmigray-500">
+            {/* min-w-0 and wrap-anywhere: on a phone's three narrow columns a
+                long publication name breaks rather than pushing the year off
+                the screen. On wider cards nothing needs to break. */}
+            <span className="min-w-0 wrap-anywhere">
               Publication:{" "}
               <span className="font-medium text-rmigray-700">
                 {pathway.publication.title.short ??
                   pathway.publication.title.full}
               </span>
             </span>
-            <span>{pathway.publication.year}</span>
+            <span className="shrink-0">{pathway.publication.year}</span>
           </div>
           <Link
             to={`/pathway/${pathway.id}`}
             className="bg-rmiblue-100 hover:bg-rmiblue-200 transition-colors h-9 flex items-center justify-center w-full rounded-sm"
           >
-            <span className="text-xs text-bluespruce font-medium">
-              View Details
-            </span>
+            <span className="text-label-01 text-bluespruce">View Details</span>
             <ChevronRight
               size={14}
               className="ml-1 text-bluespruce"
@@ -203,7 +204,7 @@ const SectionHeading: React.FC<{ children: React.ReactNode }> = ({
     className="mt-6 mb-3 bg-bluespruce px-3 py-1"
     style={{ gridColumn: "1 / -1" }}
   >
-    <h2 className="text-base font-semibold text-white">{children}</h2>
+    <h2 className="text-heading-01 text-white">{children}</h2>
   </div>
 );
 
@@ -467,7 +468,7 @@ const ComparisonPage: React.FC = () => {
       .join(", ");
     return (
       <div className="container mx-auto px-4 py-8 text-center">
-        <h2 className="text-xl font-semibold text-rmigray-800 mb-2">
+        <h2 className="text-heading-03 text-rmigray-800 mb-2">
           These pathways cannot be compared
         </h2>
         <p className="text-rmigray-600 mb-4 max-w-xl mx-auto">

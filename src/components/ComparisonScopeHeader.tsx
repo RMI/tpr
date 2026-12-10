@@ -175,9 +175,9 @@ export const ComparisonScopeHeader: React.FC<ComparisonScopeHeaderProps> = ({
             {pathways.map((pathway) => (
               <span
                 key={pathway.id}
-                className="flex items-baseline justify-between gap-2 min-w-0 text-xs"
+                className="flex items-baseline justify-between gap-2 min-w-0 text-label-01"
               >
-                <span className="font-semibold truncate">
+                <span className="font-medium truncate">
                   {columnLabel(pathway)}
                 </span>
                 <span className="shrink-0 tabular-nums text-white/80">

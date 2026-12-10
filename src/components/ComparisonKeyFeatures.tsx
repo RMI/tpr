@@ -113,7 +113,7 @@ const ComparisonKeyFeatures: React.FC<ComparisonKeyFeaturesProps> = ({
           showLabel={false}
           // Three columns on a phone leave a cell under 100px: the detail
           // page's padding would push a long option pill past the screen.
-          padding="p-2 sm:p-4"
+          padding="p-1.5 sm:p-4"
         />
       ),
     })),
@@ -138,9 +138,7 @@ const ComparisonKeyFeatures: React.FC<ComparisonKeyFeaturesProps> = ({
             className={`${groupIdx > 0 ? "mt-6" : ""} mb-3 bg-bluespruce px-3 py-1`}
             style={{ gridColumn: "1 / -1" }}
           >
-            <h3 className="text-base font-semibold text-white">
-              {group.label}
-            </h3>
+            <h3 className="text-heading-01 text-white">{group.label}</h3>
           </div>
 
           {group.rows.map((row, rowIdx) => (
@@ -150,9 +148,7 @@ const ComparisonKeyFeatures: React.FC<ComparisonKeyFeaturesProps> = ({
                 className="pt-3 pb-1"
                 style={{ gridColumn: "1 / -1" }}
               >
-                <p className="text-xs font-semibold text-rmigray-500 uppercase tracking-wide">
-                  {row.label}
-                </p>
+                <p className="text-eyebrow-01 text-rmigray-500">{row.label}</p>
               </div>
 
               {/* Content cells — one per pathway, no label inside */}

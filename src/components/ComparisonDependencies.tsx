@@ -33,7 +33,7 @@ interface ComparisonDependenciesProps {
 
 const EmptyState: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <div className="rounded-lg border border-neutral-200 bg-neutral-50 p-6 text-rmigray-600">
-    <p className="text-sm">{children}</p>
+    <p className="text-body-01">{children}</p>
   </div>
 );
 
@@ -88,7 +88,7 @@ const ComparisonDependencies: React.FC<ComparisonDependenciesProps> = ({
             className="pb-3 min-w-0"
           >
             {rowsByPathway[idx].length === 0 && (
-              <p className="text-sm italic text-rmigray-600">
+              <p className="text-body-compact-01 italic text-rmigray-600">
                 {`This pathway has no dependencies recorded for ${sector}.`}
               </p>
             )}
@@ -102,9 +102,7 @@ const ComparisonDependencies: React.FC<ComparisonDependenciesProps> = ({
             className="pt-3 pb-1"
             style={{ gridColumn: "1 / -1" }}
           >
-            <p className="text-xs font-semibold text-rmigray-500 uppercase tracking-wide">
-              {name}
-            </p>
+            <p className="text-eyebrow-01 text-rmigray-500">{name}</p>
           </div>
 
           {pathways.map((pathway, idx) => {
@@ -127,7 +125,7 @@ const ComparisonDependencies: React.FC<ComparisonDependenciesProps> = ({
                       className={i > 0 ? "mt-3" : undefined}
                     >
                       <EvidenceBadge value={d.evidence_type} />
-                      <p className="mt-1.5 text-sm text-rmigray-700">
+                      <p className="mt-1.5 text-body-01 text-rmigray-700">
                         {d.dependency_description}
                       </p>
                     </div>

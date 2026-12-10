@@ -263,7 +263,7 @@ const ComparisonPlots: React.FC<ComparisonPlotsProps> = ({
   */
   if (requestedSector !== null && requestedSector !== PLOT_SECTOR.displayName) {
     return (
-      <p className={`text-sm text-rmigray-600 ${className ?? ""}`}>
+      <p className={`text-body-01 text-rmigray-600 ${className ?? ""}`}>
         {`The benchmark plots cover the ${PLOT_SECTOR.displayName} sector only, so there is nothing to show for ${requestedSector}. Select ${PLOT_SECTOR.displayName} above to see them.`}
       </p>
     );
@@ -307,13 +307,13 @@ const ComparisonPlots: React.FC<ComparisonPlotsProps> = ({
       >
         {hasAnyData ? (
           <div className="flex items-center gap-3">
-            <label className="text-sm font-medium text-rmigray-700 whitespace-nowrap">
+            <label className="text-body-compact-01 text-rmigray-700 whitespace-nowrap">
               Plot type
             </label>
             <select
               value={selectedPlot}
               onChange={handlePlotChange}
-              className="rounded-md border-rmigray-300 shadow-sm focus:border-energy focus:ring-energy sm:text-sm"
+              className="rounded-md border-rmigray-300 shadow-sm focus:border-energy focus:ring-energy text-body-compact-01"
             >
               {availablePlotOptions.map((opt) => (
                 <option
@@ -325,7 +325,7 @@ const ComparisonPlots: React.FC<ComparisonPlotsProps> = ({
               ))}
             </select>
             {onFrozenChange ? (
-              <label className="ml-2 flex items-center gap-2 text-sm text-rmigray-700 whitespace-nowrap">
+              <label className="ml-2 flex items-center gap-2 text-body-compact-01 text-rmigray-700 whitespace-nowrap">
                 <input
                   type="checkbox"
                   checked={frozen}
@@ -336,7 +336,7 @@ const ComparisonPlots: React.FC<ComparisonPlotsProps> = ({
             ) : null}
           </div>
         ) : (
-          <p className="text-sm text-rmigray-400 italic">
+          <p className="text-body-compact-01 text-rmigray-400 italic">
             No timeseries data available for these pathways.
           </p>
         )}

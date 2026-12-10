@@ -27,9 +27,7 @@ const rowLabels = () =>
   screen
     .getAllByText(
       (_, el) =>
-        el?.tagName === "P" &&
-        el.className.includes("uppercase") &&
-        el.className.includes("font-semibold"),
+        el?.tagName === "P" && el.className.includes("text-eyebrow-01"),
     )
     .map((el) => el.textContent);
 
