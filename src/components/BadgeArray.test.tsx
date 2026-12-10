@@ -315,6 +315,61 @@ describe("auto-fit & maxRows", () => {
   });
 });
 
+describe("'+N more' fit check (fractional widths, 1px margin)", () => {
+  /**
+   * Four 40px-wide badges, the first three on row 0 and the fourth on row 1,
+   * so with maxRows=1 the trimming loop runs with three kept and "+1 more" to
+   * place after the third (right edge 120px). The measured chip is 30.25px
+   * wide: a fractional width that offsetWidth would round away.
+   */
+  async function keptFor(containerWidth: number) {
+    const items = ["A", "B", "C", "D"];
+    const { container } = render(<BadgeArray maxRows={1}>{items}</BadgeArray>);
+    const flex = container.querySelector("div.flex.flex-wrap") as HTMLElement;
+    setContainerWidth(flex, containerWidth);
+    const wrappers = Array.from(
+      flex.querySelectorAll<HTMLElement>("span.inline-block"),
+    );
+    wrappers.forEach((el, i) => {
+      el.getBoundingClientRect = () =>
+        ({
+          left: i * 40,
+          right: (i + 1) * 40,
+          width: 40,
+          top: 0,
+          bottom: 0,
+        }) as DOMRect;
+    });
+    forceRows(wrappers, [3, 1]);
+    const measurer = flex.querySelector<HTMLElement>(
+      'span.invisible[aria-hidden="true"]',
+    );
+    expect(measurer).toBeTruthy();
+    expect(measurer).toHaveClass("text-label-01");
+    measurer!.getBoundingClientRect = () =>
+      ({ left: 0, right: 30.25, width: 30.25, top: 0, bottom: 0 }) as DOMRect;
+
+    window.dispatchEvent(new Event("resize"));
+    let kept = 0;
+    await waitFor(() => {
+      kept = countBadgeWrappers(flex);
+      expect(kept).toBeLessThan(items.length);
+    });
+    restoreContainerWidth(flex);
+    return kept;
+  }
+
+  it("keeps the chip on the row when it fits with exactly 1px to spare", async () => {
+    // 120 + 30.25 + 1 = 151.25
+    expect(await keptFor(151.25)).toBe(3);
+  });
+
+  it("drops a badge when the chip fits with less than 1px to spare", async () => {
+    // 120 + 30.25 = 150.25 fits the 150.5px row, but not with 1px to spare.
+    expect(await keptFor(150.5)).toBe(2);
+  });
+});
+
 describe("overflow reporting (#1026)", () => {
   const visibleToken = (flex: HTMLElement) =>
     Array.from(flex.querySelectorAll("span")).find(
@@ -429,6 +484,12 @@ describe("overflow reporting (#1026)", () => {
       </BadgeArray>,
     );
     await waitFor(() => expect(onOverflowChange).toHaveBeenCalledWith(false));
+    // Give the row a width: jsdom lays out at 0px, and the "+N more" chip
+    // only fits with at least 1px to spare.
+    setContainerWidth(
+      container.querySelector("div.flex.flex-wrap") as HTMLElement,
+      200,
+    );
 
     // The two added items wrap onto a second row.
     const original = Object.getOwnPropertyDescriptor(

@@ -91,7 +91,7 @@ const Badge: React.FC<BadgeProps> = ({
     }
   };
 
-  const badgeStylesBase = `inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${getVariantStyles()} mr-2 mb-1`;
+  const badgeStylesBase = `inline-flex items-center px-2.5 py-0.5 rounded-full text-label-01 border ${getVariantStyles()} mr-2 mb-1`;
   const badgeStyles = className
     ? `${badgeStylesBase} ${className}`
     : badgeStylesBase;

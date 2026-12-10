@@ -198,7 +198,7 @@ const PathwayCard: React.FC<PathwayCardProps> = ({
     >
       <div className="flex items-stretch">
         <div className="px-5 py-3 bg-neutral-100 flex-grow flex items-center min-w-0">
-          <span className="text-sm font-medium text-rmigray-700 uppercase truncate overflow-hidden whitespace-nowrap w-full">
+          <span className="text-eyebrow-01 text-rmigray-700 truncate overflow-hidden whitespace-nowrap w-full">
             {highlightTextIfSearchMatch(pathway.pathwayType)} Pathway
           </span>
         </div>
@@ -209,7 +209,7 @@ const PathwayCard: React.FC<PathwayCardProps> = ({
             <div
               className={`px-5 py-3 flex items-center justify-center ${getTemperatureColor(pathway.modelTempIncrease)}`}
             >
-              <span className="text-sm font-medium text-rmigray-700">
+              <span className="text-label-01 text-rmigray-700">
                 {highlightTextIfSearchMatch(formattedTemp)}
               </span>
             </div>
@@ -217,10 +217,10 @@ const PathwayCard: React.FC<PathwayCardProps> = ({
           {pathway.modelYearNetzero ? (
             <div className="px-5 py-3 flex items-center bg-rmiblue-100 min-w-[80px]">
               <div className="flex flex-col items-center">
-                <span className="text-[10px] text-rmigray-600 leading-tight h-[14px] whitespace-nowrap">
+                <span className="text-micro-01 text-rmigray-600 h-[14px] whitespace-nowrap">
                   Net Zero By
                 </span>
-                <span className="text-sm font-medium text-rmigray-700 truncate overflow-hidden whitespace-nowrap max-w-[60px]">
+                <span className="text-label-01 text-rmigray-700 truncate overflow-hidden whitespace-nowrap max-w-[60px]">
                   {highlightTextIfSearchMatch(pathway.modelYearNetzero)}
                 </span>
               </div>
@@ -238,7 +238,7 @@ const PathwayCard: React.FC<PathwayCardProps> = ({
               if (inactive) event.preventDefault();
             }}
           >
-            <h2 className="text-xl font-semibold text-bluespruce mb-2">
+            <h2 className="text-heading-03 text-bluespruce mb-2">
               <HighlightedText
                 text={
                   (pathway.publication.publisher.short
@@ -251,7 +251,7 @@ const PathwayCard: React.FC<PathwayCardProps> = ({
               />
             </h2>
           </Link>
-          <p className="text-rmigray-600 text-sm line-clamp-2">
+          <p className="text-rmigray-600 text-body-compact-01 line-clamp-2">
             <HighlightedText
               text={pathway.description}
               searchTerm={searchTerm}
@@ -261,7 +261,7 @@ const PathwayCard: React.FC<PathwayCardProps> = ({
 
         {/* Geographies section with dynamic badge count */}
         <div className="mb-3">
-          <p className="text-xs font-medium text-rmigray-500 mb-1 flex items-center gap-1">
+          <p className="text-label-01 text-rmigray-500 mb-1 flex items-center gap-1">
             Geographies:
             <TextWithTooltip
               text={
@@ -301,7 +301,7 @@ const PathwayCard: React.FC<PathwayCardProps> = ({
 
         {/* Sectors section with dynamic badge count */}
         <div className="mb-3">
-          <p className="text-xs font-medium text-rmigray-500 mb-1 flex items-center gap-1">
+          <p className="text-label-01 text-rmigray-500 mb-1 flex items-center gap-1">
             Sectors:
             <TextWithTooltip
               text={
@@ -331,7 +331,7 @@ const PathwayCard: React.FC<PathwayCardProps> = ({
 
         {/* Metrics section with dynamic badge count */}
         <div className="mb-3">
-          <p className="text-xs font-medium text-rmigray-500 mb-1 flex items-center gap-1">
+          <p className="text-label-01 text-rmigray-500 mb-1 flex items-center gap-1">
             Benchmark Metrics:
             <TextWithTooltip
               text={
@@ -368,8 +368,8 @@ const PathwayCard: React.FC<PathwayCardProps> = ({
               existing 40-character cut stays as the first line of defence.
             */}
             <div className="min-w-0">
-              <p className="text-xs text-rmigray-500">Publication:</p>
-              <p className="text-sm font-medium text-rmigray-800 truncate">
+              <p className="text-label-01 text-rmigray-500">Publication:</p>
+              <p className="text-label-01 text-rmigray-800 truncate">
                 <HighlightedText
                   text={truncateText(
                     pathway.publication.title.short ||
@@ -381,7 +381,7 @@ const PathwayCard: React.FC<PathwayCardProps> = ({
               </p>
             </div>
             <div className="text-right flex-shrink-0">
-              <p className="text-xs text-rmigray-500">Published:</p>
+              <p className="text-label-01 text-rmigray-500">Published:</p>
               <div className="flex items-center justify-end gap-2">
                 {hasEditions && (
                   <button
@@ -389,7 +389,7 @@ const PathwayCard: React.FC<PathwayCardProps> = ({
                     aria-haspopup="dialog"
                     aria-label={editionPillAriaLabel}
                     onClick={onOpenEditions}
-                    className={`inline-flex items-center gap-1 rounded-full border px-2 py-px text-xs font-medium whitespace-nowrap transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-energy-400 ${
+                    className={`inline-flex items-center gap-1 rounded-full border px-2 py-px text-label-01 whitespace-nowrap transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-energy-400 ${
                       hiddenInComparison.length > 0
                         ? "bg-bluespruce border-bluespruce text-white hover:bg-energy hover:border-energy"
                         : "bg-rmiblue-100 border-rmiblue-200 text-bluespruce hover:bg-rmiblue-200"
@@ -409,7 +409,7 @@ const PathwayCard: React.FC<PathwayCardProps> = ({
                     {editionPillLabel}
                   </button>
                 )}
-                <p className="text-sm font-medium text-rmigray-800 tabular-nums">
+                <p className="text-label-01 text-rmigray-800 tabular-nums">
                   <HighlightedText
                     text={pathway.publication.year}
                     searchTerm={searchTerm}
@@ -429,7 +429,9 @@ const PathwayCard: React.FC<PathwayCardProps> = ({
                 inactive ? "cursor-not-allowed" : "hover:bg-rmiblue-200"
               }`}
             >
-              <span className="text-bluespruce font-medium">View Details</span>
+              <span className="text-bluespruce text-body-compact-01">
+                View Details
+              </span>
               <ChevronRight
                 size={20}
                 className="ml-2 text-bluespruce"
