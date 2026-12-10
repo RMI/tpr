@@ -18,7 +18,7 @@ The person running this is on the content team and may not be a developer. Use p
 
 Run them in this order, then show a short table: check, result (OK / needs fixing), what to do.
 
-1. **Node.js** (runs the import scripts): `node --version`. It should match `.nvmrc` in this folder. Another 22.x version is fine. Missing or older: install Node.js 22 LTS from https://nodejs.org/en/download.
+1. **Node.js** (runs the import scripts): `node --version`. It must meet `engines.node` in `package.json` (at least 22.22.0 today); `.nvmrc` names the exact version the project is tested with. Missing or older: install the current Node.js 22 LTS from https://nodejs.org/en/download.
 2. **This project's packages:** check that `node_modules` exists. If not, offer to run `npm ci`. It takes a minute or two.
 3. **git** (saves and shares changes): `git --version`, and `git remote get-url origin` should point to `RMI/tpr`.
 4. **GitHub CLI** (opens pull requests): `gh --version` and `gh auth status`. Not signed in: the person runs `gh auth login` themselves and follows the prompts (GitHub.com, HTTPS, log in with a web browser).

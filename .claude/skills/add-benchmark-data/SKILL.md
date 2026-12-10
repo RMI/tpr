@@ -28,7 +28,9 @@ Running the preparation pipeline as it stands and bringing its output into the s
 2. **Ask what's being added or updated,** e.g. "NESO Future Energy Scenarios 2025". You'll use this for the branch name and the pull request.
 
 3. **Start from the latest version of both repositories.**
-   - Here: `git status --short` must show no changes. If it does, stop and ask what they are. Then `git switch main`, `git pull`, and `git switch -c data/benchmark-<short-name>` (lowercase, hyphens, e.g. `data/benchmark-neso-fes-2025`).
+   - Here:
+     - `git remote get-url origin` must be `https://github.com/RMI/tpr.git` (or `git@github.com:RMI/tpr.git`). Anything else: stop and ask a developer, since step 9 pushes and opens a pull request there.
+     - `git status --short` must show no changes. If it does, stop and ask what they are. Then `git switch main`, `git pull`, and `git switch -c data/benchmark-<short-name>` (lowercase, hyphens, e.g. `data/benchmark-neso-fes-2025`).
    - In the preparation repository:
      - `git -C <prep> remote get-url origin` must be `https://github.com/RMI/tpr_benchmark_data_preparation.git` (or `git@github.com:RMI/tpr_benchmark_data_preparation.git`). Anything else: stop and ask a developer. Step 4 runs R code from this folder while the token is available, so it must be the real repository.
      - `git -C <prep> status -sb` must show `main` with no changes. Then `git -C <prep> pull`.
@@ -61,7 +63,7 @@ Running the preparation pipeline as it stands and bringing its output into the s
 
 8. **Check what changed.** Run `git status --short`.
    - Only files under `src/data/` may have changed, and the generated `src/data/index.gen.ts` counts as one of them. Anything else: stop and ask a developer.
-   - Summarise the changes by publication with `git diff --stat`.
+   - Summarise the changes by publication: new files are the `??` lines of `git status --short`, and `git diff --stat` shows how much the existing ones changed. `git diff` alone leaves out new files.
    - No changes at all means the site already has this data. Say so, and stop without a pull request.
 
 9. **Open a pull request.** After the person agrees:

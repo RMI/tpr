@@ -38,5 +38,5 @@ You do this once. Afterwards you can add benchmark data, and later pathway descr
 
 ## Good to know
 
-- **Claude asks before running commands.** Read what each one does, then allow it. If something looks unexpected, say no and ask a developer.
+- **Claude asks permission before running most commands.** Read what each one does, then allow it. If something looks unexpected, say no and ask a developer. A few commands that only check things, or import data after you've confirmed in the chat, are pre-approved for this folder and run without asking. Anything that installs software always asks.
 - **The token expires** every few months. When a run says so, create a new one and replace it in `.Renviron`.
