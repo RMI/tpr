@@ -4,15 +4,15 @@ You do this once. Afterwards you can add benchmark data, and later pathway descr
 
 ## What you need
 
-| What                     | What it's for                           | Where to get it                                                                                                                     |
-| ------------------------ | --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Claude desktop app       | Runs the guided steps (the "Code" tab)  | https://claude.ai/download                                                                                                          |
-| Node.js 22               | Runs the import and the checks          | https://nodejs.org/en/download (the LTS version)                                                                                    |
-| git                      | Saves and shares your changes           | Mac: comes with Xcode command line tools, installed on first use of `git`. Windows: https://git-scm.com                             |
-| GitHub CLI (`gh`)        | Opens pull requests                     | https://cli.github.com                                                                                                              |
-| GitHub access            | Write access to `RMI/tpr`               | Ask a developer                                                                                                                     |
-| R 4.4.2 and its packages | Prepares benchmark data                 | See "One-time setup" in the [preparation repository's README](https://github.com/RMI/tpr_benchmark_data_preparation#one-time-setup) |
-| An Azure SAS token       | Lets R download the source publications | See `docs/renewing-the-sas-token.md` in the preparation repository, or ask a developer                                              |
+| What                               | What it's for                           | Where to get it                                                                                                                     |
+| ---------------------------------- | --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Claude desktop app                 | Runs the guided steps (the "Code" tab)  | https://claude.ai/download                                                                                                          |
+| Node.js 22                         | Runs the import and the checks          | https://nodejs.org/en/download (the LTS version)                                                                                    |
+| git                                | Saves and shares your changes           | Mac: comes with Xcode command line tools, installed on first use of `git`. Windows: https://git-scm.com                             |
+| GitHub CLI (`gh`)                  | Opens pull requests                     | https://cli.github.com                                                                                                              |
+| GitHub access                      | Write access to `RMI/tpr`               | Ask a developer                                                                                                                     |
+| R 4.4.2 or newer, and its packages | Prepares benchmark data                 | See "One-time setup" in the [preparation repository's README](https://github.com/RMI/tpr_benchmark_data_preparation#one-time-setup) |
+| An Azure SAS token                 | Lets R download the source publications | See `docs/renewing-the-sas-token.md` in the preparation repository, or ask a developer                                              |
 
 ## Steps
 
