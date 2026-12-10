@@ -1,0 +1,30 @@
+name: Change text on the website
+description: Fix or update text on a page, such as the landing page, the FAQ or the methodology.
+title: "Site text: "
+labels: ["enhancement"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: A link to the page.
+      placeholder: https://
+    validations:
+      required: true
+  - type: textarea
+    id: current-text
+    attributes:
+      label: Current text
+      description: Copy the sentence or paragraph as it is now.
+    validations:
+      required: true
+  - type: textarea
+    id: new-text
+    attributes:
+      label: New text
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: Why

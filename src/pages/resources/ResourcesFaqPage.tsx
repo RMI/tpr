@@ -2,6 +2,12 @@ import React, { useMemo, useRef } from "react";
 import { Link } from "react-router";
 import OnPageIndex from "../../components/OnPageIndex";
 import PageHeader from "../../components/PageHeader";
+import {
+  BENCHMARK_SECTORS_TEXT,
+  comingNextText,
+  currentRegionsText,
+  followedByText,
+} from "../../content/coverage";
 
 type FaqItem = {
   /** Slug used for the heading's `id`, so the on-page index can list the
@@ -109,16 +115,16 @@ const ResourcesFaqPage: React.FC = () => {
         answer: (
           <>
             <p>
-              The TPR currently includes pathways related to the power sector.
-              Global pathways cover the whole world, and you can explore the
-              results they publish for individual regions and countries.
-              Pathways built for a specific region or country are available for
-              Southeast Asia.
+              The TPR currently includes pathways related to{" "}
+              {BENCHMARK_SECTORS_TEXT}. Global pathways cover the whole world,
+              and you can explore the results they publish for individual
+              regions and countries. Pathways built for a specific region or
+              country are available for {currentRegionsText()}.
             </p>
             <p>
-              Region- and country-specific pathways for the European Union, the
-              United Kingdom and Canada are coming next, followed by India and
-              China. Expansion into other sectors is also planned.
+              {comingNextText() &&
+                `Region- and country-specific pathways for ${comingNextText()} are coming next${followedByText()}. `}
+              Expansion into other sectors is also planned.
             </p>
           </>
         ),

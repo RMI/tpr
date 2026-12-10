@@ -1,0 +1,73 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "http://pathways.rmi.org/schema/common/publisher.v1.json",
+  "title": "Publisher",
+  "description": "The publishers a pathway's publication can name, each as its full name and short name.",
+  "$comment": "To add a publisher, add one entry to the list below, in alphabetical order of the full name. Leave out \"short\" if the publisher has no common abbreviation. A pathway's publisher must match an entry exactly. The content team can approve changes to this file (#1172).",
+  "allOf": [
+    {
+      "$ref": "http://pathways.rmi.org/schema/common/label.v1.json"
+    }
+  ],
+  "enum": [
+    {
+      "full": "ASEAN Centre for Energy",
+      "short": "ACE"
+    },
+    {
+      "full": "Canada Energy Regulator",
+      "short": "CER"
+    },
+    {
+      "full": "Center for Global Sustainability and Institute for Essential Services Reform",
+      "short": "CGS, IESR"
+    },
+    {
+      "full": "Climate Change Committee",
+      "short": "CCC"
+    },
+    {
+      "full": "Electricity and Renewable Energy Authority in Viet Nam, Danish Energy Agency",
+      "short": "VN EREA, DEA"
+    },
+    {
+      "full": "European Commission, Joint Research Centre",
+      "short": "JRC"
+    },
+    {
+      "full": "Indonesia Just Energy Transition Partnership Secretariat",
+      "short": "JETP ID"
+    },
+    {
+      "full": "Institut de l'énergie Trottier, Polytechnique Montréal",
+      "short": "IET"
+    },
+    {
+      "full": "Institute for Sustainable Futures, University of Technology Sydney",
+      "short": "UTS ISF"
+    },
+    {
+      "full": "International Energy Agency",
+      "short": "IEA"
+    },
+    {
+      "full": "National Energy System Operator",
+      "short": "NESO"
+    },
+    {
+      "full": "Network of Central Banks and Supervisors for Greening the Financial System",
+      "short": "NGFS"
+    },
+    {
+      "full": "Philippines Department of Energy"
+    },
+    {
+      "full": "Sustainable Development Solutions Network and ClimateWorks Centre",
+      "short": "UN SDSN, CW"
+    },
+    {
+      "full": "TransitionZero"
+    }
+  ],
+  "tsType": "import('./label.v1').LabelV1"
+}
