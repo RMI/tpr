@@ -581,6 +581,13 @@ describe("ScopedFeature: the scope tab", () => {
       "Electrification does not apply to the Power sector.",
     );
     expect(half("Power")).toHaveClass(NEUTRAL);
+    // The tab agrees with the badge rather than saying nothing was recorded.
+    expect(await tooltipOf("Power")).toBe(
+      "Electrification does not apply to the Power sector.",
+    );
+    expect(await tooltipOf("Thailand")).toBe(
+      "Electrification does not apply to the Power sector.",
+    );
   });
 
   it.each(["Power", "Buildings"])(
@@ -592,6 +599,9 @@ describe("ScopedFeature: the scope tab", () => {
 
       expect(screen.queryByText("No information")).not.toBeInTheDocument();
       expect(await tooltipOf("Not applicable")).toBe(
+        `Energy efficiency does not apply to the ${sector} sector.`,
+      );
+      expect(await tooltipOf(sector)).toBe(
         `Energy efficiency does not apply to the ${sector} sector.`,
       );
     },

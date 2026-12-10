@@ -179,12 +179,23 @@ export function containsCodes(
  * if any row uses it; otherwise the pathway's single declared sector; otherwise
  * `null`, for a multi-sector pathway that records no `across sectors` row (the
  * PHDOE-CES1 shape) or one with no sectors at all.
+ *
+ * Rows of {@link ACROSS_SECTORS_ONLY_KEY_FEATURES} do not count: they sit
+ * `across sectors` because they must, not because the pathway reports at that
+ * scope. Counting them would open a single-sector pathway on `across sectors`,
+ * whose chain never reaches the one sector its other fields are recorded at, so
+ * every other feature would read "No information" (#1108).
  */
 export function widestSector(
   pathway: Pick<PathwayMetadataV2, "sectors" | "keyFeatures">,
 ): string | null {
   // `unknown` so a stale v1 scalar degrades to "no rows" rather than throwing.
-  const fields: unknown[] = Object.values(pathway.keyFeatures ?? {});
+  const fields: unknown[] = Object.entries(pathway.keyFeatures ?? {})
+    .filter(
+      ([field]) =>
+        !ACROSS_SECTORS_ONLY_KEY_FEATURES.includes(field as KeyFeatureKey),
+    )
+    .map(([, entries]) => entries);
   const usesAcrossSectors = fields.some(
     (entries) =>
       Array.isArray(entries) &&

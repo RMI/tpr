@@ -50,9 +50,11 @@ export type ResolvedKeyFeature =
       /** The source differs from the request on either axis. */
       isFallback: boolean;
       /**
-       * Set when the field cannot apply to the requested sector (Electrification
-       * × Power), so that sector was left out of the walk and the value comes
-       * from across sectors instead. Names the skipped sector.
+       * Set when the field cannot apply to the requested sector (see
+       * `isForbiddenKeyFeatureSector`: Electrification × Power, Energy
+       * efficiency × any single sector), so that sector was left out of the
+       * walk and the value comes from across sectors instead. Names the
+       * skipped sector.
        */
       notApplicableSector?: string;
     }
@@ -234,7 +236,8 @@ export function resolveKeyFeature(
  *  - `missing`: nothing is recorded at the selected scope, so the resolver
  *    fell back;
  *  - `notApplicable` (sector only): the field cannot apply to the selected
- *    sector (Electrification × Power), so the across-sectors value is shown.
+ *    sector (Electrification × Power, Energy efficiency × any single sector),
+ *    so the across-sectors value is shown.
  */
 export type ScopeReason = "match" | "marked" | "missing" | "notApplicable";
 

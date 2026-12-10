@@ -473,6 +473,31 @@ describe("resolveKeyFeature — edge cases", () => {
     });
   });
 
+  it("opens a single-sector pathway on its sector, though Energy efficiency is across sectors", () => {
+    // The shape the data README recommends. Opening on `across sectors` would
+    // leave every field recorded at Power unresolved.
+    const p = pathway({
+      sectors: [{ name: "Power", technologies: [] }],
+      geography: { country: { SG: ["SG"] } },
+      keyFeatures: {
+        emissionsTrajectory: [e("Power", "SG", "Moderate decrease")],
+        energyEfficiency: [e("across sectors", "SG", "Moderate improvement")],
+      },
+    });
+    const resolve = createKeyFeatureResolver(p, at(null, null));
+    expect(resolve("emissionsTrajectory")).toMatchObject({
+      status: "resolved",
+      value: "Moderate decrease",
+      requestedScope: { sector: "Power", geography: "SG" },
+    });
+    expect(resolve("energyEfficiency")).toMatchObject({
+      status: "resolved",
+      value: "Moderate improvement",
+      sourceScope: { sector: "across sectors", geography: "SG" },
+      notApplicableSector: "Power",
+    });
+  });
+
   it("leaves Electrification of other sectors alone", () => {
     const p = withEntries("electrification", [
       e("Buildings", "TH", "Minor increase"),
