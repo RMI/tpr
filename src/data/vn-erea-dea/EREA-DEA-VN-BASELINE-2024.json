@@ -340,9 +340,9 @@
     "policies": "PDP8 fossil plans to 2030 are kept (30.5 GW coal, 11 GW domestic gas in 2030). VNEEP subsector minimum efficiency improvements and caps on efficient-appliance shares. Electric or fossil-free new buses by 2025 and new taxis by 2030. Coal has minimum-operation requirements and no retirement before end of life.",
     "emissionsTargets": "Emissions target to 2030 only, the unconditional NDC (15.8% below BAU in 2030). No target after 2030.",
     "technologyCosts": "Least-cost optimization means unit costs decide the build-out without climate targets. Solar and wind still reach 85% or more of 2050 capacity, 73 GW offshore wind arrives after 2040 as its costs fall, and batteries enter from 2040. Costs come from the Vietnam Technology Catalogues.",
-    "investmentChange": "not applicable.",
+    "investmentChange": null,
     "macroeconomicDrivers": "GDP growth of 7%/y (2021–30) and 6.5%/y (2030–50), with industry at 40% and services 50% of GDP from 2030, which drives a 4.5-fold rise in electricity demand to 1,127 TWh.",
-    "behavioralShifts": "not applicable.",
+    "behavioralShifts": null,
     "otherDrivers": "Land-based solar is capped at 136 GW and fully used by 2050, which pushes the system to offshore wind and LNG."
   },
   "dependencies": [

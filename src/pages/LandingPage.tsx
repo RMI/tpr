@@ -8,6 +8,12 @@ import {
 } from "../components/buttonStyles";
 import { HeaderBrand } from "../components/Header";
 import CoverageMap from "../components/CoverageMap";
+import {
+  BENCHMARK_SECTORS_TEXT,
+  comingNextText,
+  currentRegionsText,
+  followedByText,
+} from "../content/coverage";
 import { pathwayMetadata } from "../data/pathwayMetadata";
 import { useNewsletterSignup } from "../context/NewsletterSignupContext";
 import { caseStudies } from "./CaseStudiesPage";
@@ -182,10 +188,10 @@ const LandingPage: React.FC = () => {
               </p>
 
               <p className="mt-8 text-sm md:text-base text-white/85 max-w-3xl mx-auto">
-                The TPR currently focuses on the power sector. Global pathways
-                cover every region they model, and pathways built for specific
-                regions and countries are being added step by step, starting
-                with Southeast Asia.
+                The TPR currently focuses on {BENCHMARK_SECTORS_TEXT}. Global
+                pathways cover every region they model, and pathways built for
+                specific regions and countries are being added step by step,
+                starting with {currentRegionsText()}.
               </p>
 
               <div className="mt-10 flex flex-wrap justify-center gap-4">
@@ -205,7 +211,7 @@ const LandingPage: React.FC = () => {
               </div>
 
               <p className="mt-6 text-sm italic text-white/80">
-                See what pathways are available for the power sector.
+                See what pathways are available for {BENCHMARK_SECTORS_TEXT}.
               </p>
             </div>
           </div>
@@ -267,9 +273,9 @@ const LandingPage: React.FC = () => {
               Which regions does the TPR cover?
             </h2>
             <p className="text-rmigray-700">
-              This map shows where the TPR provides pathways for the power
-              sector. We are currently expanding power sector coverage to new
-              regions, and will expand to new sectors after that.
+              This map shows where the TPR provides pathways for{" "}
+              {BENCHMARK_SECTORS_TEXT}. We are currently expanding this coverage
+              to new regions, and will expand to new sectors after that.
             </p>
             <p className="text-rmigray-700 mt-4">
               Global pathways, such as the IEA World Energy Outlook, model the
@@ -280,9 +286,9 @@ const LandingPage: React.FC = () => {
             <p className="text-rmigray-700 mt-4">
               Pathways built for a specific region or country add local detail
               that global models can miss. We are adding them one region at a
-              time, starting with Southeast Asia. Next we will be adding the
-              European Union, United Kingdom, and Canada, followed by India and
-              China.
+              time, starting with {currentRegionsText()}.
+              {comingNextText() &&
+                ` Next we will be adding ${comingNextText()}${followedByText()}.`}
             </p>
             <div className="mt-6">
               <CoverageMap pathways={pathwayMetadata} />
@@ -423,7 +429,7 @@ const LandingPage: React.FC = () => {
                 Ready to explore?
               </h2>
               <p className="mt-3 text-rmigray-700 max-w-2xl mx-auto">
-                See what pathways are available for the power sector.
+                See what pathways are available for {BENCHMARK_SECTORS_TEXT}.
               </p>
               <div className="mt-8">
                 <Link

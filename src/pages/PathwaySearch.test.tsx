@@ -69,6 +69,24 @@ describe("PathwaySearch component", () => {
     expect(multi.length).toBeGreaterThan(0);
     expect(groups.length).toBeLessThan(pathwayMetadata.length);
   });
+
+  it("cancels the pending filtering timer on unmount", () => {
+    /*
+      The filter effect turns the spinner off 300 ms later. Left pending, that
+      timer could fire after a test file's jsdom was torn down and fail the run
+      with "ReferenceError: window is not defined" (see PR #1154).
+    */
+    vi.useFakeTimers();
+    try {
+      const { unmount } = renderPathwaySearch();
+      // Non-vacuous: the timer must exist before we check it is cleared.
+      expect(vi.getTimerCount()).toBeGreaterThan(0);
+      unmount();
+      expect(vi.getTimerCount()).toBe(0);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });
 
 describe("PathwaySearch integration: dropdowns render and filter with 'None'", () => {

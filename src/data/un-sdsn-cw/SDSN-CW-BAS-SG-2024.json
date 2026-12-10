@@ -125,12 +125,12 @@
   },
   "coreDrivers": {
     "policies": "Residential Minimum Energy Performance Standards (MEPS), vehicle population growth controls, and electricity imports (under the LTMS-PIP initiative) are the limited policy drivers.",
-    "emissionsTargets": "not applicable.",
-    "technologyCosts": "not applicable.",
-    "investmentChange": "not applicable.",
+    "emissionsTargets": null,
+    "technologyCosts": null,
+    "investmentChange": null,
     "macroeconomicDrivers": "Shared Socioeconomic Pathway 2 (SSP2) macroeconomic and growth assumptions expand demand and GDP.",
-    "behavioralShifts": "not applicable.",
-    "otherDrivers": "not applicable."
+    "behavioralShifts": null,
+    "otherDrivers": null
   },
   "dependencies": [
     {

@@ -307,7 +307,7 @@
     "investmentChange": "Low-carbon investment rises sharply then falls. Additional capex averages ~GBP 26bn/yr (~0.9% of GDP), equal to 0.73% of GDP in 2025, peaking at 1.84% in 2029, 0.91% in 2040 and -0.06% in 2050 as technology costs fall. Including energy-system expansion (financing requirement) the share is 1.94% at peak and 0.47% in 2050.",
     "macroeconomicDrivers": "Population and GDP growth drive demand for transport and aviation in this pathway. In this pathway they are not the main driver; they matter most for aviation, where demand grows faster in the 2040s as GDP rises.",
     "behavioralShifts": "Reduced demand for high-carbon activities is a core lever. Managing aviation demand delivers 54% of aviation abatement in 2040, and lower car travel, modal shift and lower meat and dairy consumption reduce emissions alongside consumer preferences supporting EV uptake. Demand measures are counted before technology measures in the modelling.",
-    "otherDrivers": "not applicable."
+    "otherDrivers": null
   },
   "dependencies": [
     {
@@ -375,12 +375,6 @@
       "dependency_description": "Aviation's pathway depends on policy that puts decarbonisation costs into ticket prices, through stronger UK ETS limits or the SAF mandate, and on demand management. Options include a frequent flyer levy and limits on airport expansion. Government may need more demand policy if technology lags, and should push ICAO and CORSIA for higher ambition.",
       "sector": "Aviation",
       "evidence_type": "Qualitative"
-    },
-    {
-      "dependency_name": "Regulatory framework",
-      "dependency_description": "Not applicable.",
-      "sector": "Aviation",
-      "evidence_type": "Anecdotal"
     },
     {
       "dependency_name": "Market and economics",

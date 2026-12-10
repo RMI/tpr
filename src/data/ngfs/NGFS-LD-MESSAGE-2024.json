@@ -2527,22 +2527,10 @@
       "evidence_type": "Quantitative"
     },
     {
-      "dependency_name": "Regulatory framework",
-      "dependency_description": "not applicable.",
-      "sector": "Power",
-      "evidence_type": "No evidence"
-    },
-    {
       "dependency_name": "Market and economics",
       "dependency_description": "Power investment averages US$884B/y over 2025–2050 (1.13x Current Policies), including US$361B/y for grids, and must be financed. A 2050 carbon price of US$243/tCO2 erodes unabated fossil plant profitability. (2010 $).",
       "sector": "Power",
       "evidence_type": "Quantitative"
-    },
-    {
-      "dependency_name": "Public acceptance",
-      "dependency_description": "not applicable.",
-      "sector": "Power",
-      "evidence_type": "No evidence"
     },
     {
       "dependency_name": "Consumer and client behavior",
@@ -2569,28 +2557,10 @@
       "evidence_type": "Qualitative"
     },
     {
-      "dependency_name": "Environmental impacts and ecosystem services",
-      "dependency_description": "not applicable.",
-      "sector": "Power",
-      "evidence_type": "No evidence"
-    },
-    {
-      "dependency_name": "Labor availability",
-      "dependency_description": "not applicable.",
-      "sector": "Power",
-      "evidence_type": "No evidence"
-    },
-    {
       "dependency_name": "Policy strategy",
       "dependency_description": "Steel decarbonisation in Low Demand (MESSAGE) is steered only through economy-wide carbon pricing (243 US$2010/tCO2 in 2050) and emissions constraints; no steel-specific industrial policy is described. Steel emissions change by -43% over 2020-2050.",
       "sector": "Steel",
       "evidence_type": "Quantitative"
-    },
-    {
-      "dependency_name": "Regulatory framework",
-      "dependency_description": "not applicable.",
-      "sector": "Steel",
-      "evidence_type": "No evidence"
     },
     {
       "dependency_name": "Market and economics",
@@ -2599,46 +2569,16 @@
       "evidence_type": "Quantitative"
     },
     {
-      "dependency_name": "Public acceptance",
-      "dependency_description": "not applicable.",
-      "sector": "Steel",
-      "evidence_type": "No evidence"
-    },
-    {
       "dependency_name": "Consumer and client behavior",
       "dependency_description": "Behavioural and material-efficiency assumptions in Low Demand (MESSAGE) cut 2050 crude steel to 851 Mt vs 2219 Mt in Net Zero 2050 (-62%), shrinking the output that must be decarbonised. The cut is an imposed demand assumption.",
       "sector": "Steel",
       "evidence_type": "Quantitative"
     },
     {
-      "dependency_name": "Infrastructure and logistics",
-      "dependency_description": "not applicable.",
-      "sector": "Steel",
-      "evidence_type": "No evidence"
-    },
-    {
-      "dependency_name": "Technology",
-      "dependency_description": "not applicable.",
-      "sector": "Steel",
-      "evidence_type": "No evidence"
-    },
-    {
       "dependency_name": "Resource availability",
       "dependency_description": "MESSAGEix-Materials tracks recyclable steel scrap endogenously, so scrap availability limits secondary steelmaking in Low Demand (MESSAGE); scrap volumes are not reported.",
       "sector": "Steel",
       "evidence_type": "Anecdotal"
-    },
-    {
-      "dependency_name": "Environmental impacts and ecosystem services",
-      "dependency_description": "not applicable.",
-      "sector": "Steel",
-      "evidence_type": "No evidence"
-    },
-    {
-      "dependency_name": "Labor availability",
-      "dependency_description": "not applicable.",
-      "sector": "Steel",
-      "evidence_type": "No evidence"
     }
   ],
   "dataAvailability": {

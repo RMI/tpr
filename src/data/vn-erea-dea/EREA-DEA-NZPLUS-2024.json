@@ -345,7 +345,7 @@
     "policies": "Power operating rules are relaxed, early coal decommissioning and flexible operation from 2030.",
     "emissionsTargets": "Emissions target of 0 Mt for the energy sector in 2050, tighter than the National Climate Change Strategy target of 101 Mt. Only industrial process emissions (~20 Mt) remain.",
     "technologyCosts": "The zero cap forces costlier options: 28 GW SMR (3.5% of capacity but 10% of investment), 135 GW rooftop solar, DAC (10 Mt), and green ammonia. The annual system cost in 2050 is the highest of all pathways in this report.",
-    "investmentChange": "not applicable.",
+    "investmentChange": null,
     "macroeconomicDrivers": "GDP growth of 7%/y (2021-30) and 6.5%/y (2030-50). Electricity demand rises further to ~1,500 TWh because of deeper electrification, not different macro assumptions.",
     "behavioralShifts": "Modal shift from cars/motorcycles to urban rail and from road/ship/air to rail cuts transport fuel use by at least 9% versus BSL and is the main reason NZ system cost is 5% below BSL. 40% of EVs and 18% of electric industrial load are assumed to shift demand flexibly.",
     "otherDrivers": "Renewable potential is doubled. Land-based solar potential is 272 GW, assuming more land for energy. Nuclear is added where solar and onshore wind are exhausted."

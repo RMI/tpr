@@ -4367,8 +4367,8 @@
     "technologyCosts": "Unit technology costs are endogenous and deployment-linked: future cost evolution is tied to deployment levels, following a non-linear learning curve.",
     "investmentChange": "The shift toward low-carbon investment is substantially larger than in the corresponding IEA STEPS pathway. Average annual total investment rises from US$3 785.2 billion in 2024–2030 to US$4 430.0 billion in 2041–2050, while the fossil component falls from US$863.1 to US$363.0 billion, taking the fossil share from about 23% to about 8%.",
     "macroeconomicDrivers": "Population follows the UN medium variant, reaching 9.68 billion in 2050, and GDP grows from US$175,981 billion to US$357,510 billion (2023, PPP).",
-    "behavioralShifts": "not applicable.",
-    "otherDrivers": "not applicable."
+    "behavioralShifts": null,
+    "otherDrivers": null
   },
   "dependencies": [
     {

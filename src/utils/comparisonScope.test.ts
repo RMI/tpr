@@ -472,6 +472,8 @@ describe("defaultGeographyForColumn", () => {
 
   it("prefers the search selection, in this publication's own spelling", () => {
     // "Southeast Asia" is the filter vocabulary; ACE writes it with a space.
+    // This fixture's region is only 3 / 11 of the filter's, so it is accepted
+    // by name, not by Jaccard (#1116).
     expect(
       defaultGeographyForColumn(
         { geography: "Southeast Asia" },
@@ -533,6 +535,76 @@ describe("defaultGeographyForColumn", () => {
     expect(
       defaultGeographyForColumn({ geography: "TH" }, withThailand, mixed),
     ).toBe("South East Asia");
+  });
+  it("opens on the matching region, not a bigger one that contains it (#1116)", () => {
+    // IEA 2024's shape: Asia Pacific holds every code of the search, TL
+    // included, but is far broader than the publication's own Southeast Asia.
+    const ieaAsia = pathway({
+      id: "IEA-STEPS-2024",
+      publisher: "IEA",
+      sectors: ["Power"],
+      global: true,
+      regions: {
+        "Asia Pacific": [
+          ...["BN", "ID", "KH", "LA", "MM", "MY", "PH", "SG", "TH", "TL", "VN"],
+          ...["AU", "NZ", "CN", "JP", "KR", "IN", "BD", "PK", "LK", "NP"],
+        ],
+        "Southeast Asia": [
+          "BN",
+          "ID",
+          "KH",
+          "LA",
+          "MM",
+          "MY",
+          "PH",
+          "SG",
+          "TH",
+          "VN",
+        ],
+      },
+    });
+
+    expect(
+      defaultGeographyForColumn(
+        { geography: "Southeast Asia" },
+        ieaAsia,
+        options("Global", "Asia Pacific", "Southeast Asia"),
+      ),
+    ).toBe("Southeast Asia");
+  });
+
+  it("falls back to the leading option when nothing matches closely enough (#1116)", () => {
+    // JRC's shape: a residual region (6 / 14) and separately modelled
+    // countries (1 / 11 each). None is the reader's Southeast Asia, so the
+    // column opens where it would with no search at all.
+    const jrc = pathway({
+      id: "JRC-GECO-1.5C-2025",
+      publisher: "JRC",
+      sectors: ["Power"],
+      global: true,
+      regions: {
+        "Rest South East Asia": [
+          "BN",
+          "KH",
+          "LA",
+          "MM",
+          "PH",
+          "SG",
+          "MN",
+          "KP",
+          "TW",
+        ],
+      },
+      country: { ID: ["ID"], MY: ["MY"], TH: ["TH"], VN: ["VN"] },
+    });
+
+    expect(
+      defaultGeographyForColumn(
+        { geography: "Southeast Asia" },
+        jrc,
+        options("Global", "Rest South East Asia", "ID", "MY", "TH", "VN"),
+      ),
+    ).toBe("Global");
   });
 });
 

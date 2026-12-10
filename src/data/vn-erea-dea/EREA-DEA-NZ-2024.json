@@ -344,7 +344,7 @@
     "policies": "Power operating rules are relaxed, early coal decommissioning and flexible operation from 2030.",
     "emissionsTargets": "There is an emissions cap in 2050 (from the National Climate Change Strategy) of 101 Mt CO2e in the energy system plus 20 Mt of industrial process emissions. Net zero is achieved by an exogenous -185 Mt LULUCF sink.",
     "technologyCosts": "Least-cost choice under the emissions cap front-loads cheap land-based solar (48 GW by 2030) and onshore wind to avoid stranded thermal plants. Offshore wind (84 GW by 2050) and batteries (98 GW) follow as costs fall. CCS in power and H2 co-firing are rejected as too costly. A +70% solar capex sensitivity cuts 2050 solar from ~406 GW to 250 GW.",
-    "investmentChange": "not applicable.",
+    "investmentChange": null,
     "macroeconomicDrivers": "GDP growth of 7%/y (2021-30) and 6.5%/y (2030-50), with industry at 40% and services 50% of GDP from 2030, drives a 4.5-fold rise in electricity demand to 1,127 TWh. A 7.5%/y High-GDP sensitivity is run on NZ.",
     "behavioralShifts": "Modal shift from cars/motorcycles to urban rail and from road/ship/air to rail cuts transport fuel use by at least 9% versus BSL and is the main reason NZ system cost is 5% below BSL. 40% of EVs and 18% of electric industrial load are assumed to shift demand flexibly.",
     "otherDrivers": "Renewable potential is doubled. Land-based solar potential is 272 GW, assuming more land for energy."

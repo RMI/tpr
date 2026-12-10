@@ -150,10 +150,10 @@
     "policies": "Fossil fuel phaseout and technology share constraints define the allowed capacity mix.",
     "emissionsTargets": "There is no rigid emissions target, but the assumptions are designed to achieve near-zero emissions by 2050.",
     "technologyCosts": "Technology-specific capital, O&M, and fuel costs determine least-cost expansion and dispatch.",
-    "investmentChange": "not applicable.",
+    "investmentChange": null,
     "macroeconomicDrivers": "Shared Socioeconomic Pathway 2 (SSP2) macroeconomic and growth assumptions expand demand and GDP.",
     "behavioralShifts": "Smart-meter response and a modeled shift to fully electric road vehicles reduce end-use energy intensity.",
-    "otherDrivers": "not applicable."
+    "otherDrivers": null
   },
   "dependencies": [
     {

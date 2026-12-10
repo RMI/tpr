@@ -147,8 +147,8 @@
   "coreDrivers": {
     "policies": "Fossil fuel phaseout, aggressive solar and import targets, gas to hydrogen conversion, CCS, and full road electrification drive HA2.",
     "emissionsTargets": "There is no rigid emissions target, but the assumptions are designed to achieve near-zero emissions by 2050.",
-    "technologyCosts": "not applicable.",
-    "investmentChange": "not applicable.",
+    "technologyCosts": null,
+    "investmentChange": null,
     "macroeconomicDrivers": "Shared Socioeconomic Pathway 2 (SSP2) macroeconomic and growth assumptions expand demand and GDP.",
     "behavioralShifts": "Smart-meter response and a modeled shift to fully electric road vehicles reduce end-use energy intensity.",
     "otherDrivers": "Compared to the complementary HA1 pathway, HA2 uses a diversified generation mix with nuclear, geothermal, solar, and a larger share of inputs to decarbonize."

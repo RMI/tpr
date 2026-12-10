@@ -133,11 +133,11 @@
   },
   "coreDrivers": {
     "policies": "BAU models one policy effect: the ban on new coal-fired capacity. Coal additions are limited to projects committed in the state-owned PLN roadmap. Captive plants, exempt from the ban, keep coming online from the construction pipeline, sharply raising their emissions. No early retirement date for existing plants, co-firing mandate, utilization limit, carbon price, or subsidy applies. The fleet runs to its technical life.",
-    "emissionsTargets": "not applicable.",
+    "emissionsTargets": null,
     "technologyCosts": "Unit costs drive the BAU capacity expansion, with a least-cost optimization. Build and O&M costs determine which plants are built after 2030, while regulated fuel prices, including the coal price cap, keep existing coal and gas at the bottom of the merit order. The report states that the scenarios assume prevailing regulation favoring low-cost fossil fuel, so cost assumptions work against low-carbon deployment in BAU.",
-    "investmentChange": "not applicable.",
+    "investmentChange": null,
     "macroeconomicDrivers": "Electricity demand growth is the dominant driver of BAU, and in the absence of any policy or emissions constraint it is what sets the scale of the fleet. The demand projection follows draft National Electricity Planning and is applied identically in both scenarios.",
-    "behavioralShifts": "not applicable.",
+    "behavioralShifts": null,
     "otherDrivers": "Three fleet assumptions, not market or policy response, shape the BAU curve: every coal unit runs at a constant capacity factor, units retire after a fixed operating life (co-firing units may run beyond 2040), and gas emissions stay frozen at their 2022 Ember value. As nothing else varies, the 2025 peak and subsequent decline stem entirely from the vintage profile of the existing and under-construction fleet. This is an input-assumption driver, not a policy, target, cost or macroeconomic one."
   },
   "dependencies": [

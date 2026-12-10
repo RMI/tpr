@@ -345,7 +345,7 @@
     "policies": "The scenario follows PDP8 2030 LNG additions with 11 GW of added gas. Deeper electrification happens in the transport sector, including rail electrification.",
     "emissionsTargets": "There is an emissions cap in 2050 (from the National Climate Change Strategy) of 101 Mt CO2e in the energy system plus 20 Mt of industrial process emissions.",
     "technologyCosts": "Least-cost choice under tight transport and land limits buys costly renewable fuels, while power decarbonizes more slowly, raising the cost of achieving net zero.",
-    "investmentChange": "not applicable.",
+    "investmentChange": null,
     "macroeconomicDrivers": "GDP growth of 7%/y (2021-30) and 6.5%/y (2030-50), with industry at 40% and services 50% of GDP from 2030.",
     "behavioralShifts": "Modal shift from cars/motorcycles to urban rail and from road/ship/air to rail. Transport electricity demand reaches 408 TWh in 2050.",
     "otherDrivers": "Renewable potential set to 136 GW land-based solar, fully used by 2050, slowing power decarbonization and lifting cumulative emissions 7% above the NZ pathway."

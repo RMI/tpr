@@ -232,11 +232,11 @@
   },
   "coreDrivers": {
     "policies": "As in Current Measures, policies in place by Nov 2025 shape the baseline. Industrial carbon price rises to $170/t by 2030, then flat. Clean Electricity Regulations push non-emitting generation above 96% by 2050 with clean fuel, vehicle, efficiency, methane and HFC rules on top. Passenger ZEV represents 60% of sales by 2030, and 100% by 2035. Investment Tax Credits lower CCUS, hydrogen and clean power costs. With lower activity the same policies leave emissions 9% below Current Measures in 2050.",
-    "emissionsTargets": "not applicable.",
+    "emissionsTargets": null,
     "technologyCosts": "Electricity capacity is chosen by a least-cost model, so unit capital costs steer the build. Baseline cost views from NREL ATB 2024, EIA and IEA decline from 2024 to 2050: onshore wind by 23%, solar by 38%, NG with CCUS by 24%, and SMR  by 37%; with only ~30% demand growth the least-cost build adds ~55 GW onshore wind, 3.0 GW SMR and 5.75 GW NG with CCUS by 2050, the smallest additions of any scenario, with wind at 23% of generation.",
-    "investmentChange": "not applicable.",
+    "investmentChange": null,
     "macroeconomicDrivers": "Differentiating driver to Current Measure: weaker export demand cuts ~0.4 pp/yr from GDP growth versus Current Measures (1.2%/yr; population 0.5%/yr to 47 M; CPI 2.0%). GDP is ~10% (> $450 bn) below Current Measures in 2050, so end-use demand is ~10% lower and broadly flat versus 2023.",
-    "behavioralShifts": "not applicable.",
+    "behavioralShifts": null,
     "otherDrivers": "Lower market drivers: Brent ~US$55/bbl from 2030, Henry Hub dipping to ~$2.75 by 2030. 1 LNG project and 1.5GW of data center loads are needed by 2050."
   },
   "dependencies": [

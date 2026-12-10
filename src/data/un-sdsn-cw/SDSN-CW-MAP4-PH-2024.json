@@ -203,7 +203,7 @@
     "technologyCosts": "Least-cost optimization makes technology capital/O&M/fuel costs a core driver. MAP4 excludes monetized GHG externalities from the objective, allowing more coal use and higher interim emissions than its paired externality case.",
     "investmentChange": "Total cumulative investment in the power sector reaches US$1033B by 2050, but no low-carbon breakdown is provided.",
     "macroeconomicDrivers": "Electricity demand is driven by common macroeconomic assumptions. Population follows the UN World Population Prospects 2019 medium-fertility projection.",
-    "behavioralShifts": "not applicable.",
+    "behavioralShifts": null,
     "otherDrivers": "Excluding environmental externalities from the objective is a distinctive scenario-design driver. The resulting system uses more coal and produces higher interim emissions than the paired externality-inclusive pathway."
   },
   "dependencies": [
@@ -224,12 +224,6 @@
       "dependency_description": "MAP4 retains the all-RE capital burden, about US$2.193tn cumulative investment and 52.22 US¢/kWh generation cost in 2060, even without externalities in the objective.",
       "sector": "Power",
       "evidence_type": "Quantitative"
-    },
-    {
-      "dependency_name": "Public acceptance",
-      "dependency_description": "not applicable.",
-      "sector": "Power",
-      "evidence_type": "No evidence"
     },
     {
       "dependency_name": "Consumer and client behavior",
@@ -260,12 +254,6 @@
       "dependency_description": "The scenario provide social costs of environmental damage caused by GHG emissions but did not include it in its optimization model to diminish system costs.",
       "sector": "Power",
       "evidence_type": "Quantitative"
-    },
-    {
-      "dependency_name": "Labor availability",
-      "dependency_description": "not applicable.",
-      "sector": "Power",
-      "evidence_type": "No evidence"
     }
   ],
   "dataAvailability": {

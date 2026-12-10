@@ -200,11 +200,11 @@
   },
   "coreDrivers": {
     "policies": "Coal-moratorium exemptions, renewable energy share goals, offshore wind/nuclear plans, and a 40-year coal-retirement assumption shape the pathway. However the pathway misses some interim renewable energy share targets.",
-    "emissionsTargets": "not applicable.",
+    "emissionsTargets": null,
     "technologyCosts": "Running costs influence dispatch, while NREL-based capital/O&M assumptions determine reported investment and production costs. Renewable energy unit costs generally decline over time.",
-    "investmentChange": "not applicable.",
+    "investmentChange": null,
     "macroeconomicDrivers": "Electricity demand is driven by common macroeconomic assumptions. Population follows the UN World Population Prospects 2019 medium-fertility projection.",
-    "behavioralShifts": "not applicable.",
+    "behavioralShifts": null,
     "otherDrivers": "Order and block size of new plants are set exogenously based on existing plant sizes and policy pronouncements."
   },
   "dependencies": [
@@ -255,18 +255,6 @@
       "dependency_description": "Renewable potential bounds are modeled, but SEP's lower RE build remains well below the national wind/solar/hydro potentials so resource availability is not strongly binding.",
       "sector": "Power",
       "evidence_type": "Quantitative"
-    },
-    {
-      "dependency_name": "Environmental impacts and ecosystem services",
-      "dependency_description": "not applicable.",
-      "sector": "Power",
-      "evidence_type": "No evidence"
-    },
-    {
-      "dependency_name": "Labor availability",
-      "dependency_description": "not applicable.",
-      "sector": "Power",
-      "evidence_type": "No evidence"
     }
   ],
   "dataAvailability": {

@@ -2022,12 +2022,12 @@
   },
   "coreDrivers": {
     "policies": "The CPS holds today's legislated and regulated energy policies fixed. No new measures are added, and where existing policies target a range of outcomes the lower end is assumed. Time-bound policies (e.g., tax credits, mandates with an expiry date) are not renewed or strengthened once they lapse, even where governments have signaled further action.",
-    "emissionsTargets": "not applicable.",
+    "emissionsTargets": null,
     "technologyCosts": "Falling unit costs for solar PV and battery storage continue to support their expansion even without new policy support, driving most incremental power capacity. Higher-cost or still-immature low-carbon options (CCUS, green hydrogen) see markedly slower deployment than in the accompanying STEPS/NZE under CPS's \"generally cautious perspective on the speed at which new energy technologies are deployed.\".",
     "investmentChange": "Low-emissions technologies' share of total energy investment rises only marginally, to about 70% in 2035. Spending stays tilted toward maintaining conventional supply. Oil and gas supply investment rises about 7% over 2025–2035.",
     "macroeconomicDrivers": "Population and GDP growth are common assumptions across all three WEO–2025 scenarios (global GDP CAGR 2024–2050 = 2.6%, population rising from 8.09 to 9.57 billion). In the CPS scenario where there are no new policy or technology-breakthrough assumptions, these demographic and macroeconomic trends are the primary driver of the modeled increase in energy service demand.",
-    "behavioralShifts": "not applicable.",
-    "otherDrivers": "not applicable."
+    "behavioralShifts": null,
+    "otherDrivers": null
   },
   "dependencies": [
     {

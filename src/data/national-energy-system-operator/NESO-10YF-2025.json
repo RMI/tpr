@@ -239,9 +239,9 @@
   },
   "coreDrivers": {
     "policies": "Carbon prices follow the base forecast. The Future Homes Standard bans fossil fuel boilers in new builds from 2027, but there is no wider boiler phase-out. Homes receive about £1,800 each in efficiency grants, and long-duration storage receives cap and floor revenue support from the early 2030s. Renewable growth reflects current policies, while battery electric vehicle uptake is slower than the Zero Emission Vehicle mandate requires.",
-    "emissionsTargets": "not applicable.",
+    "emissionsTargets": null,
     "technologyCosts": "Technology costs act on the demand side, with heat pump capital costs falling 25% by 2030 to support uptake. Power capacity is not cost-optimised and is instead based on the current project pipeline and its progress.",
-    "investmentChange": "not applicable.",
+    "investmentChange": null,
     "macroeconomicDrivers": "With no target to meet, forecasts of population, housing and economic output are a main driver of demand to 2035. These forecasts are the same across all pathways in this report. Data centre growth is mid-range for this report. Demand forecasts include uncertainty bands based on past forecast errors.",
     "behavioralShifts": "Consumer engagement varies by technology. Smart charger adoption and vehicle-to-grid engagement are the second highest in this report, with 16% of vehicles providing vehicle-to-grid in 2035. Take-up of smart tariffs is slower, with more consumers keeping flat tariffs. By 2035, 8% of homes have air conditioning.",
     "otherDrivers": "Capacity additions follow the current project pipeline and its progress through grid connection registers. Interconnectors start operating on realistic dates that allow for current delays, and long-duration storage does not grow until cap and floor support is in place."

@@ -254,12 +254,14 @@ describe("ComparisonPage — structured geography", () => {
         global → "Global", region key → "Europe", ISO-2 → country name.
 
       getAllByText rather than getByText: the scope header's per-column
-      dropdown mirrors the coverage section, so a token the column has selected
-      appears twice on the page by design.
+      slots mirror the coverage section, so a token a column offers as a
+      button appears twice on the page by design.
     */
     expect(screen.getAllByText("Global").length).toBeGreaterThan(0);
     expect(screen.getAllByText("Europe").length).toBeGreaterThan(0);
-    expect(screen.getByText("United States of America")).toBeInTheDocument();
+    expect(
+      screen.getAllByText("United States of America").length,
+    ).toBeGreaterThan(0);
     expect(screen.getAllByText("Germany").length).toBeGreaterThan(0);
     expect(screen.getByText("France")).toBeInTheDocument();
   });
@@ -342,6 +344,40 @@ describe("ComparisonPage — pathways with no sector in common", () => {
   });
 });
 
+/** One column's geography slots, by the group named for its pathway. */
+const columnGroup = (name: string) =>
+  screen.getByRole("group", { name: `Geography for ${name}` });
+
+/**
+ * What one column has selected (Option B): "Global" when that level is chosen,
+ * otherwise the value line's selection, a dropdown ("Country: Germany") or a
+ * level's only option shown as a value.
+ */
+const columnShows = (name: string): string | null => {
+  const levels = within(columnGroup(name)).getByRole("radiogroup");
+  const level = within(levels)
+    .getAllByRole("radio")
+    .find((r) => r.getAttribute("aria-checked") === "true")
+    ?.getAttribute("aria-label");
+  if (!level) return null;
+  if (level === "Global") return "Global";
+  const line = levels.nextElementSibling as HTMLElement;
+  const trigger = line.querySelector("[aria-haspopup]");
+  const match = /^(?:Region|Country): (.+)$/.exec(
+    trigger?.getAttribute("aria-label") ?? "",
+  );
+  return match ? match[1] : line.textContent?.trim() || null;
+};
+
+/** Pick a sector from the shared Sector dropdown. */
+const pickSector = async (
+  user: ReturnType<typeof userEvent.setup>,
+  sector: string,
+) => {
+  await user.click(screen.getByRole("button", { name: /^Sector:/ }));
+  await user.click(screen.getByRole("option", { name: sector }));
+};
+
 describe("ComparisonPage — shared scope", () => {
   beforeEach(() => {
     sessionStorage.clear();
@@ -352,10 +388,6 @@ describe("ComparisonPage — shared scope", () => {
     vi.restoreAllMocks();
   });
 
-  /** The geography control for one column, by the pathway it belongs to. */
-  const columnTrigger = (name: string) =>
-    screen.getByRole("button", { name: `Geography for ${name}` });
-
   it("takes each column's geography from the URL", async () => {
     await mountWithFixtures(
       "cmp-a,cmp-b&sector=Power&geography=cmp-a:Europe,cmp-b:DE",
@@ -363,14 +395,11 @@ describe("ComparisonPage — shared scope", () => {
 
     await screen.findByText("PubA: Comparison Pathway A", undefined, WAIT);
 
-    expect(columnTrigger("PubA: A (2024)")).toHaveTextContent("Europe");
-    expect(columnTrigger("PubB: B (2023)")).toHaveTextContent("Germany");
-    expect(
-      screen
-        .getAllByRole("button")
-        .filter((b) => b.getAttribute("aria-pressed") === "true")
-        .map((b) => b.textContent),
-    ).toEqual(["Power"]);
+    expect(columnShows("PubA: A (2024)")).toBe("Europe");
+    expect(columnShows("PubB: B (2023)")).toBe("Germany");
+    expect(screen.getByRole("group", { name: "Sector" })).toHaveTextContent(
+      "Power",
+    );
   });
 
   it("defaults each column independently when the URL carries none", async () => {
@@ -380,8 +409,8 @@ describe("ComparisonPage — shared scope", () => {
 
     await screen.findByText("PubA: Comparison Pathway A", undefined, WAIT);
 
-    expect(columnTrigger("PubA: A (2024)")).toHaveTextContent("Global");
-    expect(columnTrigger("PubB: B (2023)")).toHaveTextContent("Germany");
+    expect(columnShows("PubA: A (2024)")).toBe("Global");
+    expect(columnShows("PubB: B (2023)")).toBe("Germany");
   });
 
   it("ignores a token the column does not declare", async () => {
@@ -393,8 +422,8 @@ describe("ComparisonPage — shared scope", () => {
 
     await screen.findByText("PubA: Comparison Pathway A", undefined, WAIT);
 
-    expect(columnTrigger("PubA: A (2024)")).toHaveTextContent("Global");
-    expect(columnTrigger("PubB: B (2023)")).toHaveTextContent("Germany");
+    expect(columnShows("PubA: A (2024)")).toBe("Global");
+    expect(columnShows("PubB: B (2023)")).toBe("Germany");
   });
 
   it("warns that the columns are not showing the same geography", async () => {
@@ -406,15 +435,23 @@ describe("ComparisonPage — shared scope", () => {
     ).toBeInTheDocument();
   });
 
-  it("offers only geographies with data, while the Geographies section lists them all (#1046)", async () => {
+  it("lets a column select only geographies with data, greying the rest (D2)", async () => {
     // B declares DE and FR, but holds data for DE only.
     await mountWithFixtures("cmp-a,cmp-b");
     await screen.findByText("PubA: Comparison Pathway A", undefined, WAIT);
 
-    await userEvent.click(columnTrigger("PubB: B (2023)"));
-    expect(
-      screen.getAllByRole("option").map((o) => o.textContent?.trim()),
-    ).toEqual(["Germany"]);
+    await userEvent.click(
+      within(columnGroup("PubB: B (2023)")).getByRole("button", {
+        name: "Country: Germany",
+      }),
+    );
+    expect(screen.getByRole("option", { name: "Germany" })).not.toHaveAttribute(
+      "aria-disabled",
+    );
+    expect(screen.getByRole("option", { name: "France" })).toHaveAttribute(
+      "aria-disabled",
+      "true",
+    );
 
     const coverage = screen
       .getByRole("heading", { name: /Geographies/ })
@@ -456,14 +493,18 @@ describe("ComparisonPage — shared scope", () => {
     const b = a.nextElementSibling as HTMLElement;
 
     // A resolves exactly at Power · Europe; B, asked for Germany, inherits its
-    // across-sectors row there and says so.
+    // across-sectors row there, and its scope tab says so.
+    const halves = (cell: HTMLElement) =>
+      within(within(cell).getByRole("list", { name: "Scope shown" }))
+        .getAllByRole("listitem")
+        .map((half) => half.textContent);
     expect(within(a).getByText("Moderate decrease")).toBeInTheDocument();
-    expect(within(a).queryByText(/ · /)).not.toBeInTheDocument();
+    expect(halves(a)).toEqual(["Power", "Europe"]);
     expect(within(b).queryByText("Moderate decrease")).not.toBeInTheDocument();
-    expect(within(b).getByText("Across sectors · Germany")).toBeInTheDocument();
+    expect(halves(b)).toEqual(["Across sectors", "Germany"]);
   });
 
-  it("badges a key feature the column inherits from a broader scope", async () => {
+  it("names the broader scope a column's key feature comes from", async () => {
     // US records nothing, so A's trajectory comes from across sectors · Global.
     await mountWithFixtures(
       "cmp-a,cmp-b&sector=Power&geography=cmp-a:US,cmp-b:DE",
@@ -471,7 +512,14 @@ describe("ComparisonPage — shared scope", () => {
     await screen.findByText("PubA: Comparison Pathway A", undefined, WAIT);
 
     expect(screen.queryByText("Moderate decrease")).not.toBeInTheDocument();
-    expect(screen.getByText("Across sectors · Global")).toBeInTheDocument();
+    const label = screen.getByText("Emissions trajectory", { selector: "p" })
+      .parentElement as HTMLElement;
+    const a = label.nextElementSibling as HTMLElement;
+    expect(
+      within(within(a).getByRole("list", { name: "Scope shown" }))
+        .getAllByRole("listitem")
+        .map((half) => half.textContent),
+    ).toEqual(["Across sectors", "Global"]);
   });
 
   it("changes one column without disturbing the other", async () => {
@@ -479,11 +527,14 @@ describe("ComparisonPage — shared scope", () => {
     await screen.findByText("PubA: Comparison Pathway A", undefined, WAIT);
 
     const user = userEvent.setup();
-    await user.click(columnTrigger("PubA: A (2024)"));
-    await user.click(screen.getByRole("option", { name: "Europe" }));
+    await user.click(
+      within(columnGroup("PubA: A (2024)")).getByRole("radio", {
+        name: "Region",
+      }),
+    );
 
-    expect(columnTrigger("PubA: A (2024)")).toHaveTextContent("Europe");
-    expect(columnTrigger("PubB: B (2023)")).toHaveTextContent("Germany");
+    expect(columnShows("PubA: A (2024)")).toBe("Europe");
+    expect(columnShows("PubB: B (2023)")).toBe("Germany");
   });
 });
 
@@ -535,7 +586,7 @@ describe("ComparisonPage — dependencies", () => {
     // Steel has no benchmark data in either column; E's dependencies alone
     // make it a selectable sector rather than an outlined one.
     const user = userEvent.setup();
-    await user.click(screen.getByRole("button", { name: "Steel" }));
+    await pickSector(user, "Steel");
 
     expect(screen.getByText("Needs green hydrogen.")).toBeInTheDocument();
     expect(
@@ -563,9 +614,7 @@ describe("ComparisonPage — key features make a token selectable", () => {
 
     // F has no benchmark data, so without its key features the column would
     // have no geography at all.
-    expect(
-      screen.getByRole("button", { name: "Geography for PubF: F (2024)" }),
-    ).toHaveTextContent("Global");
+    expect(columnShows("PubF: F (2024)")).toBe("Global");
 
     // The coverage section still speaks only about data in this tool.
     const coverage = screen
@@ -582,7 +631,7 @@ describe("ComparisonPage — key features make a token selectable", () => {
     // Neither column has Steel data or a Steel dependency; F's key features
     // alone make it selectable.
     const user = userEvent.setup();
-    await user.click(screen.getByRole("button", { name: "Steel" }));
+    await pickSector(user, "Steel");
 
     expect(screen.getByText("Minor decrease")).toBeInTheDocument();
   });
