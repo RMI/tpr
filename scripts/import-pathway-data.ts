@@ -6,29 +6,39 @@
  *   npx ts-node --esm scripts/import-pathway-data.ts --dry-run
  *   npx ts-node --esm scripts/import-pathway-data.ts
  *   npx ts-node --esm scripts/import-pathway-data.ts --xlsx other.xlsx --sheet-prefix pathway_
+ *   npx ts-node --esm scripts/import-pathway-data.ts --dry-run --allow-unmatched
+ *
+ * A workbook row the import cannot place -- a metadata row with no TARGETS
+ * entry, or a sub-sheet row matching no metadata row -- stops the import (#993).
+ * `--allow-unmatched` lists and skips such rows instead, for a workbook that
+ * holds pathways not ready to import.
  *
  * Then run `npm run schema:check` and prettier over the written src/data JSON.
  *
- * This is a development tool, not a runtime path. It writes files in place and
- * prints a report of everything it could not map cleanly (unresolved scopes,
- * enum/vocabulary mismatches) rather than emitting anything that would fail
- * `npm run schema:check`. Over-length prose is an authoring error that blocks
- * the import: the limits are the cookbook's (tpr-tpc decision 0028), and text
- * over one would otherwise be lost.
+ * This is a development tool, not a runtime path. It prints a report of
+ * everything it could not map cleanly (unresolved scopes, enum/vocabulary
+ * mismatches), and stops on authoring errors -- over-length prose (the
+ * cookbook's limits, tpr-tpc decision 0028), conflicting rows, Excel error
+ * cells, and any built file that `npm run schema:check` would reject
+ * (validateBuiltDocs). When there are none it writes every file, or none
+ * (commitWrites).
  *
  * Sheet names are parameterized (`--sheet-prefix`, default `draft_`) because the
  * final `pathway_*` sheets are not populated yet; switch the prefix once they are.
  *
- * Scope of the current workbook: 75 pathways -- IEA (WEO 2025 and 2024), ACE,
- * UN SDSN/CW (Thailand, Myanmar, Laos, Singapore, Malaysia, Philippines),
- * Philippines DOE, CGS/IESR, JETP-ID, JRC, UTS-ISF, TransitionZero, EREA/DEA
- * and NGFS (21, one per scenario and model). Rows without a TARGETS entry are
- * listed in the report as unmatched and not imported. Region memberships come
- * from each pathway's Regions cell.
+ * TARGETS lists every pathway metadata file in src/data -- updates to existing
+ * files, and the files new pathways create from a template. So the next import
+ * overwrites any hand edit to these files: correct the workbook instead. Region
+ * memberships come from each pathway's Regions cell.
+ *
+ * The workbook has no column for `sectors[].segments` or
+ * `dataAvailability.overall`, so an update does not carry them over (#1128).
+ * No file uses either today; one that starts to needs a column first.
  */
 import { promises as fs } from "node:fs";
 import { fileURLToPath } from "node:url";
 import ExcelJS from "exceljs";
+import { commitWrites } from "./commit-writes.ts";
 import isoCountries from "i18n-iso-countries";
 import {
   availabilityMetricsForSector,
@@ -39,6 +49,10 @@ import {
   isForbiddenKeyFeatureSector,
   type KeyFeatureKey,
 } from "../src/utils/keyFeatureRules.ts";
+import { validateFilesBySchema } from "../src/utils/validateData.ts";
+import { validateScopedEntries } from "../src/utils/validateScopes.ts";
+import { commonSchemas } from "../src/schema/common/index.ts";
+import type { PathwayMetadataV2 } from "../src/types/pathwayMetadata.v2.d.ts";
 import countryCodeSchema from "../src/schema/common/countryCode.v1.json" with { type: "json" };
 import pathwayMetadataV2Schema from "../src/schema/pathwayMetadata.v2.json" with { type: "json" };
 import sectorSchema from "../src/schema/common/sector.v1.json" with { type: "json" };
@@ -355,6 +369,36 @@ export const TARGETS: Record<string, Target> = {
     mode: "update",
     file: "src/data/institut-energie-trottier/IET-NZ50PS-2024.json",
   },
+  // Climate Change Committee -- The Seventh Carbon Budget (UK, 2025).
+  "CCC:BP:": {
+    mode: "update",
+    file: "src/data/climate-change-committee/CCC-BP-2025.json",
+  },
+  "CCC:BL:": {
+    mode: "update",
+    file: "src/data/climate-change-committee/CCC-BL-2025.json",
+  },
+  // National Energy System Operator -- Future Energy Scenarios 2025 (GB).
+  "NESO:HT:": {
+    mode: "update",
+    file: "src/data/national-energy-system-operator/NESO-HT-2025.json",
+  },
+  "NESO:EE:": {
+    mode: "update",
+    file: "src/data/national-energy-system-operator/NESO-EE-2025.json",
+  },
+  "NESO:HE:": {
+    mode: "update",
+    file: "src/data/national-energy-system-operator/NESO-HE-2025.json",
+  },
+  "NESO:FB:": {
+    mode: "update",
+    file: "src/data/national-energy-system-operator/NESO-FB-2025.json",
+  },
+  "NESO:10YF:": {
+    mode: "update",
+    file: "src/data/national-energy-system-operator/NESO-10YF-2025.json",
+  },
   // UN SDSN / ClimateWorks -- Thailand.
   "SDSN:EXT TH:": {
     mode: "update",
@@ -603,25 +647,53 @@ function ngfsTargets(): Record<string, Target> {
   );
 }
 
-/** Publisher label (any sheet's spelling) -> canonical group used in the key. */
+/**
+ * Publisher label (any sheet's spelling) -> canonical group used in the key.
+ *
+ * Checked in order; the first group with a matching pattern wins (AGF before
+ * SDSN). Every pattern is anchored: an acronym matches only as a whole word,
+ * a name only as a whole phrase, and the bare short labels the sheets use
+ * (`ACE`, `CER`, ...) only as the entire cell (#1113). Plain substrings used to
+ * let another publisher's row through -- "U.S. Department of Energy (DOE)"
+ * keyed as PHDOE, and any label containing "iea", "jrc" or "sdsn" -- and since
+ * scenario codes like REF and BAU repeat across publishers, such a row
+ * overwrote an unrelated pathway.
+ */
+const PUBLISHER_PATTERNS: ReadonlyArray<[string, readonly RegExp[]]> = [
+  ["AGF", [/\basean green future\b/, /\bagf\b/]],
+  ["IEA", [/\binternational energy agency\b/, /\biea\b/]],
+  ["ACE", [/\basean cent(?:re|er) for energy\b/, /^ace$/]],
+  ["CER", [/\bcanada energy regulator\b/, /^cer$/]],
+  ["IET", [/\btrottier\b/, /^iet$/]],
+  ["CCC", [/\bclimate change committee\b/, /^ccc$/]],
+  ["NESO", [/\bnational energy system operator\b/, /^neso$/]],
+  // The Philippines must be named: "Department of Energy" alone is any
+  // country's (#1113).
+  ["PHDOE", [/\bphilippines?\b/]],
+  ["JRC", [/\bjoint research cent(?:re|er)\b/, /\bjrc\b/]],
+  ["JETP", [/\bjetp\b/]],
+  [
+    "SDSN",
+    [
+      /\bsustainable development solutions network\b/,
+      /\bsdsn\b/,
+      /\bclimateworks\b/,
+    ],
+  ],
+  [
+    "CGS",
+    [/\bcent(?:re|er) for global sustainability\b/, /\bcgs\b/, /\biesr\b/],
+  ],
+  ["NGFS", [/\bgreening the financial system\b/, /\bngfs\b/]],
+  ["UTS", [/\buniversity of technology sydney\b/, /\buts[- ]isf\b/]],
+  ["TZ", [/\btransitionzero\b/]],
+  ["EREA", [/\brenewable energy authority\b/, /\berea\b/]],
+];
+
 export function publisherGroup(label: string): string | null {
-  const l = label.toLowerCase();
-  if (l.includes("green future") || l.includes("agf")) return "AGF";
-  if (l.includes("iea") || l.includes("international energy")) return "IEA";
-  if (l.includes("asean centre") || l === "ace") return "ACE";
-  if (l.includes("canada energy regulator") || l === "cer") return "CER";
-  if (l.includes("trottier") || l === "iet") return "IET";
-  if (l.includes("philippines") || l.includes("department of energy"))
-    return "PHDOE";
-  if (l.includes("joint research") || l.includes("jrc")) return "JRC";
-  if (l.includes("jetp")) return "JETP";
-  if (l.includes("sdsn") || l.includes("climateworks")) return "SDSN";
-  if (l.includes("global sustainability") || l.includes("iesr")) return "CGS";
-  if (l.includes("greening the financial") || l.includes("ngfs")) return "NGFS";
-  if (l.includes("technology sydney") || /\buts[- ]isf\b/.test(l)) return "UTS";
-  if (l.includes("transitionzero")) return "TZ";
-  if (l.includes("renewable energy authority") || /\berea\b/.test(l))
-    return "EREA";
+  const l = label.trim().toLowerCase().replace(/\s+/g, " ");
+  for (const [group, patterns] of PUBLISHER_PATTERNS)
+    if (patterns.some((p) => p.test(l))) return group;
   return null;
 }
 
@@ -679,7 +751,18 @@ interface Sheets {
   dataAvailability: Row[];
 }
 
-/** Flatten one ExcelJS cell value to trimmed text. */
+/** A cell value that has no text to import, and why. */
+class UnreadableCell extends Error {}
+
+/**
+ * Flatten one ExcelJS cell value to trimmed text.
+ *
+ * Throws {@link UnreadableCell} for a value that has no text to import: an
+ * Excel error (`#N/A`, `#REF!`, ...), held directly or as a formula's cached
+ * result, or an object shape this function does not know. Both used to fall
+ * through to `String(value)`, i.e. "[object Object]", which `ensurePeriod`
+ * then turned into a valid-looking "[object Object]." in the data (#1112).
+ */
 function cellText(value: ExcelJS.CellValue): string {
   if (value === null || value === undefined) return "";
   if (typeof value === "string") return value.trim();
@@ -688,17 +771,20 @@ function cellText(value: ExcelJS.CellValue): string {
   if (value instanceof Date) return String(value.getFullYear());
   if (typeof value === "object") {
     const v = value as Record<string, unknown>;
+    if ("error" in v)
+      throw new UnreadableCell(`Excel error ${String(v.error)}`);
     if (Array.isArray(v.richText)) {
       return v.richText
         .map((r) => (r as { text?: string }).text ?? "")
         .join("")
         .trim();
     }
-    if ("text" in v && typeof v.text === "string") return v.text.trim();
+    // A hyperlink's text is a string, or rich text when the link is styled.
+    if ("text" in v) return cellText(v.text as ExcelJS.CellValue);
     if ("result" in v) return cellText(v.result as ExcelJS.CellValue);
-    if ("formula" in v) return "";
+    if ("formula" in v || "sharedFormula" in v) return "";
   }
-  return String(value).trim();
+  throw new UnreadableCell(`unreadable cell value ${JSON.stringify(value)}`);
 }
 
 /**
@@ -706,15 +792,31 @@ function cellText(value: ExcelJS.CellValue): string {
  * prose instruction, row 2 is the field name -- so field names come from row 2
  * and data from row 3 on. `CHECK *` and blank-header helper columns are dropped.
  * The final `pathway_*` sheets carry a single header row; `headerRow` handles that.
+ *
+ * A cell with no text to import ({@link cellText}) is an authoring error naming
+ * sheet, cell and column, and reads as blank so the rest is still checked.
  */
-function readSheet(
+export function readSheet(
   ws: ExcelJS.Worksheet | undefined,
   headerRow: number,
+  report: Report,
 ): Row[] {
   if (!ws) return [];
+  const read = (cell: ExcelJS.Cell, header: string | null): string => {
+    try {
+      return cellText(cell.value);
+    } catch (e) {
+      if (!(e instanceof UnreadableCell)) throw e;
+      const column = header === null ? "header" : `column "${header}"`;
+      report.error(
+        `${ws.name}!${cell.address} (${column}): ${e.message} -- fix the cell in the workbook`,
+      );
+      return "";
+    }
+  };
   const headers: Record<number, string> = {};
   ws.getRow(headerRow).eachCell({ includeEmpty: true }, (cell, col) => {
-    const h = cellText(cell.value);
+    const h = read(cell, null);
     if (h && !h.startsWith("CHECK")) headers[col] = h;
   });
   const rows: Row[] = [];
@@ -723,7 +825,7 @@ function readSheet(
     const rec: Row = {};
     let any = false;
     for (const [colStr, header] of Object.entries(headers)) {
-      const text = cellText(row.getCell(Number(colStr)).value);
+      const text = read(row.getCell(Number(colStr)), header);
       rec[header] = text;
       if (text) any = true;
     }
@@ -732,20 +834,37 @@ function readSheet(
   return rows;
 }
 
-async function readWorkbook(path: string, prefix: string): Promise<Sheets> {
+async function readWorkbook(
+  path: string,
+  prefix: string,
+  report: Report,
+): Promise<Sheets> {
   const wb = new ExcelJS.Workbook();
   await wb.xlsx.readFile(path);
   // Draft sheets: two header rows. Final `pathway_` sheets: one.
   const headerRow = prefix === TWO_HEADER_ROW_PREFIX ? 2 : 1;
   const sheet = (base: string) => wb.getWorksheet(`${prefix}${base}`);
   return {
-    metadata: readSheet(sheet(SHEET_BASENAMES.metadata), headerRow),
-    keyFeatures: readSheet(sheet(SHEET_BASENAMES.keyFeatures), headerRow),
-    coreDrivers: readSheet(sheet(SHEET_BASENAMES.coreDrivers), headerRow),
-    dependencies: readSheet(sheet(SHEET_BASENAMES.dependencies), headerRow),
+    metadata: readSheet(sheet(SHEET_BASENAMES.metadata), headerRow, report),
+    keyFeatures: readSheet(
+      sheet(SHEET_BASENAMES.keyFeatures),
+      headerRow,
+      report,
+    ),
+    coreDrivers: readSheet(
+      sheet(SHEET_BASENAMES.coreDrivers),
+      headerRow,
+      report,
+    ),
+    dependencies: readSheet(
+      sheet(SHEET_BASENAMES.dependencies),
+      headerRow,
+      report,
+    ),
     dataAvailability: readSheet(
       sheet(SHEET_BASENAMES.dataAvailability),
       headerRow,
+      report,
     ),
   };
 }
@@ -783,6 +902,39 @@ const NOT_APPLICABLE_CELL = "not applicable";
 export function isAbsent(raw: string): boolean {
   const l = raw.trim().toLowerCase();
   return l === "" || l === "null" || l === "n/a";
+}
+
+/**
+ * The spellings of "not applicable" that mean "no value" in a core-driver or
+ * dependency cell (#1105): the bare marker, and 0023's scope sentinel. Compared
+ * lower-cased and without a trailing full stop.
+ */
+const NOT_APPLICABLE_SPELLINGS = new Set([
+  NOT_APPLICABLE_CELL,
+  "not applicable at this scope level",
+]);
+
+/**
+ * Whether a free-text core-driver or dependency cell says "not applicable".
+ *
+ * Unlike key features, these fields have no sentinel value: a null core driver
+ * already means "not a core driver", and a dependency that does not apply has
+ * no row at all. So any cell that starts with "not applicable" is absent here
+ * (#1105), and must not reach the data as prose. `extra` is true when the cell
+ * goes on past a known spelling ("Not applicable: no aviation modelled"), so
+ * the caller can note the text it is dropping. Key features keep the narrow
+ * {@link isAbsent}.
+ */
+export function notApplicableProse(raw: string): {
+  absent: boolean;
+  extra: boolean;
+} {
+  const l = raw.trim().toLowerCase();
+  if (!/^not applicable\b/.test(l)) return { absent: false, extra: false };
+  return {
+    absent: true,
+    extra: !NOT_APPLICABLE_SPELLINGS.has(l.replace(/\.$/, "")),
+  };
 }
 
 export function matchEnum(
@@ -1076,6 +1228,14 @@ export function resolveGeography(
   if (/^[A-Z]{2}$/.test(up) && allowed.has(up)) return up;
   const alias = GEO_ALIASES[t.toLowerCase()];
   if (alias && allowed.has(alias)) return alias;
+  // A country written by name ("China") or alpha-3 code ("USA") where the
+  // pathway declares it by its ISO2 code: the same scope, so the row keeps it
+  // rather than being dropped with a note (#1128 I13).
+  const named = countryNamedBy(
+    t,
+    [...allowed].filter((a) => /^[A-Z]{2}$/.test(a)),
+  );
+  if (named) return named;
   // Last resort: match ignoring case, punctuation and spacing, so a key-feature
   // token like "Rest Sub Saharan Africa" resolves to a declared region labeled
   // "Rest Sub-Saharan Africa". Genuine word differences ("Other" vs "Rest") do
@@ -1103,6 +1263,20 @@ type ScopedEntry = {
   value: string | string[];
 };
 
+/** A key-feature value as one string: sorted, so a list's order is ignored. */
+function showValue(value: ScopedEntry["value"]): string {
+  return Array.isArray(value)
+    ? `[${[...value].sort().join(", ")}]`
+    : `"${value}"`;
+}
+
+function sameKeyFeatureValue(
+  a: ScopedEntry["value"],
+  b: ScopedEntry["value"],
+): boolean {
+  return showValue(a) === showValue(b);
+}
+
 /**
  * Build the 11 scoped keyFeatures arrays from this pathway's key_features rows.
  * Emits every resolvable (sector, geography) scope. Entries whose sector or
@@ -1125,10 +1299,11 @@ export function buildKeyFeatures(
   id: string,
 ): Record<string, ScopedEntry[]> {
   const fields: Record<string, ScopedEntry[]> = {};
-  const seen: Record<string, Set<string>> = {};
+  // field -> "<sector>\0<geography>" -> the value first given there.
+  const seen: Record<string, Map<string, ScopedEntry["value"]>> = {};
   for (const field of Object.values(KF_COLUMN_TO_FIELD)) {
     fields[field] = [];
-    seen[field] = new Set();
+    seen[field] = new Map();
   }
   const badSectors = new Set<string>();
   const badGeos = new Set<string>();
@@ -1136,6 +1311,8 @@ export function buildKeyFeatures(
   // "<column>\0<sector>" -> the geographies of rows with a value there.
   const forbidden = new Map<string, string[]>();
   let dupScopes = 0;
+  // "<field>\0<sector>\0<geography>" -> every distinct value given there.
+  const conflicts = new Map<string, string[]>();
 
   for (const row of rows) {
     const rawSector = row["Key features sector scope"] ?? "";
@@ -1193,11 +1370,23 @@ export function buildKeyFeatures(
         else badValues.add(`${field}:"${raw}"`);
       }
       if (value === null) continue;
-      if (seen[field].has(scopeKey)) {
-        dupScopes++;
+      const first = seen[field].get(scopeKey);
+      if (first !== undefined) {
+        // The same value twice is harmless and collapses. Different values at
+        // one scope are refused (#1114): keeping the first, as this once did,
+        // picked a winner by row order and hid the case from validateScopes,
+        // which rejects it deliberately.
+        if (sameKeyFeatureValue(first, value)) {
+          dupScopes++;
+          continue;
+        }
+        const key = `${field}\u0000${scopeKey}`;
+        const values = conflicts.get(key) ?? [showValue(first)];
+        if (!values.includes(showValue(value))) values.push(showValue(value));
+        conflicts.set(key, values);
         continue;
       }
-      seen[field].add(scopeKey);
+      seen[field].set(scopeKey, value);
       fields[field].push({ sector, geography, value });
     }
   }
@@ -1216,8 +1405,18 @@ export function buildKeyFeatures(
     parts.push(
       `${badValues.size} off-enum value(s) dropped {${[...badValues].join(", ")}}`,
     );
-  if (dupScopes) parts.push(`${dupScopes} duplicate-scope value(s) collapsed`);
+  if (dupScopes)
+    parts.push(`${dupScopes} identical duplicate-scope value(s) collapsed`);
   if (parts.length > 1) report.note(`${id}: ${parts.join("; ")}`);
+
+  for (const [key, values] of conflicts) {
+    const [field, sector, geography] = key.split("\u0000");
+    report.error(
+      `${id}/keyFeatures.${field}: rows at sector "${sector}", geography` +
+        ` "${geography}" give different values {${values.join(" vs ")}} -- one` +
+        ` scope takes one value; fix or remove the extra row(s)`,
+    );
+  }
 
   // One error per column and sector, naming its rows, rather than one per cell:
   // a pathway can have dozens of Power rows.
@@ -1242,6 +1441,34 @@ export function buildKeyFeatures(
   return fields;
 }
 
+/**
+ * The one core_drivers row a pathway takes (#1128 I10). Repeats that agree on
+ * every driver are harmless and noted; rows that disagree are an authoring
+ * error naming the columns, since reading only the first, as this once did,
+ * ignored the others without a word.
+ */
+export function pickCoreDriversRow(
+  rows: Row[],
+  report: Report,
+  key: string,
+): Row | undefined {
+  if (rows.length <= 1) return rows[0];
+  const cell = (row: Row, column: string) => (row[column] ?? "").trim();
+  const differing = CORE_DRIVER_COLUMNS.map(([column]) => column).filter(
+    (column) => rows.some((row) => cell(row, column) !== cell(rows[0], column)),
+  );
+  if (differing.length === 0)
+    report.note(
+      `${key}: ${rows.length} identical core_drivers rows -- read once`,
+    );
+  else
+    report.error(
+      `${key}: ${rows.length} core_drivers rows disagree on ${differing.join(", ")} -- ` +
+        "a pathway takes one core_drivers row; merge them in the workbook",
+    );
+  return rows[0];
+}
+
 export function buildCoreDrivers(
   row: Row | undefined,
   report: Report,
@@ -1250,7 +1477,13 @@ export function buildCoreDrivers(
   const out: Record<string, string | null> = {};
   for (const [column, field] of CORE_DRIVER_COLUMNS) {
     const raw = row?.[column] ?? "";
-    if (isAbsent(raw)) {
+    const na = notApplicableProse(raw);
+    if (na.extra) {
+      report.note(
+        `${id}/coreDrivers.${field}: "${raw.trim()}" read as not applicable -- text dropped`,
+      );
+    }
+    if (isAbsent(raw) || na.absent) {
       out[field] = null;
       continue;
     }
@@ -1269,6 +1502,7 @@ export function buildDependencies(
 ): Array<Record<string, string>> {
   const deps: Array<Record<string, string>> = [];
   const seen = new Set<string>();
+  const blankEvidence: string[] = [];
   for (const row of rows) {
     const sector = normalizeSector(row["Sector"] ?? "");
     if (!sector) {
@@ -1285,7 +1519,13 @@ export function buildDependencies(
     }
     for (const [column, name] of DEPENDENCY_COLUMNS) {
       const prose = row[column] ?? "";
-      if (isAbsent(prose)) continue;
+      const na = notApplicableProse(prose);
+      if (na.extra) {
+        report.note(
+          `${id}/dependencies "${name}" (${sector}): "${prose.trim()}" read as not applicable -- row dropped`,
+        );
+      }
+      if (isAbsent(prose) || na.absent) continue;
       const description = ensurePeriod(prose);
       withinLimit(
         description,
@@ -1293,9 +1533,25 @@ export function buildDependencies(
         `${id}/dependencies "${name}" (${sector})`,
         report,
       );
-      const evidence =
-        matchEnum(row[`${column}_Evidence type`] ?? "", EVIDENCE_TYPES) ??
-        "No evidence";
+      // #1128 I8: a blank evidence cell defaults to "No evidence" and is
+      // listed; a value outside the vocabulary is an authoring error, since
+      // recording "No evidence" would contradict what the author wrote.
+      const rawEvidence = (row[`${column}_Evidence type`] ?? "").trim();
+      let evidence: string;
+      if (isAbsent(rawEvidence)) {
+        evidence = "No evidence";
+        blankEvidence.push(`${name} (${sector})`);
+      } else {
+        const hit = matchEnum(rawEvidence, EVIDENCE_TYPES);
+        if (!hit) {
+          report.error(
+            `${id}/dependencies "${name}" (${sector}): evidence type "${rawEvidence}" is not one of ` +
+              `${EVIDENCE_TYPES.join(", ")} -- fix the cell in the workbook`,
+          );
+          continue;
+        }
+        evidence = hit;
+      }
       const key = `${name}\u0000${sector}\u0000${description}`;
       if (seen.has(key)) continue;
       seen.add(key);
@@ -1307,6 +1563,10 @@ export function buildDependencies(
       });
     }
   }
+  if (blankEvidence.length > 0)
+    report.note(
+      `${id}/dependencies: blank evidence type read as "No evidence" for ${blankEvidence.join(", ")}`,
+    );
   return deps;
 }
 
@@ -1601,7 +1861,17 @@ export function parseSectorGroups(cell: string): Record<string, string[]> {
   parts.push(cell.slice(start));
   let sector = "";
   for (const part of parts) {
-    const labelled = /^\s*([^:[\]]+):\s*(.*)$/s.exec(part);
+    // `Label:` starts a group when the label is a sector, or when what follows
+    // is a list -- bracketed, or several comma-separated items. A group under
+    // a label that is not a sector (`Electricity: [Solar PV, Wind]`) is kept
+    // under that label, for the caller to report and drop: its items must not
+    // join the previous sector's. Only a lone item after the colon -- `Gas:
+    // CCGT` -- is read as one item whose text contains a colon (#1004).
+    const match = /^\s*([^:[\]]+):\s*(.*)$/s.exec(part);
+    const labelled =
+      match && (normalizeSector(match[1]) || /[[,]/.test(match[2]))
+        ? match
+        : null;
     if (labelled) sector = labelled[1].trim();
     const items = (labelled ? labelled[2] : part)
       .replace(/[[\]]/g, "")
@@ -1634,13 +1904,30 @@ function buildSectors(
         .filter((s): s is string => s !== null),
     ),
   ];
-  // A list that names no sector can only belong to a single-sector pathway.
+  // Items with no sector label can only belong to a single-sector pathway --
+  // there, even when the cell also has labelled groups (#1004: in
+  // `Coal; Power: [Gas, Solar]`, Coal used to be dropped without a note).
   const unlabelled = techGroups[""] ?? [];
   if (unlabelled.length > 0 && declared.length > 1)
     report.note(
-      `${id}/sectors: Technology coverage names no sector but the pathway has ${declared.length} -- ` +
-        `write it as "Sector: [a, b]"; those technologies were dropped`,
+      `${id}/sectors: Technology coverage has item(s) with no sector label {${unlabelled.join(", ")}} ` +
+        `but the pathway has ${declared.length} sectors -- write them as "Sector: [a, b]"; ` +
+        `those technologies were dropped`,
     );
+  for (const [label, items] of Object.entries(techGroups)) {
+    if (label === "") continue;
+    const s = normalizeSector(label);
+    if (!s)
+      report.note(
+        `${id}/sectors: Technology coverage groups {${items.join(", ")}} under "${label}", ` +
+          `which is not a sector -- dropped; label them with the sector they belong to`,
+      );
+    else if (!declared.includes(s))
+      report.note(
+        `${id}/sectors: Technology coverage lists ${s} {${items.join(", ")}}, a sector ` +
+          `the pathway does not declare -- dropped`,
+      );
+  }
   const out: Array<{ name: string; technologies: string[] }> = [];
   const seen = new Set<string>();
   for (const rawName of splitList(sectorsCell)) {
@@ -1652,8 +1939,10 @@ function buildSectors(
     if (seen.has(name)) continue;
     seen.add(name);
     const technologies: string[] = [];
-    const rawTechs =
-      techBySector[name] ?? (declared.length === 1 ? unlabelled : []);
+    const rawTechs = [
+      ...(techBySector[name] ?? []),
+      ...(declared.length === 1 ? unlabelled : []),
+    ];
     for (const rawTech of rawTechs) {
       const tech = normalizeTechnology(rawTech);
       if (tech && technologyBelongsToSector(tech, name) === "yes") {
@@ -1772,12 +2061,21 @@ export function buildDoc(
     report,
     id,
   ) as Geography | null;
-  if (!geography)
-    geography =
-      (existing?.geography as Geography) ??
-      (template?.geography as Geography) ??
-      null;
-  else if (existing?.geography) {
+  if (!geography) {
+    // A blank Regions cell (#1115): an update keeps its own geography and says
+    // so; a new pathway must not take the template's, which is another
+    // scenario's coverage.
+    if (target.mode === "new") {
+      report.error(
+        `${id}: Regions is blank -- a new pathway takes geography from the workbook only`,
+      );
+      geography = null;
+    } else {
+      geography = (existing?.geography as Geography | undefined) ?? null;
+      if (geography)
+        report.note(`${id}: Regions is blank -- kept existing geography`);
+    }
+  } else if (existing?.geography) {
     const before = JSON.stringify(existing.geography);
     const after = JSON.stringify(geography);
     if (before !== after) {
@@ -1849,32 +2147,83 @@ export function buildDoc(
         : fromWorkbook;
 
   const geoAllowed = allowedGeographies(geography ?? undefined);
-  if (sub.keyFeatures.length === 0)
-    report.note(`${id}: no key_features rows -- keyFeatures left empty`);
-  const keyFeatures = buildKeyFeatures(
-    sub.keyFeatures,
-    declaredSectors,
-    geoAllowed,
-    report,
-    id,
+
+  /*
+    Each sub-sheet is rebuilt only when it has rows for this pathway (#1106).
+    No rows at all means the sheet says nothing about the pathway -- most often
+    a differently spelled publisher or pathway code, which orphanSubRows only
+    notes -- not that the pathway has no key features, drivers or dependencies.
+    An update keeps what its file already carries, as dataAvailability always
+    has, rather than writing empty arrays and null drivers over it. Each case is
+    reported per sheet, so a sheet that silently stopped matching shows up.
+  */
+  const keepExisting = <T>(
+    sheet: string,
+    field: string,
+    hasRows: boolean,
+    build: () => T,
+  ): T => {
+    if (hasRows) return build();
+    const kept = existing?.[field];
+    if (target.mode === "update" && kept !== undefined) {
+      report.note(`${id}: no ${sheet} rows -- kept existing ${field}`);
+      return kept as T;
+    }
+    report.note(`${id}: no ${sheet} rows -- ${field} left empty`);
+    return build();
+  };
+  const keyFeatures = keepExisting(
+    "key_features",
+    "keyFeatures",
+    sub.keyFeatures.length > 0,
+    () =>
+      buildKeyFeatures(
+        sub.keyFeatures,
+        declaredSectors,
+        geoAllowed,
+        report,
+        id,
+      ),
   );
-  const coreDrivers = buildCoreDrivers(sub.coreDrivers, report, id);
-  const dependencies = buildDependencies(
-    sub.dependencies,
-    declaredSectors,
-    report,
-    id,
+  const coreDrivers = keepExisting(
+    "core_drivers",
+    "coreDrivers",
+    sub.coreDrivers !== undefined,
+    () => buildCoreDrivers(sub.coreDrivers, report, id),
   );
-  // Rebuilt from the sheet when it has rows for this pathway; otherwise
-  // whatever the file already carries is kept.
-  const dataAvailability =
-    buildDataAvailability(
-      sub.dataAvailability,
-      declaredSectors,
-      geoAllowed,
-      report,
-      id,
-    ) ?? (existing?.dataAvailability as Json | undefined);
+  const dependencies = keepExisting(
+    "dependencies",
+    "dependencies",
+    sub.dependencies.length > 0,
+    () => buildDependencies(sub.dependencies, declaredSectors, report, id),
+  );
+  const dataAvailability = keepExisting(
+    "data_availability",
+    "dataAvailability",
+    sub.dataAvailability.length > 0,
+    () => {
+      const built = buildDataAvailability(
+        sub.dataAvailability,
+        declaredSectors,
+        geoAllowed,
+        report,
+        id,
+      );
+      if (built) return built;
+      // Rows, but none usable -- all for an undeclared sector, say. Dropping
+      // the field would erase the file's block without a word, and it is
+      // optional, so validation would not notice. Keep it and say so instead;
+      // if it no longer fits the pathway, validateBuiltDocs refuses it.
+      const kept = existing?.dataAvailability;
+      if (target.mode === "update" && kept !== undefined) {
+        report.note(
+          `${id}: no usable data_availability rows -- kept existing dataAvailability`,
+        );
+        return kept;
+      }
+      return undefined;
+    },
+  ) as Json | undefined;
   reportUnlistedMetrics(metric, dataAvailability, report, id);
 
   // pathwayDescription from the Excel "Pathway Overview"; keep existing otherwise.
@@ -1888,28 +2237,78 @@ export function buildDoc(
       (existing?.pathwayDescription as string | null | undefined) ?? null;
   }
 
-  // Scalars: take from Excel where valid, else keep existing/template.
-  const pathwayType = (PATHWAY_TYPES as readonly string[]).includes(
-    meta["Pathway Type"] ?? "",
-  )
-    ? meta["Pathway Type"]
-    : (existing?.pathwayType ?? template?.pathwayType);
-  const modelYearStart =
-    parseYear(meta["Start Year of Model"] ?? "") ??
-    (existing?.modelYearStart as number | undefined) ??
-    (template?.modelYearStart as number | undefined);
-  const modelYearEnd =
-    parseYear(meta["End Year of Model"] ?? "") ??
-    (existing?.modelYearEnd as number | undefined) ??
-    (template?.modelYearEnd as number | undefined);
-  const netzero = parseYear(meta["Net Zero Reached"] ?? "");
-  const modelYearNetzero =
-    (netzero && netzero >= 2030 ? netzero : undefined) ??
-    (existing?.modelYearNetzero as number | undefined);
-  const modelTempIncrease =
-    parseTemp(meta["Modeled Temperature Increase"] ?? "") ??
-    (existing?.modelTempIncrease as number | undefined) ??
-    (template?.modelTempIncrease as number | undefined);
+  /*
+    Scalars (#1115): the workbook's value when the cell is valid. Otherwise an
+    update keeps its own value and the report says so; it used to happen
+    silently, so an edit that failed to parse looked like no edit. A new
+    pathway has no value of its own, and the template's belongs to another
+    scenario -- inheriting it gave new files a sibling's temperature and
+    net-zero year -- so an invalid cell is an error, a blank required one too,
+    and a blank optional one leaves the field out.
+  */
+  const scalar = <T>(
+    column: string,
+    field: string,
+    parse: (raw: string) => T | undefined,
+    requiredForNew = false,
+  ): T | undefined => {
+    const raw = (meta[column] ?? "").trim();
+    // Blank as the rest of the importer reads it: empty, NULL or n/a.
+    const blank = isAbsent(raw);
+    const parsed = blank ? undefined : parse(raw);
+    if (parsed !== undefined) return parsed;
+    const what = !blank
+      ? `"${raw}" is not a valid ${column}`
+      : `${column} is blank${raw ? ` ("${raw}")` : ""}`;
+    if (target.mode === "new") {
+      if (!blank || requiredForNew)
+        report.error(
+          `${id}: ${what} -- a new pathway takes ${field} from the workbook only`,
+        );
+      return undefined;
+    }
+    const kept = existing?.[field] as T | undefined;
+    if (kept !== undefined)
+      report.note(
+        `${id}: ${what} -- kept existing ${field} ${JSON.stringify(kept)}`,
+      );
+    else if (!blank) report.note(`${id}: ${what} -- ${field} left out`);
+    return kept;
+  };
+  const pathwayType = scalar(
+    "Pathway Type",
+    "pathwayType",
+    (raw) => matchEnum(raw, PATHWAY_TYPES) ?? undefined,
+    true,
+  );
+  const modelYearStart = scalar(
+    "Start Year of Model",
+    "modelYearStart",
+    parseYear,
+  );
+  const modelYearEnd = scalar("End Year of Model", "modelYearEnd", parseYear);
+  // "Not reached" is a value, not a bad cell: the pathway has no net-zero year,
+  // so the field goes, even on an update whose file had one. Matched as a
+  // prefix, so "Not reached by 2100" or "Not reached within the model
+  // horizon" say the same; otherwise an update kept its old year.
+  const netzeroCell = (meta["Net Zero Reached"] ?? "").trim();
+  let modelYearNetzero: number | undefined;
+  if (/^not reached\b/i.test(netzeroCell)) {
+    if (existing?.modelYearNetzero !== undefined)
+      report.note(
+        `${id}: Net Zero Reached says "${netzeroCell}" -- removed modelYearNetzero ${String(existing.modelYearNetzero)}`,
+      );
+  } else {
+    modelYearNetzero = scalar("Net Zero Reached", "modelYearNetzero", (raw) => {
+      const year = parseYear(raw);
+      return year !== undefined && year >= 2030 ? year : undefined;
+    });
+  }
+  const modelTempIncrease = scalar(
+    "Modeled Temperature Increase",
+    "modelTempIncrease",
+    parseTemp,
+  );
 
   // Publication / name / description.
   let publication: unknown;
@@ -1926,8 +2325,19 @@ export function buildDoc(
       .replace(/\s*\([^)]*\)/g, "")
       .replace(/\s*\[[A-Z]{2}\]/g, "")
       .trim();
+    // #1128 I9: a new pathway has no name or description to fall back on, and
+    // a blank cell used to give `{full: "", short: ""}` and the description ".".
+    if (!full)
+      report.error(
+        pathwayName
+          ? `${id}: Name of Pathway "${pathwayName}" is only a code -- a new pathway needs a full name`
+          : `${id}: Name of Pathway is blank -- a new pathway needs one`,
+      );
     name = { full, short: code };
-    const desc = ensurePeriod(meta["Description"] ?? "");
+    const rawDesc = (meta["Description"] ?? "").trim();
+    if (isAbsent(rawDesc))
+      report.error(`${id}: Description is blank -- a new pathway needs one`);
+    const desc = ensurePeriod(rawDesc);
     withinLimit(desc, 100, `${id}/description`, report);
     description = desc;
     publication = buildPublicationForNew(
@@ -1980,14 +2390,38 @@ function buildPublicationForNew(
   const oldYear = pub.year as number | undefined;
   if (title) pub.title = { ...(pub.title as Json), full: title };
   if (year !== undefined) pub.year = year;
-  // Bump any year in the link URLs to match (WEO 2024 -> 2025).
-  if (oldYear && year && Array.isArray(pub.links)) {
+  /*
+    Links come from the template, which is another edition when the years
+    differ. The first occurrence of the template's year in each URL is bumped
+    (WEO 2024 -> 2025), but that is a guess: in `/2024/10/weo-2024.pdf` it
+    changes the folder date and not the file name, and replacing every
+    occurrence would be wrong too, since a folder date is not the edition
+    year. So every link of a new pathway from another edition is listed in the
+    report, rewritten or not, for someone to check it resolves (#1005).
+  */
+  if (oldYear && year && oldYear !== year && Array.isArray(pub.links)) {
+    const from = String(oldYear);
+    const to = String(year);
     pub.links = (
       pub.links as Array<{ url?: string; description?: string }>
-    ).map((l) => ({
-      ...l,
-      url: l.url?.replace(String(oldYear), String(year)),
-    }));
+    ).map((l) => {
+      const url = l.url;
+      if (!url) return l;
+      if (!url.includes(from)) {
+        report.note(
+          `${id}/publication.links: kept "${url}" from the ${from} template unchanged -- check it is right for ${to}`,
+        );
+        return l;
+      }
+      const rewritten = url.replace(from, to);
+      const leftover = rewritten.includes(from)
+        ? ` (it still mentions ${from})`
+        : "";
+      report.note(
+        `${id}/publication.links: rewrote "${url}" -> "${rewritten}"${leftover} -- check it resolves`,
+      );
+      return { ...l, url: rewritten };
+    });
   }
   if (!template)
     report.note(
@@ -2073,6 +2507,102 @@ function rowKey(row: Row): string | null {
  * metadata sheet (a year-less WEO title, a changed code) would otherwise lose
  * a pathway's key features or drivers without a word.
  */
+/**
+ * Metadata rows that would write the same file, one error per file (#1113).
+ *
+ * Each would be built and written in turn, the last silently winning -- and
+ * with scenario codes like REF repeated across publishers, the rows need not
+ * even be the same pathway. Grouped by file rather than key so that two keys
+ * mapped onto one file are caught too.
+ */
+export function duplicateTargets(
+  metadata: Row[],
+  targets: Record<string, Target> = TARGETS,
+): string[] {
+  const byFile = new Map<string, { key: string; labels: string[] }>();
+  for (const row of metadata) {
+    const key = rowKey(row);
+    const target = key === null ? undefined : targets[key];
+    if (!key || !target) continue;
+    const label = `"${row["Name of Publisher"] ?? ""} | ${row["Name of Pathway"] ?? ""}"`;
+    const hit = byFile.get(target.file);
+    if (hit) hit.labels.push(label);
+    else byFile.set(target.file, { key, labels: [label] });
+  }
+  return [...byFile]
+    .filter(([, { labels }]) => labels.length > 1)
+    .map(
+      ([file, { key, labels }]) =>
+        `metadata: ${labels.length} rows resolve to ${file} (key ${key}): ` +
+        `${labels.join(", ")} -- only one row may import into a file; ` +
+        "fix the publisher or pathway name of the others",
+    );
+}
+
+/**
+ * Check every built file the way `schema:check` will (#1128 I6): the JSON
+ * schema, then the cross-field scope rules (validateScopedEntries). Each
+ * problem is an authoring error, so a file that would fail the check is never
+ * written. Before this ran, the importer could write data-availability rows
+ * the scope rules reject -- "Capacity" for Steel, a "Global; Unspecified"
+ * geography -- and kept sub-sheet values (#1106) that no longer fit the
+ * rebuilt sectors.
+ */
+export function validateBuiltDocs(
+  pending: readonly { file: string; doc: Json }[],
+  report: Report,
+): void {
+  const { valid, invalid } = validateFilesBySchema(
+    pending.map(({ file, doc }) => ({ name: file, data: doc })),
+    [pathwayMetadataV2Schema],
+    commonSchemas,
+  );
+  for (const { name, errors } of invalid)
+    for (const e of errors) report.error(`${name}: schema: ${e}`);
+  for (const { name, data } of valid)
+    for (const e of validateScopedEntries(data as PathwayMetadataV2))
+      report.error(`${name}: scope: ${e}`);
+}
+
+/**
+ * Workbook rows the import cannot place (#993): metadata rows with no TARGETS
+ * entry, and sub-sheet rows that match no metadata row. Skipping them with
+ * only a report line made a pathway easy to miss -- a typo in a code, a
+ * publisher spelled differently, or a pathway not yet set up -- so by default
+ * each kind is an authoring error and nothing is written. `--allow-unmatched`
+ * is for a workbook that deliberately holds pathways not ready to import: the
+ * rows are then listed and skipped, as before.
+ */
+export function reportUnrecognizedRows(
+  unmatched: readonly string[],
+  orphans: readonly string[],
+  allowUnmatched: boolean,
+  report: Report,
+): void {
+  const kinds: Array<[string, readonly string[], string]> = [
+    [
+      "workbook metadata row(s) with no TARGETS entry",
+      unmatched,
+      "add a TARGETS entry, or fix the publisher or pathway name",
+    ],
+    [
+      "sub-sheet row(s) matching no metadata row",
+      orphans,
+      "fix the publisher or pathway name to match the metadata row",
+    ],
+  ];
+  for (const [what, rows, fix] of kinds) {
+    if (rows.length === 0) continue;
+    const list = `${rows.length} ${what}: ${rows.join(" ;; ")}`;
+    if (allowUnmatched)
+      report.note(`${list} -- not imported (--allow-unmatched)`);
+    else
+      report.error(
+        `${list} -- ${fix}, or re-run with --allow-unmatched to skip them`,
+      );
+  }
+}
+
 export function orphanSubRows(
   metadata: Row[],
   subSheets: Record<string, Row[]>,
@@ -2097,6 +2627,7 @@ export function orphanSubRows(
 async function main() {
   const args = process.argv.slice(2);
   const dryRun = args.includes("--dry-run");
+  const allowUnmatched = args.includes("--allow-unmatched");
   const getArg = (flag: string, def: string) => {
     const i = args.indexOf(flag);
     return i >= 0 && args[i + 1] ? args[i + 1] : def;
@@ -2107,7 +2638,7 @@ async function main() {
   void outRoot; // targets carry explicit paths; --out reserved for future use.
 
   const report = new Report();
-  const sheets = await readWorkbook(xlsx, prefix);
+  const sheets = await readWorkbook(xlsx, prefix, report);
   report.note(
     `Read ${xlsx} sheets ${prefix}{metadata,key_features,core_drivers,dependencies,data_availability}: ` +
       `${sheets.metadata.length} pathways, ${sheets.keyFeatures.length} key-feature rows, ` +
@@ -2126,6 +2657,8 @@ async function main() {
   // Written only once every pathway has been built without an error, so a
   // workbook with mistakes leaves src/data untouched rather than half-imported.
   const pending: { file: string; doc: Json }[] = [];
+
+  for (const e of duplicateTargets(sheets.metadata)) report.error(e);
 
   report.section("Per-pathway");
   for (const meta of sheets.metadata) {
@@ -2148,7 +2681,7 @@ async function main() {
 
     const sub = {
       keyFeatures: kfByKey.get(key) ?? [],
-      coreDrivers: (cdByKey.get(key) ?? [])[0],
+      coreDrivers: pickCoreDriversRow(cdByKey.get(key) ?? [], report, key),
       dependencies: depByKey.get(key) ?? [],
       dataAvailability: daByKey.get(key) ?? [],
     };
@@ -2180,22 +2713,15 @@ async function main() {
     `${dryRun ? "Would update" : "Updated"} ${updated} file(s), ` +
       `${dryRun ? "would create" : "created"} ${created} new file(s).`,
   );
-  if (unmatched.length > 0) {
-    report.note(
-      `Unmatched Excel rows (${unmatched.length}): ${unmatched.join(" ;; ")}`,
-    );
-  }
+  // Last, so it sees each file exactly as it would be written.
+  validateBuiltDocs(pending, report);
   const orphans = orphanSubRows(sheets.metadata, {
     key_features: sheets.keyFeatures,
     core_drivers: sheets.coreDrivers,
     dependencies: sheets.dependencies,
     data_availability: sheets.dataAvailability,
   });
-  if (orphans.length > 0) {
-    report.note(
-      `Sub-sheet rows with no matching metadata row, not imported (${orphans.length}): ${orphans.join(" ;; ")}`,
-    );
-  }
+  reportUnrecognizedRows(unmatched, orphans, allowUnmatched, report);
   console.info(report.lines.join("\n"));
 
   if (report.errors.length > 0) {
@@ -2208,8 +2734,14 @@ async function main() {
     return;
   }
   if (dryRun) return;
-  for (const { file, doc } of pending)
-    await fs.writeFile(file, `${JSON.stringify(doc, null, 2)}\n`);
+  // All or nothing (#1128 I7): a missing publisher folder is created, and a
+  // failed write puts back every file already written.
+  await commitWrites(
+    pending.map(({ file, doc }) => ({
+      path: file,
+      text: `${JSON.stringify(doc, null, 2)}\n`,
+    })),
+  );
   console.info(
     '\nRun `npm run schema:check` and `npx prettier --write "src/data/**/*.json"` next.',
   );

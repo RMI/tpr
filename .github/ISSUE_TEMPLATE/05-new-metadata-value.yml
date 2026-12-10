@@ -1,0 +1,69 @@
+name: Change an allowed value in a pathway description
+description: Add, rename or remove a value for a key feature, core driver or dependency, e.g. after a cookbook update.
+title: "Change allowed value: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where is the value used?
+      options:
+        - Key features
+        - Core drivers
+        - Dependencies
+    validations:
+      required: true
+  - type: input
+    id: field
+    attributes:
+      label: Which one?
+      description: E.g. "Policy ambition" or "Emissions trajectory".
+    validations:
+      required: true
+  - type: dropdown
+    id: change
+    attributes:
+      label: What should change?
+      options:
+        - Add a value
+        - Rename a value
+        - Remove a value
+    validations:
+      required: true
+  - type: input
+    id: current-value
+    attributes:
+      label: Current value
+      description: For a rename or removal, exactly as it is written today. Write "none" when adding a value.
+    validations:
+      required: true
+  - type: input
+    id: new-value
+    attributes:
+      label: New value
+      description: For an addition or rename, exactly as it should be written. Write "none" when removing a value.
+    validations:
+      required: true
+  - type: input
+    id: position
+    attributes:
+      label: Place in the list (for an added value)
+      description: Key features are shown as a scale or list in a fixed order. E.g. "between Minor decrease and Low or no change".
+  - type: textarea
+    id: definition
+    attributes:
+      label: Explanation for the tooltip
+      description: What the value means, in one or two sentences. Write "none" when removing a value.
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: Why
+      description: E.g. the cookbook version that introduces it.
+    validations:
+      required: true
+  - type: textarea
+    id: pathways
+    attributes:
+      label: Which pathways are affected?

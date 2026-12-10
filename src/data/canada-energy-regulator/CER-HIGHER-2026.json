@@ -81,7 +81,7 @@
       "technologies": []
     }
   ],
-  "pathwayDescription": "The Higher scenario is one of two scenarios new in EF2026 that bracket Current Measures to explore economic and energy uncertainty. Keeping the same climate policies and technology costs, it assumes faster growth in four key drivers: real GDP (~2.0%/yr), LNG exports (three hypothetical projects, 8 Bcf/d by 2045), data-centre load (12 GW by 2050) and global oil and gas prices (Brent ~US$95/bbl). End-use demand is 12% above Current Measures in 2050, oil output peaks near 6.7 MMb/d, gas reaches 32 Bcf/d, electricity demand grows about 80%, and emissions end 9% above Current Measures (22% below 2005), gradually rising late in the period.\n\nThe CER is in charge of regulating construction and operation of energy assets and transport, export and trade of energy, exploration and siting activities. One of its responsibilities is to provide fact-based information on energy markets and supply as part of the Energy Information Program.",
+  "pathwayDescription": "The Higher Scenario is one of two scenarios new in EF2026 that bracket Current Measures to explore economic and energy uncertainty. Keeping the same climate policies and technology costs, it assumes higher growth in four key drivers: real GDP (~2.0%/yr), LNG exports (three hypothetical projects, 8 Bcf/d by 2045), data-centre load (12 GW by 2050) and global oil and gas prices (Brent ~US$95/bbl). End-use demand is 12% above Current Measures in 2050, oil output peaks near 6.7 MMb/d, gas reaches 32 Bcf/d, electricity demand grows about 80%, and emissions end 9% above Current Measures (22% below 2005), gradually rising late in the period.\n\nThe CER is in charge of regulating construction and operation of energy assets and transport, export and trade of energy, exploration and siting activities. One of its responsibilities is to provide fact-based information on energy markets and supply as part of the Energy Information Program.",
   "metric": [
     "Emissions Intensity",
     "Absolute Emissions",
@@ -227,11 +227,11 @@
   },
   "coreDrivers": {
     "policies": "As in Current Measures, includes policies in place by Nov 2025. Carbon price covers industry and rises to $170/t by 2030, then flat. Clean Electricity Regulations push non-emitting generation above 96% by 2050 with clean Fuel, vehicle, efficiency, methane and HFC rules on top. Passenger ZEV represents 60% of sales by 2030, and 100% by 2035. Clean economy Investment Tax Credits lower CCUS, hydrogen and clean power costs.",
-    "emissionsTargets": "not applicable.",
+    "emissionsTargets": null,
     "technologyCosts": "Electricity capacity is chosen by a least-cost model, so unit capital costs steer the build. Baseline cost views from NREL ATB 2024, EIA and IEA decline from 2024 to 2050: onshore wind by 23%, solar by 38%, NG with CCUS by 24%, and SMR by 37%. Least-cost expansion under 80% higher electricity demand leans hardest on low-cost options: ~97 GW onshore wind added and 17.3 GW of SMRs by 2050, the largest SMR build of any scenario, plus 8.4 GW NG with CCUS.",
-    "investmentChange": "not applicable.",
+    "investmentChange": null,
     "macroeconomicDrivers": "Differentiating driver to Current Measures: stronger export demand is set to add ~0.4 pp/yr to real GDP growth versus Current Measures (2.0%/yr; population 0.9%/yr, reaching 52 M; CPI 2.3%). GDP is 11% above Current Measures in 2050, lifting end-use demand 12% and emissions 9%.",
-    "behavioralShifts": "not applicable.",
+    "behavioralShifts": null,
     "otherDrivers": "Higher market drivers: Brent ~US$95/bbl from 2030, Henry Hub to ~$6.75 by 2050. 3 LNG projects and 12GW of data center loads are needed by 2050."
   },
   "dependencies": [

@@ -297,6 +297,7 @@
       "AR": ["AR"],
       "BR": ["BR"],
       "CA": ["CA"],
+      "CN": ["CN", "HK", "MO"],
       "CO": ["CO"],
       "IN": ["IN"],
       "ID": ["ID"],
@@ -307,7 +308,6 @@
       "ZA": ["ZA"],
       "KR": ["KR"],
       "TW": ["TW"],
-      "CN": ["CN", "HK", "MO"],
       "US": ["PR", "US", "VI"]
     }
   },
@@ -388,7 +388,7 @@
       "technologies": []
     }
   ],
-  "pathwayDescription": "The Network for Greening the Financial System (NGFS) develops reference climate scenarios to help central banks, regulators, and financial institutions assess transition and physical risks associated with climate change. The Low Demand, GCAM 6.0 (LD GCAM) scenario describes a world in which strong climate policies are combined with major shifts in behavior, energy efficiency, and consumption patterns, resulting in significantly lower energy demand and greenhouse gas emissions. This scenario assumes widespread adoption of sustainable lifestyles, efficiency gains across all sectors, and rapid deployment of mature low-carbon technologies. As a result, global energy demand peaks early and declines steadily through the century.\n\nThe LD GCAM pathway achieves a 1.4°C temperature outcome by 2100, more ambitious than the Net Zero 2050 scenario, and with less reliance on carbon dioxide removal and negative-emission technologies. The scenario emphasizes demand-side mitigation, reflecting both behavioral change and systemic efficiency improvements rather than purely supply-side transformation. It is the most ambitious of the pathways published by NGFS.\n\nThis scenario is one of seven scenarios published by NGFS. Note that all NGFS scenarios are produced using three different Integrated Assessment Models (IAMs): REMIND-MAgPIE, MESSAGEix-GLOBIOM, and GCAM. These IAMs share the common assumptions that define each scenario, but may offer different projections based on underlying model structure. Technical users may wish to consult NGFS documentation to determine if a specific IAM best fits their applications.",
+  "pathwayDescription": "The Network for Greening the Financial System (NGFS) develops reference climate scenarios to help central banks, regulators, and financial institutions assess transition and physical risks associated with climate change. The Low Demand GCAM 6.0 (LD GCAM) scenario describes a world in which strong climate policies are combined with major shifts in behavior, energy efficiency, and consumption patterns, resulting in significantly lower energy demand and greenhouse gas emissions. This scenario assumes widespread adoption of sustainable lifestyles, efficiency gains across all sectors, and rapid deployment of mature low-carbon technologies. As a result, global energy demand peaks early and declines steadily through the century.\n\nThe LD GCAM pathway achieves a 1.4°C temperature outcome by 2100, more ambitious than the Net Zero 2050 scenario, and with less reliance on carbon dioxide removal and negative-emissions technologies. The scenario emphasizes demand-side mitigation, reflecting both behavioral change and systemic efficiency improvements rather than purely supply-side transformation. It is the most ambitious of the pathways published by NGFS.\n\nThis scenario is one of seven scenarios published by NGFS. Note that all NGFS scenarios are produced using three different Integrated Assessment Models (IAMs): REMIND-MAgPIE, MESSAGEix-GLOBIOM, and GCAM. These IAMs share the common assumptions that define each scenario, but may offer different projections based on underlying model structure. Technical users may wish to consult NGFS documentation to determine if a specific IAM best fits their applications.",
   "metric": [
     "Emissions Intensity",
     "Absolute Emissions",
@@ -425,22 +425,7 @@
       },
       {
         "sector": "across sectors",
-        "geography": "AR",
-        "value": "Significant decrease"
-      },
-      {
-        "sector": "across sectors",
         "geography": "Australia NZ",
-        "value": "Significant decrease"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "BR",
-        "value": "Significant decrease"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "CA",
         "value": "Significant decrease"
       },
       {
@@ -452,16 +437,6 @@
         "sector": "across sectors",
         "geography": "Central Asia",
         "value": "Moderate decrease"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "CN",
-        "value": "Significant decrease"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "CO",
-        "value": "Significant decrease"
       },
       {
         "sector": "across sectors",
@@ -490,43 +465,8 @@
       },
       {
         "sector": "across sectors",
-        "geography": "IN",
-        "value": "Moderate decrease"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "ID",
-        "value": "Significant decrease"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "JP",
-        "value": "Significant decrease"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "MX",
-        "value": "Moderate decrease"
-      },
-      {
-        "sector": "across sectors",
         "geography": "Middle East",
         "value": "Moderate decrease"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "PK",
-        "value": "Moderate decrease"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "RU",
-        "value": "Significant decrease"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "ZA",
-        "value": "Significant decrease"
       },
       {
         "sector": "across sectors",
@@ -545,12 +485,67 @@
       },
       {
         "sector": "across sectors",
+        "geography": "Southeast Asia",
+        "value": "Significant decrease"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "AR",
+        "value": "Significant decrease"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "BR",
+        "value": "Significant decrease"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "CA",
+        "value": "Significant decrease"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "CN",
+        "value": "Significant decrease"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "CO",
+        "value": "Significant decrease"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "ID",
+        "value": "Significant decrease"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "IN",
+        "value": "Moderate decrease"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "JP",
+        "value": "Significant decrease"
+      },
+      {
+        "sector": "across sectors",
         "geography": "KR",
         "value": "Significant decrease"
       },
       {
         "sector": "across sectors",
-        "geography": "Southeast Asia",
+        "geography": "MX",
+        "value": "Moderate decrease"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "PK",
+        "value": "Moderate decrease"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "RU",
         "value": "Significant decrease"
       },
       {
@@ -561,6 +556,11 @@
       {
         "sector": "across sectors",
         "geography": "US",
+        "value": "Significant decrease"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "ZA",
         "value": "Significant decrease"
       },
       {
@@ -600,22 +600,7 @@
       },
       {
         "sector": "Aviation",
-        "geography": "AR",
-        "value": "No information"
-      },
-      {
-        "sector": "Aviation",
         "geography": "Australia NZ",
-        "value": "No information"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "BR",
-        "value": "No information"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "CA",
         "value": "No information"
       },
       {
@@ -626,16 +611,6 @@
       {
         "sector": "Aviation",
         "geography": "Central Asia",
-        "value": "No information"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "CN",
-        "value": "No information"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "CO",
         "value": "No information"
       },
       {
@@ -665,42 +640,7 @@
       },
       {
         "sector": "Aviation",
-        "geography": "IN",
-        "value": "No information"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "ID",
-        "value": "No information"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "JP",
-        "value": "No information"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "MX",
-        "value": "No information"
-      },
-      {
-        "sector": "Aviation",
         "geography": "Middle East",
-        "value": "No information"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "PK",
-        "value": "No information"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "RU",
-        "value": "No information"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "ZA",
         "value": "No information"
       },
       {
@@ -720,22 +660,7 @@
       },
       {
         "sector": "Aviation",
-        "geography": "KR",
-        "value": "No information"
-      },
-      {
-        "sector": "Aviation",
         "geography": "Southeast Asia",
-        "value": "No information"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "TW",
-        "value": "No information"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "US",
         "value": "No information"
       },
       {
@@ -760,22 +685,7 @@
       },
       {
         "sector": "Power",
-        "geography": "AR",
-        "value": "Significant decrease"
-      },
-      {
-        "sector": "Power",
         "geography": "Australia NZ",
-        "value": "Significant decrease"
-      },
-      {
-        "sector": "Power",
-        "geography": "BR",
-        "value": "Significant decrease"
-      },
-      {
-        "sector": "Power",
-        "geography": "CA",
         "value": "Significant decrease"
       },
       {
@@ -786,16 +696,6 @@
       {
         "sector": "Power",
         "geography": "Central Asia",
-        "value": "Significant decrease"
-      },
-      {
-        "sector": "Power",
-        "geography": "CN",
-        "value": "Significant decrease"
-      },
-      {
-        "sector": "Power",
-        "geography": "CO",
         "value": "Significant decrease"
       },
       {
@@ -825,42 +725,7 @@
       },
       {
         "sector": "Power",
-        "geography": "IN",
-        "value": "Significant decrease"
-      },
-      {
-        "sector": "Power",
-        "geography": "ID",
-        "value": "Significant decrease"
-      },
-      {
-        "sector": "Power",
-        "geography": "JP",
-        "value": "Significant decrease"
-      },
-      {
-        "sector": "Power",
-        "geography": "MX",
-        "value": "Significant decrease"
-      },
-      {
-        "sector": "Power",
         "geography": "Middle East",
-        "value": "Significant decrease"
-      },
-      {
-        "sector": "Power",
-        "geography": "PK",
-        "value": "Moderate decrease"
-      },
-      {
-        "sector": "Power",
-        "geography": "RU",
-        "value": "Significant decrease"
-      },
-      {
-        "sector": "Power",
-        "geography": "ZA",
         "value": "Significant decrease"
       },
       {
@@ -880,22 +745,7 @@
       },
       {
         "sector": "Power",
-        "geography": "KR",
-        "value": "Significant decrease"
-      },
-      {
-        "sector": "Power",
         "geography": "Southeast Asia",
-        "value": "Significant decrease"
-      },
-      {
-        "sector": "Power",
-        "geography": "TW",
-        "value": "Significant decrease"
-      },
-      {
-        "sector": "Power",
-        "geography": "US",
         "value": "Significant decrease"
       },
       {
@@ -920,22 +770,7 @@
       },
       {
         "sector": "Steel",
-        "geography": "AR",
-        "value": "Significant decrease"
-      },
-      {
-        "sector": "Steel",
         "geography": "Australia NZ",
-        "value": "Significant decrease"
-      },
-      {
-        "sector": "Steel",
-        "geography": "BR",
-        "value": "Significant decrease"
-      },
-      {
-        "sector": "Steel",
-        "geography": "CA",
         "value": "Significant decrease"
       },
       {
@@ -946,16 +781,6 @@
       {
         "sector": "Steel",
         "geography": "Central Asia",
-        "value": "Significant decrease"
-      },
-      {
-        "sector": "Steel",
-        "geography": "CN",
-        "value": "Significant decrease"
-      },
-      {
-        "sector": "Steel",
-        "geography": "CO",
         "value": "Significant decrease"
       },
       {
@@ -985,7 +810,202 @@
       },
       {
         "sector": "Steel",
+        "geography": "Middle East",
+        "value": "Significant decrease"
+      },
+      {
+        "sector": "Steel",
+        "geography": "South America Northern",
+        "value": "Significant decrease"
+      },
+      {
+        "sector": "Steel",
+        "geography": "South America Southern",
+        "value": "Moderate decrease"
+      },
+      {
+        "sector": "Steel",
+        "geography": "South Asia",
+        "value": "Significant increase"
+      },
+      {
+        "sector": "Steel",
+        "geography": "Southeast Asia",
+        "value": "Significant decrease"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "AR",
+        "value": "No information"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "BR",
+        "value": "No information"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "CA",
+        "value": "No information"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "CN",
+        "value": "No information"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "CO",
+        "value": "No information"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "ID",
+        "value": "No information"
+      },
+      {
+        "sector": "Aviation",
         "geography": "IN",
+        "value": "No information"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "JP",
+        "value": "No information"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "KR",
+        "value": "No information"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "MX",
+        "value": "No information"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "PK",
+        "value": "No information"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "RU",
+        "value": "No information"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "TW",
+        "value": "No information"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "US",
+        "value": "No information"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "ZA",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "AR",
+        "value": "Significant decrease"
+      },
+      {
+        "sector": "Power",
+        "geography": "BR",
+        "value": "Significant decrease"
+      },
+      {
+        "sector": "Power",
+        "geography": "CA",
+        "value": "Significant decrease"
+      },
+      {
+        "sector": "Power",
+        "geography": "CN",
+        "value": "Significant decrease"
+      },
+      {
+        "sector": "Power",
+        "geography": "CO",
+        "value": "Significant decrease"
+      },
+      {
+        "sector": "Power",
+        "geography": "ID",
+        "value": "Significant decrease"
+      },
+      {
+        "sector": "Power",
+        "geography": "IN",
+        "value": "Significant decrease"
+      },
+      {
+        "sector": "Power",
+        "geography": "JP",
+        "value": "Significant decrease"
+      },
+      {
+        "sector": "Power",
+        "geography": "KR",
+        "value": "Significant decrease"
+      },
+      {
+        "sector": "Power",
+        "geography": "MX",
+        "value": "Significant decrease"
+      },
+      {
+        "sector": "Power",
+        "geography": "PK",
+        "value": "Moderate decrease"
+      },
+      {
+        "sector": "Power",
+        "geography": "RU",
+        "value": "Significant decrease"
+      },
+      {
+        "sector": "Power",
+        "geography": "TW",
+        "value": "Significant decrease"
+      },
+      {
+        "sector": "Power",
+        "geography": "US",
+        "value": "Significant decrease"
+      },
+      {
+        "sector": "Power",
+        "geography": "ZA",
+        "value": "Significant decrease"
+      },
+      {
+        "sector": "Steel",
+        "geography": "AR",
+        "value": "Significant decrease"
+      },
+      {
+        "sector": "Steel",
+        "geography": "BR",
+        "value": "Significant decrease"
+      },
+      {
+        "sector": "Steel",
+        "geography": "CA",
+        "value": "Significant decrease"
+      },
+      {
+        "sector": "Steel",
+        "geography": "CN",
+        "value": "Significant decrease"
+      },
+      {
+        "sector": "Steel",
+        "geography": "CO",
         "value": "Significant decrease"
       },
       {
@@ -995,17 +1015,22 @@
       },
       {
         "sector": "Steel",
+        "geography": "IN",
+        "value": "Significant decrease"
+      },
+      {
+        "sector": "Steel",
         "geography": "JP",
         "value": "Significant decrease"
       },
       {
         "sector": "Steel",
-        "geography": "MX",
+        "geography": "KR",
         "value": "Significant decrease"
       },
       {
         "sector": "Steel",
-        "geography": "Middle East",
+        "geography": "MX",
         "value": "Significant decrease"
       },
       {
@@ -1020,42 +1045,17 @@
       },
       {
         "sector": "Steel",
-        "geography": "ZA",
-        "value": "Significant decrease"
-      },
-      {
-        "sector": "Steel",
-        "geography": "South America Northern",
-        "value": "Significant decrease"
-      },
-      {
-        "sector": "Steel",
-        "geography": "South America Southern",
-        "value": "Moderate decrease"
-      },
-      {
-        "sector": "Steel",
-        "geography": "South Asia",
-        "value": "Significant increase"
-      },
-      {
-        "sector": "Steel",
-        "geography": "KR",
-        "value": "Significant decrease"
-      },
-      {
-        "sector": "Steel",
-        "geography": "Southeast Asia",
-        "value": "Significant decrease"
-      },
-      {
-        "sector": "Steel",
         "geography": "TW",
         "value": "Significant decrease"
       },
       {
         "sector": "Steel",
         "geography": "US",
+        "value": "Significant decrease"
+      },
+      {
+        "sector": "Steel",
+        "geography": "ZA",
         "value": "Significant decrease"
       }
     ],
@@ -1087,22 +1087,7 @@
       },
       {
         "sector": "across sectors",
-        "geography": "AR",
-        "value": "Moderate improvement"
-      },
-      {
-        "sector": "across sectors",
         "geography": "Australia NZ",
-        "value": "Significant improvement"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "BR",
-        "value": "Significant improvement"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "CA",
         "value": "Significant improvement"
       },
       {
@@ -1113,16 +1098,6 @@
       {
         "sector": "across sectors",
         "geography": "Central Asia",
-        "value": "Significant improvement"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "CN",
-        "value": "Significant improvement"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "CO",
         "value": "Significant improvement"
       },
       {
@@ -1152,42 +1127,7 @@
       },
       {
         "sector": "across sectors",
-        "geography": "IN",
-        "value": "Significant improvement"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "ID",
-        "value": "Significant improvement"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "JP",
-        "value": "Moderate improvement"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "MX",
-        "value": "Moderate improvement"
-      },
-      {
-        "sector": "across sectors",
         "geography": "Middle East",
-        "value": "Moderate improvement"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "PK",
-        "value": "Significant improvement"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "RU",
-        "value": "Significant improvement"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "ZA",
         "value": "Moderate improvement"
       },
       {
@@ -1207,12 +1147,67 @@
       },
       {
         "sector": "across sectors",
+        "geography": "Southeast Asia",
+        "value": "Significant improvement"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "AR",
+        "value": "Moderate improvement"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "BR",
+        "value": "Significant improvement"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "CA",
+        "value": "Significant improvement"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "CN",
+        "value": "Significant improvement"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "CO",
+        "value": "Significant improvement"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "ID",
+        "value": "Significant improvement"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "IN",
+        "value": "Significant improvement"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "JP",
+        "value": "Moderate improvement"
+      },
+      {
+        "sector": "across sectors",
         "geography": "KR",
         "value": "Moderate improvement"
       },
       {
         "sector": "across sectors",
-        "geography": "Southeast Asia",
+        "geography": "MX",
+        "value": "Moderate improvement"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "PK",
+        "value": "Significant improvement"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "RU",
         "value": "Significant improvement"
       },
       {
@@ -1224,6 +1219,11 @@
         "sector": "across sectors",
         "geography": "US",
         "value": "Significant improvement"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "ZA",
+        "value": "Moderate improvement"
       }
     ],
     "energyDemand": [
@@ -1254,22 +1254,7 @@
       },
       {
         "sector": "across sectors",
-        "geography": "AR",
-        "value": "Low or no change"
-      },
-      {
-        "sector": "across sectors",
         "geography": "Australia NZ",
-        "value": "Moderate decrease"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "BR",
-        "value": "Low or no change"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "CA",
         "value": "Moderate decrease"
       },
       {
@@ -1281,16 +1266,6 @@
         "sector": "across sectors",
         "geography": "Central Asia",
         "value": "Low or no change"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "CN",
-        "value": "Moderate decrease"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "CO",
-        "value": "Minor increase"
       },
       {
         "sector": "across sectors",
@@ -1319,42 +1294,7 @@
       },
       {
         "sector": "across sectors",
-        "geography": "IN",
-        "value": "Significant increase"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "ID",
-        "value": "Minor increase"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "JP",
-        "value": "Significant decrease"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "MX",
-        "value": "Low or no change"
-      },
-      {
-        "sector": "across sectors",
         "geography": "Middle East",
-        "value": "Low or no change"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "PK",
-        "value": "Moderate increase"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "RU",
-        "value": "Significant decrease"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "ZA",
         "value": "Low or no change"
       },
       {
@@ -1374,13 +1314,68 @@
       },
       {
         "sector": "across sectors",
+        "geography": "Southeast Asia",
+        "value": "Minor increase"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "AR",
+        "value": "Low or no change"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "BR",
+        "value": "Low or no change"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "CA",
+        "value": "Moderate decrease"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "CN",
+        "value": "Moderate decrease"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "CO",
+        "value": "Minor increase"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "ID",
+        "value": "Minor increase"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "IN",
+        "value": "Significant increase"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "JP",
+        "value": "Significant decrease"
+      },
+      {
+        "sector": "across sectors",
         "geography": "KR",
         "value": "Significant decrease"
       },
       {
         "sector": "across sectors",
-        "geography": "Southeast Asia",
-        "value": "Minor increase"
+        "geography": "MX",
+        "value": "Low or no change"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "PK",
+        "value": "Moderate increase"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "RU",
+        "value": "Significant decrease"
       },
       {
         "sector": "across sectors",
@@ -1391,6 +1386,11 @@
         "sector": "across sectors",
         "geography": "US",
         "value": "Significant decrease"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "ZA",
+        "value": "Low or no change"
       },
       {
         "sector": "Aviation",
@@ -1429,22 +1429,7 @@
       },
       {
         "sector": "Aviation",
-        "geography": "AR",
-        "value": "Moderate decrease"
-      },
-      {
-        "sector": "Aviation",
         "geography": "Australia NZ",
-        "value": "Significant decrease"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "BR",
-        "value": "Moderate decrease"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "CA",
         "value": "Significant decrease"
       },
       {
@@ -1455,16 +1440,6 @@
       {
         "sector": "Aviation",
         "geography": "Central Asia",
-        "value": "Low or no change"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "CN",
-        "value": "Minor decrease"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "CO",
         "value": "Low or no change"
       },
       {
@@ -1494,43 +1469,8 @@
       },
       {
         "sector": "Aviation",
-        "geography": "IN",
-        "value": "Significant increase"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "ID",
-        "value": "Moderate increase"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "JP",
-        "value": "Significant decrease"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "MX",
-        "value": "Moderate decrease"
-      },
-      {
-        "sector": "Aviation",
         "geography": "Middle East",
         "value": "Moderate decrease"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "PK",
-        "value": "Significant increase"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "RU",
-        "value": "Significant decrease"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "ZA",
-        "value": "Minor decrease"
       },
       {
         "sector": "Aviation",
@@ -1549,23 +1489,8 @@
       },
       {
         "sector": "Aviation",
-        "geography": "KR",
-        "value": "Significant decrease"
-      },
-      {
-        "sector": "Aviation",
         "geography": "Southeast Asia",
         "value": "Moderate increase"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "TW",
-        "value": "Significant decrease"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "US",
-        "value": "Significant decrease"
       },
       {
         "sector": "Power",
@@ -1589,22 +1514,7 @@
       },
       {
         "sector": "Power",
-        "geography": "AR",
-        "value": "No information"
-      },
-      {
-        "sector": "Power",
         "geography": "Australia NZ",
-        "value": "No information"
-      },
-      {
-        "sector": "Power",
-        "geography": "BR",
-        "value": "No information"
-      },
-      {
-        "sector": "Power",
-        "geography": "CA",
         "value": "No information"
       },
       {
@@ -1615,16 +1525,6 @@
       {
         "sector": "Power",
         "geography": "Central Asia",
-        "value": "No information"
-      },
-      {
-        "sector": "Power",
-        "geography": "CN",
-        "value": "No information"
-      },
-      {
-        "sector": "Power",
-        "geography": "CO",
         "value": "No information"
       },
       {
@@ -1654,42 +1554,7 @@
       },
       {
         "sector": "Power",
-        "geography": "IN",
-        "value": "No information"
-      },
-      {
-        "sector": "Power",
-        "geography": "ID",
-        "value": "No information"
-      },
-      {
-        "sector": "Power",
-        "geography": "JP",
-        "value": "No information"
-      },
-      {
-        "sector": "Power",
-        "geography": "MX",
-        "value": "No information"
-      },
-      {
-        "sector": "Power",
         "geography": "Middle East",
-        "value": "No information"
-      },
-      {
-        "sector": "Power",
-        "geography": "PK",
-        "value": "No information"
-      },
-      {
-        "sector": "Power",
-        "geography": "RU",
-        "value": "No information"
-      },
-      {
-        "sector": "Power",
-        "geography": "ZA",
         "value": "No information"
       },
       {
@@ -1709,22 +1574,7 @@
       },
       {
         "sector": "Power",
-        "geography": "KR",
-        "value": "No information"
-      },
-      {
-        "sector": "Power",
         "geography": "Southeast Asia",
-        "value": "No information"
-      },
-      {
-        "sector": "Power",
-        "geography": "TW",
-        "value": "No information"
-      },
-      {
-        "sector": "Power",
-        "geography": "US",
         "value": "No information"
       },
       {
@@ -1749,22 +1599,7 @@
       },
       {
         "sector": "Steel",
-        "geography": "AR",
-        "value": "Low or no change"
-      },
-      {
-        "sector": "Steel",
         "geography": "Australia NZ",
-        "value": "Significant decrease"
-      },
-      {
-        "sector": "Steel",
-        "geography": "BR",
-        "value": "Moderate increase"
-      },
-      {
-        "sector": "Steel",
-        "geography": "CA",
         "value": "Significant decrease"
       },
       {
@@ -1776,16 +1611,6 @@
         "sector": "Steel",
         "geography": "Central Asia",
         "value": "Moderate decrease"
-      },
-      {
-        "sector": "Steel",
-        "geography": "CN",
-        "value": "Significant decrease"
-      },
-      {
-        "sector": "Steel",
-        "geography": "CO",
-        "value": "Moderate increase"
       },
       {
         "sector": "Steel",
@@ -1814,43 +1639,8 @@
       },
       {
         "sector": "Steel",
-        "geography": "IN",
-        "value": "Moderate increase"
-      },
-      {
-        "sector": "Steel",
-        "geography": "ID",
-        "value": "Significant increase"
-      },
-      {
-        "sector": "Steel",
-        "geography": "JP",
-        "value": "Significant decrease"
-      },
-      {
-        "sector": "Steel",
-        "geography": "MX",
-        "value": "Significant increase"
-      },
-      {
-        "sector": "Steel",
         "geography": "Middle East",
         "value": "Significant increase"
-      },
-      {
-        "sector": "Steel",
-        "geography": "PK",
-        "value": "Significant increase"
-      },
-      {
-        "sector": "Steel",
-        "geography": "RU",
-        "value": "Significant decrease"
-      },
-      {
-        "sector": "Steel",
-        "geography": "ZA",
-        "value": "Significant decrease"
       },
       {
         "sector": "Steel",
@@ -1869,13 +1659,218 @@
       },
       {
         "sector": "Steel",
+        "geography": "Southeast Asia",
+        "value": "Significant increase"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "AR",
+        "value": "Moderate decrease"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "BR",
+        "value": "Moderate decrease"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "CA",
+        "value": "Significant decrease"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "CN",
+        "value": "Minor decrease"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "CO",
+        "value": "Low or no change"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "ID",
+        "value": "Moderate increase"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "IN",
+        "value": "Significant increase"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "JP",
+        "value": "Significant decrease"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "KR",
+        "value": "Significant decrease"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "MX",
+        "value": "Moderate decrease"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "PK",
+        "value": "Significant increase"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "RU",
+        "value": "Significant decrease"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "TW",
+        "value": "Significant decrease"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "US",
+        "value": "Significant decrease"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "ZA",
+        "value": "Minor decrease"
+      },
+      {
+        "sector": "Power",
+        "geography": "AR",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "BR",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "CA",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "CN",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "CO",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "ID",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "IN",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "JP",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "KR",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "MX",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "PK",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "RU",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "TW",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "US",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "ZA",
+        "value": "No information"
+      },
+      {
+        "sector": "Steel",
+        "geography": "AR",
+        "value": "Low or no change"
+      },
+      {
+        "sector": "Steel",
+        "geography": "BR",
+        "value": "Moderate increase"
+      },
+      {
+        "sector": "Steel",
+        "geography": "CA",
+        "value": "Significant decrease"
+      },
+      {
+        "sector": "Steel",
+        "geography": "CN",
+        "value": "Significant decrease"
+      },
+      {
+        "sector": "Steel",
+        "geography": "CO",
+        "value": "Moderate increase"
+      },
+      {
+        "sector": "Steel",
+        "geography": "ID",
+        "value": "Significant increase"
+      },
+      {
+        "sector": "Steel",
+        "geography": "IN",
+        "value": "Moderate increase"
+      },
+      {
+        "sector": "Steel",
+        "geography": "JP",
+        "value": "Significant decrease"
+      },
+      {
+        "sector": "Steel",
         "geography": "KR",
         "value": "Significant decrease"
       },
       {
         "sector": "Steel",
-        "geography": "Southeast Asia",
+        "geography": "MX",
         "value": "Significant increase"
+      },
+      {
+        "sector": "Steel",
+        "geography": "PK",
+        "value": "Significant increase"
+      },
+      {
+        "sector": "Steel",
+        "geography": "RU",
+        "value": "Significant decrease"
       },
       {
         "sector": "Steel",
@@ -1886,6 +1881,11 @@
         "sector": "Steel",
         "geography": "US",
         "value": "Moderate decrease"
+      },
+      {
+        "sector": "Steel",
+        "geography": "ZA",
+        "value": "Significant decrease"
       }
     ],
     "electrification": [
@@ -1916,22 +1916,7 @@
       },
       {
         "sector": "across sectors",
-        "geography": "AR",
-        "value": "Significant increase"
-      },
-      {
-        "sector": "across sectors",
         "geography": "Australia NZ",
-        "value": "Significant increase"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "BR",
-        "value": "Significant increase"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "CA",
         "value": "Significant increase"
       },
       {
@@ -1942,16 +1927,6 @@
       {
         "sector": "across sectors",
         "geography": "Central Asia",
-        "value": "Significant increase"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "CN",
-        "value": "Significant increase"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "CO",
         "value": "Significant increase"
       },
       {
@@ -1981,42 +1956,7 @@
       },
       {
         "sector": "across sectors",
-        "geography": "IN",
-        "value": "Significant increase"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "ID",
-        "value": "Significant increase"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "JP",
-        "value": "Moderate increase"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "MX",
-        "value": "Significant increase"
-      },
-      {
-        "sector": "across sectors",
         "geography": "Middle East",
-        "value": "Significant increase"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "PK",
-        "value": "Significant increase"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "RU",
-        "value": "Significant increase"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "ZA",
         "value": "Significant increase"
       },
       {
@@ -2036,12 +1976,67 @@
       },
       {
         "sector": "across sectors",
+        "geography": "Southeast Asia",
+        "value": "Significant increase"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "AR",
+        "value": "Significant increase"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "BR",
+        "value": "Significant increase"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "CA",
+        "value": "Significant increase"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "CN",
+        "value": "Significant increase"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "CO",
+        "value": "Significant increase"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "ID",
+        "value": "Significant increase"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "IN",
+        "value": "Significant increase"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "JP",
+        "value": "Moderate increase"
+      },
+      {
+        "sector": "across sectors",
         "geography": "KR",
         "value": "Moderate increase"
       },
       {
         "sector": "across sectors",
-        "geography": "Southeast Asia",
+        "geography": "MX",
+        "value": "Significant increase"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "PK",
+        "value": "Significant increase"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "RU",
         "value": "Significant increase"
       },
       {
@@ -2052,6 +2047,11 @@
       {
         "sector": "across sectors",
         "geography": "US",
+        "value": "Significant increase"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "ZA",
         "value": "Significant increase"
       },
       {
@@ -2086,22 +2086,7 @@
       },
       {
         "sector": "Aviation",
-        "geography": "AR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
         "geography": "Australia NZ",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "BR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "CA",
         "value": "Not applicable at this scope level"
       },
       {
@@ -2112,16 +2097,6 @@
       {
         "sector": "Aviation",
         "geography": "Central Asia",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "CN",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "CO",
         "value": "Not applicable at this scope level"
       },
       {
@@ -2151,42 +2126,7 @@
       },
       {
         "sector": "Aviation",
-        "geography": "IN",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "ID",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "JP",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "MX",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
         "geography": "Middle East",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "PK",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "RU",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "ZA",
         "value": "Not applicable at this scope level"
       },
       {
@@ -2206,22 +2146,7 @@
       },
       {
         "sector": "Aviation",
-        "geography": "KR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
         "geography": "Southeast Asia",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "TW",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "US",
         "value": "Not applicable at this scope level"
       },
       {
@@ -2246,22 +2171,7 @@
       },
       {
         "sector": "Steel",
-        "geography": "AR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
         "geography": "Australia NZ",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "BR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "CA",
         "value": "Not applicable at this scope level"
       },
       {
@@ -2272,16 +2182,6 @@
       {
         "sector": "Steel",
         "geography": "Central Asia",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "CN",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "CO",
         "value": "Not applicable at this scope level"
       },
       {
@@ -2311,42 +2211,7 @@
       },
       {
         "sector": "Steel",
-        "geography": "IN",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "ID",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "JP",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "MX",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
         "geography": "Middle East",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "PK",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "RU",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "ZA",
         "value": "Not applicable at this scope level"
       },
       {
@@ -2366,12 +2231,142 @@
       },
       {
         "sector": "Steel",
+        "geography": "Southeast Asia",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "AR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "BR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "CA",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "CN",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "CO",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "ID",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "IN",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "JP",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "KR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "MX",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "PK",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "RU",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "TW",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "US",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "ZA",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "AR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "BR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "CA",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "CN",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "CO",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "ID",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "IN",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "JP",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
         "geography": "KR",
         "value": "Not applicable at this scope level"
       },
       {
         "sector": "Steel",
-        "geography": "Southeast Asia",
+        "geography": "MX",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "PK",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "RU",
         "value": "Not applicable at this scope level"
       },
       {
@@ -2382,6 +2377,11 @@
       {
         "sector": "Steel",
         "geography": "US",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "ZA",
         "value": "Not applicable at this scope level"
       }
     ],
@@ -2413,22 +2413,7 @@
       },
       {
         "sector": "across sectors",
-        "geography": "AR",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "across sectors",
         "geography": "Australia NZ",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "across sectors",
-        "geography": "BR",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "across sectors",
-        "geography": "CA",
         "value": ["Not applicable at this scope level"]
       },
       {
@@ -2439,16 +2424,6 @@
       {
         "sector": "across sectors",
         "geography": "Central Asia",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "across sectors",
-        "geography": "CN",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "across sectors",
-        "geography": "CO",
         "value": ["Not applicable at this scope level"]
       },
       {
@@ -2478,42 +2453,7 @@
       },
       {
         "sector": "across sectors",
-        "geography": "IN",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "across sectors",
-        "geography": "ID",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "across sectors",
-        "geography": "JP",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "across sectors",
-        "geography": "MX",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "across sectors",
         "geography": "Middle East",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "across sectors",
-        "geography": "PK",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "across sectors",
-        "geography": "RU",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "across sectors",
-        "geography": "ZA",
         "value": ["Not applicable at this scope level"]
       },
       {
@@ -2533,12 +2473,67 @@
       },
       {
         "sector": "across sectors",
+        "geography": "Southeast Asia",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "AR",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "BR",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "CA",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "CN",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "CO",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "ID",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "IN",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "JP",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
         "geography": "KR",
         "value": ["Not applicable at this scope level"]
       },
       {
         "sector": "across sectors",
-        "geography": "Southeast Asia",
+        "geography": "MX",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "PK",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "RU",
         "value": ["Not applicable at this scope level"]
       },
       {
@@ -2549,6 +2544,11 @@
       {
         "sector": "across sectors",
         "geography": "US",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "ZA",
         "value": ["Not applicable at this scope level"]
       },
       {
@@ -2588,22 +2588,7 @@
       },
       {
         "sector": "Aviation",
-        "geography": "AR",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Aviation",
         "geography": "Australia NZ",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Aviation",
-        "geography": "BR",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Aviation",
-        "geography": "CA",
         "value": ["Not applicable at this scope level"]
       },
       {
@@ -2614,16 +2599,6 @@
       {
         "sector": "Aviation",
         "geography": "Central Asia",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Aviation",
-        "geography": "CN",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Aviation",
-        "geography": "CO",
         "value": ["Not applicable at this scope level"]
       },
       {
@@ -2653,42 +2628,7 @@
       },
       {
         "sector": "Aviation",
-        "geography": "IN",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Aviation",
-        "geography": "ID",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Aviation",
-        "geography": "JP",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Aviation",
-        "geography": "MX",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Aviation",
         "geography": "Middle East",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Aviation",
-        "geography": "PK",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Aviation",
-        "geography": "RU",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Aviation",
-        "geography": "ZA",
         "value": ["Not applicable at this scope level"]
       },
       {
@@ -2708,22 +2648,7 @@
       },
       {
         "sector": "Aviation",
-        "geography": "KR",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Aviation",
         "geography": "Southeast Asia",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Aviation",
-        "geography": "TW",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Aviation",
-        "geography": "US",
         "value": ["Not applicable at this scope level"]
       },
       {
@@ -2748,22 +2673,7 @@
       },
       {
         "sector": "Power",
-        "geography": "AR",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Power",
         "geography": "Australia NZ",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Power",
-        "geography": "BR",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Power",
-        "geography": "CA",
         "value": ["Not applicable at this scope level"]
       },
       {
@@ -2774,16 +2684,6 @@
       {
         "sector": "Power",
         "geography": "Central Asia",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Power",
-        "geography": "CN",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Power",
-        "geography": "CO",
         "value": ["Not applicable at this scope level"]
       },
       {
@@ -2813,42 +2713,7 @@
       },
       {
         "sector": "Power",
-        "geography": "IN",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Power",
-        "geography": "ID",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Power",
-        "geography": "JP",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Power",
-        "geography": "MX",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Power",
         "geography": "Middle East",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Power",
-        "geography": "PK",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Power",
-        "geography": "RU",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Power",
-        "geography": "ZA",
         "value": ["Not applicable at this scope level"]
       },
       {
@@ -2868,22 +2733,7 @@
       },
       {
         "sector": "Power",
-        "geography": "KR",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Power",
         "geography": "Southeast Asia",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Power",
-        "geography": "TW",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Power",
-        "geography": "US",
         "value": ["Not applicable at this scope level"]
       },
       {
@@ -2908,22 +2758,7 @@
       },
       {
         "sector": "Steel",
-        "geography": "AR",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Steel",
         "geography": "Australia NZ",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Steel",
-        "geography": "BR",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Steel",
-        "geography": "CA",
         "value": ["Not applicable at this scope level"]
       },
       {
@@ -2934,16 +2769,6 @@
       {
         "sector": "Steel",
         "geography": "Central Asia",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Steel",
-        "geography": "CN",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Steel",
-        "geography": "CO",
         "value": ["Not applicable at this scope level"]
       },
       {
@@ -2973,42 +2798,7 @@
       },
       {
         "sector": "Steel",
-        "geography": "IN",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Steel",
-        "geography": "ID",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Steel",
-        "geography": "JP",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Steel",
-        "geography": "MX",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Steel",
         "geography": "Middle East",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Steel",
-        "geography": "PK",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Steel",
-        "geography": "RU",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Steel",
-        "geography": "ZA",
         "value": ["Not applicable at this scope level"]
       },
       {
@@ -3028,12 +2818,217 @@
       },
       {
         "sector": "Steel",
+        "geography": "Southeast Asia",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Aviation",
+        "geography": "AR",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Aviation",
+        "geography": "BR",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Aviation",
+        "geography": "CA",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Aviation",
+        "geography": "CN",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Aviation",
+        "geography": "CO",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Aviation",
+        "geography": "ID",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Aviation",
+        "geography": "IN",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Aviation",
+        "geography": "JP",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Aviation",
+        "geography": "KR",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Aviation",
+        "geography": "MX",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Aviation",
+        "geography": "PK",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Aviation",
+        "geography": "RU",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Aviation",
+        "geography": "TW",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Aviation",
+        "geography": "US",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Aviation",
+        "geography": "ZA",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "AR",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "BR",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "CA",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "CN",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "CO",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "ID",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "IN",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "JP",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "KR",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "MX",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "PK",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "RU",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "TW",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "US",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "ZA",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Steel",
+        "geography": "AR",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Steel",
+        "geography": "BR",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Steel",
+        "geography": "CA",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Steel",
+        "geography": "CN",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Steel",
+        "geography": "CO",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Steel",
+        "geography": "ID",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Steel",
+        "geography": "IN",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Steel",
+        "geography": "JP",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Steel",
         "geography": "KR",
         "value": ["Not applicable at this scope level"]
       },
       {
         "sector": "Steel",
-        "geography": "Southeast Asia",
+        "geography": "MX",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Steel",
+        "geography": "PK",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Steel",
+        "geography": "RU",
         "value": ["Not applicable at this scope level"]
       },
       {
@@ -3044,6 +3039,11 @@
       {
         "sector": "Steel",
         "geography": "US",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Steel",
+        "geography": "ZA",
         "value": ["Not applicable at this scope level"]
       }
     ],
@@ -3075,22 +3075,7 @@
       },
       {
         "sector": "across sectors",
-        "geography": "AR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
         "geography": "Australia NZ",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "BR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "CA",
         "value": "Not applicable at this scope level"
       },
       {
@@ -3101,16 +3086,6 @@
       {
         "sector": "across sectors",
         "geography": "Central Asia",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "CN",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "CO",
         "value": "Not applicable at this scope level"
       },
       {
@@ -3140,42 +3115,7 @@
       },
       {
         "sector": "across sectors",
-        "geography": "IN",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "ID",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "JP",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "MX",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
         "geography": "Middle East",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "PK",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "RU",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "ZA",
         "value": "Not applicable at this scope level"
       },
       {
@@ -3195,12 +3135,67 @@
       },
       {
         "sector": "across sectors",
+        "geography": "Southeast Asia",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "AR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "BR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "CA",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "CN",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "CO",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "ID",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "IN",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "JP",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
         "geography": "KR",
         "value": "Not applicable at this scope level"
       },
       {
         "sector": "across sectors",
-        "geography": "Southeast Asia",
+        "geography": "MX",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "PK",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "RU",
         "value": "Not applicable at this scope level"
       },
       {
@@ -3211,6 +3206,11 @@
       {
         "sector": "across sectors",
         "geography": "US",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "ZA",
         "value": "Not applicable at this scope level"
       },
       {
@@ -3250,22 +3250,7 @@
       },
       {
         "sector": "Aviation",
-        "geography": "AR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
         "geography": "Australia NZ",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "BR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "CA",
         "value": "Not applicable at this scope level"
       },
       {
@@ -3276,16 +3261,6 @@
       {
         "sector": "Aviation",
         "geography": "Central Asia",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "CN",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "CO",
         "value": "Not applicable at this scope level"
       },
       {
@@ -3315,42 +3290,7 @@
       },
       {
         "sector": "Aviation",
-        "geography": "IN",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "ID",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "JP",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "MX",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
         "geography": "Middle East",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "PK",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "RU",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "ZA",
         "value": "Not applicable at this scope level"
       },
       {
@@ -3370,22 +3310,7 @@
       },
       {
         "sector": "Aviation",
-        "geography": "KR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
         "geography": "Southeast Asia",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "TW",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "US",
         "value": "Not applicable at this scope level"
       },
       {
@@ -3410,22 +3335,7 @@
       },
       {
         "sector": "Power",
-        "geography": "AR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
         "geography": "Australia NZ",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "BR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "CA",
         "value": "Not applicable at this scope level"
       },
       {
@@ -3436,16 +3346,6 @@
       {
         "sector": "Power",
         "geography": "Central Asia",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "CN",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "CO",
         "value": "Not applicable at this scope level"
       },
       {
@@ -3475,42 +3375,7 @@
       },
       {
         "sector": "Power",
-        "geography": "IN",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "ID",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "JP",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "MX",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
         "geography": "Middle East",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "PK",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "RU",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "ZA",
         "value": "Not applicable at this scope level"
       },
       {
@@ -3530,22 +3395,7 @@
       },
       {
         "sector": "Power",
-        "geography": "KR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
         "geography": "Southeast Asia",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "TW",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "US",
         "value": "Not applicable at this scope level"
       },
       {
@@ -3570,22 +3420,7 @@
       },
       {
         "sector": "Steel",
-        "geography": "AR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
         "geography": "Australia NZ",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "BR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "CA",
         "value": "Not applicable at this scope level"
       },
       {
@@ -3596,16 +3431,6 @@
       {
         "sector": "Steel",
         "geography": "Central Asia",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "CN",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "CO",
         "value": "Not applicable at this scope level"
       },
       {
@@ -3635,42 +3460,7 @@
       },
       {
         "sector": "Steel",
-        "geography": "IN",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "ID",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "JP",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "MX",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
         "geography": "Middle East",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "PK",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "RU",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "ZA",
         "value": "Not applicable at this scope level"
       },
       {
@@ -3690,12 +3480,217 @@
       },
       {
         "sector": "Steel",
+        "geography": "Southeast Asia",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "AR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "BR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "CA",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "CN",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "CO",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "ID",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "IN",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "JP",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "KR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "MX",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "PK",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "RU",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "TW",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "US",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "ZA",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "AR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "BR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "CA",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "CN",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "CO",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "ID",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "IN",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "JP",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "KR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "MX",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "PK",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "RU",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "TW",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "US",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "ZA",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "AR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "BR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "CA",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "CN",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "CO",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "ID",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "IN",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "JP",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
         "geography": "KR",
         "value": "Not applicable at this scope level"
       },
       {
         "sector": "Steel",
-        "geography": "Southeast Asia",
+        "geography": "MX",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "PK",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "RU",
         "value": "Not applicable at this scope level"
       },
       {
@@ -3706,6 +3701,11 @@
       {
         "sector": "Steel",
         "geography": "US",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "ZA",
         "value": "Not applicable at this scope level"
       }
     ],
@@ -3737,22 +3737,7 @@
       },
       {
         "sector": "across sectors",
-        "geography": "AR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
         "geography": "Australia NZ",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "BR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "CA",
         "value": "Not applicable at this scope level"
       },
       {
@@ -3763,16 +3748,6 @@
       {
         "sector": "across sectors",
         "geography": "Central Asia",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "CN",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "CO",
         "value": "Not applicable at this scope level"
       },
       {
@@ -3802,42 +3777,7 @@
       },
       {
         "sector": "across sectors",
-        "geography": "IN",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "ID",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "JP",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "MX",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
         "geography": "Middle East",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "PK",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "RU",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "ZA",
         "value": "Not applicable at this scope level"
       },
       {
@@ -3857,12 +3797,67 @@
       },
       {
         "sector": "across sectors",
+        "geography": "Southeast Asia",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "AR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "BR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "CA",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "CN",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "CO",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "ID",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "IN",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "JP",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
         "geography": "KR",
         "value": "Not applicable at this scope level"
       },
       {
         "sector": "across sectors",
-        "geography": "Southeast Asia",
+        "geography": "MX",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "PK",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "RU",
         "value": "Not applicable at this scope level"
       },
       {
@@ -3873,6 +3868,11 @@
       {
         "sector": "across sectors",
         "geography": "US",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "ZA",
         "value": "Not applicable at this scope level"
       },
       {
@@ -3912,22 +3912,7 @@
       },
       {
         "sector": "Aviation",
-        "geography": "AR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
         "geography": "Australia NZ",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "BR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "CA",
         "value": "Not applicable at this scope level"
       },
       {
@@ -3938,16 +3923,6 @@
       {
         "sector": "Aviation",
         "geography": "Central Asia",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "CN",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "CO",
         "value": "Not applicable at this scope level"
       },
       {
@@ -3977,42 +3952,7 @@
       },
       {
         "sector": "Aviation",
-        "geography": "IN",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "ID",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "JP",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "MX",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
         "geography": "Middle East",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "PK",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "RU",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "ZA",
         "value": "Not applicable at this scope level"
       },
       {
@@ -4032,22 +3972,7 @@
       },
       {
         "sector": "Aviation",
-        "geography": "KR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
         "geography": "Southeast Asia",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "TW",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "US",
         "value": "Not applicable at this scope level"
       },
       {
@@ -4072,22 +3997,7 @@
       },
       {
         "sector": "Power",
-        "geography": "AR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
         "geography": "Australia NZ",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "BR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "CA",
         "value": "Not applicable at this scope level"
       },
       {
@@ -4098,16 +4008,6 @@
       {
         "sector": "Power",
         "geography": "Central Asia",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "CN",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "CO",
         "value": "Not applicable at this scope level"
       },
       {
@@ -4137,42 +4037,7 @@
       },
       {
         "sector": "Power",
-        "geography": "IN",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "ID",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "JP",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "MX",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
         "geography": "Middle East",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "PK",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "RU",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "ZA",
         "value": "Not applicable at this scope level"
       },
       {
@@ -4192,22 +4057,7 @@
       },
       {
         "sector": "Power",
-        "geography": "KR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
         "geography": "Southeast Asia",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "TW",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "US",
         "value": "Not applicable at this scope level"
       },
       {
@@ -4232,22 +4082,7 @@
       },
       {
         "sector": "Steel",
-        "geography": "AR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
         "geography": "Australia NZ",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "BR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "CA",
         "value": "Not applicable at this scope level"
       },
       {
@@ -4258,16 +4093,6 @@
       {
         "sector": "Steel",
         "geography": "Central Asia",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "CN",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "CO",
         "value": "Not applicable at this scope level"
       },
       {
@@ -4297,42 +4122,7 @@
       },
       {
         "sector": "Steel",
-        "geography": "IN",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "ID",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "JP",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "MX",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
         "geography": "Middle East",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "PK",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "RU",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "ZA",
         "value": "Not applicable at this scope level"
       },
       {
@@ -4352,12 +4142,217 @@
       },
       {
         "sector": "Steel",
+        "geography": "Southeast Asia",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "AR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "BR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "CA",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "CN",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "CO",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "ID",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "IN",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "JP",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "KR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "MX",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "PK",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "RU",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "TW",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "US",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "ZA",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "AR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "BR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "CA",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "CN",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "CO",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "ID",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "IN",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "JP",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "KR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "MX",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "PK",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "RU",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "TW",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "US",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "ZA",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "AR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "BR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "CA",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "CN",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "CO",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "ID",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "IN",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "JP",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
         "geography": "KR",
         "value": "Not applicable at this scope level"
       },
       {
         "sector": "Steel",
-        "geography": "Southeast Asia",
+        "geography": "MX",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "PK",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "RU",
         "value": "Not applicable at this scope level"
       },
       {
@@ -4368,6 +4363,11 @@
       {
         "sector": "Steel",
         "geography": "US",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "ZA",
         "value": "Not applicable at this scope level"
       }
     ],
@@ -4399,22 +4399,7 @@
       },
       {
         "sector": "across sectors",
-        "geography": "AR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
         "geography": "Australia NZ",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "BR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "CA",
         "value": "Not applicable at this scope level"
       },
       {
@@ -4425,16 +4410,6 @@
       {
         "sector": "across sectors",
         "geography": "Central Asia",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "CN",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "CO",
         "value": "Not applicable at this scope level"
       },
       {
@@ -4464,42 +4439,7 @@
       },
       {
         "sector": "across sectors",
-        "geography": "IN",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "ID",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "JP",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "MX",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
         "geography": "Middle East",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "PK",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "RU",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "ZA",
         "value": "Not applicable at this scope level"
       },
       {
@@ -4519,12 +4459,67 @@
       },
       {
         "sector": "across sectors",
+        "geography": "Southeast Asia",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "AR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "BR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "CA",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "CN",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "CO",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "ID",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "IN",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "JP",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
         "geography": "KR",
         "value": "Not applicable at this scope level"
       },
       {
         "sector": "across sectors",
-        "geography": "Southeast Asia",
+        "geography": "MX",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "PK",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "RU",
         "value": "Not applicable at this scope level"
       },
       {
@@ -4535,6 +4530,11 @@
       {
         "sector": "across sectors",
         "geography": "US",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "ZA",
         "value": "Not applicable at this scope level"
       },
       {
@@ -4574,22 +4574,7 @@
       },
       {
         "sector": "Aviation",
-        "geography": "AR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
         "geography": "Australia NZ",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "BR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "CA",
         "value": "Not applicable at this scope level"
       },
       {
@@ -4600,16 +4585,6 @@
       {
         "sector": "Aviation",
         "geography": "Central Asia",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "CN",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "CO",
         "value": "Not applicable at this scope level"
       },
       {
@@ -4639,42 +4614,7 @@
       },
       {
         "sector": "Aviation",
-        "geography": "IN",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "ID",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "JP",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "MX",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
         "geography": "Middle East",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "PK",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "RU",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "ZA",
         "value": "Not applicable at this scope level"
       },
       {
@@ -4694,22 +4634,7 @@
       },
       {
         "sector": "Aviation",
-        "geography": "KR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
         "geography": "Southeast Asia",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "TW",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "US",
         "value": "Not applicable at this scope level"
       },
       {
@@ -4734,22 +4659,7 @@
       },
       {
         "sector": "Power",
-        "geography": "AR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
         "geography": "Australia NZ",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "BR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "CA",
         "value": "Not applicable at this scope level"
       },
       {
@@ -4760,16 +4670,6 @@
       {
         "sector": "Power",
         "geography": "Central Asia",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "CN",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "CO",
         "value": "Not applicable at this scope level"
       },
       {
@@ -4799,42 +4699,7 @@
       },
       {
         "sector": "Power",
-        "geography": "IN",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "ID",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "JP",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "MX",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
         "geography": "Middle East",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "PK",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "RU",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "ZA",
         "value": "Not applicable at this scope level"
       },
       {
@@ -4854,22 +4719,7 @@
       },
       {
         "sector": "Power",
-        "geography": "KR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
         "geography": "Southeast Asia",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "TW",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "US",
         "value": "Not applicable at this scope level"
       },
       {
@@ -4894,22 +4744,7 @@
       },
       {
         "sector": "Steel",
-        "geography": "AR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
         "geography": "Australia NZ",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "BR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "CA",
         "value": "Not applicable at this scope level"
       },
       {
@@ -4920,16 +4755,6 @@
       {
         "sector": "Steel",
         "geography": "Central Asia",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "CN",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "CO",
         "value": "Not applicable at this scope level"
       },
       {
@@ -4959,42 +4784,7 @@
       },
       {
         "sector": "Steel",
-        "geography": "IN",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "ID",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "JP",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "MX",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
         "geography": "Middle East",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "PK",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "RU",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "ZA",
         "value": "Not applicable at this scope level"
       },
       {
@@ -5014,12 +4804,217 @@
       },
       {
         "sector": "Steel",
+        "geography": "Southeast Asia",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "AR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "BR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "CA",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "CN",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "CO",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "ID",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "IN",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "JP",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "KR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "MX",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "PK",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "RU",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "TW",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "US",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "ZA",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "AR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "BR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "CA",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "CN",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "CO",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "ID",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "IN",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "JP",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "KR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "MX",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "PK",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "RU",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "TW",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "US",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "ZA",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "AR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "BR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "CA",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "CN",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "CO",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "ID",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "IN",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "JP",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
         "geography": "KR",
         "value": "Not applicable at this scope level"
       },
       {
         "sector": "Steel",
-        "geography": "Southeast Asia",
+        "geography": "MX",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "PK",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "RU",
         "value": "Not applicable at this scope level"
       },
       {
@@ -5030,6 +5025,11 @@
       {
         "sector": "Steel",
         "geography": "US",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "ZA",
         "value": "Not applicable at this scope level"
       }
     ],
@@ -5061,22 +5061,7 @@
       },
       {
         "sector": "across sectors",
-        "geography": "AR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
         "geography": "Australia NZ",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "BR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "CA",
         "value": "Not applicable at this scope level"
       },
       {
@@ -5087,16 +5072,6 @@
       {
         "sector": "across sectors",
         "geography": "Central Asia",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "CN",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "CO",
         "value": "Not applicable at this scope level"
       },
       {
@@ -5126,42 +5101,7 @@
       },
       {
         "sector": "across sectors",
-        "geography": "IN",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "ID",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "JP",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "MX",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
         "geography": "Middle East",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "PK",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "RU",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "ZA",
         "value": "Not applicable at this scope level"
       },
       {
@@ -5181,12 +5121,67 @@
       },
       {
         "sector": "across sectors",
+        "geography": "Southeast Asia",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "AR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "BR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "CA",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "CN",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "CO",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "ID",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "IN",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "JP",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
         "geography": "KR",
         "value": "Not applicable at this scope level"
       },
       {
         "sector": "across sectors",
-        "geography": "Southeast Asia",
+        "geography": "MX",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "PK",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "RU",
         "value": "Not applicable at this scope level"
       },
       {
@@ -5197,6 +5192,11 @@
       {
         "sector": "across sectors",
         "geography": "US",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "ZA",
         "value": "Not applicable at this scope level"
       },
       {
@@ -5236,22 +5236,7 @@
       },
       {
         "sector": "Aviation",
-        "geography": "AR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
         "geography": "Australia NZ",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "BR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "CA",
         "value": "Not applicable at this scope level"
       },
       {
@@ -5262,16 +5247,6 @@
       {
         "sector": "Aviation",
         "geography": "Central Asia",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "CN",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "CO",
         "value": "Not applicable at this scope level"
       },
       {
@@ -5301,42 +5276,7 @@
       },
       {
         "sector": "Aviation",
-        "geography": "IN",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "ID",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "JP",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "MX",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
         "geography": "Middle East",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "PK",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "RU",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "ZA",
         "value": "Not applicable at this scope level"
       },
       {
@@ -5356,22 +5296,7 @@
       },
       {
         "sector": "Aviation",
-        "geography": "KR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
         "geography": "Southeast Asia",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "TW",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "US",
         "value": "Not applicable at this scope level"
       },
       {
@@ -5396,22 +5321,7 @@
       },
       {
         "sector": "Power",
-        "geography": "AR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
         "geography": "Australia NZ",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "BR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "CA",
         "value": "Not applicable at this scope level"
       },
       {
@@ -5422,16 +5332,6 @@
       {
         "sector": "Power",
         "geography": "Central Asia",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "CN",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "CO",
         "value": "Not applicable at this scope level"
       },
       {
@@ -5461,42 +5361,7 @@
       },
       {
         "sector": "Power",
-        "geography": "IN",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "ID",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "JP",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "MX",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
         "geography": "Middle East",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "PK",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "RU",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "ZA",
         "value": "Not applicable at this scope level"
       },
       {
@@ -5516,22 +5381,7 @@
       },
       {
         "sector": "Power",
-        "geography": "KR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
         "geography": "Southeast Asia",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "TW",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "US",
         "value": "Not applicable at this scope level"
       },
       {
@@ -5556,22 +5406,7 @@
       },
       {
         "sector": "Steel",
-        "geography": "AR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
         "geography": "Australia NZ",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "BR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "CA",
         "value": "Not applicable at this scope level"
       },
       {
@@ -5582,16 +5417,6 @@
       {
         "sector": "Steel",
         "geography": "Central Asia",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "CN",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "CO",
         "value": "Not applicable at this scope level"
       },
       {
@@ -5621,42 +5446,7 @@
       },
       {
         "sector": "Steel",
-        "geography": "IN",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "ID",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "JP",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "MX",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
         "geography": "Middle East",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "PK",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "RU",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "ZA",
         "value": "Not applicable at this scope level"
       },
       {
@@ -5676,12 +5466,217 @@
       },
       {
         "sector": "Steel",
+        "geography": "Southeast Asia",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "AR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "BR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "CA",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "CN",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "CO",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "ID",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "IN",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "JP",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "KR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "MX",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "PK",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "RU",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "TW",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "US",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "ZA",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "AR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "BR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "CA",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "CN",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "CO",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "ID",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "IN",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "JP",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "KR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "MX",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "PK",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "RU",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "TW",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "US",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "ZA",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "AR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "BR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "CA",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "CN",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "CO",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "ID",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "IN",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "JP",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
         "geography": "KR",
         "value": "Not applicable at this scope level"
       },
       {
         "sector": "Steel",
-        "geography": "Southeast Asia",
+        "geography": "MX",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "PK",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "RU",
         "value": "Not applicable at this scope level"
       },
       {
@@ -5692,6 +5687,11 @@
       {
         "sector": "Steel",
         "geography": "US",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "ZA",
         "value": "Not applicable at this scope level"
       }
     ],
@@ -5723,22 +5723,7 @@
       },
       {
         "sector": "across sectors",
-        "geography": "AR",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "across sectors",
         "geography": "Australia NZ",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "across sectors",
-        "geography": "BR",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "across sectors",
-        "geography": "CA",
         "value": ["Not applicable at this scope level"]
       },
       {
@@ -5749,16 +5734,6 @@
       {
         "sector": "across sectors",
         "geography": "Central Asia",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "across sectors",
-        "geography": "CN",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "across sectors",
-        "geography": "CO",
         "value": ["Not applicable at this scope level"]
       },
       {
@@ -5788,42 +5763,7 @@
       },
       {
         "sector": "across sectors",
-        "geography": "IN",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "across sectors",
-        "geography": "ID",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "across sectors",
-        "geography": "JP",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "across sectors",
-        "geography": "MX",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "across sectors",
         "geography": "Middle East",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "across sectors",
-        "geography": "PK",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "across sectors",
-        "geography": "RU",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "across sectors",
-        "geography": "ZA",
         "value": ["Not applicable at this scope level"]
       },
       {
@@ -5843,12 +5783,67 @@
       },
       {
         "sector": "across sectors",
+        "geography": "Southeast Asia",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "AR",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "BR",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "CA",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "CN",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "CO",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "ID",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "IN",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "JP",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
         "geography": "KR",
         "value": ["Not applicable at this scope level"]
       },
       {
         "sector": "across sectors",
-        "geography": "Southeast Asia",
+        "geography": "MX",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "PK",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "RU",
         "value": ["Not applicable at this scope level"]
       },
       {
@@ -5859,6 +5854,11 @@
       {
         "sector": "across sectors",
         "geography": "US",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "ZA",
         "value": ["Not applicable at this scope level"]
       },
       {
@@ -5898,22 +5898,7 @@
       },
       {
         "sector": "Aviation",
-        "geography": "AR",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Aviation",
         "geography": "Australia NZ",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Aviation",
-        "geography": "BR",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Aviation",
-        "geography": "CA",
         "value": ["Not applicable at this scope level"]
       },
       {
@@ -5924,16 +5909,6 @@
       {
         "sector": "Aviation",
         "geography": "Central Asia",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Aviation",
-        "geography": "CN",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Aviation",
-        "geography": "CO",
         "value": ["Not applicable at this scope level"]
       },
       {
@@ -5963,42 +5938,7 @@
       },
       {
         "sector": "Aviation",
-        "geography": "IN",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Aviation",
-        "geography": "ID",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Aviation",
-        "geography": "JP",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Aviation",
-        "geography": "MX",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Aviation",
         "geography": "Middle East",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Aviation",
-        "geography": "PK",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Aviation",
-        "geography": "RU",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Aviation",
-        "geography": "ZA",
         "value": ["Not applicable at this scope level"]
       },
       {
@@ -6018,22 +5958,7 @@
       },
       {
         "sector": "Aviation",
-        "geography": "KR",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Aviation",
         "geography": "Southeast Asia",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Aviation",
-        "geography": "TW",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Aviation",
-        "geography": "US",
         "value": ["Not applicable at this scope level"]
       },
       {
@@ -6058,22 +5983,7 @@
       },
       {
         "sector": "Power",
-        "geography": "AR",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Power",
         "geography": "Australia NZ",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Power",
-        "geography": "BR",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Power",
-        "geography": "CA",
         "value": ["Not applicable at this scope level"]
       },
       {
@@ -6084,16 +5994,6 @@
       {
         "sector": "Power",
         "geography": "Central Asia",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Power",
-        "geography": "CN",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Power",
-        "geography": "CO",
         "value": ["Not applicable at this scope level"]
       },
       {
@@ -6123,42 +6023,7 @@
       },
       {
         "sector": "Power",
-        "geography": "IN",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Power",
-        "geography": "ID",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Power",
-        "geography": "JP",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Power",
-        "geography": "MX",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Power",
         "geography": "Middle East",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Power",
-        "geography": "PK",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Power",
-        "geography": "RU",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Power",
-        "geography": "ZA",
         "value": ["Not applicable at this scope level"]
       },
       {
@@ -6178,22 +6043,7 @@
       },
       {
         "sector": "Power",
-        "geography": "KR",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Power",
         "geography": "Southeast Asia",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Power",
-        "geography": "TW",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Power",
-        "geography": "US",
         "value": ["Not applicable at this scope level"]
       },
       {
@@ -6218,22 +6068,7 @@
       },
       {
         "sector": "Steel",
-        "geography": "AR",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Steel",
         "geography": "Australia NZ",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Steel",
-        "geography": "BR",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Steel",
-        "geography": "CA",
         "value": ["Not applicable at this scope level"]
       },
       {
@@ -6244,16 +6079,6 @@
       {
         "sector": "Steel",
         "geography": "Central Asia",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Steel",
-        "geography": "CN",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Steel",
-        "geography": "CO",
         "value": ["Not applicable at this scope level"]
       },
       {
@@ -6283,42 +6108,7 @@
       },
       {
         "sector": "Steel",
-        "geography": "IN",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Steel",
-        "geography": "ID",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Steel",
-        "geography": "JP",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Steel",
-        "geography": "MX",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Steel",
         "geography": "Middle East",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Steel",
-        "geography": "PK",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Steel",
-        "geography": "RU",
-        "value": ["Not applicable at this scope level"]
-      },
-      {
-        "sector": "Steel",
-        "geography": "ZA",
         "value": ["Not applicable at this scope level"]
       },
       {
@@ -6338,12 +6128,217 @@
       },
       {
         "sector": "Steel",
+        "geography": "Southeast Asia",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Aviation",
+        "geography": "AR",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Aviation",
+        "geography": "BR",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Aviation",
+        "geography": "CA",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Aviation",
+        "geography": "CN",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Aviation",
+        "geography": "CO",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Aviation",
+        "geography": "ID",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Aviation",
+        "geography": "IN",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Aviation",
+        "geography": "JP",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Aviation",
+        "geography": "KR",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Aviation",
+        "geography": "MX",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Aviation",
+        "geography": "PK",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Aviation",
+        "geography": "RU",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Aviation",
+        "geography": "TW",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Aviation",
+        "geography": "US",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Aviation",
+        "geography": "ZA",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "AR",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "BR",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "CA",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "CN",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "CO",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "ID",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "IN",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "JP",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "KR",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "MX",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "PK",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "RU",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "TW",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "US",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "ZA",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Steel",
+        "geography": "AR",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Steel",
+        "geography": "BR",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Steel",
+        "geography": "CA",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Steel",
+        "geography": "CN",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Steel",
+        "geography": "CO",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Steel",
+        "geography": "ID",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Steel",
+        "geography": "IN",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Steel",
+        "geography": "JP",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Steel",
         "geography": "KR",
         "value": ["Not applicable at this scope level"]
       },
       {
         "sector": "Steel",
-        "geography": "Southeast Asia",
+        "geography": "MX",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Steel",
+        "geography": "PK",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Steel",
+        "geography": "RU",
         "value": ["Not applicable at this scope level"]
       },
       {
@@ -6354,6 +6349,11 @@
       {
         "sector": "Steel",
         "geography": "US",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Steel",
+        "geography": "ZA",
         "value": ["Not applicable at this scope level"]
       }
     ],
@@ -6385,22 +6385,7 @@
       },
       {
         "sector": "across sectors",
-        "geography": "AR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
         "geography": "Australia NZ",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "BR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "CA",
         "value": "Not applicable at this scope level"
       },
       {
@@ -6411,16 +6396,6 @@
       {
         "sector": "across sectors",
         "geography": "Central Asia",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "CN",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "CO",
         "value": "Not applicable at this scope level"
       },
       {
@@ -6450,42 +6425,7 @@
       },
       {
         "sector": "across sectors",
-        "geography": "IN",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "ID",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "JP",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "MX",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
         "geography": "Middle East",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "PK",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "RU",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "across sectors",
-        "geography": "ZA",
         "value": "Not applicable at this scope level"
       },
       {
@@ -6505,12 +6445,67 @@
       },
       {
         "sector": "across sectors",
+        "geography": "Southeast Asia",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "AR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "BR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "CA",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "CN",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "CO",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "ID",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "IN",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "JP",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
         "geography": "KR",
         "value": "Not applicable at this scope level"
       },
       {
         "sector": "across sectors",
-        "geography": "Southeast Asia",
+        "geography": "MX",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "PK",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "RU",
         "value": "Not applicable at this scope level"
       },
       {
@@ -6521,6 +6516,11 @@
       {
         "sector": "across sectors",
         "geography": "US",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "ZA",
         "value": "Not applicable at this scope level"
       },
       {
@@ -6560,22 +6560,7 @@
       },
       {
         "sector": "Aviation",
-        "geography": "AR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
         "geography": "Australia NZ",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "BR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "CA",
         "value": "Not applicable at this scope level"
       },
       {
@@ -6586,16 +6571,6 @@
       {
         "sector": "Aviation",
         "geography": "Central Asia",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "CN",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "CO",
         "value": "Not applicable at this scope level"
       },
       {
@@ -6625,42 +6600,7 @@
       },
       {
         "sector": "Aviation",
-        "geography": "IN",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "ID",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "JP",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "MX",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
         "geography": "Middle East",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "PK",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "RU",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "ZA",
         "value": "Not applicable at this scope level"
       },
       {
@@ -6680,22 +6620,7 @@
       },
       {
         "sector": "Aviation",
-        "geography": "KR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
         "geography": "Southeast Asia",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "TW",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "US",
         "value": "Not applicable at this scope level"
       },
       {
@@ -6720,22 +6645,7 @@
       },
       {
         "sector": "Power",
-        "geography": "AR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
         "geography": "Australia NZ",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "BR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "CA",
         "value": "Not applicable at this scope level"
       },
       {
@@ -6746,16 +6656,6 @@
       {
         "sector": "Power",
         "geography": "Central Asia",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "CN",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "CO",
         "value": "Not applicable at this scope level"
       },
       {
@@ -6785,42 +6685,7 @@
       },
       {
         "sector": "Power",
-        "geography": "IN",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "ID",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "JP",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "MX",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
         "geography": "Middle East",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "PK",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "RU",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "ZA",
         "value": "Not applicable at this scope level"
       },
       {
@@ -6840,22 +6705,7 @@
       },
       {
         "sector": "Power",
-        "geography": "KR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
         "geography": "Southeast Asia",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "TW",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "US",
         "value": "Not applicable at this scope level"
       },
       {
@@ -6880,22 +6730,7 @@
       },
       {
         "sector": "Steel",
-        "geography": "AR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
         "geography": "Australia NZ",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "BR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "CA",
         "value": "Not applicable at this scope level"
       },
       {
@@ -6906,16 +6741,6 @@
       {
         "sector": "Steel",
         "geography": "Central Asia",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "CN",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "CO",
         "value": "Not applicable at this scope level"
       },
       {
@@ -6945,42 +6770,7 @@
       },
       {
         "sector": "Steel",
-        "geography": "IN",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "ID",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "JP",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "MX",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
         "geography": "Middle East",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "PK",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "RU",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "ZA",
         "value": "Not applicable at this scope level"
       },
       {
@@ -7000,12 +6790,217 @@
       },
       {
         "sector": "Steel",
+        "geography": "Southeast Asia",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "AR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "BR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "CA",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "CN",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "CO",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "ID",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "IN",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "JP",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "KR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "MX",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "PK",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "RU",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "TW",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "US",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Aviation",
+        "geography": "ZA",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "AR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "BR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "CA",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "CN",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "CO",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "ID",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "IN",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "JP",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "KR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "MX",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "PK",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "RU",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "TW",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "US",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "ZA",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "AR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "BR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "CA",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "CN",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "CO",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "ID",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "IN",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "JP",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
         "geography": "KR",
         "value": "Not applicable at this scope level"
       },
       {
         "sector": "Steel",
-        "geography": "Southeast Asia",
+        "geography": "MX",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "PK",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "RU",
         "value": "Not applicable at this scope level"
       },
       {
@@ -7016,65 +7011,58 @@
       {
         "sector": "Steel",
         "geography": "US",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Steel",
+        "geography": "ZA",
         "value": "Not applicable at this scope level"
       }
     ]
   },
   "coreDrivers": {
-    "policies": "Carbon price: the shadow carbon price reaches 95 US$2010/tCO2 in 2030 and 1076 in 2050, the main lever moving investment and dispatch away from fossil fuels.",
-    "emissionsTargets": "Same 1.5°C / net-zero-CO2-around-2050 constraint as Net Zero 2050 with national net-zero targets met; lower demand reduces the carbon price needed. GCAM applies these mostly as emissions constraints (Net Zero 2050 via exogenous GHG prices).",
-    "technologyCosts": "GCAM shares new investment by a logit on levelised cost, so cheaper options gain share without taking all. Exogenous declines (solar PV 2689 to 1021 US$2010/kW, 2020-2050, same in all scenarios) favour wind and solar: wind and solar reach 88% of 2050 generation (Current Policies 57%). With carbon at 1076 US$2010/tCO2 in 2050, the cost ranking tilts further to low-carbon options.",
+    "policies": "Shadow carbon price reaches US$95/tCO2 (2010 $) in 2030 and US$1,076 in 2050, the main lever moving investment and dispatch away from fossil fuels.",
+    "emissionsTargets": "1.5°C with global net-zero CO2 around 2050, plus national net-zero targets met on time.",
+    "technologyCosts": "GCAM shares new investment by a logit on levelized cost, so cheaper options gain share without taking all. Exogenous declines (solar PV US$2,689 to US$1,021/kW, 2020–2050 [2010 $], same in all scenarios) favor wind and solar: wind and solar reach 88% of 2050 generation (Current Policies 57%). With carbon at US$1,076/tCO2 in 2050 (2010 $), the cost ranking tilts further to low-carbon options.",
     "investmentChange": "Low-carbon power investment moves from 0.71% of GDP (MER) in 2020 to 1.44% in 2050, an increase of 104%. GCAM's GDP is exogenous, so the change comes from investment volumes.",
-    "macroeconomicDrivers": "Shared SSP2 v3.0 population and GDP drive energy and material demand: 9.74 billion people in 2050 and GDP (MER) growing 2.20%/yr over 2020-2050. The assumptions are common to all NGFS scenarios; GDP differs from Current Policies only through transition costs (-3.27% in 2050).",
-    "behavioralShifts": "Behavioural change lowers energy demand: 2050 final energy is 380 EJ vs 410 EJ in Net Zero 2050 (-7%), cutting the 2050 carbon price to 1076 from 1260 US$2010/tCO2. Passenger aviation is 9111 vs 10296 bn pkm.",
-    "otherDrivers": "Limited carbon dioxide removal: GCAM constrains CCS overall in Phase V, forcing deeper gross cuts and higher carbon prices (1076 US$2010/tCO2 in 2050; total CCS 6131 Mt CO2/yr). It is a technology-availability limit, not a cost, policy or target, so no other driver fits."
+    "macroeconomicDrivers": "Shared SSP2 v3.0 population and GDP drive energy and material demand: 9.74 billion people in 2050 and GDP (MER) growing 2.20%/y over 2020–2050. The assumptions are common to all NGFS scenarios; GDP differs from Current Policies only through transition costs (-3.27% in 2050).",
+    "behavioralShifts": "Behavioral change lowers energy demand. 2050 final energy is 380 EJ vs. 410 EJ in Net Zero 2050 (-7%), cutting the 2050 carbon price to US$1,076 from US$1260/tCO2 (2010$).",
+    "otherDrivers": "CCS is constrained, forcing deeper gross cuts and higher carbon prices (US$1,076/tCO2 in 2050 [2010 $]; total CCS 6,131 Mt CO2/y)."
   },
   "dependencies": [
     {
       "dependency_name": "Policy strategy",
-      "dependency_description": "Grid decarbonisation in Low Demand (GCAM) rests on the carbon price (95 US$2010/tCO2 in 2030, 1076 in 2050). It lifts wind and solar from 13% of generation in 2020 to 88% in 2050 and cuts coal capacity to 5% of its 2020 level by 2040.",
+      "dependency_description": "Grid decarbonization in Low Demand (GCAM) rests on the carbon price (US$95/tCO2 in 2030 [2010 $], US$1,076 in 2050). It lifts wind and solar from 13% of generation in 2020 to 88% in 2050 and cuts coal capacity to 5% of its 2020 level by 2040.",
       "sector": "Power",
       "evidence_type": "Quantitative"
-    },
-    {
-      "dependency_name": "Regulatory framework",
-      "dependency_description": "not applicable.",
-      "sector": "Power",
-      "evidence_type": "No evidence"
     },
     {
       "dependency_name": "Market and economics",
-      "dependency_description": "Power investment averages 1010 bn US$2010/yr over 2025-2050 (1.56x Current Policies), including 807 bn/yr for grids, and must be financed. A 2050 carbon price of 1076 US$2010/tCO2 erodes unabated fossil plant profitability.",
+      "dependency_description": "Power investment averages US$1,010B/y over 2025–2050 (1.56x Current Policies), including US$807B/y for grids, and must be financed. A 2050 carbon price of US$1,076/tCO2 erodes unabated fossil plant profitability. (2010 $).",
       "sector": "Power",
       "evidence_type": "Quantitative"
     },
     {
-      "dependency_name": "Public acceptance",
-      "dependency_description": "not applicable.",
-      "sector": "Power",
-      "evidence_type": "No evidence"
-    },
-    {
       "dependency_name": "Consumer and client behavior",
-      "dependency_description": "Low Demand (GCAM) assumes behavioural cuts in energy demand, so 2050 generation is 324 EJ vs 365 EJ in Net Zero 2050 (-11%). Lower demand eases the renewable build-out; the shift is an imposed scenario assumption, not a modelled consumer response.",
+      "dependency_description": "Low Demand (GCAM) assumes behavioural cuts in energy demand, so 2050 generation is 324 EJ vs. 365 EJ in Net Zero 2050 (-11%). Lower demand eases the renewable build-out; the shift is an imposed scenario assumption, not a modeled consumer response.",
       "sector": "Power",
       "evidence_type": "Quantitative"
     },
     {
       "dependency_name": "Infrastructure and logistics",
-      "dependency_description": "With wind and solar at 88% of 2050 generation, grids, storage and flexibility must absorb variable output. GCAM adds backup costs for intermittent supply and reports no storage. Grid investment averages 807 bn US$2010/yr (2025-2050). No hourly dispatch is reported, so curtailment cannot be checked.",
+      "dependency_description": "With wind and solar at 88% of 2050 generation, grids, storage and flexibility must absorb variable output. GCAM adds backup costs for intermittent supply and reports no storage. Grid investment averages US$807B/y (2010 $) (2025–2050). No hourly dispatch is reported, so curtailment cannot be checked.",
       "sector": "Power",
       "evidence_type": "Quantitative"
     },
     {
       "dependency_name": "Technology",
-      "dependency_description": "Power CCS captures 978 Mt CO2/yr in 2050 (934 Mt from bioenergy), so the pathway needs CCS at commercial scale; CCS cost differences between models drive large gaps in fossil generation.",
+      "dependency_description": "Power CCS captures 978 Mt CO2/y in 2050 (934 Mt from bioenergy), so the pathway needs CCS at commercial scale; CCS cost differences between models drive large gaps in fossil generation.",
       "sector": "Power",
       "evidence_type": "Quantitative"
     },
     {
       "dependency_name": "Resource availability",
-      "dependency_description": "GCAM uses graded renewable supply curves and allocates land by profitability. Power BECCS reaches 934 Mt CO2/yr and primary biomass 86 EJ in 2050, so land limits the negative-emission part of the power transition. Wind and solar at 88% of 324 EJ draw on the regional potentials.",
+      "dependency_description": "GCAM uses graded renewable supply curves and allocates land by profitability. Power BECCS reaches 934 Mt CO2/y and primary biomass 86 EJ in 2050, so land limits the negative-emission part of the power transition. Wind and solar at 88% of 324 EJ draw on the regional potentials.",
       "sector": "Power",
       "evidence_type": "Qualitative"
     },
@@ -7085,34 +7073,16 @@
       "evidence_type": "Qualitative"
     },
     {
-      "dependency_name": "Labor availability",
-      "dependency_description": "not applicable.",
-      "sector": "Power",
-      "evidence_type": "No evidence"
-    },
-    {
       "dependency_name": "Policy strategy",
       "dependency_description": "Steel decarbonisation in Low Demand (GCAM) is steered only through economy-wide carbon pricing (1076 US$2010/tCO2 in 2050) and emissions constraints; no steel-specific industrial policy is described. Steel emissions change by -97% over 2020-2050.",
       "sector": "Steel",
       "evidence_type": "Quantitative"
     },
     {
-      "dependency_name": "Regulatory framework",
-      "dependency_description": "not applicable.",
-      "sector": "Steel",
-      "evidence_type": "No evidence"
-    },
-    {
       "dependency_name": "Market and economics",
       "dependency_description": "At 1076 US$2010/tCO2 in 2050, fossil ironmaking costs more, favouring electricity (5.4 EJ) and hydrogen (4.5 EJ) in steel in 2050. No steel investment or unit-cost data are reported, so financing needs cannot be quantified.",
       "sector": "Steel",
       "evidence_type": "Quantitative"
-    },
-    {
-      "dependency_name": "Public acceptance",
-      "dependency_description": "not applicable.",
-      "sector": "Steel",
-      "evidence_type": "No evidence"
     },
     {
       "dependency_name": "Consumer and client behavior",
@@ -7133,34 +7103,10 @@
       "evidence_type": "Quantitative"
     },
     {
-      "dependency_name": "Resource availability",
-      "dependency_description": "not applicable.",
-      "sector": "Steel",
-      "evidence_type": "No evidence"
-    },
-    {
-      "dependency_name": "Environmental impacts and ecosystem services",
-      "dependency_description": "not applicable.",
-      "sector": "Steel",
-      "evidence_type": "No evidence"
-    },
-    {
-      "dependency_name": "Labor availability",
-      "dependency_description": "not applicable.",
-      "sector": "Steel",
-      "evidence_type": "No evidence"
-    },
-    {
       "dependency_name": "Policy strategy",
       "dependency_description": "The only policy acting on aviation in Low Demand (GCAM) is the carbon price on transport fuel (1076 US$2010/tCO2 in 2050); no aviation mandate such as SAF blending is represented. Passenger aviation goes from 5993 to 9111 bn pkm over 2020-2050.",
       "sector": "Aviation",
       "evidence_type": "Quantitative"
-    },
-    {
-      "dependency_name": "Regulatory framework",
-      "dependency_description": "not applicable.",
-      "sector": "Aviation",
-      "evidence_type": "No evidence"
     },
     {
       "dependency_name": "Market and economics",
@@ -7169,46 +7115,10 @@
       "evidence_type": "Quantitative"
     },
     {
-      "dependency_name": "Public acceptance",
-      "dependency_description": "not applicable.",
-      "sector": "Aviation",
-      "evidence_type": "No evidence"
-    },
-    {
       "dependency_name": "Consumer and client behavior",
       "dependency_description": "Low Demand (GCAM) assumes behavioural cuts in travel, so 2050 passenger aviation is 9111 vs 10296 bn pkm in Net Zero 2050 (-12%). Demand restraint is a main mitigation route for aviation here.",
       "sector": "Aviation",
       "evidence_type": "Quantitative"
-    },
-    {
-      "dependency_name": "Infrastructure and logistics",
-      "dependency_description": "not applicable.",
-      "sector": "Aviation",
-      "evidence_type": "No evidence"
-    },
-    {
-      "dependency_name": "Technology",
-      "dependency_description": "not applicable.",
-      "sector": "Aviation",
-      "evidence_type": "No evidence"
-    },
-    {
-      "dependency_name": "Resource availability",
-      "dependency_description": "not applicable.",
-      "sector": "Aviation",
-      "evidence_type": "No evidence"
-    },
-    {
-      "dependency_name": "Environmental impacts and ecosystem services",
-      "dependency_description": "not applicable.",
-      "sector": "Aviation",
-      "evidence_type": "No evidence"
-    },
-    {
-      "dependency_name": "Labor availability",
-      "dependency_description": "not applicable.",
-      "sector": "Aviation",
-      "evidence_type": "No evidence"
     }
   ],
   "dataAvailability": {
@@ -7256,7 +7166,7 @@
         "timeResolution": "5-year steps",
         "dataFormat": "Tabular",
         "granularity": ["Scope 1"],
-        "scopeLimitations": "Model-region power-system totals; no separate captive or rooftop series. Derived Mt CO2 per EJ generated (1 EJ = 277.8 TWh). Scope 1 CO2 only; denominator is gross generation incl. CCS and bioenergy plants."
+        "scopeLimitations": "Model-region power-system totals; no separate captive or rooftop series. Derived MtCO2 per EJ generated (1 EJ = 277.8 TWh). Scope 1 CO2 only; denominator is gross generation incl. CCS and bioenergy plants."
       },
       {
         "metricName": "Absolute Emissions",
@@ -7408,7 +7318,7 @@
           "Biomass",
           "Geothermal"
         ],
-        "scopeLimitations": "Model-region power-system totals; no separate captive or rooftop series. Gross secondary electricity (EJ/yr) by technology incl. CHP electricity; CCS and non-CCS variants reported."
+        "scopeLimitations": "Model-region power-system totals; no separate captive or rooftop series. Gross secondary electricity (EJ/y) by technology incl. CHP electricity; CCS and non-CCS variants reported."
       },
       {
         "metricName": "Technology mix",
@@ -7560,7 +7470,7 @@
         "timeResolution": "5-year steps",
         "dataFormat": "Tabular",
         "granularity": ["By tech, part of value chain"],
-        "scopeLimitations": "Annual investment, billion US$2010/yr. Post-processed variants may contain multi-model-average infill (NGFS Climate Scenarios Technical Documentation V5.0 (Nov 2024), p.82); native series used."
+        "scopeLimitations": "Annual investment, billion US$2010/y. Post-processed variants may contain multi-model-average infill (NGFS Climate Scenarios Technical Documentation V5.0 [Nov 2024], p.82); native series used."
       },
       {
         "metricName": "Asset lifetime",
@@ -7614,7 +7524,7 @@
         "timeResolution": "5-year steps",
         "dataFormat": "Tabular",
         "granularity": ["Scope 1"],
-        "scopeLimitations": "Derived t CO2(e) per t crude steel (sector emissions / Production|Steel, Mt/yr); primary and secondary routes combined; Scope 1 only."
+        "scopeLimitations": "Derived t CO2(e) per t crude steel (sector emissions / Production|Steel, Mt/y); primary and secondary routes combined; Scope 1 only."
       },
       {
         "metricName": "Emissions intensity (primary)",
@@ -7676,7 +7586,7 @@
         "timeResolution": "5-year steps",
         "dataFormat": "Tabular",
         "granularity": ["Scope 1"],
-        "scopeLimitations": "Iron and steel modelled as one sector; ironmaking and steelmaking not separable. Kyoto GHG (GCAM); Scope 1, excludes purchased electricity. Process-emission treatment not stated."
+        "scopeLimitations": "Iron and steel modeled as one sector; ironmaking and steelmaking not separable. Kyoto GHG (GCAM); Scope 1, excludes purchased electricity. Process-emission treatment not stated."
       },
       {
         "metricName": "Technology mix (production by route)",
@@ -7820,7 +7730,7 @@
         "timeResolution": "5-year steps",
         "dataFormat": "Tabular",
         "granularity": ["Unspecified"],
-        "scopeLimitations": "Passenger-km (Energy Service|Transportation|Passenger|Aviation, bn pkm/yr); no freight or belly-freight split; domestic and international combined."
+        "scopeLimitations": "Passenger-km (Energy Service|Transportation|Passenger|Aviation, bn pkm/y); no freight or belly-freight split; domestic and international combined."
       },
       {
         "metricName": "Total demand (freight)",

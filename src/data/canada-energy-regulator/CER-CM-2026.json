@@ -81,7 +81,7 @@
       "technologies": []
     }
   ],
-  "pathwayDescription": "Current Measures is EF2026’s central baseline, described by the CER as its version of a traditional reference case comparable to ECCC’s “With Measures” and the EIA’s “Reference Case”. It assumes moderate economic growth (real GDP +1.6%/yr), moderate global oil and gas prices (Brent ~US$75/bbl), two additional hypothetical LNG projects, 3.5 GW of data-centre load by 2050, policies in place by November 2025 and moderate technological progress. End-use demand grows 11% to 2050, electricity demand rises nearly 50%, generation becomes over 96% non-emitting, and net GHG emissions fall to about 546 Mt CO2e in 2050, 28% below 2005, with reductions plateauing after the mid-2030s. It is intended mainly as a point of comparison for the other scenarios.\n\nThe CER is in charge of regulating construction and operation of energy assets and transport, export and trade of energy, exploration and siting activities. One of its responsibilities is to provide fact-based information on energy markets and supply as part of the Energy Information Program.",
+  "pathwayDescription": "Current Measures is EF2026’s central baseline, described by the CER as its version of a traditional reference case comparable to ECCC’s “With Measures” and the EIA’s “Reference Case”. It is intended mainly as a point of comparison for the other scenarios in the same report. It assumes moderate economic growth (real GDP +1.6%/yr), moderate global oil and gas prices (Brent ~US$75/bbl), two additional hypothetical LNG projects, 3.5 GW of data-centre load by 2050, policies in place by November 2025 and moderate technological progress. End-use demand grows 11% to 2050, electricity demand rises nearly 50%, generation becomes over 96% non-emitting, and net GHG emissions fall to about 546 Mt CO2e in 2050, 28% below 2005, with reductions plateauing after the mid-2030s. \n\nThe CER is in charge of regulating construction and operation of energy assets and transport, export and trade of energy, exploration and siting activities. One of its responsibilities is to provide fact-based information on energy markets and supply as part of the Energy Information Program.",
   "metric": [
     "Emissions Intensity",
     "Absolute Emissions",
@@ -227,11 +227,11 @@
   },
   "coreDrivers": {
     "policies": "Policies in place by Nov 2025 shape the baseline. Carbon price covers industry and rises to $170/t by 2030, then flat. Clean Electricity Regulations push non-emitting generation above 96% by 2050 with clean Fuel, vehicle, efficiency, methane and HFC rules on top. Passenger ZEV represents 60% of sales by 2030, and 100% by 2035. Clean economy Investment Tax Credits lower CCUS, hydrogen and clean power costs.",
-    "emissionsTargets": "not applicable.",
+    "emissionsTargets": null,
     "technologyCosts": "Electricity capacity is chosen by a least-cost model, so unit capital costs steer the build. Baseline cost views from NREL ATB 2024, EIA and IEA decline 2024–2050: onshore wind −23%, utility solar −38%, NG with CCUS −24%, SMR −37% (C$/kW). Cheap wind becomes the largest addition (~73 GW onshore). Hydrogen production technology is also picked on relative cost.",
-    "investmentChange": "not applicable.",
+    "investmentChange": null,
     "macroeconomicDrivers": "Reference-type driver: moderate growth (real GDP +1.6%/yr, population +0.7%/yr, CPI ~2.1%, 2025–2050) underpins demand and is the central case that Higher and Lower bracket. GDP grows over 50% 2023–2050 while end-use demand rises 11%. Source: custom projections by Stokes Economics, iterated with CER energy models.",
-    "behavioralShifts": "not applicable.",
+    "behavioralShifts": null,
     "otherDrivers": "Exogenous energy-market and corporate-behaviour inputs: Brent ~US$75/bbl and Henry Hub rising to ~$5.25/MMBtu (2025$). 3.5 GW of data-centre load and 2 LNG projects are needed by 2050."
   },
   "dependencies": [

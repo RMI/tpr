@@ -1,5 +1,4 @@
 // src/components/DownloadDataset.tsx
-import React from "react";
 import AdditionalInfoBox from "./AdditionalInfoBox";
 import { MAX_PLOT_YEAR } from "../utils/plotYears";
 

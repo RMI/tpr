@@ -310,9 +310,9 @@
     "policies": "Policy set identical to NZ50 and REF by construction (carbon price to $170/t, draft Clean Electricity and Clean Fuel Regulations, ZEV mandate, clean-technology/hydrogen/CCUS tax credits). As in NZ50, the emissions constraint rather than these instruments is binding; NZ50PS differs from NZ50 only in SMR cost assumptions, not in policy.",
     "emissionsTargets": "Same constraint as NZ50 by construction: national net-zero constraint on total CO2e in 2050 plus a 40% cut vs 2005 by 2030, mirroring the two legislated federal targets; reductions are allocated across provinces at least cost, so some provinces go net-negative while others stay positive.",
     "technologyCosts": "This pathway exists to test SMR unit costs: with pessimistic SMR cost projections, SMR capacity in 2050 falls to 21.2 GW (vs 34.6 GW in NZ50) and SMR output to 615 PJ (vs 1,004 PJ), compensated mainly by wind (113 GW vs 97 GW), solar and storage (22.6 GW vs 18.8 GW). Other technology costs and least-cost logic are as in NZ50.",
-    "investmentChange": "not applicable.",
+    "investmentChange": null,
     "macroeconomicDrivers": "Same GDP and Statistics Canada medium population growth as REF drive service demand, but NZ50 uses CER Global Net-Zero export prices, lowering export demand: crude oil production falls 93% by 2050 versus growth in REF. This export-price assumption is a key differentiator from REF alongside the emissions constraint. Not differentiated from NZ50.",
-    "behavioralShifts": "not applicable.",
+    "behavioralShifts": null,
     "otherDrivers": "A finite biomass resource caps bioenergy at about 1,000 PJ and, as net zero approaches, diverts it from combustion to negative-emission uses (BECCS power and hydrogen, biochar from syngas). With fewer SMRs, NZ50PS relies slightly more on DAC to close the balance, so the biomass ceiling binds at least as tightly as in NZ50."
   },
   "dependencies": [
@@ -365,12 +365,6 @@
       "evidence_type": "Qualitative"
     },
     {
-      "dependency_name": "Environmental impacts and ecosystem services",
-      "dependency_description": "not applicable.",
-      "sector": "Power",
-      "evidence_type": "No evidence"
-    },
-    {
       "dependency_name": "Labor availability",
       "dependency_description": "A build-out 'equivalent or larger than' 1960-1990 needs workers for construction and operation of grids, competing with hundreds of thousands needed for retrofits and heat pumps. The report says ambitious objectives are unlikely at this pace without aggressive workforce strategies. A shift from nuclear to wind and storage changes the skills needed but not the overall shortage risk the report describes.",
       "sector": "Power",
@@ -383,58 +377,16 @@
       "evidence_type": "Qualitative"
     },
     {
-      "dependency_name": "Regulatory framework",
-      "dependency_description": "not applicable.",
-      "sector": "Steel",
-      "evidence_type": "No evidence"
-    },
-    {
       "dependency_name": "Market and economics",
       "dependency_description": "As in NZ50, CCS-versus-zero-carbon choices for steel hinge on carbon-price certainty and CCS infrastructure financing; slightly higher industrial CCS (45.3 Mt economy-wide) leaves this unchanged in kind.",
       "sector": "Steel",
       "evidence_type": "Qualitative"
     },
     {
-      "dependency_name": "Public acceptance",
-      "dependency_description": "not applicable.",
-      "sector": "Steel",
-      "evidence_type": "No evidence"
-    },
-    {
-      "dependency_name": "Consumer and client behavior",
-      "dependency_description": "not applicable.",
-      "sector": "Steel",
-      "evidence_type": "No evidence"
-    },
-    {
       "dependency_name": "Infrastructure and logistics",
       "dependency_description": "Depends on shared CO2 and hydrogen networks as in NZ50; industrial CCS 45.3 Mt and industrial hydrogen 424 PJ economy-wide in 2050, with no steel attribution.",
       "sector": "Steel",
       "evidence_type": "Quantitative"
-    },
-    {
-      "dependency_name": "Technology",
-      "dependency_description": "not applicable.",
-      "sector": "Steel",
-      "evidence_type": "No evidence"
-    },
-    {
-      "dependency_name": "Resource availability",
-      "dependency_description": "not applicable.",
-      "sector": "Steel",
-      "evidence_type": "No evidence"
-    },
-    {
-      "dependency_name": "Environmental impacts and ecosystem services",
-      "dependency_description": "not applicable.",
-      "sector": "Steel",
-      "evidence_type": "No evidence"
-    },
-    {
-      "dependency_name": "Labor availability",
-      "dependency_description": "not applicable.",
-      "sector": "Steel",
-      "evidence_type": "No evidence"
     }
   ],
   "dataAvailability": {
@@ -448,7 +400,7 @@
         "timeResolution": "10-year steps",
         "dataFormat": "Tabular",
         "granularity": ["Scope 1"],
-        "scopeLimitations": "Derived: 'Electricity production' emissions ('Figure 4.8') / generation excl. storage ('Figure 2.5'). Scope 1 CO2e. BECCS power is netted in, so intensity is negative in net-zero pathways by 2050. Explorer 'Electricity' emissions also include a 'Heat' line, excluded here. Distributed (rooftop) PV included in generation."
+        "scopeLimitations": "Scope 1 CO2e. BECCS power is netted in, so intensity is negative in net-zero pathways by 2050. Explorer 'Electricity' emissions also include a 'Heat' line, excluded here. Distributed (rooftop) PV included in generation."
       },
       {
         "metricName": "Absolute Emissions",
@@ -480,7 +432,7 @@
           "Energy storage",
           "Other"
         ],
-        "scopeLimitations": "Installed capacity, GW. Storage figure covers centralized batteries, decentralized batteries, pumped hydro, flywheel and hydrogen storage; one combined series in the report figure, broken down by type in the Explorer export - 2050 total 22.6 GW (10.7 centralized battery, 3.1 decentralized battery, 8.9 pumped hydro). Decentralized (rooftop) PV and batteries reported separately in Explorer. No captive industrial series."
+        "scopeLimitations": "Installed capacity, GW. Storage figure covers centralized batteries, decentralized batteries, pumped hydro, flywheel and hydrogen storage. One combined series in the report figure, broken down by type in the Explorer export. Decentralized (rooftop) PV and batteries reported separately in Explorer. No captive industrial series."
       },
       {
         "metricName": "Generation",
@@ -501,7 +453,7 @@
           "Geothermal",
           "Other"
         ],
-        "scopeLimitations": "Electricity generation in PJ. Figure lists a small 'Storage' output line (1-35 PJ), excluded here. Explorer separates centralized and decentralized (rooftop) PV. On-grid and distributed generation are both included; no captive industrial series. Provincial generation by source also exists for all 13 jurisdictions in the Chapter 5 dataset."
+        "scopeLimitations": "Electricity generation in PJ. Figure lists a small 'Storage' output line, which is excluded here. Explorer separates centralized and decentralized (rooftop) PV. On-grid and distributed generation are both included. No captive industrial series. Provincial generation by source exists for all 13 jurisdictions."
       },
       {
         "metricName": "Technology mix",
@@ -522,7 +474,7 @@
           "Geothermal",
           "Other"
         ],
-        "scopeLimitations": "Derived: technology generation / total generation excl. storage. Not reported directly as shares. Provincial generation technology mix also exists for all 13 jurisdictions in the Chapter 5 dataset."
+        "scopeLimitations": "Technology generation / total generation excl. storage. Not reported directly as shares. Provincial generation technology mix also exists for all 13 jurisdictions in the Chapter 5 dataset."
       },
       {
         "metricName": "Transmission lines",
@@ -542,7 +494,7 @@
         "timeResolution": "Other time resolution",
         "dataFormat": "Tabular",
         "granularity": ["Capital costs, O&M, etc."],
-        "scopeLimitations": "Investment cost for 2022, 2030, 2050 and one fixed O&M value per technology; no variable O&M or fuel costs shown. Two SMR rows: optimistic (REF, NZ50) and pessimistic (NZ50PS). Storage split into 4h/8h utility batteries, decentralized batteries, pumped hydro and compressed air (peak and seasonal). No transmission costs."
+        "scopeLimitations": "Investment cost for 2022, 2030, 2050 and one fixed O&M value per technology. No variable O&M or fuel costs shown. Two SMR rows: optimistic (REF, NZ50) and pessimistic (NZ50PS). Storage split into 4h/8h utility batteries, decentralized batteries, pumped hydro and compressed air (peak and seasonal). No transmission costs."
       },
       {
         "metricName": "Investment requirement",
@@ -552,7 +504,7 @@
         "timeResolution": "10-year steps",
         "dataFormat": "Tabular",
         "granularity": ["By sector"],
-        "scopeLimitations": "LIMITATION - period totals: values are 10-year period totals, each covering the decade ending in its label year (2040 = 2031-2040); divide by 10 for an annual average (e.g. NZ50 2041-2050 $509bn -> ~$51bn/yr). Reviewer interpretation, not documented in the export; discounting basis unknown. Aggregate electricity-sector investment in $ (Power10=3), plus 'Fix operation cost'. No technology split, no 2021 value."
+        "scopeLimitations": "LIMITATION - period totals: values are 10-year period totals, each covering the decade ending in its label year (2040 = 2031-2040); divide by 10 for an annual average (e.g. NZ50 2041-2050 $509bn -> ~$51bn/yr). Aggregate electricity-sector investment. No technology split."
       },
       {
         "metricName": "Asset lifetime",
@@ -564,7 +516,7 @@
         "granularity": [
           "High-carbon assets lifetime face early retirement policy"
         ],
-        "scopeLimitations": "Retirement is regulation-driven via the CER, which excludes Nunavut, Northwest Territories, Yukon and remote communities; existing units are modelled individually. No asset-lifetime table is published."
+        "scopeLimitations": "Retirement is regulation-driven via the CER, which excludes Nunavut, Northwest Territories, Yukon and remote communities. Existing units are modelled individually. No asset-lifetime table is published."
       },
       {
         "metricName": "Emissions intensity (total)",

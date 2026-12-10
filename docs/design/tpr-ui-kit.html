@@ -421,6 +421,67 @@
         flex-wrap: wrap;
         gap: 6px;
       }
+      /* Scope tab (2026-11-19) */
+      .st-box {
+        display: flex;
+        flex-direction: column;
+        width: 260px;
+        max-width: 100%;
+        border: 1px solid var(--color-neutral-200, #e5e5e5);
+        border-radius: 8px;
+        background: #fff;
+      }
+      .st-box .st-body {
+        padding: 12px 12px 10px;
+        font-size: 12px;
+        color: var(--color-rmigray-500, #6b7280);
+      }
+      .st-box .st-body.empty {
+        min-height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        color: var(--color-rmigray-400, #9ca3af);
+      }
+      .st-tab {
+        display: flex;
+        width: fit-content;
+        max-width: 100%;
+        overflow: hidden;
+        border-top-right-radius: 6px;
+        border-bottom-left-radius: 7px;
+      }
+      .st-seg {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        padding: 3px 8px;
+        font-size: 10px;
+        font-weight: 500;
+        line-height: 16px;
+        color: var(--color-rmigray-500, #6b7280);
+      }
+      .st-seg + .st-seg {
+        border-left: 1px solid #fff;
+      }
+      .st-seg.match {
+        background: var(--color-neutral-100, #f5f5f5);
+      }
+      .st-seg.marked {
+        background: var(--color-neutral-300, #d4d4d4);
+      }
+      .st-seg.missing {
+        background: var(--color-solar-100);
+      }
+      .st-seg.na {
+        background: color-mix(
+          in oklab,
+          var(--color-solar-100) 50%,
+          transparent
+        );
+      }
       .comp-card .note {
         margin: 9px 0 0;
         font-size: 12px;
@@ -1369,6 +1430,123 @@
         margin: 0;
       }
 
+      /* HelpButton.tsx: floating button (fixed bottom-4 right-4 z-40) and its panel */
+      .help-trigger {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--color-bluespruce);
+        color: #fff;
+        border: none;
+        border-radius: 9999px;
+        padding: 10px 20px;
+        font-size: 16px;
+        line-height: 24px;
+        font-weight: 600;
+        box-shadow:
+          0 0 0 2px #fff,
+          0 10px 15px -3px rgb(0 0 0 / 0.1),
+          0 4px 6px -4px rgb(0 0 0 / 0.1);
+        cursor: pointer;
+        font-family: inherit;
+      }
+      .help-trigger:hover {
+        background: var(--color-energy);
+      }
+      /* First-visit halo (.help-pulse in index.css). The app runs it three
+         times; it loops here so the demo stays visible. */
+      @keyframes help-pulse {
+        from {
+          box-shadow: 0 0 0 0 rgb(69 207 204 / 0.7);
+        }
+        to {
+          box-shadow: 0 0 0 14px rgb(69 207 204 / 0);
+        }
+      }
+      .help-pulse {
+        position: absolute;
+        inset: 0;
+        border-radius: 9999px;
+        pointer-events: none;
+        animation: help-pulse 1.5s ease-out infinite;
+      }
+      .help-panel {
+        width: 352px;
+        max-width: 100%;
+        background: #fff;
+        border: 1px solid var(--color-neutral-200);
+        border-radius: 6px;
+        box-shadow:
+          0 10px 15px -3px rgb(0 0 0 / 0.1),
+          0 4px 6px -4px rgb(0 0 0 / 0.1);
+        font-size: 14px;
+      }
+      .help-panel-head {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        padding: 8px 12px;
+        border-bottom: 1px solid var(--color-neutral-200);
+      }
+      .help-panel-head h5 {
+        flex: 1;
+        margin: 0;
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--color-rmigray-800);
+      }
+      .help-panel-head .icon-btn {
+        display: inline-flex;
+        padding: 6px;
+        border-radius: 6px;
+        color: var(--color-rmigray-500);
+      }
+      .help-panel-body {
+        padding: 12px;
+        color: var(--color-rmigray-700);
+        line-height: 24px;
+      }
+      .help-panel-body p {
+        margin: 0;
+      }
+      .help-group-label {
+        padding: 0 8px;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.025em;
+        color: var(--color-rmigray-500);
+      }
+      .help-question {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        padding: 8px;
+        border-radius: 6px;
+        color: var(--color-rmigray-800);
+        line-height: 20px;
+      }
+      .help-question:hover {
+        background: var(--color-neutral-100);
+      }
+      .help-question svg {
+        flex: none;
+        color: var(--color-rmigray-500);
+      }
+      .help-link {
+        color: var(--color-energy-700);
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+      .help-panel-foot {
+        padding: 8px 12px;
+        border-top: 1px solid var(--color-neutral-200);
+        font-size: 12px;
+        color: var(--color-rmigray-600);
+      }
+
       .section-panel {
         width: 100%;
         background: var(--color-neutral-50);
@@ -1640,6 +1818,233 @@
       .ed-mini.inactive {
         opacity: 0.6;
       }
+
+      /* ── Scope ribbon controls (v2) ─────────────────────────────────────── */
+      .sr-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 20px;
+        padding: 12px 24px 0;
+      }
+      .sr-group {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 6px;
+      }
+      .sr-label {
+        font-size: 10px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--color-rmigray-500);
+        margin-right: 2px;
+      }
+      .sr-ctl {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 32px;
+        padding: 0 10px;
+        border-radius: 6px;
+        border: 1px solid var(--color-neutral-300);
+        background: #fff;
+        color: var(--color-rmigray-600);
+        font-size: 14px;
+        cursor: pointer;
+      }
+      .sr-ctl.active {
+        border-color: var(--color-bluespruce);
+        box-shadow: 0 0 0 1px var(--color-bluespruce);
+        color: var(--color-bluespruce);
+        font-weight: 600;
+      }
+      .sr-ctl.inactive {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      .sr-ctl.readonly {
+        cursor: help;
+      }
+      .sr-ctl .muted {
+        color: var(--color-rmigray-500);
+        font-weight: 400;
+      }
+      /* Compact: the comparison header. */
+      .sr-ctl.compact {
+        height: 28px;
+        padding: 0 8px;
+        gap: 4px;
+        font-size: 12px;
+        max-width: 100%;
+        min-width: 0;
+      }
+      .sr-ctl.compact .lbl {
+        max-width: 7.5rem;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .sr-cols {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0 24px;
+      }
+      .sr-colgroup {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px 2px;
+        min-width: 0;
+      }
+      /* Option B: the comparison header's level switch and value line. */
+      .sr-ctl.segment {
+        height: 24px;
+        padding: 0 6px;
+        gap: 4px;
+        font-size: 12px;
+        border-radius: 4px;
+        box-shadow: none;
+      }
+      .sr-colgroup.b {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+      }
+      .sr-switch {
+        display: inline-flex;
+        align-items: center;
+        height: 28px;
+        padding: 2px;
+        border: 1px solid var(--color-neutral-300);
+        border-radius: 6px;
+        background: var(--color-neutral-50);
+      }
+      .sr-seg {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        height: 24px;
+        padding: 0 6px;
+        border-radius: 4px;
+        font-size: 12px;
+        white-space: nowrap;
+        color: var(--color-rmigray-600);
+      }
+      .sr-seg.on {
+        background: #fff;
+        color: var(--color-bluespruce);
+        font-weight: 600;
+        box-shadow:
+          0 0 0 1px var(--color-bluespruce),
+          0 1px 2px rgb(0 0 0 / 0.05);
+      }
+      .sr-seg.off {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      .sr-value {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        width: 100%;
+        height: 24px;
+        padding: 0 8px;
+        border: 1px solid var(--color-neutral-300);
+        border-radius: 6px;
+        background: #fff;
+        color: var(--color-bluespruce);
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .sr-value .lbl {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .sr-value.empty {
+        border-color: transparent;
+        background: transparent;
+      }
+      .sr-or {
+        font-size: 11px;
+        font-style: italic;
+        color: var(--color-rmigray-300);
+        padding: 0 2px;
+      }
+      .sr-panel {
+        display: flex;
+        width: 34rem;
+        max-width: 100%;
+        border: 1px solid var(--color-neutral-200);
+        border-radius: 6px;
+        background: #fff;
+        box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+        overflow: hidden;
+      }
+      .sr-list {
+        width: 15rem;
+        flex-shrink: 0;
+        padding: 4px 0;
+      }
+      .sr-search {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: 36px;
+        padding: 0 12px;
+        border-bottom: 1px solid var(--color-neutral-200);
+        color: var(--color-rmigray-500);
+        font-size: 14px;
+      }
+      .sr-opt {
+        display: flex;
+        gap: 8px;
+        padding: 6px 12px;
+        font-size: 14px;
+        color: var(--color-rmigray-800);
+      }
+      .sr-opt .tick {
+        width: 14px;
+        flex-shrink: 0;
+        color: var(--color-bluespruce);
+      }
+      .sr-opt.sel {
+        font-weight: 600;
+        color: var(--color-bluespruce);
+      }
+      .sr-opt.cursor {
+        background: var(--color-neutral-100);
+      }
+      .sr-opt.nodata {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      .sr-grouphead {
+        font-size: 10px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--color-rmigray-500);
+        padding: 8px 12px 4px;
+      }
+      .sr-pane {
+        width: 17rem;
+        border-left: 1px solid var(--color-neutral-200);
+        padding: 12px;
+        font-size: 12px;
+        color: var(--color-rmigray-500);
+      }
+      .sr-pane .name {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--color-rmigray-800);
+        margin: 0 0 4px;
+      }
     </style>
   </head>
   <body>
@@ -1677,6 +2082,8 @@
             >Notices &amp; empty states<span class="new-dot"></span
           ></a>
           <a href="#editions">Pathway editions<span class="new-dot"></span></a>
+          <a href="#scope-tab">Scope tab<span class="new-dot"></span></a>
+          <a href="#help">On-page help<span class="new-dot"></span></a>
         </div>
         <div class="toc-group">
           <h6>Handoff</h6>
@@ -2084,6 +2491,22 @@
               <div class="meta">
                 <p class="name">solar-100</p>
                 <p class="hex">#FFEDA9</p>
+              </div>
+            </div>
+            <div class="swatch">
+              <div
+                class="chip"
+                style="
+                  background: color-mix(
+                    in oklab,
+                    var(--color-solar-100) 50%,
+                    transparent
+                  );
+                "
+              ></div>
+              <div class="meta">
+                <p class="name">solar-100/50</p>
+                <p class="hex">≈ #FFF6D4 on white · scope tab only</p>
               </div>
             </div>
             <div class="swatch">
@@ -2928,25 +3351,6 @@
                 <div class="tags">
                   <span class="tag">underline</span
                   ><span class="tag">disabled:opacity-50</span>
-                </div>
-              </div>
-            </div>
-            <div class="comp-card">
-              <div
-                class="stage"
-                style="gap: 18px"
-              >
-                <button class="axis-toggle">Show all</button
-                ><button class="axis-toggle">Show fewer</button>
-              </div>
-              <div class="info">
-                <h4>Compact text action <span class="new-pill">v2</span></h4>
-                <p class="src">ScopeAxisRow.tsx</p>
-                <div class="tags">
-                  <span class="tag">text-[10px] underline</span
-                  ><span class="tag">text-rmigray-500</span
-                  ><span class="tag">hover:text-bluespruce</span
-                  ><span class="tag">focus-visible:ring-bluespruce</span>
                 </div>
               </div>
             </div>
@@ -4371,9 +4775,12 @@
           <h2>Scope ribbon <span class="new-pill">v2</span></h2>
           <p class="lede">
             A sticky bar under the page title that lets readers narrow the page
-            to one sector and one geography. It holds a row of selectable badges
-            per axis and, on the detail page, the tab list. Once the title
-            scrolls away, a slim Bluespruce bar slides in to restate it.
+            to one sector and one geography. On the detail page it is one row of
+            controls &mdash; a Sector dropdown, then Global, Region and Country
+            slots joined by &ldquo;or&rdquo; &mdash; above the tab list. The
+            comparison page still uses badge rows and a per-column geography
+            select. Once the title scrolls away, a slim Bluespruce bar slides in
+            to restate it.
           </p>
           <div class="comp-grid">
             <div class="comp-card span2">
@@ -4393,86 +4800,126 @@
                       ></span
                     >
                   </div>
-                  <div class="axes">
-                    <div class="lab-cell">
-                      <span class="axis-label">Sector</span
-                      ><button class="axis-toggle">Show all</button>
+                  <div class="sr-row">
+                    <div class="sr-group">
+                      <span class="sr-label">Sector</span
+                      ><span class="sr-ctl active"
+                        ><svg
+                          width="14"
+                          height="14"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M12 16h.01" />
+                          <path d="M16 16h.01" />
+                          <path
+                            d="M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z"
+                          />
+                          <path d="M8 16h.01" /></svg
+                        >Power<svg
+                          width="14"
+                          height="14"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="m6 9 6 6 6-6" /></svg
+                      ></span>
                     </div>
-                    <div class="vals">
-                      <button
-                        class="badge selected"
-                        style="
-                          --b: var(--color-solar-100);
-                          --t: var(--color-solar-800);
-                          --bd: var(--color-solar-200);
-                        "
-                      >
-                        Power
-                      </button>
-                      <button
-                        class="badge"
-                        style="
-                          --b: var(--color-solar-100);
-                          --t: var(--color-solar-800);
-                          --bd: var(--color-solar-200);
-                        "
-                      >
-                        Transport
-                      </button>
-                      <button
-                        class="badge"
-                        style="
-                          --b: var(--color-solar-100);
-                          --t: var(--color-solar-800);
-                          --bd: var(--color-solar-200);
-                        "
-                      >
-                        Industry
-                      </button>
-                      <span
-                        style="font-size: 12px; color: var(--color-rmigray-500)"
-                        >+2 more</span
-                      >
-                    </div>
-                    <div class="lab-cell">
-                      <span class="axis-label">Geography</span
-                      ><button class="axis-toggle">Show all</button>
-                    </div>
-                    <div class="vals">
-                      <button
-                        class="badge selected"
-                        style="
-                          --b: var(--color-pinishgreen-800);
-                          --t: var(--color-pinishgreen-100);
-                          --bd: var(--color-pinishgreen-100);
-                        "
-                      >
-                        Global
-                      </button>
-                      <button
-                        class="badge"
-                        style="
-                          --b: var(--color-pinishgreen-200);
-                          --t: var(--color-pinishgreen-800);
-                          --bd: var(--color-pinishgreen-800);
-                        "
-                      >
-                        Southeast Asia
-                      </button>
-                      <button
-                        class="badge"
-                        style="
-                          --b: var(--color-pinishgreen-100);
-                          --t: var(--color-pinishgreen-800);
-                          --bd: var(--color-pinishgreen-200);
-                        "
-                      >
-                        Indonesia
-                      </button>
-                      <span
-                        style="font-size: 12px; color: var(--color-rmigray-500)"
-                        >+12 more</span
-                      >
+                    <div class="sr-group">
+                      <span class="sr-label">Geography</span
+                      ><span class="sr-ctl active"
+                        ><svg
+                          width="14"
+                          height="14"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <circle
+                            cx="12"
+                            cy="12"
+                            r="10"
+                          />
+                          <path
+                            d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"
+                          />
+                          <path d="M2 12h20" /></svg
+                        >Global</span
+                      ><span class="sr-or">or</span
+                      ><span class="sr-ctl"
+                        ><svg
+                          width="14"
+                          height="14"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"
+                          />
+                          <path d="M15 5.764v15" />
+                          <path d="M9 3.236v15" /></svg
+                        ><span class="muted">Region</span
+                        ><svg
+                          width="14"
+                          height="14"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="m6 9 6 6 6-6" /></svg></span
+                      ><span class="sr-or">or</span
+                      ><span class="sr-ctl"
+                        ><svg
+                          width="14"
+                          height="14"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"
+                          /></svg
+                        ><span class="muted">Country</span
+                        ><svg
+                          width="14"
+                          height="14"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="m6 9 6 6 6-6" /></svg
+                      ></span>
                     </div>
                   </div>
                   <div class="tablist">
@@ -4488,22 +4935,224 @@
               </div>
               <div class="info">
                 <h4>Detail page ribbon — scrolled state</h4>
-                <p class="src">PathwayContextRibbon.tsx · ScopeAxisRow.tsx</p>
+                <p class="src">
+                  PathwayContextRibbon.tsx · ScopeDropdown.tsx ·
+                  ScopeRibbonControls.tsx
+                </p>
                 <div class="tags">
                   <span class="tag">sticky top-0 z-20</span
                   ><span class="tag">bg-white/95 backdrop-blur</span
-                  ><span class="tag">border-b border-neutral-200</span
                   ><span class="tag">condensed: h-10 bg-bluespruce</span
-                  ><span class="tag">grid-cols-[auto_1fr]</span>
+                  ><span class="tag">row: flex flex-wrap pt-3</span
+                  ><span class="tag">control: h-8 px-2.5 rounded-md border</span
+                  ><span class="tag">selected: border + ring-1 bluespruce</span
+                  ><span class="tag">idle: border-neutral-300</span
+                  ><span class="tag">or: text-[11px] italic rmigray-300</span>
                 </div>
                 <p class="note">
-                  Labels use
-                  <code
-                    >text-[10px] font-semibold uppercase tracking-wider
-                    text-rmigray-500</code
-                  >. Each axis always has a value — there's no "clear" state.
-                  The condensed bar's height animates in (200ms) and is skipped
-                  for reduced motion.
+                  Exactly one sector and one geography are selected. The three
+                  geography slots are one choice: picking in one returns the
+                  others to their level name. A slot is never hidden; one that
+                  cannot be used is greyed and says why (see the states below).
+                  Each control is 32px, so on a wide screen the whole row is one
+                  line. On a phone the slots wrap. The condensed bar's height
+                  animates in (200ms) and is skipped for reduced motion.
+                </p>
+              </div>
+            </div>
+
+            <div class="comp-card span2">
+              <div
+                class="stage tight align-start"
+                style="flex-direction: column; gap: 16px; width: 100%"
+              >
+                <div class="sr-group">
+                  <span class="sr-ctl readonly active"
+                    ><svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M12 16h.01" />
+                      <path d="M16 16h.01" />
+                      <path
+                        d="M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z"
+                      />
+                      <path d="M8 16h.01" /></svg
+                    >Power</span
+                  ><span class="sr-ctl inactive"
+                    ><svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <circle
+                        cx="12"
+                        cy="12"
+                        r="10"
+                      />
+                      <path
+                        d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"
+                      />
+                      <path d="M2 12h20" /></svg
+                    >Global</span
+                  ><span class="sr-or">or</span
+                  ><span class="sr-ctl active"
+                    ><svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"
+                      />
+                      <path d="M15 5.764v15" />
+                      <path d="M9 3.236v15" /></svg
+                    >ASEAN</span
+                  ><span class="sr-or">or</span
+                  ><span class="sr-ctl"
+                    ><svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"
+                      /></svg
+                    ><span class="muted">Country</span
+                    ><svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="m6 9 6 6 6-6" /></svg
+                  ></span>
+                </div>
+                <div class="sr-panel">
+                  <div class="sr-list">
+                    <div class="sr-search">
+                      <svg
+                        width="14"
+                        height="14"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="m21 21-4.34-4.34" />
+                        <circle
+                          cx="11"
+                          cy="11"
+                          r="8"
+                        /></svg
+                      >Search sector
+                    </div>
+                    <div class="sr-opt sel cursor">
+                      <span class="tick"
+                        ><svg
+                          width="14"
+                          height="14"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M20 6 9 17l-5-5" /></svg></span
+                      >Power
+                    </div>
+                    <div class="sr-grouphead">
+                      Covered · not shown in detail yet
+                    </div>
+                    <div class="sr-opt nodata">
+                      <span class="tick"></span>Agriculture
+                    </div>
+                    <div class="sr-opt nodata">
+                      <span class="tick"></span>Buildings
+                    </div>
+                    <div class="sr-opt nodata">
+                      <span class="tick"></span>Steel
+                    </div>
+                  </div>
+                  <div class="sr-pane">
+                    <p class="name">Power</p>
+                    Includes power generation based on any energy source. Can
+                    also include power storage, transmission, and distribution.
+                  </div>
+                </div>
+              </div>
+              <div class="info">
+                <h4>Scope ribbon — control states and open dropdown</h4>
+                <p class="src">ScopeDropdown.tsx · ScopeRibbonControls.tsx</p>
+                <div class="tags">
+                  <span class="tag"
+                    >one option: button (geo) / read-only (sector)</span
+                  ><span class="tag"
+                    >inactive: opacity-50 cursor-not-allowed</span
+                  ><span class="tag">panel: w-72 sm:w-[34rem] shadow-lg</span
+                  ><span class="tag">list sm:w-60 · pane sm:w-[17rem]</span
+                  ><span class="tag">search above 8 options</span
+                  ><span class="tag">not shown: opacity-50, grouped last</span>
+                </div>
+                <p class="note">
+                  Top, as on TZ-BAU-2024: the only sector is read-only (a fact,
+                  not a choice); Global is inactive because the pathway does not
+                  cover it; ASEAN, the only region, is a one-option button and
+                  holds the selection; Country is a dropdown. Inactive slots are
+                  focusable and explain themselves in a tooltip.
+                </p>
+                <p class="note">
+                  Below, the Sector dropdown open, as on JRC-GECO-1.5C-2025.
+                  Every option the pathway declares is listed: those the TPR can
+                  show first, then the rest under &ldquo;Covered · not shown in
+                  detail yet&rdquo;, greyed and unpickable, each group
+                  alphabetical. Since #1081 only Power is shown in detail, so
+                  Steel and Aviation sit in the greyed group even where the
+                  pathway has values for them. The preview pane shows what the
+                  pointed-at, highlighted or selected option covers: a sector's
+                  description, or a region's full member list. Countries get the
+                  same pane and trigger tooltip when the publication counts
+                  other codes with them (China with Hong Kong, the USA with
+                  Puerto Rico and the US Virgin Islands). The pane appears only
+                  while the option in view has something to show: pointing at a
+                  country that is only itself folds it away, with no
+                  placeholder. Below 640px the pane stacks under the list, and
+                  the panel shifts to stay 16px inside the screen.
                 </p>
               </div>
             </div>
@@ -4527,77 +5176,257 @@
                     >
                   </div>
                   <div
-                    class="axes"
-                    style="padding-bottom: 0"
+                    style="
+                      display: flex;
+                      align-items: center;
+                      gap: 8px;
+                      padding: 8px 24px 0;
+                    "
                   >
-                    <div class="lab-cell">
-                      <span class="axis-label">Sector</span>
-                    </div>
-                    <div class="vals">
-                      <button
-                        class="badge selected"
-                        style="
-                          --b: var(--color-solar-100);
-                          --t: var(--color-solar-800);
-                          --bd: var(--color-solar-200);
-                        "
+                    <span class="axis-label">Sector</span>
+                    <span class="sr-ctl segment active"
+                      ><svg
+                        width="12"
+                        height="12"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
                       >
-                        Power
-                      </button>
-                    </div>
+                        <path d="M12 16h.01" />
+                        <path d="M16 16h.01" />
+                        <path
+                          d="M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z"
+                        />
+                        <path d="M8 16h.01" /></svg
+                      ><span class="lbl">Power</span
+                      ><svg
+                        width="12"
+                        height="12"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="m6 9 6 6 6-6" /></svg
+                    ></span>
                   </div>
-                  <div class="geo-row">
+                  <div
+                    class="geo-row"
+                    style="padding-top: 6px"
+                  >
                     <span
                       class="axis-label"
-                      style="display: block"
+                      style="display: block; margin-bottom: 4px"
                       >Geography</span
                     >
-                    <div class="cols">
-                      <button class="geo-select">
-                        <span>Southeast Asia</span
-                        ><svg
-                          width="14"
-                          height="14"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="2"
-                          style="flex: none"
+                    <div class="sr-cols">
+                      <div class="sr-colgroup b">
+                        <span class="sr-switch"
+                          ><span class="sr-seg"
+                            ><svg
+                              width="12"
+                              height="12"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <circle
+                                cx="12"
+                                cy="12"
+                                r="10"
+                              />
+                              <path
+                                d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"
+                              />
+                              <path d="M2 12h20" /></svg
+                            >Global</span
+                          ><span class="sr-seg on"
+                            ><svg
+                              width="12"
+                              height="12"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <path
+                                d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"
+                              />
+                              <path d="M15 5.764v15" />
+                              <path d="M9 3.236v15" /></svg
+                            >Region</span
+                          ><span class="sr-seg"
+                            ><svg
+                              width="12"
+                              height="12"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <path
+                                d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"
+                              /></svg
+                            >Country</span
+                          ></span
+                        ><span class="sr-value"
+                          ><span class="lbl"
+                            >Rest of Commonwealth of Independent States</span
+                          ><svg
+                            width="12"
+                            height="12"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="m6 9 6 6 6-6" /></svg
+                        ></span>
+                      </div>
+                      <div class="sr-colgroup b">
+                        <span class="sr-switch"
+                          ><span class="sr-seg on"
+                            ><svg
+                              width="12"
+                              height="12"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <circle
+                                cx="12"
+                                cy="12"
+                                r="10"
+                              />
+                              <path
+                                d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"
+                              />
+                              <path d="M2 12h20" /></svg
+                            >Global</span
+                          ><span class="sr-seg"
+                            ><svg
+                              width="12"
+                              height="12"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <path
+                                d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"
+                              />
+                              <path d="M15 5.764v15" />
+                              <path d="M9 3.236v15" /></svg
+                            >Region</span
+                          ><span class="sr-seg"
+                            ><svg
+                              width="12"
+                              height="12"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <path
+                                d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"
+                              /></svg
+                            >Country</span
+                          ></span
+                        ><span class="sr-value empty"></span>
+                      </div>
+                      <div class="sr-colgroup b">
+                        <span class="sr-switch"
+                          ><span class="sr-seg off"
+                            ><svg
+                              width="12"
+                              height="12"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <circle
+                                cx="12"
+                                cy="12"
+                                r="10"
+                              />
+                              <path
+                                d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"
+                              />
+                              <path d="M2 12h20" /></svg
+                            >Global</span
+                          ><span class="sr-seg on"
+                            ><svg
+                              width="12"
+                              height="12"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <path
+                                d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"
+                              />
+                              <path d="M15 5.764v15" />
+                              <path d="M9 3.236v15" /></svg
+                            >Region</span
+                          ><span class="sr-seg off"
+                            ><svg
+                              width="12"
+                              height="12"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <path
+                                d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"
+                              /></svg
+                            >Country</span
+                          ></span
+                        ><span class="sr-value"
+                          ><span class="lbl">South East Asia</span></span
                         >
-                          <path d="m6 9 6 6 6-6" />
-                        </svg>
-                      </button>
-                      <button class="geo-select">
-                        <span>South East Asia</span
-                        ><svg
-                          width="14"
-                          height="14"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="2"
-                          style="flex: none"
-                        >
-                          <path d="m6 9 6 6 6-6" />
-                        </svg>
-                      </button>
-                      <button
-                        class="geo-select"
-                        disabled
-                      >
-                        <span>No geography</span
-                        ><svg
-                          width="14"
-                          height="14"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="2"
-                          style="flex: none"
-                        >
-                          <path d="m6 9 6 6 6-6" />
-                        </svg>
-                      </button>
+                      </div>
                     </div>
                     <p
                       class="notice-xs"
@@ -4619,110 +5448,33 @@
                   <span class="tag"
                     >condensed: h-8 bg-bluespruce text-xs font-semibold</span
                   ><span class="tag">grid-template-columns: repeat(n, 1fr)</span
-                  ><span class="tag">gap-x-6</span>
+                  ><span class="tag">gap-x-6</span
+                  ><span class="tag"
+                    >switch: h-7 track, h-6 segments, text-xs</span
+                  ><span class="tag"
+                    >value line: h-6 w-full, no ring, no icon</span
+                  ><span class="tag"
+                    >sector: h-6 border-bluespruce, no ring</span
+                  ><span class="tag">block: 56px per column</span>
                 </div>
                 <p class="note">
-                  One shared sector row for all columns. Geography gets one
-                  dropdown per pathway, lined up under its column, because each
-                  publisher names places differently.
-                </p>
-              </div>
-            </div>
-
-            <div class="comp-card">
-              <div
-                class="stage tight align-start"
-                style="flex-direction: column; align-items: flex-start"
-              >
-                <button
-                  class="geo-select"
-                  style="width: 240px"
-                >
-                  <span>Southeast Asia</span
-                  ><svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    style="flex: none"
-                  >
-                    <path d="m6 9 6 6 6-6" />
-                  </svg>
-                </button>
-                <div
-                  class="geo-list"
-                  role="listbox"
-                >
-                  <div class="opts">
-                    <div class="opt">
-                      <span
-                        class="badge"
-                        style="
-                          --b: var(--color-pinishgreen-800);
-                          --t: var(--color-pinishgreen-100);
-                          --bd: var(--color-pinishgreen-100);
-                        "
-                        >Global</span
-                      >
-                    </div>
-                    <div class="opt sel">
-                      <span
-                        class="badge"
-                        style="
-                          --b: var(--color-pinishgreen-200);
-                          --t: var(--color-pinishgreen-800);
-                          --bd: var(--color-pinishgreen-800);
-                        "
-                        >Southeast Asia</span
-                      >
-                    </div>
-                    <div class="opt">
-                      <span
-                        class="badge"
-                        style="
-                          --b: transparent;
-                          --t: var(--color-pinishgreen-800);
-                          --bd: var(--color-pinishgreen-400);
-                        "
-                        >Africa</span
-                      >
-                    </div>
-                    <div class="opt">
-                      <span
-                        class="badge"
-                        style="
-                          --b: transparent;
-                          --t: var(--color-pinishgreen-800);
-                          --bd: var(--color-pinishgreen-400);
-                        "
-                        >India</span
-                      >
-                    </div>
-                  </div>
-                  <div class="foot">
-                    Filled badges indicate that data is available for
-                    visualization and download in this tool. Outlined badges
-                    indicate the data for this geography is available in the
-                    source publication, but not currently in this tool.
-                  </div>
-                </div>
-              </div>
-              <div class="info">
-                <h4>Column geography select — open</h4>
-                <p class="src">ColumnGeographySelect.tsx</p>
-                <div class="tags">
-                  <span class="tag">text-xs rounded-md border-gray-300</span
-                  ><span class="tag">selected: bg-neutral-100</span
-                  ><span class="tag">max-h-64 overflow-auto</span
-                  ><span class="tag">shadow-lg</span>
-                </div>
-                <p class="note">
-                  Options reuse the geography badges; outlined ("-pub") ones
-                  have no chart data. The footnote is
-                  <code>GEOGRAPHY_AVAILABILITY_TOOLTIP</code>, the same text as
-                  the Geographies tooltip on the pathway card.
+                  Option B (<code>ColumnGeographyControl</code>). One shared
+                  Sector control, styled as the switch's selected segment
+                  (<code>size="segment"</code>). Each column gets a level
+                  switch, Global | Region | Country, then a value line with ONE
+                  list for the chosen level at the column's full width
+                  (<code>size="value"</code>). A level with one option shows it
+                  as a plain value; under Global the line stays empty, so every
+                  column's block is 56px whatever the level. Switching level
+                  returns to the last value picked there, else the first with
+                  data. The switch is a radiogroup with the tabs' keyboard
+                  model: one tab stop, arrows and Home/End. It shows level names
+                  whenever the widest real switch fits the column (measured),
+                  icons only when it doesn't. Every ribbon rule applies: greyed
+                  levels with a tooltip, options that can't be shown grouped
+                  last, search over 8, the preview pane. With no selectable
+                  shared sector, the row keeps the sentence "These pathways
+                  share no sector with information to compare."
                 </p>
               </div>
             </div>
@@ -5297,6 +6049,125 @@
         <!-- ============ V2: NOTICES & EMPTY STATES ============ -->
         <section
           class="block"
+          id="scope-tab"
+        >
+          <h2>Scope tab <span class="new-pill">v2</span></h2>
+          <p class="lede">
+            Every key feature and benchmark chart sits in its own bordered
+            container, with the scope its value actually comes from in a tab
+            flush in the bottom-left corner, always visible. One half per axis
+            (sector, then geography), each with its own colour and tooltip. Grey
+            means granularity, yellow means missing data. When the full tab
+            doesn&rsquo;t fit, every &ldquo;X &lt; Y&rdquo; half shows only X:
+            measured, not a breakpoint.
+          </p>
+          <div class="comp-grid">
+            <div class="comp-card">
+              <div class="stage">
+                <div class="st-box">
+                  <div class="st-body">Policy ambition</div>
+                  <div class="st-tab">
+                    <span class="st-seg match">Power</span>
+                    <span class="st-seg match">ASEAN</span>
+                  </div>
+                </div>
+              </div>
+              <div class="info">
+                <h4>Matches the selection</h4>
+                <p class="src">ScopeTab.tsx · ScopedContainer</p>
+                <div class="tags">
+                  <span class="tag">bg-neutral-100</span>
+                  <span class="tag">text-rmigray-500</span>
+                  <span class="tag">text-[10px] font-medium</span>
+                  <span class="tag">px-2 py-[3px]</span>
+                </div>
+              </div>
+            </div>
+            <div class="comp-card">
+              <div class="stage">
+                <div class="st-box">
+                  <div class="st-body">Policy types</div>
+                  <div class="st-tab">
+                    <span class="st-seg marked">Across sectors &lt; Power</span>
+                    <span class="st-seg marked">Global &lt; Thailand</span>
+                  </div>
+                </div>
+              </div>
+              <div class="info">
+                <h4>Recorded at a broader level</h4>
+                <p class="src">scopeReasons → marked</p>
+                <div class="tags">
+                  <span class="tag">bg-neutral-300</span>
+                  <span class="tag">label: source &lt; selected</span>
+                  <span class="tag">short form: source</span>
+                </div>
+              </div>
+            </div>
+            <div class="comp-card">
+              <div class="stage">
+                <div class="st-box">
+                  <div class="st-body">Technology cost trend</div>
+                  <div class="st-tab">
+                    <span class="st-seg missing">Across sectors</span>
+                    <span class="st-seg match">ASEAN</span>
+                  </div>
+                </div>
+              </div>
+              <div class="info">
+                <h4>Missing, so the tool fell back</h4>
+                <p class="src">scopeReasons → missing</p>
+                <div class="tags">
+                  <span class="tag">bg-solar-100</span>
+                  <span class="tag"
+                    >charts: geographyFallbackNote in tooltip</span
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="comp-card">
+              <div class="stage">
+                <div class="st-box">
+                  <div class="st-body">Electrification</div>
+                  <div class="st-tab">
+                    <span class="st-seg na">Across sectors</span>
+                    <span class="st-seg match">ASEAN</span>
+                  </div>
+                </div>
+              </div>
+              <div class="info">
+                <h4>Doesn&rsquo;t apply (Electrification × Power)</h4>
+                <p class="src">scopeReasons → notApplicable</p>
+                <div class="tags">
+                  <span class="tag">bg-solar-100/50</span>
+                  <span class="tag">new swatch</span>
+                </div>
+              </div>
+            </div>
+            <div class="comp-card">
+              <div class="stage">
+                <div class="st-box">
+                  <div class="st-body empty">No information</div>
+                  <div class="st-tab">
+                    <span class="st-seg match">Power</span>
+                    <span class="st-seg match">Singapore</span>
+                  </div>
+                </div>
+              </div>
+              <div class="info">
+                <h4>No value</h4>
+                <p class="src">ScopedFeature</p>
+                <div class="tags">
+                  <span class="tag">text-sm text-rmigray-400</span>
+                  <span class="tag">centred, no ramp or pills</span>
+                  <span class="tag">tab stays neutral</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="block"
           id="notices"
         >
           <h2>Notices &amp; empty states <span class="new-pill">v2</span></h2>
@@ -5383,6 +6254,216 @@
                 <p class="note">
                   Kept distinct from "nothing recorded" so the page never says a
                   pathway has no data when it's only hidden by a selection.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ V2: ON-PAGE HELP ============ -->
+        <section
+          class="block"
+          id="help"
+        >
+          <h2>On-page help <span class="new-pill">v2</span></h2>
+          <p class="lede">
+            A Help button fixed to the bottom-right corner of the pathway list,
+            pathway details and comparison pages. It opens a small panel of
+            questions for the page (and, on pathway details, the open tab). Each
+            question opens a short answer with a link to the docs. Back returns
+            to the questions, and the X always closes the panel.
+          </p>
+          <div class="comp-grid">
+            <div class="comp-card">
+              <div class="stage tight">
+                <button
+                  class="help-trigger"
+                  type="button"
+                >
+                  <span
+                    class="help-pulse"
+                    aria-hidden="true"
+                  ></span>
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <circle
+                      cx="12"
+                      cy="12"
+                      r="10"
+                    />
+                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                    <path d="M12 17h.01" /></svg
+                  >Help
+                </button>
+              </div>
+              <div class="info">
+                <h4>Help button</h4>
+                <p class="src">HelpButton.tsx</p>
+                <div class="tags">
+                  <span class="tag">fixed bottom-4 right-4 z-40</span
+                  ><span class="tag"
+                    >rounded-full bg-bluespruce px-5 py-2.5 text-base shadow-lg
+                    ring-2 ring-white</span
+                  ><span class="tag">hover:bg-energy</span
+                  ><span class="tag">.help-pulse</span>
+                </div>
+                <p class="note">
+                  z-40 keeps it above the sticky bars (z-10 to z-30) and below
+                  the header and its menus (z-50 and up). The white ring keeps
+                  it visible over the dark-blue footer.
+                </p>
+                <p class="note">
+                  Until a reader first opens help, a teal halo pulses three
+                  times on each page. Opening help once stops it for good (it's
+                  remembered in the browser). It doesn't run for readers who
+                  have asked for reduced motion.
+                </p>
+              </div>
+            </div>
+            <div class="comp-card">
+              <div class="stage tight align-start">
+                <div class="help-panel">
+                  <div class="help-panel-head">
+                    <h5>How can we help?</h5>
+                    <span class="icon-btn"
+                      ><svg
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M18 6 6 18" />
+                        <path d="m6 6 12 12" /></svg
+                    ></span>
+                  </div>
+                  <div class="help-panel-body">
+                    <div class="help-group-label">Choosing pathways</div>
+                    <div class="help-question">
+                      <span>How do I choose the right pathway?</span
+                      ><svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="m9 18 6-6-6-6" />
+                      </svg>
+                    </div>
+                    <div class="help-question">
+                      <span>How do I compare pathways?</span
+                      ><svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="m9 18 6-6-6-6" />
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="help-panel-foot">
+                    More help:
+                    <span class="help-link">Methodology</span> ·
+                    <span class="help-link">How to choose a pathway</span> ·
+                    <span class="help-link">FAQ</span>
+                  </div>
+                </div>
+              </div>
+              <div class="info">
+                <h4>Help panel: questions</h4>
+                <p class="src">HelpButton.tsx · content in helpContent.ts</p>
+                <div class="tags">
+                  <span class="tag">w-[min(22rem,calc(100vw-2rem))]</span
+                  ><span class="tag">max-h-[70vh]</span
+                  ><span class="tag"
+                    >rounded-md border-gray-200 bg-white shadow-lg</span
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="comp-card">
+              <div class="stage tight align-start">
+                <div class="help-panel">
+                  <div class="help-panel-head">
+                    <span class="icon-btn"
+                      ><svg
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="m12 19-7-7 7-7" />
+                        <path d="M19 12H5" /></svg
+                    ></span>
+                    <h5>What does coverage mean?</h5>
+                    <span class="icon-btn"
+                      ><svg
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M18 6 6 18" />
+                        <path d="m6 6 12 12" /></svg
+                    ></span>
+                  </div>
+                  <div class="help-panel-body">
+                    <p>
+                      Coverage lists the regions, sectors and metrics a pathway
+                      includes.
+                    </p>
+                    <p style="margin-top: 12px; font-weight: 600">
+                      <span class="help-link">Read more: Coverage</span>
+                    </p>
+                  </div>
+                  <div class="help-panel-foot">
+                    More help:
+                    <span class="help-link">Methodology</span> ·
+                    <span class="help-link">How to choose a pathway</span> ·
+                    <span class="help-link">FAQ</span>
+                  </div>
+                </div>
+              </div>
+              <div class="info">
+                <h4>Help panel: answer</h4>
+                <p class="src">HelpButton.tsx</p>
+                <p class="note">
+                  Answers for docs that aren't written yet say "coming soon" and
+                  have no Read more link.
                 </p>
               </div>
             </div>
