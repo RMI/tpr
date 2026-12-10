@@ -18,9 +18,7 @@
       "Bash(sed *Renviron*)",
       "Bash(awk *Renviron*)",
       "Bash(Rscript *-e *)",
-      "Bash(R *-e *)",
-      "Bash(env *)",
-      "Bash(printenv*)"
+      "Bash(R *-e *)"
     ]
   }
 }
