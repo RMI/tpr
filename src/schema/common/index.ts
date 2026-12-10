@@ -4,6 +4,10 @@ import type { SchemaObject } from "ajv";
 import publicationSchemaJson from "./publication.v1.json" with { type: "json" };
 export const publicationSchema: SchemaObject = publicationSchemaJson;
 
+// The list of publishers, kept apart so the content team can own it (#1172).
+import publisherSchemaJson from "./publisher.v1.json" with { type: "json" };
+export const publisherSchema: SchemaObject = publisherSchemaJson;
+
 import sectorSchemaJson from "./sector.v1.json" with { type: "json" };
 export const sectorSchema: SchemaObject = sectorSchemaJson;
 
@@ -51,6 +55,7 @@ export const dataAvailabilityMetricSchema: SchemaObject =
 // Aggregate — type stays correct
 export const commonSchemas: SchemaObject[] = [
   publicationSchema,
+  publisherSchema,
   sectorSchema,
   technologySchema,
   metricSchema,
