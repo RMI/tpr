@@ -30,10 +30,10 @@ Running the preparation pipeline as it stands and bringing its output into the s
 3. **Start from the latest version of both repositories.**
    - Here:
      - `git remote get-url origin` must be `https://github.com/RMI/tpr.git` (or `git@github.com:RMI/tpr.git`). Anything else: stop and ask a developer, since step 9 pushes and opens a pull request there.
-     - `git status --short` must show no changes. If it does, stop and ask what they are. Then `git switch main`, `git pull`, and `git switch -c data/benchmark-<short-name>` (lowercase, hyphens, e.g. `data/benchmark-neso-fes-2025`).
+     - `git status --short` must show no changes. If it does, stop and ask what they are. Then `git switch main`, `git pull --ff-only`, and `git switch -c data/benchmark-<short-name>` (lowercase, hyphens, e.g. `data/benchmark-neso-fes-2025`). If the pull refuses, local `main` has commits GitHub doesn't: stop and ask a developer.
    - In the preparation repository:
      - `git -C <prep> remote get-url origin` must be `https://github.com/RMI/tpr_benchmark_data_preparation.git` (or `git@github.com:RMI/tpr_benchmark_data_preparation.git`). Anything else: stop and ask a developer. Step 4 runs R code from this folder while the token is available, so it must be the real repository.
-     - `git -C <prep> status -sb` must show `main` with no changes. Then `git -C <prep> pull`.
+     - `git -C <prep> fetch`, then `git -C <prep> status -sb` must show `main` with no changes and not "ahead" or "diverged". Then `git -C <prep> pull --ff-only`. If any of this fails, stop and ask a developer: step 4 must only run code that is on GitHub's `main`, which has been reviewed.
 
 4. **Run the preparation pipeline.** Tell the person it takes about 2–3 minutes and that Claude will ask permission to run it. Run it from the preparation repository's folder, with a 10-minute timeout:
 
@@ -67,12 +67,13 @@ Running the preparation pipeline as it stands and bringing its output into the s
    - No changes at all means the site already has this data. Say so, and stop without a pull request.
 
 9. **Open a pull request.** After the person agrees:
+   - Write two files with the Write tool, outside this folder (e.g. in the system's temporary folder), so a publication name with quotes or `$` can't break a command:
+     - the commit message: `feat(data): <add|update> <publication> benchmark timeseries`;
+     - the pull request body, built from `.github/pull_request_template.md`: a sentence on what changed under "What changes", and the content checklist with "The import's dry run showed no problems" ticked.
    - `git add src/data`
-   - `git commit -m "feat(data): <add|update> <publication> benchmark timeseries"`
+   - `git commit -F <message file>`
    - `git push -u origin <branch>`
-   - `gh pr create --base main --title "<same as the commit>" --body "<body>"`
-
-   Build the body from `.github/pull_request_template.md`: a sentence on what changed under "What changes", and the content checklist with "The import's dry run showed no problems" ticked.
+   - `gh pr create --base main --title "$(head -n 1 <message file>)" --body-file <body file>`. The title comes out of the file as plain text, so it isn't run as a command.
 
 10. **Next steps for the person:**
     - the preview link appears on the pull request after a few minutes. Check the charts and the data download for the changed pathways there, then tick "I checked the changed pathways on the preview site";
