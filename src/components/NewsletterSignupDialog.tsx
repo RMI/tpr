@@ -83,7 +83,7 @@ const NewsletterSignupDialog: React.FC<NewsletterSignupDialogProps> = ({
         <div className="flex items-start justify-between gap-4 px-5 md:px-6 pt-5 pb-3 bg-white border-b border-neutral-200">
           <h2
             id={headingId}
-            className="text-xl font-semibold text-bluespruce"
+            className="text-heading-03 text-bluespruce"
           >
             Sign up for TPR updates
           </h2>

@@ -37,7 +37,7 @@ const ResourcesDropdown: React.FC = () => {
     >
       <button
         type="button"
-        className="inline-flex items-center gap-2 rounded-md px-3 py-2 text-sm font-semibold text-white/90 transition-colors hover:bg-white/10 hover:text-white"
+        className="inline-flex items-center gap-2 rounded-md px-3 py-2 text-body-compact-01 text-white/90 transition-colors hover:bg-white/10 hover:text-white"
         aria-expanded={resourcesOpen}
         onClick={() => setResourcesOpen((value) => !value)}
       >
@@ -54,7 +54,7 @@ const ResourcesDropdown: React.FC = () => {
             <Link
               key={item.to}
               to={item.to}
-              className="block px-4 py-3 text-sm hover:bg-neutral-100"
+              className="block px-4 py-3 text-body-compact-01 hover:bg-neutral-100"
               onClick={() => setResourcesOpen(false)}
             >
               {item.label}

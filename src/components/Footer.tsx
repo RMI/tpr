@@ -14,7 +14,7 @@ const Footer: React.FC = () => {
               alt="RMI logo"
               className="h-6 w-auto mr-2"
             />
-            <span className="text-sm font-medium text-white">
+            <span className="text-body-compact-01 text-white">
               Transition Pathways Repository
             </span>
           </div>
@@ -22,13 +22,13 @@ const Footer: React.FC = () => {
           <div className="flex flex-col sm:flex-row items-center space-y-2 sm:space-y-0">
             <Link
               to="/legal"
-              className="text-sm text-white hover:text-energy transition-colors duration-200 sm:mr-6"
+              className="text-body-compact-01 text-white hover:text-energy transition-colors duration-200 sm:mr-6"
             >
               Legal
             </Link>
             <a
               href="mailto:tomwhite+tpr@rmi.org"
-              className="flex items-center text-sm text-white hover:text-energy transition-colors duration-200"
+              className="flex items-center text-body-compact-01 text-white hover:text-energy transition-colors duration-200"
             >
               <Mail
                 size={16}
@@ -41,7 +41,7 @@ const Footer: React.FC = () => {
 
         <div className="mt-4 pt-4 border-t border-basalt text-center">
           <Colophon
-            className="inline-block text-xs text-white"
+            className="inline-block text-legal-01 text-white"
             trigger={`© ${new Date().getFullYear()} RMI. All rights reserved.`}
           />
         </div>

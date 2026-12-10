@@ -117,7 +117,7 @@ const Colophon: React.FC<ColophonProps> = ({
             e.preventDefault();
             handleCopy();
           }}
-          className="mb-4 px-3 py-1.5 text-sm rounded border border-rmigray-300 hover:bg-rmigray-100 transition-colors inline-flex items-center gap-1.5"
+          className="mb-4 px-3 py-1.5 text-body-compact-01 rounded border border-rmigray-300 hover:bg-rmigray-100 transition-colors inline-flex items-center gap-1.5"
           title="Copy all information"
         >
           {copied ? (
@@ -142,7 +142,7 @@ const Colophon: React.FC<ColophonProps> = ({
 
         <div className="mb-3">
           <h4 className="font-medium mb-1">Build Info</h4>
-          <ul className="list-none text-s">
+          <ul className="list-none text-legal-01">
             <li>App Version: {import.meta.env["VITE_APP_VERSION"] ?? "N/A"}</li>
             <li>Build ID: {import.meta.env["VITE_BUILD_ID"] ?? "N/A"}</li>
             <li>
@@ -157,7 +157,7 @@ const Colophon: React.FC<ColophonProps> = ({
 
         <div className="mb-3">
           <h4 className="font-medium mb-1">Runtime Info</h4>
-          <ul className="list-none text-s">
+          <ul className="list-none text-legal-01">
             <li>User Agent: {systemInfo.userAgent}</li>
             <li>Screen Resolution: {systemInfo.screenResolution}</li>
             <li>Device Pixel Ratio: {systemInfo.devicePixelRatio}</li>

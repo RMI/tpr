@@ -23,7 +23,7 @@ const NewsletterCta: React.FC = () => {
         <div>
           <h2
             id={headingId}
-            className="text-xl font-semibold text-rmigray-800"
+            className="text-heading-03 text-rmigray-800"
           >
             Stay up to date with the TPR
           </h2>

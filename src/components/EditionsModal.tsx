@@ -125,7 +125,7 @@ const EditionsModal: React.FC<EditionsModalProps> = ({
         <div className="flex flex-col max-h-[calc(100vh-50px)] overflow-y-auto">
           <div className="flex items-start justify-between gap-4 px-5 md:px-6 pt-5 pb-3 bg-white border-b border-neutral-200">
             <div className="min-w-0">
-              <p className="text-xs font-medium text-rmigray-500 flex items-center gap-1.5">
+              <p className="text-label-01 text-rmigray-500 flex items-center gap-1.5">
                 <Layers
                   size={13}
                   aria-hidden="true"
@@ -134,7 +134,7 @@ const EditionsModal: React.FC<EditionsModalProps> = ({
               </p>
               <h2
                 id={titleId}
-                className="text-xl font-semibold text-bluespruce mt-1"
+                className="text-heading-03 text-bluespruce mt-1"
               >
                 {publisher}: {first.name.full}
               </h2>
@@ -160,7 +160,7 @@ const EditionsModal: React.FC<EditionsModalProps> = ({
             {hasExcluded && (
               <p
                 id={noteId}
-                className="text-sm text-rmigray-600 mb-4"
+                className="text-body-01 text-rmigray-600 mb-4"
               >
                 Editions that do not match your current filters are shown for
                 reference and cannot be opened or compared.
