@@ -170,10 +170,10 @@ export const PathwayContextRibbon: React.FC<PathwayContextRibbonProps> = ({
           }`}
         >
           <div className="h-10 bg-bluespruce text-white px-6 flex items-center gap-4">
-            <span className="text-sm font-semibold truncate min-w-0 flex-1">
+            <span className="text-heading-compact-01 truncate min-w-0 flex-1">
               {pathway.name.short || pathway.name.full}
             </span>
-            <span className="flex shrink-0 overflow-hidden rounded-full bg-neutral-100/90 text-xs font-medium text-rmigray-800 shadow-sm">
+            <span className="flex shrink-0 overflow-hidden rounded-full bg-neutral-100/90 text-label-01 text-rmigray-800 shadow-sm">
               <span
                 className="px-2.5 py-0.5 whitespace-nowrap"
                 title={getPathwayTypeTooltip(pathway.pathwayType)}

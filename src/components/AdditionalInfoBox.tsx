@@ -19,7 +19,9 @@ export default function AdditionalInfoBox({
   return (
     <section className="mt-8">
       {title && (
-        <h3 className="text-sm font-semibold text-neutral-600 mb-3">{title}</h3>
+        <h3 className="text-heading-compact-01 text-neutral-600 mb-3">
+          {title}
+        </h3>
       )}
       <div
         className={clsx(

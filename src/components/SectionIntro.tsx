@@ -8,6 +8,6 @@ import React from "react";
  */
 const SectionIntro: React.FC<{ children: React.ReactNode }> = ({
   children,
-}) => <p className="mb-3 text-sm text-rmigray-600">{children}</p>;
+}) => <p className="mb-3 text-body-01 text-rmigray-600">{children}</p>;
 
 export default SectionIntro;

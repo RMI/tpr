@@ -461,7 +461,7 @@ describe("ScopeDropdown compact size", () => {
   it("shrinks only the trigger; the open panel is unchanged", async () => {
     const { trigger } = renderDropdown({ size: "compact" });
     expect(trigger.className).toContain("h-7");
-    expect(trigger.className).toContain("text-xs");
+    expect(trigger.className).toContain("text-label-01");
     expect(trigger.parentElement?.className).toContain("min-w-0");
     await userEvent.click(trigger);
     expect(

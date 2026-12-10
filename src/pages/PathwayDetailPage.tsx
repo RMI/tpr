@@ -220,7 +220,7 @@ const PathwayDetailPage: React.FC = () => {
   if (!pathway) {
     return (
       <div className="container mx-auto px-4 py-8 text-center">
-        <h2 className="text-2xl font-bold text-rmigray-800 mb-4">
+        <h2 className="text-heading-04 text-rmigray-800 mb-4">
           Pathway Not Found
         </h2>
         <p className="text-rmigray-600 mb-6">
@@ -251,7 +251,7 @@ const PathwayDetailPage: React.FC = () => {
         aria-label="Geographies"
         className="bg-neutral-50 border border-neutral-200 rounded-lg p-4 h-full"
       >
-        <h3 className="text-lg font-medium text-rmigray-800 mb-3 flex items-center gap-1.5">
+        <h3 className="text-heading-03 text-rmigray-800 mb-3 flex items-center gap-1.5">
           Geographies
           <TextWithTooltip
             text={
@@ -296,7 +296,7 @@ const PathwayDetailPage: React.FC = () => {
         aria-label="Sectors"
         className="bg-neutral-50 border border-neutral-200 rounded-lg p-4 h-full"
       >
-        <h3 className="text-lg font-medium text-rmigray-800 mb-3 flex items-center gap-1.5">
+        <h3 className="text-heading-03 text-rmigray-800 mb-3 flex items-center gap-1.5">
           Sectors
           <TextWithTooltip
             text={
@@ -325,7 +325,7 @@ const PathwayDetailPage: React.FC = () => {
         aria-label="Benchmark Metrics"
         className="bg-neutral-50 border border-neutral-200 rounded-lg p-4 h-full"
       >
-        <h3 className="text-lg font-medium text-rmigray-800 mb-3 flex items-center gap-1.5">
+        <h3 className="text-heading-03 text-rmigray-800 mb-3 flex items-center gap-1.5">
           Benchmark Metrics
           <TextWithTooltip
             text={
@@ -362,7 +362,7 @@ const PathwayDetailPage: React.FC = () => {
   */
   const pathwayDescription = (
     <section>
-      <h2 className="text-xl font-semibold text-rmigray-800 mb-3">
+      <h2 className="text-heading-03 text-rmigray-800 mb-3">
         Pathway Description
       </h2>
       {/*
@@ -370,7 +370,7 @@ const PathwayDetailPage: React.FC = () => {
         default, which otherwise left most of the tab width empty and pushed
         the plots below the fold.
       */}
-      <div className="prose max-w-none text-rmigray-700">
+      <div className="prose max-w-none text-body-01 text-rmigray-700">
         <Markdown>{pathway.pathwayDescription ?? ""}</Markdown>
       </div>
     </section>
@@ -440,7 +440,7 @@ const PathwayDetailPage: React.FC = () => {
         headings. It was an unstyled h4 inside the prose, which skipped two
         levels below the page's h1 and took its size from prose's defaults.
       */}
-      <h2 className="text-xl font-semibold text-rmigray-800 mb-1">
+      <h2 className="text-heading-03 text-rmigray-800 mb-1">
         Supplemental Information
       </h2>
       <SectionIntro>
@@ -448,7 +448,7 @@ const PathwayDetailPage: React.FC = () => {
         develop this summary. A standardized download of benchmark data can also
         be found here when data is available.
       </SectionIntro>
-      <div className="prose text-rmigray-700">
+      <div className="prose text-body-01 text-rmigray-700">
         <PublicationBlock publication={pathway.publication} />
 
         {tsIndexLoaded && datasets.length > 0
@@ -489,7 +489,7 @@ const PathwayDetailPage: React.FC = () => {
 
       <div className="bg-white rounded-lg shadow-md">
         <div className="bg-bluespruce p-6 text-white rounded-t-lg">
-          <h1 className="text-2xl md:text-3xl font-bold mb-2">
+          <h1 className="text-heading-05 mb-2">
             {pathway.name.full +
               (pathway.name.short ? ` (${pathway.name.short})` : "")}
           </h1>
@@ -498,7 +498,7 @@ const PathwayDetailPage: React.FC = () => {
             <p className="text-white">{pathway.description}</p>
 
             <div className="space-y-1 inline-block">
-              <div className="flex text-[10px] font-semibold text-white tracking-wider uppercase">
+              <div className="flex text-micro-01 text-white uppercase">
                 <span className="w-30 text-center">Type</span>
 
                 {pathway.modelYearNetzero && (
@@ -510,7 +510,7 @@ const PathwayDetailPage: React.FC = () => {
                 )}
               </div>
 
-              <div className="flex overflow-hidden rounded-full bg-neutral-100/90 text-sm font-medium text-rmigray-800 shadow-sm">
+              <div className="flex overflow-hidden rounded-full bg-neutral-100/90 text-body-compact-01 text-rmigray-800 shadow-sm">
                 <span
                   className="w-30 px-3 py-1 text-center"
                   title={getPathwayTypeTooltip(pathway.pathwayType)}
@@ -537,13 +537,13 @@ const PathwayDetailPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between text-xs sm:text-sm text-white gap-1">
+            <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between text-label-01 text-white gap-1">
               <p className="sm:max-w-[60%]">
-                <span className="font-semibold">Publisher:</span>{" "}
+                <span className="font-medium">Publisher:</span>{" "}
                 {pathway.publication.publisher.full}
               </p>
               <p className="sm:text-right">
-                <span className="font-semibold">Published:</span>{" "}
+                <span className="font-medium">Published:</span>{" "}
                 {pathway.publication.year}
               </p>
             </div>
@@ -593,7 +593,7 @@ const PathwayDetailPage: React.FC = () => {
             <div className="space-y-6">
               {assumptionsPanel}
               <section>
-                <h2 className="text-xl font-semibold text-rmigray-800 mb-1">
+                <h2 className="text-heading-03 text-rmigray-800 mb-1">
                   Dependencies
                 </h2>
                 <SectionIntro>
@@ -630,7 +630,7 @@ const PathwayDetailPage: React.FC = () => {
           >
             <div className="space-y-8">
               <section>
-                <h2 className="text-xl font-semibold text-rmigray-800 mb-1">
+                <h2 className="text-heading-03 text-rmigray-800 mb-1">
                   Data Availability
                 </h2>
                 <SectionIntro>
@@ -645,7 +645,7 @@ const PathwayDetailPage: React.FC = () => {
                 />
               </section>
               <section>
-                <h2 className="text-xl font-semibold text-rmigray-800 mb-1">
+                <h2 className="text-heading-03 text-rmigray-800 mb-1">
                   Coverage
                 </h2>
                 <SectionIntro>

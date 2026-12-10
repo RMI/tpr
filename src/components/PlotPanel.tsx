@@ -132,7 +132,7 @@ export const PlotPanel: React.FC<PlotPanelProps> = ({
     !hasDataForMetricAndGeo(timeseriesdata, plotType, selectedGeography)
   ) {
     return (
-      <div className="flex items-center justify-center h-32 text-xs text-rmigray-400 italic text-center px-4">
+      <div className="flex items-center justify-center h-32 text-helper-text-01 text-rmigray-400 italic text-center px-4">
         For this pathway, there is currently no data available for the selected
         combination of sector, region, and metric.
       </div>

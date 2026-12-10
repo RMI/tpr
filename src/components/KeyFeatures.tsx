@@ -19,9 +19,9 @@ import { CoreDriverItem } from "./CoreDrivers";
 import type { CoreDriverKey, CoreDrivers } from "./CoreDrivers";
 
 const PILL_SELECTED =
-  "inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border bg-rmiblue-100 text-rmiblue-800 border-rmiblue-200 mr-2 mb-1";
+  "inline-flex items-center px-2.5 py-0.5 rounded-full text-label-01 border bg-rmiblue-100 text-rmiblue-800 border-rmiblue-200 mr-2 mb-1";
 const PILL_UNSELECTED =
-  "inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border bg-neutral-50 text-neutral-400 border-neutral-200 mr-2 mb-1";
+  "inline-flex items-center px-2.5 py-0.5 rounded-full text-label-01 border bg-neutral-50 text-neutral-400 border-neutral-200 mr-2 mb-1";
 
 interface SingleSelectFeatureConfig {
   key: KeyFeatureKey;
@@ -325,7 +325,7 @@ export const FeatureItem: React.FC<FeatureItemProps> = ({
   feature,
   resolution,
   selectedOnly = false,
-  labelClassName = "text-xs font-medium text-rmigray-500",
+  labelClassName = "text-label-01 text-rmigray-500",
   showLabel = true,
 }) => {
   // v2 stores each feature as scoped {sector, geography, value} entries (#858);
@@ -598,16 +598,16 @@ export const ScopedFeature: React.FC<ScopedFeatureProps> = ({
       {absence ? (
         <div className="flex h-full min-h-14 flex-col">
           {showLabel ? (
-            <p className="text-xs font-medium text-rmigray-500">
-              {feature.label}
-            </p>
+            <p className="text-label-01 text-rmigray-500">{feature.label}</p>
           ) : null}
           <div className="flex flex-1 items-center justify-center py-2">
             <TextWithTooltip
               position="top"
               tooltip={absence.tooltip}
               text={
-                <span className="text-sm text-rmigray-400">{absence.text}</span>
+                <span className="text-body-compact-01 text-rmigray-400">
+                  {absence.text}
+                </span>
               }
             />
           </div>
@@ -669,7 +669,7 @@ const KeyFeatures: React.FC<KeyFeaturesProps> = ({
     <div className="bg-neutral-50 border border-neutral-200 rounded-lg p-4 mb-6">
       {title ? (
         <h3
-          className={`text-lg font-medium text-rmigray-800 ${description ? "mb-1" : "mb-3"}`}
+          className={`text-heading-03 text-rmigray-800 ${description ? "mb-1" : "mb-3"}`}
         >
           {title}
         </h3>
@@ -690,7 +690,7 @@ const KeyFeatures: React.FC<KeyFeaturesProps> = ({
             key={group.label}
             className="rounded-lg border border-neutral-200 bg-white p-4"
           >
-            <h4 className="text-xs font-semibold text-rmigray-500 uppercase tracking-wide mb-3">
+            <h4 className="text-eyebrow-01 text-rmigray-500 mb-3">
               {group.label}
             </h4>
             <div className="space-y-4">

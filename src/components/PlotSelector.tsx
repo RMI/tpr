@@ -229,7 +229,7 @@ export const PlotSelector: React.FC<PlotSelectorProps> = ({
           <div className="flex-1">
             <label
               htmlFor="plot-select"
-              className="text-sm font-medium text-rmigray-700 mb-2 block"
+              className="text-body-compact-01 text-rmigray-700 mb-2 block"
             >
               Select Plot
             </label>
@@ -237,7 +237,7 @@ export const PlotSelector: React.FC<PlotSelectorProps> = ({
               id="plot-select"
               value={selectedPlot}
               onChange={(e) => setSelectedPlot(e.target.value as PlotType)}
-              className="block w-full rounded-md border-rmigray-300 shadow-sm focus:border-energy focus:ring-energy sm:text-sm"
+              className="block w-full rounded-md border-rmigray-300 shadow-sm focus:border-energy focus:ring-energy text-body-compact-01"
             >
               {availablePlotOptions.map((option) => (
                 <option
@@ -253,7 +253,7 @@ export const PlotSelector: React.FC<PlotSelectorProps> = ({
           <div className="flex-1 mt-3 sm:mt-0">
             <label
               htmlFor="geography-select"
-              className="text-sm font-medium text-rmigray-700 mb-2 block"
+              className="text-body-compact-01 text-rmigray-700 mb-2 block"
             >
               Select Geography
             </label>
@@ -261,7 +261,7 @@ export const PlotSelector: React.FC<PlotSelectorProps> = ({
               id="geography-select"
               value={selectedGeography}
               onChange={(e) => setSelectedGeography(e.target.value)}
-              className="block w-full rounded-md border-rmigray-300 shadow-sm focus:border-energy focus:ring-energy sm:text-sm"
+              className="block w-full rounded-md border-rmigray-300 shadow-sm focus:border-energy focus:ring-energy text-body-compact-01"
             >
               {availableGeographies.map((geo) => (
                 <option

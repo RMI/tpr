@@ -38,15 +38,17 @@ export default function DownloadDataset({
     >
       <p className="text-rmigray-700">{label}</p>
       {summary && (
-        <p className="text-xs text-neutral-500 mt-1 truncate">{summary}</p>
+        <p className="text-label-01 text-neutral-500 mt-1 truncate">
+          {summary}
+        </p>
       )}
       {extendsPastPlots && (
-        <p className="text-xs text-rmigray-700 mt-1">
+        <p className="text-helper-text-01 text-rmigray-700 mt-1">
           The plots on this page show years up to {MAX_PLOT_YEAR}. This download
           contains every year.
         </p>
       )}
-      <p className="text-xs text-rmigray-700 mt-1">
+      <p className="text-helper-text-01 text-rmigray-700 mt-1">
         Note: Minor deviations from the source data may occur due to light
         processing required for standardizing pathways to a common format.
       </p>

@@ -220,12 +220,12 @@ const DataAvailabilityTable: React.FC<DataAvailabilityTableProps> = ({
   if (allRows.length === 0) {
     return (
       <div className="rounded-lg border border-neutral-200 bg-neutral-50 p-6 text-rmigray-600">
-        <p className="text-sm">
+        <p className="text-body-01">
           No data availability information has been recorded for this pathway
           yet.
         </p>
         {overall ? (
-          <p className="mt-2 text-sm text-rmigray-700">{overall}</p>
+          <p className="mt-2 text-body-01 text-rmigray-700">{overall}</p>
         ) : null}
       </div>
     );
@@ -244,16 +244,16 @@ const DataAvailabilityTable: React.FC<DataAvailabilityTableProps> = ({
   if (rows.length === 0 && scopeLabel !== null) {
     return (
       <div className="rounded-lg border border-neutral-200 bg-neutral-50 p-6 text-rmigray-600">
-        <p className="text-sm">
+        <p className="text-body-01">
           {`No data availability is recorded for ${scopeLabel}.`}
         </p>
-        <p className="mt-2 text-sm">
+        <p className="mt-2 text-body-01">
           {allRows.length === 1
             ? "The one recorded row is at another scope — clear the sector or geography selection above to see it."
             : `The ${allRows.length} recorded rows are at other scopes — clear the sector or geography selection above to see them.`}
         </p>
         {overall ? (
-          <p className="mt-2 text-sm text-rmigray-700">{overall}</p>
+          <p className="mt-2 text-body-01 text-rmigray-700">{overall}</p>
         ) : null}
       </div>
     );
@@ -262,7 +262,7 @@ const DataAvailabilityTable: React.FC<DataAvailabilityTableProps> = ({
   return (
     <section>
       {overall ? (
-        <p className="mb-4 text-sm text-rmigray-700">{overall}</p>
+        <p className="mb-4 text-body-01 text-rmigray-700">{overall}</p>
       ) : null}
       {scopeActive && scopeLabel !== null && rows.length < allRows.length ? (
         <ScopeFilterNotice
@@ -273,14 +273,14 @@ const DataAvailabilityTable: React.FC<DataAvailabilityTableProps> = ({
         />
       ) : null}
       <div className="overflow-x-auto rounded-lg border border-neutral-200">
-        <table className="min-w-full border-collapse text-sm">
+        <table className="min-w-full border-collapse text-body-compact-01">
           <thead>
             <tr className="bg-bluespruce text-left text-white">
               {columns.map((col) => (
                 <th
                   key={col}
                   scope="col"
-                  className="whitespace-nowrap px-3 py-2 font-semibold"
+                  className="whitespace-nowrap px-3 py-2 text-heading-compact-01"
                 >
                   {col}
                 </th>
@@ -307,7 +307,7 @@ const DataAvailabilityTable: React.FC<DataAvailabilityTableProps> = ({
                 >
                   <th
                     scope="row"
-                    className="px-3 py-2 text-left font-medium text-rmigray-800"
+                    className="px-3 py-2 text-left text-body-compact-01 text-rmigray-800"
                   >
                     {row.metricName}
                   </th>

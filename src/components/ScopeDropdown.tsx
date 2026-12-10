@@ -298,7 +298,7 @@ const ScopeDropdown: React.FC<ScopeDropdownProps> = ({
         onClick={() => {
           if (available) pick(option.token);
         }}
-        className={`flex items-start gap-2 px-3 py-1.5 text-sm text-rmigray-800 ${
+        className={`flex items-start gap-2 px-3 py-1.5 text-body-compact-01 text-rmigray-800 ${
           available ? "cursor-pointer" : "cursor-not-allowed opacity-50"
         } ${isLit ? "bg-neutral-100" : ""}`}
       >
@@ -312,7 +312,7 @@ const ScopeDropdown: React.FC<ScopeDropdownProps> = ({
           )}
         </span>
         <span
-          className={`flex-1 min-w-0 block truncate ${isSelected ? "font-semibold text-bluespruce" : ""}`}
+          className={`flex-1 min-w-0 block truncate ${isSelected ? "font-medium text-bluespruce" : ""}`}
         >
           {option.label}
         </span>
@@ -391,7 +391,7 @@ const ScopeDropdown: React.FC<ScopeDropdownProps> = ({
                 aria-label={`Search ${name.toLowerCase()}`}
                 aria-controls={listId}
                 aria-activedescendant={activeId}
-                className="flex-1 min-w-0 text-sm text-rmigray-800 bg-transparent focus:outline-none"
+                className="flex-1 min-w-0 text-body-compact-01 text-rmigray-800 bg-transparent focus:outline-none"
               />
             </div>
           )}
@@ -417,7 +417,7 @@ const ScopeDropdown: React.FC<ScopeDropdownProps> = ({
               {visibleData.length === 0 && visibleNoData.length === 0 && (
                 <li
                   role="presentation"
-                  className="px-3 py-2 text-sm text-rmigray-500"
+                  className="px-3 py-2 text-body-compact-01 text-rmigray-500"
                 >
                   No matches
                 </li>
@@ -451,9 +451,9 @@ const ScopeDropdown: React.FC<ScopeDropdownProps> = ({
               <div
                 id={paneId}
                 aria-live="polite"
-                className="border-t sm:border-t-0 sm:border-l border-neutral-200 p-3 text-xs text-rmigray-500 sm:w-[17rem] max-h-72 overflow-y-auto"
+                className="border-t sm:border-t-0 sm:border-l border-neutral-200 p-3 text-helper-text-01 text-rmigray-500 sm:w-[17rem] max-h-72 overflow-y-auto"
               >
-                <p className="font-semibold text-rmigray-800 text-[13px] mb-1">
+                <p className="text-heading-compact-01 text-rmigray-800 mb-1">
                   {look.label}
                 </p>
                 {!look.hasData && (

@@ -219,7 +219,7 @@ describe("compact size", () => {
     );
     const button = screen.getByRole("button", { name: /Japan/ });
     expect(button.className).toContain("h-7");
-    expect(button.className).toContain("text-xs");
+    expect(button.className).toContain("text-label-01");
     expect(button.className).toContain("min-w-0");
     expect(button.querySelector("svg")).toHaveAttribute("width", "12");
   });

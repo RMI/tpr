@@ -46,7 +46,7 @@ export interface CoreDriverItemProps {
 export const CoreDriverItem: React.FC<CoreDriverItemProps> = ({
   driverKey,
   coreDrivers,
-  labelClassName = "text-xs font-medium text-rmigray-500",
+  labelClassName = "text-label-01 text-rmigray-500",
   showLabel = true,
 }) => {
   const value = coreDrivers?.[driverKey] ?? null;
@@ -59,9 +59,11 @@ export const CoreDriverItem: React.FC<CoreDriverItemProps> = ({
         </p>
       )}
       {value ? (
-        <p className="whitespace-pre-line text-sm text-rmigray-700">{value}</p>
+        <p className="whitespace-pre-line text-body-01 text-rmigray-700">
+          {value}
+        </p>
       ) : (
-        <p className="text-sm italic text-rmigray-400">
+        <p className="text-body-01 italic text-rmigray-400">
           {NOT_A_CORE_DRIVER_TEXT}
         </p>
       )}

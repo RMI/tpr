@@ -36,7 +36,7 @@ export const EvidenceBadge: React.FC<{
   value: DependencyRow["evidence_type"];
 }> = ({ value }) => (
   <span
-    className={`inline-flex items-center whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-medium ${EVIDENCE_STYLES[value]}`}
+    className={`inline-flex items-center whitespace-nowrap rounded-full border px-2.5 py-0.5 text-label-01 ${EVIDENCE_STYLES[value]}`}
   >
     {value}
   </span>
@@ -67,7 +67,7 @@ const DependenciesTable: React.FC<DependenciesTableProps> = ({
   if (dependencies.length === 0) {
     return (
       <div className="rounded-lg border border-neutral-200 bg-neutral-50 p-6 text-rmigray-600">
-        <p className="text-sm">
+        <p className="text-body-01">
           No dependencies have been recorded for this pathway yet.
         </p>
       </div>
@@ -78,10 +78,10 @@ const DependenciesTable: React.FC<DependenciesTableProps> = ({
   if (rows.length === 0) {
     return (
       <div className="rounded-lg border border-neutral-200 bg-neutral-50 p-6 text-rmigray-600">
-        <p className="text-sm">
+        <p className="text-body-01">
           {`No dependencies are recorded for ${sector}.`}
         </p>
-        <p className="mt-2 text-sm">
+        <p className="mt-2 text-body-01">
           {dependencies.length === 1
             ? "This pathway records one dependency in another sector — clear the sector selection above to see it."
             : `This pathway records ${dependencies.length} dependencies in other sectors — clear the sector selection above to see them.`}
@@ -109,32 +109,32 @@ const DependenciesTable: React.FC<DependenciesTableProps> = ({
         />
       ) : null}
       <div className="overflow-x-auto rounded-lg border border-neutral-200">
-        <table className="min-w-full border-collapse text-sm">
+        <table className="min-w-full border-collapse text-body-compact-01">
           <thead>
             <tr className="bg-bluespruce text-left text-white">
               <th
                 scope="col"
-                className="whitespace-nowrap px-3 py-2 font-semibold"
+                className="whitespace-nowrap px-3 py-2 text-heading-compact-01"
               >
                 Dependency
               </th>
               {showSector ? (
                 <th
                   scope="col"
-                  className="whitespace-nowrap px-3 py-2 font-semibold"
+                  className="whitespace-nowrap px-3 py-2 text-heading-compact-01"
                 >
                   Sector
                 </th>
               ) : null}
               <th
                 scope="col"
-                className="whitespace-nowrap px-3 py-2 font-semibold"
+                className="whitespace-nowrap px-3 py-2 text-heading-compact-01"
               >
                 Evidence type
               </th>
               <th
                 scope="col"
-                className="px-3 py-2 font-semibold"
+                className="px-3 py-2 text-heading-compact-01"
               >
                 Constraint
               </th>
@@ -152,7 +152,7 @@ const DependenciesTable: React.FC<DependenciesTableProps> = ({
               >
                 <th
                   scope="row"
-                  className="whitespace-nowrap px-3 py-2 text-left font-medium text-rmigray-800"
+                  className="whitespace-nowrap px-3 py-2 text-left text-body-compact-01 text-rmigray-800"
                 >
                   {row.dependency_name}
                 </th>
@@ -164,7 +164,7 @@ const DependenciesTable: React.FC<DependenciesTableProps> = ({
                 <td className="px-3 py-2">
                   <EvidenceBadge value={row.evidence_type} />
                 </td>
-                <td className="px-3 py-2 text-rmigray-700">
+                <td className="px-3 py-2 text-body-01 text-rmigray-700">
                   {row.dependency_description}
                 </td>
               </tr>

@@ -23,7 +23,7 @@ export type RibbonLevel = GeographyLevel | "sector";
 
 /** Every ribbon control: one height, one shape. */
 export const CONTROL_CLASS =
-  "inline-flex items-center gap-1.5 h-8 px-2.5 rounded-md border text-sm";
+  "inline-flex items-center gap-1.5 h-8 px-2.5 rounded-md border text-body-compact-01";
 
 /**
  * The comparison page's header carries up to three geography groups side by
@@ -32,7 +32,7 @@ export const CONTROL_CLASS =
  * label truncates rather than overflowing.
  */
 export const COMPACT_CONTROL_CLASS =
-  "inline-flex items-center gap-1 h-7 px-2 rounded-md border text-xs max-w-full min-w-0";
+  "inline-flex items-center gap-1 h-7 px-2 rounded-md border text-label-01 max-w-full min-w-0";
 
 /**
  * The size and look of a ribbon control:
@@ -50,12 +50,12 @@ export const COMPACT_CONTROL_CLASS =
 export type ControlSize = "default" | "compact" | "segment" | "value";
 
 const SEGMENT_CONTROL_CLASS =
-  "inline-flex items-center gap-1 h-6 px-1.5 rounded border text-xs max-w-full min-w-0";
+  "inline-flex items-center gap-1 h-6 px-1.5 rounded border text-label-01 max-w-full min-w-0";
 // `flex!`: TextWithTooltip's trigger carries `inline-block`, which otherwise
 // wins (Tailwind orders the two by its stylesheet, not by the class string)
 // and centres the label with the chevron pushed out of line. Measured.
 const VALUE_CONTROL_CLASS =
-  "flex! w-full items-center gap-1 h-6 px-2 rounded-md border text-xs min-w-0";
+  "flex! w-full items-center gap-1 h-6 px-2 rounded-md border text-label-01 min-w-0";
 
 export const controlClass = (size: ControlSize): string =>
   ({
@@ -108,7 +108,7 @@ export function useTruncated<T extends HTMLElement>(): {
 
 /** The control holding the selection: ring and weight, like a pressed badge. */
 export const ACTIVE_CLASS =
-  "border-bluespruce ring-1 ring-bluespruce text-bluespruce font-semibold bg-white";
+  "border-bluespruce ring-1 ring-bluespruce text-bluespruce font-medium bg-white";
 
 /** A usable control that does not hold the selection. */
 export const IDLE_CLASS =
@@ -121,9 +121,9 @@ export const IDLE_CLASS =
  */
 export const stateClass = (size: ControlSize, selected: boolean): string => {
   if (size === "segment")
-    return "border-bluespruce text-bluespruce font-semibold bg-white";
+    return "border-bluespruce text-bluespruce font-medium bg-white";
   if (size === "value")
-    return "border-neutral-300 hover:border-neutral-400 text-bluespruce font-semibold bg-white";
+    return "border-neutral-300 hover:border-neutral-400 text-bluespruce font-medium bg-white";
   return selected ? ACTIVE_CLASS : IDLE_CLASS;
 };
 
@@ -223,7 +223,7 @@ export const InfoTooltipBody: React.FC<{
   children: React.ReactNode;
 }> = ({ name, children }) => (
   <>
-    <span className="block font-semibold text-rmigray-800 mb-0.5">{name}</span>
+    <span className="block font-medium text-rmigray-800 mb-0.5">{name}</span>
     {children}
   </>
 );
@@ -449,7 +449,7 @@ export const ReadOnlyValue: React.FC<{
 
 /** The word between geography slots: the three are one choice (spec §4.6). */
 export const OrSeparator: React.FC = () => (
-  <span className="text-[11px] italic text-rmigray-300 px-0.5 select-none">
+  <span className="text-helper-text-01 italic text-rmigray-300 px-0.5 select-none">
     or
   </span>
 );

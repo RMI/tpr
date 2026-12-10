@@ -92,10 +92,10 @@ export default function PublicationBlock({
         ) : undefined
       }
     >
-      <div className="text-rmigray-700 mb-3 leading-relaxed">
+      <div className="text-body-01 text-rmigray-700 mb-3">
         <p>{formatCitation(publication)}</p>
 
-        <div className="mt-2 flex flex-wrap gap-2 text-sm text-rmigray-700">
+        <div className="mt-2 flex flex-wrap gap-2 text-body-compact-01 text-rmigray-700">
           {authors && (
             <span className="inline-block rounded bg-neutral-100 px-2 py-1 border border-neutral-200">
               {authors}

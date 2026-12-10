@@ -539,7 +539,7 @@ describe("ScopedFeature: the scope tab", () => {
     renderResolved("emissionsScope", []);
 
     expect(screen.getByText("No information")).toHaveClass(
-      "text-sm",
+      "text-body-compact-01",
       "text-rmigray-400",
     );
     expect(screen.queryByText("CO2")).not.toBeInTheDocument();
@@ -551,7 +551,9 @@ describe("ScopedFeature: the scope tab", () => {
     renderResolved("emissionsScope", [e("Power", "TH", "No information")]);
 
     expect(screen.queryByText("CO2")).not.toBeInTheDocument();
-    expect(screen.getByText("No information")).toHaveClass("text-sm");
+    expect(screen.getByText("No information")).toHaveClass(
+      "text-body-compact-01",
+    );
     expect(await tooltipOf("No information")).toBe(
       "The pathway does not report this.",
     );

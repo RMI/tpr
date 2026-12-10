@@ -51,7 +51,7 @@ export interface ScopeSegment {
   has no value of its own there by definition, not as a gap (P4).
 */
 const SEGMENT_CLASS =
-  "block max-w-full truncate whitespace-nowrap px-2 py-[3px] text-[10px] font-medium leading-4 text-rmigray-500";
+  "block max-w-full truncate whitespace-nowrap px-2 py-[3px] text-micro-01 text-rmigray-500";
 
 export const SEGMENT_TONE_CLASS: Record<SegmentTone, string> = {
   match: "bg-neutral-100",
