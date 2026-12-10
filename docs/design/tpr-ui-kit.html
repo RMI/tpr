@@ -2045,6 +2045,64 @@
         color: var(--color-rmigray-800);
         margin: 0 0 4px;
       }
+
+      /* Type set (2026-12-10): the productive type tokens */
+      .ts-row {
+        display: grid;
+        grid-template-columns: 170px minmax(0, 1fr) 118px minmax(0, 1.1fr);
+        gap: 16px;
+        align-items: baseline;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .ts-row:last-child {
+        border-bottom: 0;
+      }
+      .ts-row.head {
+        padding-top: 0;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--text-faint);
+      }
+      .ts-spec {
+        color: var(--color-rmigray-800);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .ts-val {
+        font-size: 12px;
+        color: var(--text-faint);
+        font-variant-numeric: tabular-nums;
+      }
+      .ts-use {
+        font-size: 13px;
+        color: var(--text-muted);
+      }
+      .ts-row.later .ts-spec,
+      .ts-row.later .ts-use {
+        opacity: 0.55;
+      }
+      .ts-rules {
+        margin: 0 0 24px;
+        padding-left: 20px;
+        color: var(--text-muted);
+        font-size: 14px;
+      }
+      .ts-rules li {
+        margin: 4px 0;
+      }
+      @media (max-width: 760px) {
+        .ts-row {
+          grid-template-columns: 1fr;
+          gap: 2px;
+        }
+        .ts-row.head {
+          display: none;
+        }
+      }
     </style>
   </head>
   <body>
@@ -2056,6 +2114,7 @@
         <div class="toc-group">
           <h6>Reference</h6>
           <a href="#overview">Overview</a>
+          <a href="#type-set">Type set<span class="new-dot"></span></a>
           <a href="#colors">Color tokens</a>
           <a href="#typography">Typography</a>
           <a href="#spacing">Spacing &amp; elevation</a>
@@ -2147,6 +2206,362 @@
             >
           </div>
         </div>
+
+        <!-- ============ TYPE SET ============ -->
+        <section
+          class="block"
+          id="type-set"
+        >
+          <h2>Type set <span class="new-pill">new</span></h2>
+          <p class="lede">
+            A small set of named type styles that replaces picking a size,
+            weight, line height and letter spacing class by class. One class,
+            such as <span class="tag">text-label-01</span>, sets all four. You
+            choose a style for what the text does, not by eye. Modelled on IBM
+            Carbon&rsquo;s productive type set and defined in
+            <code>src/index.css</code> as Tailwind <code>--text-*</code> theme
+            tokens.
+          </p>
+
+          <div
+            class="callout"
+            style="margin-bottom: 24px"
+          >
+            <strong>In progress.</strong> The productive set (below) is applied
+            to the search, detail and comparison pages, the header, footer and
+            modals, and the charts, on <code>feat/type-tokens</code> (not merged
+            yet). Still to come:
+            <ul
+              class="ts-rules"
+              style="margin: 8px 0 0"
+            >
+              <li>
+                An <strong>expressive set</strong> for the landing, resources,
+                case studies, contact, get updates and legal pages. They keep
+                their current classes until then.
+              </li>
+              <li>
+                Elements with no style yet keep their current classes: the
+                header wordmark, the &ldquo;Sign up for updates&rdquo; button,
+                the Colophon headings, the selected scale values and the Help
+                button.
+              </li>
+              <li>
+                The app still renders in the system font. FK Grotesk Neue (no
+                600 weight) is a separate decision.
+              </li>
+            </ul>
+          </div>
+
+          <h3 class="sub">How to use it</h3>
+          <ul class="ts-rules">
+            <li>
+              <strong>One style per element, nothing on top.</strong>
+              Don&rsquo;t add size, weight,
+              <span class="tag">leading-*</span> or
+              <span class="tag">tracking-*</span> classes. Colour, spacing and
+              <span class="tag">line-clamp-*</span> stay separate.
+            </li>
+            <li>
+              <strong>The tag is structure, the style is look.</strong> Pick
+              <code>&lt;h1&gt;</code>&ndash;<code>&lt;h6&gt;</code> for the page
+              outline and the style for appearance.
+            </li>
+            <li>
+              <strong>Emphasis is weight 500.</strong> Bold words, a selected
+              tab or a selected option keep their style and add only
+              <span class="tag">font-medium</span>. State never swaps the style.
+            </li>
+            <li>
+              <strong>Fixed sizes.</strong> No breakpoint steps such as
+              <span class="tag">md:text-base</span>.
+            </li>
+            <li>
+              <strong>Charts (d3)</strong> use the variables:
+              <code>.style("font-size", "var(--text-label-01)")</code>.
+            </li>
+          </ul>
+
+          <h3 class="sub">The styles</h3>
+          <div class="comp-card">
+            <div style="padding: 18px 24px">
+              <div class="ts-row head">
+                <span>Class</span><span>Specimen</span
+                ><span>Size / line · weight · spacing</span><span>Use for</span>
+              </div>
+              <div class="ts-row">
+                <span><span class="tag">text-heading-05</span></span>
+                <span
+                  class="ts-spec"
+                  style="
+                    font-size: 42px;
+                    line-height: 50px;
+                    font-weight: 400;
+                    letter-spacing: 0px;
+                  "
+                  >Pathways</span
+                >
+                <span class="ts-val">42 / 50 · 400</span>
+                <span class="ts-use"
+                  >The page title: the pathway's name on the detail page.</span
+                >
+              </div>
+              <div class="ts-row">
+                <span><span class="tag">text-heading-04</span></span>
+                <span
+                  class="ts-spec"
+                  style="
+                    font-size: 32px;
+                    line-height: 36px;
+                    font-weight: 300;
+                    letter-spacing: 0px;
+                  "
+                  >Pathways</span
+                >
+                <span class="ts-val">32 / 36 · 300</span>
+                <span class="ts-use"
+                  >Section headings on a page, e.g. the step-by-step guide
+                  heading.</span
+                >
+              </div>
+              <div class="ts-row">
+                <span><span class="tag">text-heading-03</span></span>
+                <span
+                  class="ts-spec"
+                  style="
+                    font-size: 20px;
+                    line-height: 24px;
+                    font-weight: 500;
+                    letter-spacing: 0px;
+                  "
+                  >Pathways</span
+                >
+                <span class="ts-val">20 / 24 · 500</span>
+                <span class="ts-use"
+                  >Component and panel titles: cards, modals, panels, the
+                  newsletter band.</span
+                >
+              </div>
+              <div class="ts-row">
+                <span><span class="tag">text-heading-01</span></span>
+                <span
+                  class="ts-spec"
+                  style="
+                    font-size: 14px;
+                    line-height: 20px;
+                    font-weight: 600;
+                    letter-spacing: 0.16px;
+                  "
+                  >Pathways</span
+                >
+                <span class="ts-val">14 / 20 · 600 · 0.16</span>
+                <span class="ts-use"
+                  >Small headings over body-01 text, e.g. comparison section
+                  bars.</span
+                >
+              </div>
+              <div class="ts-row">
+                <span><span class="tag">text-heading-compact-01</span></span>
+                <span
+                  class="ts-spec"
+                  style="
+                    font-size: 14px;
+                    line-height: 18px;
+                    font-weight: 600;
+                    letter-spacing: 0.16px;
+                  "
+                  >Pathways</span
+                >
+                <span class="ts-val">14 / 18 · 600 · 0.16</span>
+                <span class="ts-use"
+                  >Headings inside dense components: table headers, chart
+                  titles.</span
+                >
+              </div>
+              <div class="ts-row">
+                <span><span class="tag">text-body-01</span></span>
+                <span
+                  class="ts-spec"
+                  style="
+                    font-size: 14px;
+                    line-height: 20px;
+                    font-weight: 400;
+                    letter-spacing: 0.16px;
+                  "
+                  >Pathways</span
+                >
+                <span class="ts-val">14 / 20 · 400 · 0.16</span>
+                <span class="ts-use"
+                  >Paragraphs over four lines: summaries, drivers, notes.</span
+                >
+              </div>
+              <div class="ts-row">
+                <span><span class="tag">text-body-compact-01</span></span>
+                <span
+                  class="ts-spec"
+                  style="
+                    font-size: 14px;
+                    line-height: 18px;
+                    font-weight: 400;
+                    letter-spacing: 0.16px;
+                  "
+                  >Pathways</span
+                >
+                <span class="ts-val">14 / 18 · 400 · 0.16</span>
+                <span class="ts-use"
+                  >Short text: buttons, tabs, nav links, table cells, card
+                  descriptions.</span
+                >
+              </div>
+              <div class="ts-row">
+                <span><span class="tag">text-label-01</span></span>
+                <span
+                  class="ts-spec"
+                  style="
+                    font-size: 12px;
+                    line-height: 16px;
+                    font-weight: 400;
+                    letter-spacing: 0.32px;
+                  "
+                  >Pathways</span
+                >
+                <span class="ts-val">12 / 16 · 400 · 0.32</span>
+                <span class="ts-use"
+                  >Labels, badges, metadata, filter controls and options, chart
+                  text.</span
+                >
+              </div>
+              <div class="ts-row">
+                <span><span class="tag">text-helper-text-01</span></span>
+                <span
+                  class="ts-spec"
+                  style="
+                    font-size: 12px;
+                    line-height: 16px;
+                    font-weight: 400;
+                    letter-spacing: 0.32px;
+                  "
+                  >Pathways</span
+                >
+                <span class="ts-val">12 / 16 · 400 · 0.32</span>
+                <span class="ts-use"
+                  >Explanations under a control or table: counts, notices, empty
+                  states.</span
+                >
+              </div>
+              <div class="ts-row">
+                <span><span class="tag">text-legal-01</span></span>
+                <span
+                  class="ts-spec"
+                  style="
+                    font-size: 12px;
+                    line-height: 16px;
+                    font-weight: 400;
+                    letter-spacing: 0.32px;
+                  "
+                  >Pathways</span
+                >
+                <span class="ts-val">12 / 16 · 400 · 0.32</span>
+                <span class="ts-use"
+                  >Footer copyright and build information.</span
+                >
+              </div>
+              <div class="ts-row">
+                <span><span class="tag">text-eyebrow-01</span></span>
+                <span
+                  class="ts-spec"
+                  style="
+                    font-size: 12px;
+                    line-height: 16px;
+                    font-weight: 500;
+                    letter-spacing: 0.32px;
+                    text-transform: uppercase;
+                  "
+                  >Pathways</span
+                >
+                <span class="ts-val">12 / 16 · 500 · 0.32 · UP</span>
+                <span class="ts-use"
+                  >Small uppercase label above a group: key-feature groups, row
+                  labels, card type.</span
+                >
+              </div>
+              <div class="ts-row">
+                <span><span class="tag">text-micro-01</span></span>
+                <span
+                  class="ts-spec"
+                  style="
+                    font-size: 10px;
+                    line-height: 16px;
+                    font-weight: 500;
+                    letter-spacing: 0.32px;
+                  "
+                  >Pathways</span
+                >
+                <span class="ts-val">10 / 16 · 500 · 0.32</span>
+                <span class="ts-use"
+                  >Only where 12px won't fit: “Net Zero By”, scope tab segments,
+                  10px axis labels.</span
+                >
+              </div>
+              <div class="ts-row later">
+                <span><span class="tag">text-heading-07</span></span>
+                <span
+                  class="ts-spec"
+                  style="
+                    font-size: 54px;
+                    line-height: 64px;
+                    font-weight: 300;
+                    letter-spacing: 0px;
+                  "
+                  >Pathways</span
+                >
+                <span class="ts-val">54 / 64 · 300</span>
+                <span class="ts-use"
+                  >Not used yet: for the expressive set.</span
+                >
+              </div>
+              <div class="ts-row later">
+                <span><span class="tag">text-heading-06</span></span>
+                <span
+                  class="ts-spec"
+                  style="
+                    font-size: 42px;
+                    line-height: 50px;
+                    font-weight: 300;
+                    letter-spacing: 0px;
+                  "
+                  >Pathways</span
+                >
+                <span class="ts-val">42 / 50 · 300</span>
+                <span class="ts-use"
+                  >Not used yet: for the expressive set.</span
+                >
+              </div>
+              <div class="ts-row later">
+                <span><span class="tag">text-code-01</span></span>
+                <span
+                  class="ts-spec"
+                  style="
+                    font-size: 12px;
+                    line-height: 16px;
+                    font-weight: 400;
+                    letter-spacing: 0.32px;
+                  "
+                  >Pathways</span
+                >
+                <span class="ts-val">12 / 16 · 400 · 0.32</span>
+                <span class="ts-use">Not used yet: TPR shows no code.</span>
+              </div>
+            </div>
+          </div>
+          <p
+            class="ts-use"
+            style="margin-top: 10px"
+          >
+            Sizes in px. There&rsquo;s no heading-02: the 16px step is skipped
+            on purpose. Faded rows are defined but not used yet.
+          </p>
+        </section>
 
         <!-- ============ COLORS ============ -->
         <section
