@@ -24,15 +24,16 @@ Running the preparation pipeline as it stands and bringing its output into the s
 
 ## Steps
 
-1. **Check the setup.** Find the preparation repository: `../tpr_benchmark_data_preparation`, or ask where it is. If anything from `/content-setup` looks missing (no token, no R, no `node_modules`), suggest running that first.
+1. **Check the setup.** Find the preparation repository: `../tpr_benchmark_data_preparation`, or ask where it is. Check that `node_modules` exists, then run `Rscript .claude/skills/content-setup/check-r.R` (ignore the tidyverse start-up lines). Stop and suggest `/content-setup` if `node_modules` is missing, R or any R package is missing, it says `Azure token set: FALSE`, or `TPR_REPO_PATH` is not exactly this folder's full path (compare with `pwd`). Step 4 must not run with `TPR_REPO_PATH` pointing to another copy of this repository.
 
 2. **Ask what's being added or updated,** e.g. "NESO Future Energy Scenarios 2025". You'll use this for the branch name and the pull request.
 
 3. **Start from the latest version of both repositories.**
    - Here:
-     - `git remote get-url origin` must be `https://github.com/RMI/tpr.git` (or `git@github.com:RMI/tpr.git`). Anything else: stop and ask a developer, since step 9 pushes and opens a pull request there.
+     - `git remote get-url origin` and `git remote get-url --push origin` must both be `https://github.com/RMI/tpr.git` (or `git@github.com:RMI/tpr.git`). Anything else: stop and ask a developer, since step 9 pushes and opens a pull request there.
      - `git status --short` must show no changes. If it does, stop and ask what they are.
-     - `git fetch origin main`, `git switch main`, `git merge --ff-only origin/main`. If the merge refuses, local `main` has commits GitHub doesn't: stop and ask a developer.
+     - `git fetch origin main`, `git switch main`, `git merge --ff-only origin/main`.
+     - `git rev-parse HEAD origin/main` must print the same commit twice. If the merge refused or the commits differ, local `main` has commits GitHub doesn't: stop and ask a developer, since they would end up in the pull request.
      - Make the branch name from the publication yourself, using only lowercase letters, digits and hyphens, e.g. `data/benchmark-neso-fes-2025`. If `git rev-parse --verify --quiet 'refs/heads/<branch>'` finds it already exists, add `-2`. Then `git switch -c '<branch>'`.
    - In the preparation repository:
      - `git -C '<prep>' remote get-url origin` must be `https://github.com/RMI/tpr_benchmark_data_preparation.git` (or `git@github.com:RMI/tpr_benchmark_data_preparation.git`). Anything else: stop and ask a developer. Step 4 runs R code from this folder while the token is available, so it must be the real repository.
