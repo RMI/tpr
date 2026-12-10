@@ -34,9 +34,9 @@ Run them in this order, then show a short table: check, result (OK / needs fixin
    - **Azure token set: FALSE:** the person adds `PBTA_SAS_TOKEN=<their token>` to the file `.Renviron` in their home folder, then opens a new terminal or restarts the app. They can open the file from R with `file.edit("~/.Renviron")`. They edit it themselves; you can't read or change it. No token yet: see `docs/renewing-the-sas-token.md` in the preparation repository, or ask a developer.
    - **TPR_REPO_PATH** must be this folder's full path (compare with `pwd`). Blank or different: the person adds or corrects `TPR_REPO_PATH=<this folder>` in the same `.Renviron` file. Give them the exact line to add.
 
-6. **The preparation repository** (`RMI/tpr_benchmark_data_preparation`): look for it next to this folder (`../tpr_benchmark_data_preparation`). If it isn't there, ask where it is. Not cloned at all: offer to run `git clone https://github.com/RMI/tpr_benchmark_data_preparation.git` next to this folder. Then check:
-   - `git -C <path> remote get-url origin` must be `https://github.com/RMI/tpr_benchmark_data_preparation.git` (or the same repository over SSH, `git@github.com:RMI/tpr_benchmark_data_preparation.git`). Anything else: stop and ask a developer. The benchmark skill runs R code from this folder while the token is available, so it must be the real repository.
-   - `git -C <path> status -sb`: it should be on `main` with no changed files. Anything else: say so and ask a developer before changing it.
+6. **The preparation repository** (`RMI/tpr_benchmark_data_preparation`): look for it next to this folder (`../tpr_benchmark_data_preparation`). If it isn't there, ask where it is, and put that path in single quotes in every command (stop if it contains a single quote). Not cloned at all: offer to run `git clone https://github.com/RMI/tpr_benchmark_data_preparation.git` next to this folder. Then check:
+   - `git -C '<path>' remote get-url origin` must be `https://github.com/RMI/tpr_benchmark_data_preparation.git` (or the same repository over SSH, `git@github.com:RMI/tpr_benchmark_data_preparation.git`). Anything else: stop and ask a developer. The benchmark skill runs R code from this folder while the token is available, so it must be the real repository.
+   - `git -C '<path>' status -sb`: it should be on `main` with no changed files. Anything else: say so and ask a developer before changing it.
 
 A token that is set can still have expired. Only a run shows that: the add-benchmark-data skill explains the message.
 

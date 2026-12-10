@@ -18,6 +18,7 @@ Running the preparation pipeline as it stands and bringing its output into the s
 
 - **Never show the Azure token.** Never print `PBTA_SAS_TOKEN`, read `~/.Renviron`, list environment variables, or run R one-liners (`Rscript -e`).
 - **Change only data.** Never edit code, schemas, scripts, tests or settings in this repository, nor anything in the preparation repository (including its `data/*.csv` mappings), to make a check pass. Explain the problem and who can fix it instead.
+- **Quote what the person gives you.** Put the preparation repository's path (`<prep>`) and the run folder in single quotes in every command, e.g. `git -C '/Users/ana/git/tpr_benchmark_data_preparation' status`. If a path contains a single quote, stop and ask the person to move or rename the folder. Never put a publication name into a command: see steps 3 and 9.
 - Never commit to `main`, force-push, or delete branches.
 - If something unexpected happens, stop and explain it. Suggest asking a developer rather than improvising.
 
@@ -30,15 +31,21 @@ Running the preparation pipeline as it stands and bringing its output into the s
 3. **Start from the latest version of both repositories.**
    - Here:
      - `git remote get-url origin` must be `https://github.com/RMI/tpr.git` (or `git@github.com:RMI/tpr.git`). Anything else: stop and ask a developer, since step 9 pushes and opens a pull request there.
-     - `git status --short` must show no changes. If it does, stop and ask what they are. Then `git switch main`, `git pull --ff-only`, and `git switch -c data/benchmark-<short-name>` (lowercase, hyphens, e.g. `data/benchmark-neso-fes-2025`). If the pull refuses, local `main` has commits GitHub doesn't: stop and ask a developer.
+     - `git status --short` must show no changes. If it does, stop and ask what they are.
+     - `git fetch origin main`, `git switch main`, `git merge --ff-only origin/main`. If the merge refuses, local `main` has commits GitHub doesn't: stop and ask a developer.
+     - Make the branch name from the publication yourself, using only lowercase letters, digits and hyphens, e.g. `data/benchmark-neso-fes-2025`. If `git rev-parse --verify --quiet 'refs/heads/<branch>'` finds it already exists, add `-2`. Then `git switch -c '<branch>'`.
    - In the preparation repository:
-     - `git -C <prep> remote get-url origin` must be `https://github.com/RMI/tpr_benchmark_data_preparation.git` (or `git@github.com:RMI/tpr_benchmark_data_preparation.git`). Anything else: stop and ask a developer. Step 4 runs R code from this folder while the token is available, so it must be the real repository.
-     - `git -C <prep> fetch`, then `git -C <prep> status -sb` must show `main` with no changes and not "ahead" or "diverged". Then `git -C <prep> pull --ff-only`. If any of this fails, stop and ask a developer: step 4 must only run code that is on GitHub's `main`, which has been reviewed.
+     - `git -C '<prep>' remote get-url origin` must be `https://github.com/RMI/tpr_benchmark_data_preparation.git` (or `git@github.com:RMI/tpr_benchmark_data_preparation.git`). Anything else: stop and ask a developer. Step 4 runs R code from this folder while the token is available, so it must be the real repository.
+     - `git -C '<prep>' status --short` must show no changes.
+     - `git -C '<prep>' fetch origin main`, `git -C '<prep>' switch main`, `git -C '<prep>' merge --ff-only origin/main`.
+     - `git -C '<prep>' rev-parse HEAD origin/main` must print the same commit twice.
+
+     If any of this fails, stop and ask a developer: step 4 must only run the code on GitHub's `main`, which has been reviewed.
 
 4. **Run the preparation pipeline.** Tell the person it takes about 2–3 minutes and that Claude will ask permission to run it. Run it from the preparation repository's folder, with a 10-minute timeout:
 
    ```sh
-   cd <prep> && LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 Rscript main.R
+   cd '<prep>' && LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 Rscript main.R
    ```
 
    It has finished when the last line says `manifest written`. If it stops early, explain the message using the "If it stops early" table in the preparation repository's README. An expired token is the most common cause.
@@ -52,7 +59,7 @@ Running the preparation pipeline as it stands and bringing its output into the s
 6. **Check the data against the site (dry run).** This writes nothing:
 
    ```sh
-   npx ts-node --esm scripts/import-benchmark-data.ts --in <run folder>/tpr_timeseries --dry-run
+   npx ts-node --esm scripts/import-benchmark-data.ts --in '<run folder>/tpr_timeseries' --dry-run
    ```
 
    - **Errors:** nothing can be imported until they're fixed. Explain each one using the table in `README.md` ("Adding or updating benchmark data"). Most are fixed either in the pathway's description (the workbook) or in the preparation repository.
