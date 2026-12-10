@@ -51,7 +51,7 @@ Running the preparation pipeline as it stands and bringing its output into the s
    It has finished when the last line says `manifest written`. If it stops early, explain the message using the "If it stops early" table in the preparation repository's README. An expired token is the most common cause.
 
    Then check the output:
-   - **The run folder** is the path on the `run directory:` line. If it doesn't start with `/`, it is inside `<prep>`. Use this path, not the newest folder in `outputs/`: the run folder can be set elsewhere (`BENCHMARK_PREP_OUTPUTS_PATH`).
+   - **The run folder** is the path on the `run directory:` line. A full path (starting with `/` on a Mac, or with a drive letter such as `C:\` or with `\\` on Windows) is used as it is; any other path is inside `<prep>`. Use this path, not the newest folder in `outputs/`: the run folder can be set elsewhere (`BENCHMARK_PREP_OUTPUTS_PATH`).
    - **A line saying `tpr timeseries: skipped`, or no `tpr_timeseries` folder in the run folder:** the run finished without the files to import, even though it says `manifest written`. Stop: `TPR_REPO_PATH` isn't set. Suggest `/content-setup`, then run again.
 
 5. **Review the checks.** In the run folder, read `validation_report.md`:

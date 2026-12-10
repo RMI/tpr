@@ -29,7 +29,7 @@ Run them in this order, then show a short table: check, result (OK / needs fixin
    ```
 
    Ignore the tidyverse start-up lines in the output.
-   - **R version:** the pipeline is tested with R 4.4.2. A newer R 4.x usually works, so treat it as OK and only mention that it is untested. R missing, or older than 4.4: install R 4.4.2 using the links in the preparation repository's README ("One-time setup").
+   - **R version:** the pipeline is tested with R 4.4.2. A newer R 4.x usually works, so treat it as OK and only mention that it is untested. R missing, or older than 4.4.2: install R 4.4.2 using the links in the preparation repository's README ("One-time setup").
    - **Missing R packages:** offer to install them, and after the person agrees run `Rscript .claude/skills/content-setup/check-r.R --install-missing`. It takes a few minutes.
    - **Azure token set: FALSE:** the person adds `PBTA_SAS_TOKEN=<their token>` to the file `.Renviron` in their home folder, then opens a new terminal or restarts the app. They can open the file from R with `file.edit("~/.Renviron")`. They edit it themselves; you can't read or change it. No token yet: see `docs/renewing-the-sas-token.md` in the preparation repository, or ask a developer.
    - **TPR_REPO_PATH** must be this folder's full path (compare with `pwd`). Blank or different: the person adds or corrects `TPR_REPO_PATH=<this folder>` in the same `.Renviron` file. Give them the exact line to add.
