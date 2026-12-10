@@ -95,10 +95,13 @@ const PathwaySearch: React.FC = () => {
       // Update the previous filters reference
       prevFiltersRef.current = { ...filters };
 
-      setTimeout(() => setIsFiltering(false), 300);
+      return setTimeout(() => setIsFiltering(false), 300);
     };
 
-    applyFilters();
+    const timer = applyFilters();
+    // Clear the pending timer on unmount or re-filter, so it can't call
+    // setState after the component (or a test's jsdom) is gone.
+    return () => clearTimeout(timer);
   }, [filters]);
 
   // Detect sticky state

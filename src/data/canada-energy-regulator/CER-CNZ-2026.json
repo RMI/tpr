@@ -82,7 +82,7 @@
       "technologies": []
     }
   ],
-  "pathwayDescription": "Canada Net-zero assumes net-zero GHG emissions in Canada by 2050 and explores one possible pathway to reach this. The CER raises policy stringency orderly: an aggregate carbon cost reaching $550/t, tighter clean fuel rules, a freight ZEV standard, net-zero buildings and offsets for negative emissions. It also assumes faster rest-of-world climate action (outcomes closer to 2°C), which lowers oil and gas prices, and clean-technology cost declines 20–60% larger than in Current Measures. Electricity demand more than doubles, electricity reaches about 35% of end-use energy demand, and residual emissions are offset by BECCS, direct air capture and land-based removals.\n\nThe CER is in charge of regulating construction and operation of energy assets and transport, export and trade of energy, exploration and siting activities. One of its responsibilities is to provide fact-based information on energy markets and supply as part of the Energy Information Program.",
+  "pathwayDescription": "Canada Net-zero assumes net-zero GHG emissions in Canada by 2050 and explores one possible pathway to reach this. The CER raises policy stringency in an orderly fashion to achieve this with aggregate carbon cost reaching $550/t, tighter clean fuel rules, a freight ZEV standard, net-zero buildings, and offsets for negative emissions. It also assumes faster rest-of-world climate action (outcomes closer to 2°C), which lowers oil and gas prices, and clean-technology cost declines 20–60% more than in Current Measures. Electricity demand more than doubles, electricity reaches about 35% of end-use energy demand, and residual emissions are offset by BECCS, direct air capture and land-based removals.\n\nThe CER is in charge of regulating construction and operation of energy assets and transport, export and trade of energy, exploration and siting activities. One of its responsibilities is to provide fact-based information on energy markets and supply as part of the Energy Information Program.",
   "metric": [
     "Emissions Intensity",
     "Absolute Emissions",
@@ -237,9 +237,9 @@
     "policies": "More stringent measures are adopted than in Current Measures: carbon tax continues to rise and reaches $450/t in 2050. Freight ZEV standard targets MDV and HDV sales to be 100% ZEV by 2040; 40–45% clean fuels in marine and aviation; no new oil heating from 2030 or gas heating from 2035; enhanced methane rules (−75% by 2030); and paid offsets for negative emissions.",
     "emissionsTargets": "Net-zero GHG emissions for Canada in 2050 is a predetermined constraint: policy stringency is raised iteratively until modelled net emissions reach zero (−0.01 Mt CO2e in 2050), with residual emissions offset by BECCS, DAC, land-use and nature-based removals.",
     "technologyCosts": "Clean-technology costs fall 20–60% further than in Current Measures (faster global deployment): 2024–2050 onshore wind  decrease by 40%, utility solar by 54%, SMR by 50%, and electrolysis  by 62%. Lower costs keep electricity prices the lowest of all scenarios despite the highest demand and support much higher deplyoment of onshore wind, SMR, and BECCS than Current Measures. Cost sensitivity of CCUS could cut oil sands output further.",
-    "investmentChange": "not applicable.",
+    "investmentChange": null,
     "macroeconomicDrivers": "GDP grows 1.5%/yr, marginally below Current Measures because lower upstream oil and gas activity is partly offset by stronger clean-technology investment; population growth (0.7%/yr) matches Current Measures. Macro trends are secondary here to the net-zero constraint and policy.",
-    "behavioralShifts": "not applicable.",
+    "behavioralShifts": null,
     "otherDrivers": "Assumed faster rest-of-world climate action (closer to 2°C) lowers global oil and gas demand: Brent falls to ~US$65/bbl by 2050 and Henry Hub stays at $4.00. One additional LNG project and 3.5GW of data center load are needed by 2050."
   },
   "dependencies": [
