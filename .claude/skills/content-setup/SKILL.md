@@ -12,7 +12,7 @@ The person running this is on the content team and may not be a developer. Use p
 
 ## Never show the Azure token
 
-`PBTA_SAS_TOKEN` grants access to the source data. Never print it, read `~/.Renviron`, or list environment variables (`env`, `printenv`, `Sys.getenv()` without a name). Only ever check _whether_ it is set, as below. If the person pastes a token into the chat, tell them it is now in the chat history and they should create a new one (see the preparation repository's `docs/renewing-the-sas-token.md`).
+`PBTA_SAS_TOKEN` grants access to the source data. Never print it, read `~/.Renviron`, list environment variables, or run R one-liners (`Rscript -e`). Only ever check _whether_ it is set, with the script below. `.claude/settings.json` blocks the common ways of showing it; don't look for others. If the person pastes a token into the chat, tell them it is now in the chat history and they should create a new one (see the preparation repository's `docs/renewing-the-sas-token.md`).
 
 ## Checks
 
@@ -22,19 +22,21 @@ Run them in this order, then show a short table: check, result (OK / needs fixin
 2. **This project's packages:** check that `node_modules` exists. If not, offer to run `npm ci`. It takes a minute or two.
 3. **git** (saves and shares changes): `git --version`, and `git remote get-url origin` should point to `RMI/tpr`.
 4. **GitHub CLI** (opens pull requests): `gh --version` and `gh auth status`. Not signed in: the person runs `gh auth login` themselves and follows the prompts (GitHub.com, HTTPS, log in with a web browser).
-5. **R and its packages, the Azure token and the TPR path** (prepare benchmark data), in one command:
+5. **R and its packages, the Azure token and the TPR path** (prepare benchmark data), with the check script next to this skill:
 
    ```sh
-   Rscript -e 'cat("R version:", as.character(getRversion()), "\n"); p <- c("AzureStor", "tidyverse", "readxl", "writexl", "jsonlite", "knitr"); m <- p[!vapply(p, requireNamespace, logical(1), quietly = TRUE)]; cat("Missing R packages:", if (length(m)) m else "none", "\n"); cat("Azure token set:", nzchar(Sys.getenv("PBTA_SAS_TOKEN")), "\n"); cat("TPR_REPO_PATH:", Sys.getenv("TPR_REPO_PATH"), "\n")'
+   Rscript .claude/skills/content-setup/check-r.R
    ```
 
    Ignore the tidyverse start-up lines in the output.
    - **R missing, or not 4.4.x:** install R 4.4.2 using the links in the preparation repository's README ("One-time setup").
-   - **Missing R packages:** offer to install them: `Rscript -e 'install.packages(c(<the missing ones>), repos = "https://cloud.r-project.org")'`.
+   - **Missing R packages:** offer to install them, and after the person agrees run `Rscript .claude/skills/content-setup/check-r.R --install-missing`. It takes a few minutes.
    - **Azure token set: FALSE:** the person adds `PBTA_SAS_TOKEN=<their token>` to the file `.Renviron` in their home folder, then opens a new terminal or restarts the app. They can open the file from R with `file.edit("~/.Renviron")`. They edit it themselves; you can't read or change it. No token yet: see `docs/renewing-the-sas-token.md` in the preparation repository, or ask a developer.
    - **TPR_REPO_PATH** must be this folder's full path (compare with `pwd`). Blank or different: the person adds or corrects `TPR_REPO_PATH=<this folder>` in the same `.Renviron` file. Give them the exact line to add.
 
-6. **The preparation repository** (`RMI/tpr_benchmark_data_preparation`): look for it next to this folder (`../tpr_benchmark_data_preparation`). If it isn't there, ask where it is. Not cloned at all: offer to run `git clone https://github.com/RMI/tpr_benchmark_data_preparation.git` next to this folder. Then check `git -C <path> status -sb`: it should be on `main` with no changed files. Anything else: say so and ask a developer before changing it.
+6. **The preparation repository** (`RMI/tpr_benchmark_data_preparation`): look for it next to this folder (`../tpr_benchmark_data_preparation`). If it isn't there, ask where it is. Not cloned at all: offer to run `git clone https://github.com/RMI/tpr_benchmark_data_preparation.git` next to this folder. Then check:
+   - `git -C <path> remote get-url origin` must be `https://github.com/RMI/tpr_benchmark_data_preparation.git` (or the same repository over SSH, `git@github.com:RMI/tpr_benchmark_data_preparation.git`). Anything else: stop and ask a developer. The benchmark skill runs R code from this folder while the token is available, so it must be the real repository.
+   - `git -C <path> status -sb`: it should be on `main` with no changed files. Anything else: say so and ask a developer before changing it.
 
 A token that is set can still have expired. Only a run shows that: the add-benchmark-data skill explains the message.
 

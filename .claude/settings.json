@@ -3,13 +3,24 @@
     "allow": [
       "Bash(npx ts-node --esm scripts/import-benchmark-data.ts *)",
       "Bash(npm run build:timeseries)",
-      "Bash(npm run schema:check)"
+      "Bash(npm run schema:check)",
+      "Bash(Rscript .claude/skills/content-setup/check-r.R)",
+      "Bash(Rscript .claude/skills/content-setup/check-r.R --install-missing)"
     ],
     "deny": [
       "Read(~/.Renviron)",
       "Edit(~/.Renviron)",
-      "Bash(Rscript *Sys.getenv()*)",
-      "Bash(env)",
+      "Bash(cat *Renviron*)",
+      "Bash(head *Renviron*)",
+      "Bash(tail *Renviron*)",
+      "Bash(less *Renviron*)",
+      "Bash(more *Renviron*)",
+      "Bash(grep *Renviron*)",
+      "Bash(sed *Renviron*)",
+      "Bash(awk *Renviron*)",
+      "Bash(Rscript *-e *)",
+      "Bash(R *-e *)",
+      "Bash(env *)",
       "Bash(printenv*)"
     ]
   }

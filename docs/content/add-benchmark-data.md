@@ -8,7 +8,7 @@ Benchmark data is the numbers behind a pathway's charts and its data download. I
 
 ## With Claude
 
-Open the `tpr` folder in the Claude app's Code tab and type `/add-benchmark-data`. Claude walks you through these steps, explains every problem in plain language, and asks before anything is changed:
+Open the `tpr` folder in the Claude app's Code tab and type `/add-benchmark-data`. Claude walks you through these steps and explains every problem in plain language. It waits for you to confirm before importing and before opening the pull request. The import and the checks are pre-approved for this repository, so they run without a separate permission prompt. Other commands, such as the preparation run, show one:
 
 1. **Get the latest version** of both repositories and start a new branch for your change.
 2. **Run the preparation**, which takes 2–3 minutes. Claude asks permission to run it.

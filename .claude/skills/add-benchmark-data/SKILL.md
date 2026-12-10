@@ -16,7 +16,7 @@ Running the preparation pipeline as it stands and bringing its output into the s
 
 ## Rules
 
-- **Never show the Azure token.** Never print `PBTA_SAS_TOKEN`, read `~/.Renviron`, or list environment variables.
+- **Never show the Azure token.** Never print `PBTA_SAS_TOKEN`, read `~/.Renviron`, list environment variables, or run R one-liners (`Rscript -e`).
 - **Change only data.** Never edit code, schemas, scripts, tests or settings in this repository, nor anything in the preparation repository (including its `data/*.csv` mappings), to make a check pass. Explain the problem and who can fix it instead.
 - Never commit to `main`, force-push, or delete branches.
 - If something unexpected happens, stop and explain it. Suggest asking a developer rather than improvising.
@@ -29,7 +29,9 @@ Running the preparation pipeline as it stands and bringing its output into the s
 
 3. **Start from the latest version of both repositories.**
    - Here: `git status --short` must show no changes. If it does, stop and ask what they are. Then `git switch main`, `git pull`, and `git switch -c data/benchmark-<short-name>` (lowercase, hyphens, e.g. `data/benchmark-neso-fes-2025`).
-   - In the preparation repository: `git -C <prep> status -sb` must show `main` with no changes. Then `git -C <prep> pull`.
+   - In the preparation repository:
+     - `git -C <prep> remote get-url origin` must be `https://github.com/RMI/tpr_benchmark_data_preparation.git` (or `git@github.com:RMI/tpr_benchmark_data_preparation.git`). Anything else: stop and ask a developer. Step 4 runs R code from this folder while the token is available, so it must be the real repository.
+     - `git -C <prep> status -sb` must show `main` with no changes. Then `git -C <prep> pull`.
 
 4. **Run the preparation pipeline.** Tell the person it takes about 2–3 minutes and that Claude will ask permission to run it. Run it from the preparation repository's folder, with a 10-minute timeout:
 
