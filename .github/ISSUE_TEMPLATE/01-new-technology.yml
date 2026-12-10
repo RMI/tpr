@@ -1,0 +1,92 @@
+name: Add a technology
+description: The data needs a technology the TPR doesn't allow yet, e.g. "Hydrogen" in Power.
+title: "Add technology: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One request per technology. Adding a whole new sector? Use "Add a sector" instead.
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      description: As it should appear on the website and in charts, e.g. "Hydrogen".
+    validations:
+      required: true
+  - type: dropdown
+    id: sector
+    attributes:
+      label: Sector
+      description: Pick every sector it belongs to. Sector not listed? Use "Add a sector" instead.
+      multiple: true
+      options:
+        - Power
+        - Steel
+        - Aviation
+        - Agriculture
+        - Automotive
+        - Buildings
+        - Cement
+        - Chemicals
+        - Coal Mining
+        - "Gas (Upstream)"
+        - Land Use
+        - "Oil (Upstream)"
+        - Rail
+        - Shipping
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: definition
+    attributes:
+      label: Definition
+      description: One or two sentences for the tooltip and the data download. Say what is included and what isn't, e.g. "both onshore and offshore".
+    validations:
+      required: true
+  - type: textarea
+    id: previously
+    attributes:
+      label: Where was it counted until now?
+      description: E.g. "Under Other". If it was part of another technology, say whether that technology's definition should change.
+  - type: dropdown
+    id: carbon
+    attributes:
+      label: High or low carbon?
+      description: Sets its colour in the charts. High-carbon technologies are red, low-carbon ones blue, others grey.
+      options:
+        - High-carbon (fossil)
+        - Low-carbon
+        - Neither, or mixed
+    validations:
+      required: true
+  - type: input
+    id: position
+    attributes:
+      label: Place in the charts
+      description: Which technology should it sit next to in the stacked chart and the legend? E.g. "after Nuclear", or "no preference".
+    validations:
+      required: true
+  - type: input
+    id: colour
+    attributes:
+      label: Colour (optional)
+      description: A colour code such as "#2888C9", if you have a preference. Leave it empty and a developer will pick one that fits.
+  - type: textarea
+    id: source-names
+    attributes:
+      label: Names in the source data
+      description: What each publication with benchmark data calls it, e.g. "WEO 2025 - Hydrogen and ammonia". Used to map the data. Write "None" if only pathway descriptions use it.
+    validations:
+      required: true
+  - type: textarea
+    id: pathways
+    attributes:
+      label: Which pathways or publications need it?
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
