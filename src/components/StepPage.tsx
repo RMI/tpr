@@ -68,7 +68,7 @@ export const StepPageDiscrete: React.FC<StepRendererProps> = ({
   return (
     <>
       <div className="space-y-2">
-        <h3 className="text-xl font-semibold text-rmigray-800">{title}</h3>
+        <h3 className="text-heading-03 text-rmigray-800">{title}</h3>
         {description ? <p className="text-rmigray-600">{description}</p> : null}
       </div>
 
@@ -93,17 +93,17 @@ export const StepPageDiscrete: React.FC<StepRendererProps> = ({
             >
               {selected && (
                 <span
-                  className="absolute left-3 top-1/2 -translate-y-1/2 text-energy-800 text-sm font-semibold"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 text-energy-800 text-heading-compact-01"
                   aria-hidden="true"
                 >
                   ✓
                 </span>
               )}
-              <div className="text-sm font-medium text-rmigray-800">
+              <div className="text-body-compact-01 text-rmigray-800">
                 {option.title}
               </div>
               {option.description && (
-                <div className="text-xs text-rmigray-600 mt-1">
+                <div className="text-label-01 text-rmigray-600 mt-1">
                   {option.description}
                 </div>
               )}

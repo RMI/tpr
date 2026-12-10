@@ -96,10 +96,10 @@ const SearchSection: React.FC<SearchSectionProps> = ({
             aria-hidden="true"
           >
             {/* Use a "wide" example so width doesn't change when the number shrinks */}
-            <span className="text-sm">Found 888 pathways</span>
+            <span className="text-body-compact-01">Found 888 pathways</span>
             <button
               type="button"
-              className="ml-2 text-xs px-2 py-1 rounded border border-gray-200 bg-white text-energy-700"
+              className="ml-2 text-label-01 px-2 py-1 rounded border border-gray-200 bg-white text-energy-700"
             >
               Reset filters
             </button>
@@ -119,14 +119,14 @@ const SearchSection: React.FC<SearchSectionProps> = ({
               {/* Left spacer (takes up remaining space to allow centering) */}
               <div></div>
 
-              <span className="text-sm text-rmigray-500 text-center">
+              <span className="text-body-compact-01 text-rmigray-500 text-center">
                 Found {pathwaysNumber} pathways
               </span>
               <button
                 type="button"
                 aria-label="Clear all filters"
                 className="
-                  ml-2 text-xs px-2 py-1 rounded border border-gray-200 
+                  ml-2 text-label-01 px-2 py-1 rounded border border-gray-200 
                   bg-white text-energy-700 hover:bg-gray-50 hover:underline 
                   focus:outline-none focus:ring-2 focus:ring-indigo-500 
                   transition

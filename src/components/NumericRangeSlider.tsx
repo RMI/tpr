@@ -341,7 +341,7 @@ const NumericRangeSlider: React.FC<Props> = ({
             {/* floating tooltips above handles while dragging (1 decimal + °C) */}
             {isDragging && draggingWhich === "min" && minVisible && (
               <div
-                className="absolute -top-8 -translate-x-1/2 px-2 py-1 bg-white border border-rmigray-200 rounded text-xs shadow-sm z-40"
+                className="absolute -top-8 -translate-x-1/2 px-2 py-1 bg-white border border-rmigray-200 rounded text-label-01 shadow-sm z-40"
                 style={{ left: `calc(${minPctOnBar}% )` }}
               >
                 {minTooltipValue}°C
@@ -349,7 +349,7 @@ const NumericRangeSlider: React.FC<Props> = ({
             )}
             {isDragging && draggingWhich === "max" && maxVisible && (
               <div
-                className="absolute -top-8 -translate-x-1/2 px-2 py-1 bg-white border border-rmigray-200 rounded text-xs shadow-sm z-40"
+                className="absolute -top-8 -translate-x-1/2 px-2 py-1 bg-white border border-rmigray-200 rounded text-label-01 shadow-sm z-40"
                 style={{ left: `calc(${maxPctOnBar}% )` }}
               >
                 {maxTooltipValue}°C
@@ -398,7 +398,7 @@ const NumericRangeSlider: React.FC<Props> = ({
               return (
                 <div
                   key={String(t)}
-                  className="absolute -bottom-5 -translate-x-1/2 text-[12px] text-rmigray-500 z-50"
+                  className="absolute -bottom-5 -translate-x-1/2 text-label-01 text-rmigray-500 z-50"
                   style={{ left: `${pct}%` }}
                 >
                   {t.toFixed(1)}°C
@@ -411,14 +411,14 @@ const NumericRangeSlider: React.FC<Props> = ({
         <div className="flex items-center justify-between gap-3 mt-4">
           <button
             type="button"
-            className="underline text-sm disabled:opacity-50"
+            className="underline text-body-compact-01 disabled:opacity-50"
             onClick={handleClear}
             disabled={!isActive}
           >
             Clear
           </button>
 
-          <label className="ml-auto flex items-center gap-2 text-sm">
+          <label className="ml-auto flex items-center gap-2 text-body-compact-01">
             <input
               type="checkbox"
               checked={internal.includeAbsent}

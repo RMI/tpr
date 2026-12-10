@@ -48,7 +48,7 @@ const StepPageNumericRange: React.FC<Props> = ({
   return (
     <>
       <div className="space-y-2">
-        <h3 className="text-xl font-semibold text-rmigray-800">{title}</h3>
+        <h3 className="text-heading-03 text-rmigray-800">{title}</h3>
         {description ? <p className="text-rmigray-600">{description}</p> : null}
       </div>
 

@@ -190,7 +190,7 @@ export default function MultiSelectDropdown<
                       if (closeOnSelect) api.close();
                     }}
                   />
-                  <span className="text-sm">{o.label}</span>
+                  <span className="text-label-01">{o.label}</span>
                 </label>
               </li>
             );

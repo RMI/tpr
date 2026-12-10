@@ -95,14 +95,14 @@ const ComparisonRibbon: React.FC = () => {
       <div className="flex items-center justify-between py-2 border-t border-neutral-200">
         <button
           onClick={() => setExpanded(true)}
-          className="flex items-center gap-2 text-sm font-medium text-bluespruce hover:text-energy transition-colors"
+          className="flex items-center gap-2 text-body-compact-01 text-bluespruce hover:text-energy transition-colors"
         >
           <GitCompareArrows size={16} />
           Compare Pathways
           <Plus size={14} />
         </button>
         {pathways.length > 0 && (
-          <span className="text-xs text-rmigray-500">
+          <span className="text-label-01 text-rmigray-500">
             {pathways.length} selected
           </span>
         )}
@@ -139,7 +139,7 @@ const ComparisonRibbon: React.FC = () => {
                   key={slotIdx}
                   className="flex items-center gap-1.5 bg-rmiblue-50 border border-rmiblue-200 rounded-md px-2.5 py-1.5 min-w-0 flex-1"
                 >
-                  <span className="text-xs font-medium text-bluespruce truncate flex-1">
+                  <span className="text-label-01 text-bluespruce truncate flex-1">
                     {label}
                   </span>
                   <button
@@ -158,7 +158,7 @@ const ComparisonRibbon: React.FC = () => {
                 key={slotIdx}
                 className="flex items-center justify-center border border-dashed border-neutral-300 rounded-md px-2.5 py-1.5 flex-1 min-h-[34px]"
               >
-                <span className="text-xs text-rmigray-400">
+                <span className="text-label-01 text-rmigray-400">
                   {slotIdx < MAX_COMPARED - 1 ? "Select a pathway" : "Optional"}
                 </span>
               </div>
@@ -171,7 +171,7 @@ const ComparisonRibbon: React.FC = () => {
           <button
             onClick={handleCompare}
             disabled={!canCompare}
-            className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
+            className={`px-3 py-1.5 rounded-md text-body-compact-01 transition-colors ${
               canCompare
                 ? "bg-bluespruce text-white hover:bg-energy"
                 : "bg-neutral-200 text-neutral-400 cursor-not-allowed"
@@ -181,7 +181,7 @@ const ComparisonRibbon: React.FC = () => {
           </button>
           <button
             onClick={clearComparison}
-            className="flex items-center gap-1 px-2.5 py-1.5 text-xs text-rmigray-500 hover:text-rmired-500 border border-neutral-200 rounded-md transition-colors"
+            className="flex items-center gap-1 px-2.5 py-1.5 text-label-01 text-rmigray-500 hover:text-rmired-500 border border-neutral-200 rounded-md transition-colors"
             aria-label="Clear all"
           >
             <Trash2 size={13} />
@@ -189,7 +189,7 @@ const ComparisonRibbon: React.FC = () => {
           </button>
           <button
             onClick={() => setExpanded(false)}
-            className="px-2.5 py-1.5 text-xs text-rmigray-500 hover:text-rmigray-700 border border-neutral-200 rounded-md transition-colors"
+            className="px-2.5 py-1.5 text-label-01 text-rmigray-500 hover:text-rmigray-700 border border-neutral-200 rounded-md transition-colors"
           >
             Hide
           </button>

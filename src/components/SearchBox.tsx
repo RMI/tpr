@@ -41,7 +41,7 @@ const SearchBox: React.FC<SearchBoxProps> = ({
         onFocus={() => setIsFocused(true)}
         onBlur={() => setIsFocused(false)}
         placeholder="Search pathways..."
-        className="w-full py-3 px-3 text-rmigray-700 focus:outline-none text-sm md:text-base"
+        className="w-full py-3 px-3 text-rmigray-700 focus:outline-none text-body-compact-01"
         maxLength={250}
       />
       {value && (

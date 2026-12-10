@@ -231,7 +231,7 @@ const StepByStepGuide: React.FC<StepByStepGuideProps> = ({
           <div className="flex justify-between items-center mb-6">
             <div className="w-12" />
 
-            <h2 className="text-2xl md:text-3xl font-semibold text-bluespruce tracking-tight text-center mx-auto max-w-prose">
+            <h2 className="text-heading-04 text-bluespruce text-center mx-auto max-w-prose">
               Choose the right pathways for your needs
             </h2>
 
@@ -261,12 +261,12 @@ const StepByStepGuide: React.FC<StepByStepGuideProps> = ({
               {currentView === "home" ? (
                 <div className="space-y-6">
                   <div className="max-w-5xl mx-auto">
-                    <p className="text-base text-rmigray-600 leading-[1.6] tracking-normal mb-2">
+                    <p className="text-body-01 text-rmigray-600 mb-2">
                       Different pathways are suited to different applications.
                       All users should be mindful of the model types and
                       geographic coverage of the pathways they select.
                     </p>
-                    <p className="text-base text-rmigray-600 leading-[1.6] tracking-normal mb-2">
+                    <p className="text-body-01 text-rmigray-600 mb-2">
                       Users interested in assessing the ambition of transition
                       strategies may wish to select pathways with suitable
                       temperature rise or emissions changes, while those
@@ -274,7 +274,7 @@ const StepByStepGuide: React.FC<StepByStepGuideProps> = ({
                       technical feasibility may prioritize models with the
                       relevant policy assumption set.
                     </p>
-                    <p className="text-base text-rmigray-600 leading-[1.6] tracking-normal mb-2">
+                    <p className="text-body-01 text-rmigray-600 mb-2">
                       The following four categories guide users through key
                       pathway features, while filters below offer additional
                       options.
@@ -310,7 +310,7 @@ const StepByStepGuide: React.FC<StepByStepGuideProps> = ({
                             </div>
 
                             {/* Button label: match home view typography */}
-                            <div className="mt-1 text-base font-medium text-rmigray-800 text-center tracking-normal">
+                            <div className="mt-1 text-heading-compact-01 text-rmigray-800 text-center">
                               {step.title}
                             </div>
                           </button>

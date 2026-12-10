@@ -154,7 +154,7 @@ export default function NumericRange({
             {inverted && (
               <p
                 role="alert"
-                className="text-xs text-red-600"
+                className="text-helper-text-01 text-red-600"
               >
                 End value must be ≥ start value
               </p>
@@ -163,7 +163,7 @@ export default function NumericRange({
         );
       })()}
 
-      <label className="flex items-center gap-2 text-sm">
+      <label className="flex items-center gap-2 text-body-compact-01">
         <input
           type="checkbox"
           checked={includeAbsent}
