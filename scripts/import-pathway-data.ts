@@ -568,6 +568,23 @@ export const TARGETS: Record<string, Target> = {
     mode: "update",
     file: "src/data/jrc/JRC-GECO-1-5-2025.json",
   },
+  // Quantified Carbon for Clean Air Task Force -- Power System Expansion Germany (2025).
+  "QC:All Tech.:": {
+    mode: "update",
+    file: "src/data/quantified-carbon-catf/QC-CATF-ALLTECH-2025.json",
+  },
+  "QC:No CCS:": {
+    mode: "update",
+    file: "src/data/quantified-carbon-catf/QC-CATF-NOCCS-2025.json",
+  },
+  "QC:No Nucl.:": {
+    mode: "update",
+    file: "src/data/quantified-carbon-catf/QC-CATF-NONUCL-2025.json",
+  },
+  "QC:No Nucl. No CCS:": {
+    mode: "update",
+    file: "src/data/quantified-carbon-catf/QC-CATF-NONUCL-NOCCS-2025.json",
+  },
   // UTS-ISF, TransitionZero and Viet Nam EREA/DEA -- existing files,
   // updated in place. Viet Nam's baseline is "(BSL)" in the workbook and
   // keeps its existing short name, "Baseline".
@@ -687,6 +704,7 @@ const PUBLISHER_PATTERNS: ReadonlyArray<[string, readonly RegExp[]]> = [
   ["NGFS", [/\bgreening the financial system\b/, /\bngfs\b/]],
   ["UTS", [/\buniversity of technology sydney\b/, /\buts[- ]isf\b/]],
   ["TZ", [/\btransitionzero\b/]],
+  ["QC", [/\bquantified carbon\b/, /\bclean air task force\b/, /\bcatf\b/]],
   ["EREA", [/\brenewable energy authority\b/, /\berea\b/]],
 ];
 
