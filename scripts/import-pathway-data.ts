@@ -890,10 +890,11 @@ const NOT_APPLICABLE_CELL = "not applicable";
  * express.
  *
  * 0023's other value, `Not Applicable` for a measure that is meaningless for
- * the sector (Electrification × Power), stays in the workbook but not in the
- * data: such a pair has no entry at all. It is deliberately not absent here,
- * because it means something only at a forbidden pair; {@link buildKeyFeatures}
- * drops it there, and anywhere else it is off-enum and reported.
+ * the sector (Electrification × Power, Energy efficiency × any single sector),
+ * stays in the workbook but not in the data: such a pair has no entry at all.
+ * It is deliberately not absent here, because it means something only at a
+ * forbidden pair; {@link buildKeyFeatures} drops it there, and anywhere else it
+ * is off-enum and reported.
  *
  * A consequence worth keeping: a cell still carrying a pre-0023 spelling now
  * fails `matchEnum` and is reported in `badValues` instead of vanishing, so the
@@ -1283,8 +1284,9 @@ function sameKeyFeatureValue(
  * geography does not resolve against the pathway's declared coverage are
  * omitted and reported, so the file still passes validateScopedEntries.
  *
- * A cell at a field × sector that cannot apply (Electrification × Power, see
- * `FORBIDDEN_KEY_FEATURE_SECTORS`) is written as no entry at all. The workbook
+ * A cell at a field × sector that cannot apply (Electrification × Power, and
+ * Energy efficiency × every sector but `across sectors`; see
+ * `isForbiddenKeyFeatureSector`) is written as no entry at all. The workbook
  * may say so with 0023's `Not Applicable` or leave the cell blank; either is
  * dropped. Any other value there -- `No information` included -- is an
  * authoring error that stops the import, as validateScopedEntries would reject

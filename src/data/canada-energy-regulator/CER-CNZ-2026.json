@@ -108,11 +108,6 @@
         "sector": "across sectors",
         "geography": "CA",
         "value": "Moderate improvement"
-      },
-      {
-        "sector": "Power",
-        "geography": "CA",
-        "value": "Not applicable at this scope level"
       }
     ],
     "energyDemand": [

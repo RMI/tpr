@@ -73,7 +73,9 @@ Each of the 11 key features holds an **array of entries**, so a pathway can reco
 
 Both `sector` and `geography` must be something the pathway actually declares, or one of the widest sentinels. A region label that does not appear in the pathway's own `geography.regions` is rejected, which is what catches a typo like `"Southeast Asia"` where the pathway says `"South East Asia"`.
 
-If a feature does not vary, give it **one entry at the widest scope that applies** — `across sectors` for a multi-sector pathway (otherwise its only sector), and `Global` for a global pathway (otherwise its region or country).
+If a feature does not vary, give it **one entry at the widest scope that applies** — `across sectors` for a multi-sector pathway (otherwise its only sector, except for `energyEfficiency`: see below), and `Global` for a global pathway (otherwise its region or country).
+
+**Some feature–sector pairs cannot hold a value.** `energyEfficiency` is recorded only `across sectors`: it is energy use per USD of GDP, and no pathway splits GDP out by sector. `electrification` has no `Power` entry, because power is already electricity. `npm run schema:check` rejects any entry at such a pair, so leave it out entirely — no value, not even `"No information"` or `"Not applicable at this scope level"`. The site then says the feature does not apply to that sector, and shows the `across sectors` value instead if the pathway has one. That holds for a single-sector pathway too: if the publisher reports an economy-wide energy efficiency, record it `across sectors`, even though the pathway has only one sector; if not, leave `energyEfficiency` an empty array. The rules live in `FORBIDDEN_KEY_FEATURE_SECTORS` and `ACROSS_SECTORS_ONLY_KEY_FEATURES` in [`src/utils/keyFeatureRules.ts`](../utils/keyFeatureRules.ts).
 
 An empty array means nothing is recorded at any scope. That is different from an entry whose `value` is `"No information"`, which is a deliberate statement that this scope has no data.
 
@@ -262,9 +264,9 @@ new_pathway_metadata <-
     metric = I(c("Capacity")),
     keyFeatures = list(
       emissionsTrajectory = scoped("Moderate decrease"),
-      energyEfficiency = scoped("Moderate improvement"),
+      energyEfficiency = list(), # recorded only across sectors
       energyDemand = scoped("Minor increase"),
-      electrification = scoped("Significant increase"),
+      electrification = list(), # Power only: electrification cannot apply to it
       policyTypes = scoped(I(c("Carbon price"))),
       technologyCostTrend = scoped("Decrease"),
       emissionsScope = scoped("CO2"),
