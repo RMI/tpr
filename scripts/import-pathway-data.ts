@@ -378,6 +378,12 @@ export const TARGETS: Record<string, Target> = {
     mode: "update",
     file: "src/data/climate-change-committee/CCC-BL-2025.json",
   },
+  // Climate Analytics and PIK -- Rescuing 1.5°C, Highest Possible Ambition
+  // (global, with the 1.5°C national pathway explorer's EU27 and 12 countries).
+  "CA:HPA:": {
+    mode: "update",
+    file: "src/data/climate-analytics-pik/CA-PIK-HPA-2025.json",
+  },
   // National Energy System Operator -- Future Energy Scenarios 2025 (GB).
   "NESO:HT:": {
     mode: "update",
@@ -666,6 +672,7 @@ const PUBLISHER_PATTERNS: ReadonlyArray<[string, readonly RegExp[]]> = [
   ["CER", [/\bcanada energy regulator\b/, /^cer$/]],
   ["IET", [/\btrottier\b/, /^iet$/]],
   ["CCC", [/\bclimate change committee\b/, /^ccc$/]],
+  ["CA", [/\bclimate analytics\b/, /^ca, pik$/]],
   ["NESO", [/\bnational energy system operator\b/, /^neso$/]],
   // The Philippines must be named: "Department of Energy" alone is any
   // country's (#1113).
