@@ -56,6 +56,24 @@ The sections below cover the fields that take the most care to author.
 
 Everything else that names a geography — `keyFeatures`, `dataAvailability` and timeseries rows — uses these keys exactly: `CN`, never `China`. See #1071 for why.
 
+### Where search lands readers: geography labels and membership
+
+When someone searches for a region or country and opens a pathway, the detail page opens on the pathway's own geography that best matches the search, and so does each comparison column. The rule is `seedGeographyFromFilters` in [`src/utils/scopeSeed.ts`](../utils/scopeSeed.ts). In short:
+
+- Candidates are the pathway's regions and countries that share at least one country with the search and have data. For a region or country search, Global is never chosen this way. A search for Global itself opens on the pathway's Global, if it has one with data.
+- Each is scored by Jaccard similarity: the countries it shares with the search, divided by the countries in either.
+- A candidate qualifies only if its score is at least 0.5 (`MIN_GEOGRAPHY_SIMILARITY`), **or** its name matches the search label ignoring case, spaces and punctuation, **or** the search is a single country it contains.
+- The highest score wins. Ties go to the candidate covering more of the search, then the one with fewer extra countries, then regions in the order declared, then countries A→Z by code.
+- If nothing qualifies, the detail page opens on its default (normally Global), and a comparison column opens on its first available geography (normally Global).
+
+The search's regions and their members are `FILTER_REGIONS` in [`src/utils/filterRegions.ts`](../utils/filterRegions.ts). For a Southeast Asia search, IEA 2024 opens on Southeast Asia rather than Asia Pacific, and ACE opens on ASEAN (10 of the search's 11 countries). [`scopeSeed.realData.test.ts`](../utils/scopeSeed.realData.test.ts) pins these against the real files.
+
+What this means when you author a pathway:
+
+- **Label regions as the publication does, not to match search.** A name match only helps when the publication happens to use the search's words. Spelling differences in case, spaces and punctuation are ignored, so "South East Asia" would match "Southeast Asia". NGFS GCAM's "Southeast Asia" adds Pacific islands (score 0.26) and is still chosen because of its name. A region with any other name, like ACE's "ASEAN", is judged on membership alone. ACE's scores 10 of 11 and is chosen, but a differently named region with looser membership is skipped. The page opens on Global, and readers have to pick the region themselves. A name match only gets a region past the cutoff. A closer region in the same pathway still ranks ahead of it.
+- **A residual region or a single member country won't be chosen for a region search unless its name matches.** JRC's "Rest South East Asia" (0.43) and UTS's Indonesia (0.09) fall below the cutoff and don't carry the search's name, so those pathways open on Global. The same happens when the only region containing the search is much bigger: NGFS REMIND's only region containing Southeast Asia is Other Asia (0.22), so it opens on Global too.
+- **A country search lands on the best-scoring geography that contains the country.** That is normally the country itself if it has data, and otherwise the smallest region containing it. A Thailand search lands on Southeast Asia when Thailand itself has no data.
+
 ### keyFeatures are scoped
 
 Each of the 11 key features holds an **array of entries**, so a pathway can record different values for different parts of its coverage:
