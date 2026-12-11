@@ -554,6 +554,11 @@ export const TARGETS: Record<string, Target> = {
     mode: "update",
     file: "src/data/cgs-iesr/CGS-IESR-1-5-2024.json",
   },
+  // ENTSO-E and ENTSOG -- TYNDP 2026 Draft Scenarios (EU27).
+  "ENTSO:NT+:": {
+    mode: "update",
+    file: "src/data/entso-e-entsog/ENTSOE-ENTSOG-NTPLUS-2026.json",
+  },
   // JRC GECO -- repo files already year 2025, same edition; update in place.
   // The workbook now writes the codes "(Reference)" and "(1.5°C)".
   "JRC:Reference:": {
@@ -671,6 +676,14 @@ const PUBLISHER_PATTERNS: ReadonlyArray<[string, readonly RegExp[]]> = [
   // country's (#1113).
   ["PHDOE", [/\bphilippines?\b/]],
   ["JRC", [/\bjoint research cent(?:re|er)\b/, /\bjrc\b/]],
+  [
+    "ENTSO",
+    [
+      /\beuropean network of transmission system operators\b/,
+      /\bentso-?e\b/,
+      /\bentsog\b/,
+    ],
+  ],
   ["JETP", [/\bjetp\b/]],
   [
     "SDSN",
