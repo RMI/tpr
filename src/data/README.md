@@ -58,7 +58,7 @@ Everything else that names a geography — `keyFeatures`, `dataAvailability` and
 
 When someone searches for a region or country and opens a pathway, the detail page opens on the pathway's own geography that best matches the search, and so does each comparison column. The rule is `seedGeographyFromFilters` in [`src/utils/scopeSeed.ts`](../utils/scopeSeed.ts). In short:
 
-- Candidates are the pathway's regions and countries that share at least one country with the search and have data. For a region or country search, Global is never chosen this way. A search for Global itself opens on Global.
+- Candidates are the pathway's regions and countries that share at least one country with the search and have data. For a region or country search, Global is never chosen this way. A search for Global itself opens on the pathway's Global, if it has one with data.
 - Each is scored by Jaccard similarity: the countries it shares with the search, divided by the countries in either.
 - A candidate qualifies only if its score is at least 0.5 (`MIN_GEOGRAPHY_SIMILARITY`), **or** its name matches the search label ignoring case, spaces and punctuation, **or** the search is a single country it contains.
 - The highest score wins. Ties go to the candidate covering more of the search, then the one with fewer extra countries, then regions in the order declared, then countries A→Z by code.
