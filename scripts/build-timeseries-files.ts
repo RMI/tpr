@@ -20,6 +20,7 @@
 
 import { promises as fs } from "node:fs";
 import * as path from "node:path";
+import { fileURLToPath } from "node:url";
 import {
   getSectorDefinition,
   getMetricDefinition,
@@ -69,7 +70,9 @@ type TimeseriesIndex = {
   >;
 };
 
-const ROOT = process.cwd();
+// The repo root, from this file's location rather than the cwd, so the vitest
+// globalSetup finds it whatever directory the runner starts in.
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DATA_DIR = path.join(ROOT, "src", "data");
 
 const TS_SCHEMA_MATCHERS = ["pathwayTimeseries.v2.json"];
@@ -150,10 +153,11 @@ function toArray(v: unknown): string[] | null {
   return null;
 }
 
-async function main() {
+// Exported so the vitest globalSetup (scripts/vitest-global-setup.ts) can run
+// it in process. It throws rather than exiting; the CLI wrapper below exits 1.
+export async function buildTimeseriesFiles(): Promise<void> {
   if (!(await isDir(DATA_DIR))) {
-    logError(`Not found: ${DATA_DIR}`);
-    process.exit(1);
+    throw new Error(`Not found: ${DATA_DIR}`);
   }
 
   const byPathway: TimeseriesIndex["byPathway"] = {};
@@ -480,7 +484,7 @@ async function main() {
       console.error("Error copying or processing file:", srcAbs, err);
       if (err instanceof UnknownTaxonomyError) {
         // Fatal error — unknown metric/technology, fail build
-        process.exit(1);
+        throw err;
       }
       // If copy fails, leave original path (SWA won't find it, but we don't crash the build).
       if (DEBUG) logDebug("copyFile or CSV failed (skipping):", srcAbs);
@@ -494,7 +498,7 @@ async function main() {
   // -------------------------------
   const GEN_TS = path.join(ROOT, "src", "data", "index.gen.ts");
   const banner =
-    "/* AUTO-GENERATED FILE. DO NOT EDIT.\n   Created by scripts/build-timeseries-index.ts */\n";
+    "/* AUTO-GENERATED FILE. DO NOT EDIT OR COMMIT (it is git-ignored).\n   Created by scripts/build-timeseries-files.ts: npm run build:timeseries */\n";
   const tsExport =
     banner +
     `export type TimeseriesIndexItem = { datasetId: string; label?: string; path: string; summary?: unknown };
@@ -505,8 +509,15 @@ async function main() {
   export const index: TimeseriesIndex = ${JSON.stringify(out, null, 2)} as const;
   export default index;
   `;
-  await fs.writeFile(GEN_TS, tsExport, "utf8");
-  logInfo(`Wrote ${path.relative(ROOT, GEN_TS)}.`);
+  // Write only when the content changed, so a dev server or test watcher
+  // doesn't see a change on every run.
+  const current = await fs.readFile(GEN_TS, "utf8").catch(() => null);
+  if (current === tsExport) {
+    logInfo(`${path.relative(ROOT, GEN_TS)} is up to date.`);
+  } else {
+    await fs.writeFile(GEN_TS, tsExport, "utf8");
+    logInfo(`Wrote ${path.relative(ROOT, GEN_TS)}.`);
+  }
 
   const PUBLIC_INDEX = path.join(PUBLIC_DATA_DIR, "index.json");
   await fs.writeFile(PUBLIC_INDEX, JSON.stringify(out, null, 2) + "\n", "utf8");
@@ -531,13 +542,20 @@ async function main() {
       )}`,
     );
     if (STRICT) {
-      logError("STRICT mode: failing due to invalid timeseries.");
-      process.exit(1);
+      throw new Error("STRICT mode: failing due to invalid timeseries.");
     }
   }
 }
 
-main().catch((e) => {
-  logError("Fatal:", e instanceof Error ? e.message : String(e));
-  process.exit(1);
-});
+// Run only when executed directly (`npm run build:timeseries`), not when
+// imported.
+const isCli =
+  process.argv[1] !== undefined &&
+  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+if (isCli) {
+  buildTimeseriesFiles().catch((e) => {
+    logError("Fatal:", e instanceof Error ? e.message : String(e));
+    process.exit(1);
+  });
+}
