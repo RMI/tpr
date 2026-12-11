@@ -1,0 +1,306 @@
+{
+  "$schema": "http://pathways.rmi.org/schema/pathwayMetadata.v2.json",
+  "id": "QC-CATF-NONUCL-2025",
+  "publication": {
+    "title": {
+      "full": "Power System Expansion Germany"
+    },
+    "publisher": {
+      "full": "Quantified Carbon and Clean Air Task Force",
+      "short": "QC, CATF"
+    },
+    "year": 2025,
+    "month": 5,
+    "city": "Stockholm",
+    "links": [
+      {
+        "description": "Report (PDF)",
+        "url": "https://cdn.catf.us/wp-content/uploads/2025/05/19101843/qc-germany-report.pdf"
+      }
+    ]
+  },
+  "name": {
+    "full": "No Nuclear",
+    "short": "No Nucl."
+  },
+  "description": "Normative DE power path to 99% CO2 cut by 2045 with gas CCS and renewables but no nuclear.",
+  "geography": {
+    "country": {
+      "DE": ["DE"]
+    }
+  },
+  "pathwayType": "Normative",
+  "modelYearStart": 2024,
+  "modelYearEnd": 2050,
+  "sectors": [
+    {
+      "name": "Power",
+      "technologies": [
+        "Gas",
+        "Hydro",
+        "Wind",
+        "Solar",
+        "Biomass",
+        "Energy storage",
+        "Other"
+      ]
+    }
+  ],
+  "pathwayDescription": "Quantified Carbon (QC) is an international consultancy that provides modelling and optimisation to support the decarbonisation of energy systems and industry. It prepared this study for Clean Air Task Force (CATF) to simulate how Germany's power sector can be decarbonised and to inform German policymaking. The study builds power systems with a multi-year capacity expansion model (an extended version of GenX), run in five-year steps from 2030 to 2050, and tests them against 33 historical weather years in QC's cGrid model. All pathways share one demand scenario and a cap that cuts direct power-sector CO2 by 99% below 1990 from 2045. It is one of the first recent German studies to include nuclear among the options.\n\nNo CCS is one of four technology pathways built on this common setup. It starts from All Tech., the reference pathway that allows every supply technology, and removes CCS because the groundwork for CO2 transport and storage is not laid. Nuclear restart and new build remain available, so the pathway sits between All Tech. and No Nucl. No CCS, the pathway closest to current German policy. Compared with All Tech., it shows the effect of excluding CCS; compared with No Nucl., it shows how nuclear and gas CCS differ as the firm option. Its total system cost for 2030-2050 is 1.9 trillion EUR, against 1.7 for All Tech.\n\nThe main drivers are the CO2 cap, met through a model-set carbon price, and nuclear build-rate limits (8 GW restart, 10 GW new build in 2041-45 and 20 GW in 2046-50), which cap the only low-carbon firm option left without CCS. The model therefore installs 80 GW of hydrogen turbines and 40 TWh of hydrogen storage as firm power. Onshore wind is capped at 143 GW under the government's 2% land plan, and the resilience-focused design (island optimisation, no hydrogen imports for power) raises the firm capacity needed. Nuclear keeps prices stable across weather years (volatility 25 EUR/MWh), and the pathway has the lowest lifecycle emissions intensity of the four (26 g CO2eq/kWh).",
+  "metric": [
+    "Absolute Emissions",
+    "Emissions Intensity",
+    "Capacity",
+    "Generation",
+    "Technology Mix"
+  ],
+  "keyFeatures": {
+    "emissionsTrajectory": [
+      {
+        "sector": "Power",
+        "geography": "DE",
+        "value": "Significant decrease"
+      }
+    ],
+    "energyEfficiency": [
+      {
+        "sector": "Power",
+        "geography": "DE",
+        "value": "No information"
+      }
+    ],
+    "energyDemand": [
+      {
+        "sector": "Power",
+        "geography": "DE",
+        "value": "Significant increase"
+      }
+    ],
+    "electrification": [],
+    "policyTypes": [
+      {
+        "sector": "Power",
+        "geography": "DE",
+        "value": ["Carbon price", "Target technology shares"]
+      }
+    ],
+    "technologyCostTrend": [
+      {
+        "sector": "Power",
+        "geography": "DE",
+        "value": "Decrease"
+      }
+    ],
+    "emissionsScope": [
+      {
+        "sector": "Power",
+        "geography": "DE",
+        "value": "CO2"
+      }
+    ],
+    "policyAmbition": [
+      {
+        "sector": "Power",
+        "geography": "DE",
+        "value": "High ambition policies"
+      }
+    ],
+    "technologyCostsDetail": [
+      {
+        "sector": "Power",
+        "geography": "DE",
+        "value": "Capital costs, O&M, etc."
+      }
+    ],
+    "newTechnologiesIncluded": [
+      {
+        "sector": "Power",
+        "geography": "DE",
+        "value": ["CCUS", "Green H2/ammonia", "Battery storage"]
+      }
+    ],
+    "investmentNeeds": [
+      {
+        "sector": "Power",
+        "geography": "DE",
+        "value": "Total investment"
+      }
+    ]
+  },
+  "coreDrivers": {
+    "policies": "A model-set CO2 price meeting the cap drives fossil fuel exit. The nuclear phase-out is maintained, with no restarts and no new build, so firm low-carbon capacity relies on gas CCS (46 Mt CO2 captured in 2050, the most of the four) and hydrogen turbines.",
+    "emissionsTargets": "Mass-based power-sector CO2 cap of 128 Mt (2030), 63 Mt (2035), 21 Mt (2040) and 3.7 Mt (2045, 2050), a 99% cut on 1990's 366 Mt, which the cost optimisation must meet. Residual emissions from 95%-capture gas CCS make the cap the main limit on firm capacity here.",
+    "technologyCosts": "GenX minimises total system cost from unit capex, O&M and fuel costs. Without nuclear, gas CCS (LCOE ~95 EUR/MWh in 2050) is the cheapest firm option and grows until the CO2 cap binds, with hydrogen plants and more solar filling the gap; system cost is about 10% above All Tech.",
+    "investmentChange": null,
+    "macroeconomicDrivers": "A single exogenous electricity demand trajectory, derived from Ember's technology-driven scenario, roughly doubles demand from ~530 TWh in 2020 to 1,060 TWh in 2050 through electrification of transport, heat, industry and electrolysis. It is identical in all four pathways and drives the scale of capacity build-out rather than differentiating them.",
+    "behavioralShifts": null,
+    "otherDrivers": "Gas CCS build-rate limits (half retrofit, half greenfield, phased in from 2035) restrict the main low-carbon firm option, and from 2045 the CO2 cap limits its residual emissions too, so hydrogen turbines and solar fill the gap. Island optimisation and no hydrogen imports for power raise the firm capacity needed."
+  },
+  "dependencies": [
+    {
+      "dependency_name": "Policy strategy",
+      "dependency_description": "No Nucl. depends on a CCS legal framework and CO2 transport and storage infrastructure from 2030, in line with the drafted carbon management strategy, which the report notes does not yet foresee CCS for power. Nuclear policy is unchanged.",
+      "sector": "Power",
+      "evidence_type": "Qualitative"
+    },
+    {
+      "dependency_name": "Regulatory framework",
+      "dependency_description": "New transmission of 18k km and a CO2 storage regime (amending the Kohlendioxid-Speicherungsgesetz) are needed. Reform of planning and permitting rules are needed to speed up grid expansion.",
+      "sector": "Power",
+      "evidence_type": "Qualitative"
+    },
+    {
+      "dependency_name": "Market and economics",
+      "dependency_description": "Heaviest reliance on gas CCS (46 Mt CO2 captured in 2050) makes prices most exposed to gas prices: +6 EUR/MWh gas lifts prices ~12 EUR/MWh. Weather-driven volatility is higher than with nuclear (50 EUR/MWh). System cost is nearly 10% more important than All Tech. cost.",
+      "sector": "Power",
+      "evidence_type": "Quantitative"
+    },
+    {
+      "dependency_name": "Public acceptance",
+      "dependency_description": "The scenario relies on acceptance of CCS and CO2 storage plus 143 GW of onshore wind assumed free of local opposition. The scenario avoids nuclear acceptance questions.",
+      "sector": "Power",
+      "evidence_type": "Qualitative"
+    },
+    {
+      "dependency_name": "Consumer and client behavior",
+      "dependency_description": "Demand-side flexibility is set exogenously, about 3.7% of 2050 demand on average from electrolysers, EVs, heating and industry. Flexible loads shift over 4-24 hours, but wind lulls last weeks, so firm capacity does the balancing. In No Nucl., gas CCS, and hydrogen turbines once build rates and the CO2 cap limit gas CCS. Flexibility assumptions therefore have limited effect, though no Flex sensitivity was run for this pathway.",
+      "sector": "Power",
+      "evidence_type": "Quantitative"
+    },
+    {
+      "dependency_name": "Infrastructure and logistics",
+      "dependency_description": "Largest CO2 transport and storage need of the four pathways: 46 Mt captured and stored a year in 2050 (All Tech.: 37 Mt), rising to 62 Mt in No Nucl. All --, the variant of this pathway with all sensitivities set conservative (stagnating costs, high fuel prices, inflexible load, strong opposition to onshore wind). It also needs 18,000 km of power transmission and 17 TWh of hydrogen storage, both well below No Nucl. No CCS.",
+      "sector": "Power",
+      "evidence_type": "Quantitative"
+    },
+    {
+      "dependency_name": "Technology",
+      "dependency_description": "Gas CCS is the main firm low-carbon option and must achieve ~95% capture, not yet demonstrated at commercial scale; at 90% capture it becomes uncompetitive in the 2040s under the cap. Hydrogen turbines and batteries supplement it.",
+      "sector": "Power",
+      "evidence_type": "Qualitative"
+    },
+    {
+      "dependency_name": "Resource availability",
+      "dependency_description": "Highest natural gas use, so exposure to imported gas and LNG, and highest lifecycle emissions (44 g CO2eq/kWh) from upstream gas. The scenario assumes the use of 4,600 kt of critical materials and 62k km2 of land use. Onshore wind hits its land cap.",
+      "sector": "Power",
+      "evidence_type": "Quantitative"
+    },
+    {
+      "dependency_name": "Environmental impacts and ecosystem services",
+      "dependency_description": "Without nuclear, weather-driven price distributions skew, with problematic weather years pushing mean prices above the median. The report measure resilience to weather variability, not climate change. The system is tested over 33 weather years and keeps its reserve margin, with important price volatility (50 EUR/MWh).  No climate-impact or adaptation analysis is given.",
+      "sector": "Power",
+      "evidence_type": "Quantitative"
+    },
+    {
+      "dependency_name": "Labor availability",
+      "dependency_description": "Simultaneous onshore and offshore wind expansion is noted as pressuring supply chains; no workforce figures or shortages are identified.",
+      "sector": "Power",
+      "evidence_type": "Anecdotal"
+    }
+  ],
+  "dataAvailability": {
+    "overall": null,
+    "byMetric": [
+      {
+        "metricName": "Emissions intensity",
+        "sector": "Power",
+        "sectorSegment": ["Power generation"],
+        "geography": ["DE"],
+        "timeResolution": "2050 data point",
+        "dataFormat": "Tabular",
+        "granularity": ["Scope 1, 2 & 3"],
+        "scopeLimitations": "Quantified Carbon plugs generation with global median IPCC factors. IPCC factors covers all life-cycle assessment. LCA assumes 75-90% CCS capture vs 95% in the model. Direct-CO2 intensity is not reported but could be derived from the absolute emissions and generation."
+      },
+      {
+        "metricName": "Absolute Emissions",
+        "sector": "Power",
+        "sectorSegment": ["Power generation"],
+        "geography": ["DE"],
+        "timeResolution": "5-year steps",
+        "dataFormat": "Tabular",
+        "granularity": ["Scope 1"],
+        "scopeLimitations": "Mass-based CO2 cap for German power, 128/63/21/3.7/3.7 Mt in 2030-2050; series is the binding constraint, shared by all four pathways, not a separate output. Biogenic CO2 counted as zero and CCS negative emissions not credited. Upstream gas emissions excluded."
+      },
+      {
+        "metricName": "Capacity",
+        "sector": "Power",
+        "sectorSegment": ["Power generation", "Energy storage"],
+        "geography": ["DE"],
+        "timeResolution": "2050 data point",
+        "dataFormat": "Figure",
+        "granularity": [
+          "Gas",
+          "Hydro",
+          "Wind",
+          "Solar",
+          "Biomass",
+          "Energy storage",
+          "Other"
+        ],
+        "scopeLimitations": "Installed 2050 capacity in GW read from charts. Storage includes battery and pumped hydro, reported separately. Hydrogen CC plants under Other. Utility-scale solar profiles only for new PV with no breakdown between captive or rooftop split. Neighbouring zones excluded."
+      },
+      {
+        "metricName": "Generation",
+        "sector": "Power",
+        "sectorSegment": ["Power generation", "Energy storage"],
+        "geography": ["DE"],
+        "timeResolution": "2050 data point",
+        "dataFormat": "Figure",
+        "granularity": ["Gas", "Hydro", "Wind", "Solar", "Biomass", "Other"],
+        "scopeLimitations": "Annual 2050 generation in TWh read from a chart; storage discharge (battery, pumped hydro, hydrogen) shown separately. No generation time series is published for this pathway. No captive or rooftop split."
+      },
+      {
+        "metricName": "Technology mix",
+        "sector": "Power",
+        "sectorSegment": ["Power generation"],
+        "geography": ["DE"],
+        "timeResolution": "2050 data point",
+        "dataFormat": "Figure",
+        "granularity": ["Gas", "Hydro", "Wind", "Solar", "Biomass", "Other"],
+        "scopeLimitations": "Generation shares for 2050 shown directly. Shares include storage discharge in the denominator as charted."
+      },
+      {
+        "metricName": "Transmission lines",
+        "sector": "Power",
+        "sectorSegment": ["Transmission and distribution"],
+        "geography": ["DE"],
+        "timeResolution": "2050 data point",
+        "dataFormat": "Tabular",
+        "granularity": ["International and national transmission lines"],
+        "scopeLimitations": "Required new national transmission by 2050, 18k km, estimated outside the optimisation by regression on wind and solar additions (Appendix B.6). Interconnectors are ENTSO-E-based inputs, not outputs. Distribution not covered."
+      },
+      {
+        "metricName": "Technology cost",
+        "sector": "Power",
+        "sectorSegment": ["Power generation", "Energy storage"],
+        "geography": ["DE"],
+        "timeResolution": "Other time resolution",
+        "dataFormat": "Tabular",
+        "granularity": ["Capital costs, O&M, etc."],
+        "scopeLimitations": "Pre-tax real 2023 EUR, WACC 6%. Reference values apply to all four pathways; optimistic and conservative values belong to sensitivities. Gas CCS has a single reference projection. Grid reinforcement and hydrogen pipelines are not costed."
+      },
+      {
+        "metricName": "Investment requirement",
+        "sector": "Power",
+        "sectorSegment": ["Power generation", "Energy storage"],
+        "geography": ["DE"],
+        "timeResolution": "Other time resolution",
+        "dataFormat": "Figure",
+        "granularity": ["Total investment"],
+        "scopeLimitations": "Cumulative 2030-2050 investment cost relative to All Tech. only; absolute value requires All Tech.'s total (1,680 bn EUR). Annualised costs of new capacity; excludes grid and hydrogen pipelines. Inference."
+      },
+      {
+        "metricName": "Asset lifetime",
+        "sector": "Power",
+        "sectorSegment": ["Power generation"],
+        "geography": ["DE"],
+        "timeResolution": "Other time resolution",
+        "dataFormat": "Text",
+        "granularity": [
+          "High-carbon assets lifetime face early retirement policy"
+        ],
+        "scopeLimitations": "Existing gas plants retire linearly 2035-2045 by assumption unless retrofitted to CCS; coal exit is cost-driven. No retirement series is published for this pathway; only the assumption is stated."
+      }
+    ]
+  }
+}

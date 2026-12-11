@@ -133,6 +133,49 @@ describe("publisherGroup", () => {
     expect(publisherGroup("Canada Energy Regulator (CER)")).toBe("CER");
     expect(publisherGroup("CER")).toBe("CER");
     expect(
+      publisherGroup("Quantified Carbon (QC), Clean Air Task Force (CATF)"),
+    ).toBe("QC");
+    expect(publisherGroup("QC, CATF")).toBe("QC");
+    expect(publisherGroup("Quantified Carbon and Clean Air Task Force")).toBe(
+      "QC",
+    );
+    expect(
+      canonicalKey(
+        "Quantified Carbon (QC), Clean Air Task Force (CATF)",
+        "All Technologies (All Tech.)",
+      ),
+    ).toBe("QC:All Tech.:");
+    expect(TARGETS["QC:All Tech.:"]).toMatchObject({
+      file: "src/data/quantified-carbon-catf/QC-CATF-ALLTECH-2025.json",
+    });
+    expect(
+      canonicalKey(
+        "Quantified Carbon (QC), Clean Air Task Force (CATF)",
+        "No CCS (No CCS)",
+      ),
+    ).toBe("QC:No CCS:");
+    expect(TARGETS["QC:No CCS:"]).toMatchObject({
+      file: "src/data/quantified-carbon-catf/QC-CATF-NOCCS-2025.json",
+    });
+    expect(
+      canonicalKey(
+        "Quantified Carbon (QC), Clean Air Task Force (CATF)",
+        "No Nuclear (No Nucl.)",
+      ),
+    ).toBe("QC:No Nucl.:");
+    expect(TARGETS["QC:No Nucl.:"]).toMatchObject({
+      file: "src/data/quantified-carbon-catf/QC-CATF-NONUCL-2025.json",
+    });
+    expect(
+      canonicalKey(
+        "Quantified Carbon (QC), Clean Air Task Force (CATF)",
+        "No Nuclear No CCS (No Nucl. No CCS)",
+      ),
+    ).toBe("QC:No Nucl. No CCS:");
+    expect(TARGETS["QC:No Nucl. No CCS:"]).toMatchObject({
+      file: "src/data/quantified-carbon-catf/QC-CATF-NONUCL-NOCCS-2025.json",
+    });
+    expect(
       publisherGroup(
         "Institut de l'énergie Trottier (IET), Polytechnique Montréal",
       ),
