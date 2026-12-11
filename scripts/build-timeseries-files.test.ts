@@ -168,7 +168,7 @@ describe("buildTimeseriesFiles", () => {
     expect(await build(dir)).toEqual({ errors: [], datasetCount: 1 });
   });
 
-  it("lists every problem in one run", async () => {
+  it("lists every problem of the indexing pass in one run", async () => {
     const dir = await repoWith({
       "pub/broken.json": "nope",
       "pub/a_timeseries.json": timeseries({ id: undefined }),

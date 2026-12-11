@@ -4,10 +4,14 @@
 //
 // Every problem is fatal (#1121): a file that does not parse, a timeseries
 // without an `id` or `pathwayId`, two files with the same `id`, and any error
-// while copying a file or writing its CSV. All of them are listed, then the
-// script exits 1 without writing the index. `npm run schema:check` reports the
-// same files with more detail; this is the build's own guard, for when it runs
-// alone (`prebuild`, `predev`).
+// while copying a file or writing its CSV. The script exits 1 without writing
+// the index. It works in two passes: first it reads and indexes every file, and
+// lists every problem that pass finds; only if there are none does it copy the
+// files and write the CSVs, listing every problem of that pass. So a copy or CSV
+// problem (an unknown metric, say) shows up once the first pass is clean.
+// `npm run schema:check` reports all of these files in one run, with more
+// detail; this is the build's own guard, for when it runs alone (`prebuild`,
+// `predev`).
 //
 // Env flags:
 //   - TS_INDEX_DEBUG=1 : verbose logs for skipped non-timeseries files & rows
@@ -322,8 +326,10 @@ function computeSummary(rawData: unknown): Record<string, unknown> {
 /**
  * Build the index and the public copies for the repo rooted at `root`.
  *
- * Returns every problem found rather than exiting, so tests can call it. The
- * index files are written only when there are none.
+ * Returns the problems found rather than exiting, so tests can call it. The
+ * index files are written only when there are none. Problems reading and
+ * indexing the files are all listed together; the copy and CSV pass runs only
+ * once those are fixed, then lists all of its own.
  */
 export async function buildTimeseriesFiles(
   root: string = process.cwd(),

@@ -28,7 +28,7 @@ import {
   getTimeseriesIndex,
 } from "../utils/timeseriesIndex";
 
-const DATA_DIR = __dirname;
+const DATA_DIR = join(process.cwd(), "src", "data");
 const METADATA_V2 = "http://pathways.rmi.org/schema/pathwayMetadata.v2.json";
 
 function jsonFiles(dir: string): string[] {
