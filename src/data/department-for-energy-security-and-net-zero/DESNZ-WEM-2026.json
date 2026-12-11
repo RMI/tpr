@@ -1,0 +1,404 @@
+{
+  "$schema": "http://pathways.rmi.org/schema/pathwayMetadata.v2.json",
+  "id": "DESNZ-WEM-2026",
+  "publication": {
+    "title": {
+      "full": "Energy and emissions projections 2024 to 2050"
+    },
+    "publisher": {
+      "full": "Department for Energy Security and Net Zero",
+      "short": "DESNZ"
+    },
+    "year": 2026,
+    "month": 2,
+    "day": 3,
+    "city": "London",
+    "license": "Open Government Licence v3.0",
+    "links": [
+      {
+        "description": "Report (PDF)",
+        "url": "https://assets.publishing.service.gov.uk/media/6981e958015e2ba11991bb7a/energy-emissions-projections-report-2024-2050.pdf"
+      },
+      {
+        "description": "Publication page, annexes and data tables",
+        "url": "https://www.gov.uk/government/publications/energy-and-emissions-projections-2024-to-2050"
+      },
+      {
+        "description": "Data license",
+        "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+      }
+    ]
+  },
+  "name": {
+    "full": "With Existing Measures Scenario",
+    "short": "WEM"
+  },
+  "description": "UK pathway accounting for only currently implemented policies.",
+  "geography": {
+    "country": {
+      "GB": ["GB"]
+    }
+  },
+  "pathwayType": "Predictive",
+  "modelYearStart": 2023,
+  "modelYearEnd": 2050,
+  "sectors": [
+    {
+      "name": "Land Use",
+      "technologies": []
+    },
+    {
+      "name": "Agriculture",
+      "technologies": []
+    },
+    {
+      "name": "Buildings",
+      "technologies": []
+    },
+    {
+      "name": "Steel",
+      "technologies": []
+    },
+    {
+      "name": "Cement",
+      "technologies": []
+    },
+    {
+      "name": "Chemicals",
+      "technologies": []
+    },
+    {
+      "name": "Power",
+      "technologies": [
+        "Coal",
+        "Oil",
+        "Gas",
+        "Nuclear",
+        "Energy storage",
+        "Other"
+      ]
+    },
+    {
+      "name": "Automotive",
+      "technologies": []
+    },
+    {
+      "name": "Aviation",
+      "technologies": []
+    },
+    {
+      "name": "Rail",
+      "technologies": []
+    },
+    {
+      "name": "Shipping",
+      "technologies": []
+    },
+    {
+      "name": "Other",
+      "technologies": []
+    }
+  ],
+  "pathwayDescription": "The With Existing Measures (WEM) scenario is the variant of the UK Department for Energy Security and Net Zero Reference Scenario. It shares most of the Reference Scenario’s assumptions but keeps only policies already implemented. It is classified as Predictive because it shows where current policy alone would take the UK.\n\nThe implemented core of policy carries over from the Reference Scenario. This includes the Zero Emission Vehicle and Sustainable Aviation Fuel mandates, a carbon price rising to around £238/tCO2 for power by 2050, heat and efficiency grants, and building and product standards all push demand and emissions down. In power, only capacity already contracted through Contracts for Difference (CfD) up to AR6 is guaranteed. CfD continuation to 2035, new product standards, waste Collection and Packaging Reforms, and above all Sizewell C and the Net Zero Teesside CCS plant are excluded. With less low-carbon power under contract, the model’s cost-driven build fills the gap with more unabated gas and merchant renewables. \n\nTerritorial emissions fall from 385 to 294 MtCO2e by 2050, slightly above the Reference Scenario. Power emissions drop to 21 Mt in 2028 before rebounding to 42 Mt as gas generation climbs to 122 TWh. Nuclear stays at 3.3 GW, producing half of Reference’s 2050 output. Final energy demand stays flat at around 1,440 TWh while electricity’s share rises from 19% to 31%, and iron and steel CO2 falls from 11.9 to 0.5 Mt. \n\nNote that this pathway's dataset does not differentiate renewables by technology, only has the single category \"Renewables'. Renewables are lumped into the 'Other' technology category in the timeseries as a result.",
+  "metric": [
+    "Absolute Emissions",
+    "Emissions Intensity",
+    "Capacity",
+    "Generation",
+    "Technology Mix"
+  ],
+  "keyFeatures": {
+    "emissionsTrajectory": [
+      {
+        "sector": "across sectors",
+        "geography": "GB",
+        "value": "Minor decrease"
+      },
+      {
+        "sector": "Power",
+        "geography": "GB",
+        "value": "Minor increase"
+      }
+    ],
+    "energyEfficiency": [
+      {
+        "sector": "across sectors",
+        "geography": "GB",
+        "value": "Moderate improvement"
+      },
+      {
+        "sector": "Power",
+        "geography": "GB",
+        "value": "Not applicable at this scope level"
+      }
+    ],
+    "energyDemand": [
+      {
+        "sector": "across sectors",
+        "geography": "GB",
+        "value": "Low or no change"
+      },
+      {
+        "sector": "Power",
+        "geography": "GB",
+        "value": "Significant increase"
+      }
+    ],
+    "electrification": [
+      {
+        "sector": "across sectors",
+        "geography": "GB",
+        "value": "Moderate increase"
+      }
+    ],
+    "policyTypes": [
+      {
+        "sector": "across sectors",
+        "geography": "GB",
+        "value": [
+          "Carbon price",
+          "Phaseout dates",
+          "Subsidies",
+          "Target technology shares",
+          "Feed-in tariffs",
+          "Performance standards",
+          "Other"
+        ]
+      },
+      {
+        "sector": "Power",
+        "geography": "GB",
+        "value": ["Not applicable at this scope level"]
+      }
+    ],
+    "technologyCostTrend": [
+      {
+        "sector": "across sectors",
+        "geography": "GB",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "GB",
+        "value": "Not applicable at this scope level"
+      }
+    ],
+    "emissionsScope": [
+      {
+        "sector": "across sectors",
+        "geography": "GB",
+        "value": "CO2e (Kyoto)"
+      },
+      {
+        "sector": "Power",
+        "geography": "GB",
+        "value": "Not applicable at this scope level"
+      }
+    ],
+    "policyAmbition": [
+      {
+        "sector": "across sectors",
+        "geography": "GB",
+        "value": "Current/legislated policies"
+      },
+      {
+        "sector": "Power",
+        "geography": "GB",
+        "value": "Not applicable at this scope level"
+      }
+    ],
+    "technologyCostsDetail": [
+      {
+        "sector": "across sectors",
+        "geography": "GB",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "GB",
+        "value": "No information"
+      }
+    ],
+    "newTechnologiesIncluded": [
+      {
+        "sector": "across sectors",
+        "geography": "GB",
+        "value": ["Battery storage", "SAF"]
+      },
+      {
+        "sector": "Power",
+        "geography": "GB",
+        "value": ["Battery storage"]
+      }
+    ],
+    "investmentNeeds": [
+      {
+        "sector": "across sectors",
+        "geography": "GB",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "GB",
+        "value": "No information"
+      }
+    ]
+  },
+  "coreDrivers": {
+    "policies": "Target share of 80% zero-emission new cars by 2030, and  22% SAF mandate from 2040. UK ETS plus Carbon Price Support rises to £238/tCO2 (2024 prices) by 2050 for power. Heat and efficiency grants, Building Regulations, ecodesign, and the F-gas phase-down also contribute to the pathway. CfDs for low-carbon capacity are contracted up to AR6.",
+    "emissionsTargets": null,
+    "technologyCosts": "Beyond contracted plant, DESNZ's Dynamic Dispatch Model builds whatever is economically viable without CfDs: unabated gas, onshore wind, ground-mounted solar and batteries. Without Sizewell C and Net Zero Teesside, the firm-capacity gap is filled by more unabated gas (78.6 GW new gas by 2050) alongside more merchant renewables (112.0 GW).",
+    "investmentChange": null,
+    "macroeconomicDrivers": "GDP growth of 1.84%/yr from 2023-2050, population and household projections, industrial production, and Met Office winter degree days drive statistically extrapolated energy demand.",
+    "behavioralShifts": null,
+    "otherDrivers": "Steel output assumes Port Talbot converts to an electric arc furnace, cutting iron and steel CO2 from 11.9 Mt (2023) to 0.5 Mt (2050)."
+  },
+  "dependencies": [
+    {
+      "dependency_name": "Policy strategy",
+      "dependency_description": "With planned support removed, Sizewell C and Net Zero Teesside drop out and the firm low-carbon gap is filled by gas. Nuclear generation in 2050 is 25.7 TWh against 51.4 TWh in the Reference scenario, and power emissions reach 42.2 Mt. Further meaningful power decarbonisation in this scenario depends on new contracted support.",
+      "sector": "Power",
+      "evidence_type": "Quantitative"
+    },
+    {
+      "dependency_name": "Regulatory framework",
+      "dependency_description": "Market design tilts the build-out. The Capacity Market gives stable availability payments to all eligible technologies including gas, lowering their financing risk. New renewables without CfDs face merchant revenue risk. Together these steer new capacity towards unabated gas (78.6.0 GW new gas by 2050). DESNZ says this reflects the assumed policy environment, not the cost ranking.",
+      "sector": "Power",
+      "evidence_type": "Qualitative"
+    },
+    {
+      "dependency_name": "Market and economics",
+      "dependency_description": "Revenue certainty and cost of capital decide what is built. Without further support, higher financing costs mean fewer merchant renewables proceed even though their levelised cost is below gas. A carbon price rising to £238/tCO2 by 2050 does not stop gas generation rising from 62.5 TWh (2025) to 122.3 TWh (2050). Higher renewable cost estimates further cut deployment.",
+      "sector": "Power",
+      "evidence_type": "Quantitative"
+    },
+    {
+      "dependency_name": "Infrastructure and logistics",
+      "dependency_description": "Interconnection and storage provide system flexibility. Interconnector capacity rises to 12.7 GW and net imports to 80.5 TWh by 2050. Storage capacity (pumped hydro plus batteries) peaks at 29.7 GW in 2032 and falls to 4.3 GW by 2050 with gas buildout providing firm capacity.",
+      "sector": "Power",
+      "evidence_type": "Quantitative"
+    },
+    {
+      "dependency_name": "Technology",
+      "dependency_description": "Battery storage is the only emerging power technology (output 8.4 TWh in 2040, 2.6 TWh in 2050), and CCS is absent (0 GW). The pathway relies on mature gas, nuclear, wind and solar, so technology readiness is not a constraint.",
+      "sector": "Power",
+      "evidence_type": "Quantitative"
+    },
+    {
+      "dependency_name": "Resource availability",
+      "dependency_description": "No import or land constraint is modelled. Primary gas demand reaches 753 TWh in 2050, while nuclear primary input is 73 TWh against 146 TWh in the Reference scneario. Supply exposure shifts towards gas and imported electricity.",
+      "sector": "Power",
+      "evidence_type": "Anecdotal"
+    },
+    {
+      "dependency_name": "Environmental impacts and ecosystem services",
+      "dependency_description": "Climate enters only through demand. Winter degree days follow Met Office UK climate projections, falling from 1,184 (2025) to 1,122 (2050, 4-month season), which lowers heating-related electricity demand.",
+      "sector": "Power",
+      "evidence_type": "Quantitative"
+    }
+  ],
+  "dataAvailability": {
+    "overall": null,
+    "byMetric": [
+      {
+        "metricName": "Emissions intensity",
+        "sector": "Power",
+        "sectorSegment": ["Power generation"],
+        "geography": ["GB"],
+        "timeResolution": "1-year steps",
+        "dataFormat": "Tabular",
+        "granularity": ["Scope 1"],
+        "scopeLimitations": "Scope 1 only, not upstream emissions. Emissions are provided on an aggregate basis and for each gas individually."
+      },
+      {
+        "metricName": "Absolute Emissions",
+        "sector": "Power",
+        "sectorSegment": ["Power generation"],
+        "geography": ["GB"],
+        "timeResolution": "1-year steps",
+        "dataFormat": "Tabular",
+        "granularity": ["Scope 1"],
+        "scopeLimitations": "Scope 1 only, not upstream emissions. Emissions are provided on an aggregate basis and for each gas individually."
+      },
+      {
+        "metricName": "Capacity",
+        "sector": "Power",
+        "sectorSegment": ["Power generation", "Energy storage"],
+        "geography": ["GB"],
+        "timeResolution": "1-year steps",
+        "dataFormat": "Tabular",
+        "granularity": [
+          "Coal",
+          "Oil",
+          "Gas",
+          "Nuclear",
+          "Energy storage",
+          "Other"
+        ],
+        "scopeLimitations": "Net GW after own use. Renewables are a single aggregate, not split by technology. Storage combines pumped hydro and battery."
+      },
+      {
+        "metricName": "Generation",
+        "sector": "Power",
+        "sectorSegment": ["Power generation", "Energy storage"],
+        "geography": ["GB"],
+        "timeResolution": "1-year steps",
+        "dataFormat": "Tabular",
+        "granularity": ["Coal", "Oil", "Gas", "Nuclear", "Other"],
+        "scopeLimitations": "Renewables are not split by technology. Non-biodegradable waste is counted as Renewables in projected years. Storage output and input and net imports are reported separately."
+      },
+      {
+        "metricName": "Technology mix",
+        "sector": "Power",
+        "sectorSegment": ["Power generation"],
+        "geography": ["GB"],
+        "timeResolution": "1-year steps",
+        "dataFormat": "Tabular",
+        "granularity": ["Coal", "Oil", "Gas", "Nuclear", "Other"],
+        "scopeLimitations": "Renewables are one aggregate, so the low-carbon split between wind, solar, hydro and bioenergy cannot be recovered."
+      },
+      {
+        "metricName": "Transmission lines",
+        "sector": "Power",
+        "sectorSegment": ["Transmission and distribution"],
+        "geography": ["GB"],
+        "timeResolution": "1-year steps",
+        "dataFormat": "Tabular",
+        "granularity": ["International connections only"],
+        "scopeLimitations": "Interconnector capacity is provided in GW, plus net imports in TWh. No onshore network, boundary or distribution metrics are provided. Network costs are updated in the model but not published."
+      },
+      {
+        "metricName": "Technology cost",
+        "sector": "Power",
+        "sectorSegment": ["Not covered"],
+        "geography": ["Not covered"],
+        "timeResolution": "Not covered",
+        "dataFormat": "Not covered",
+        "granularity": ["Not covered"],
+        "scopeLimitations": "Not covered"
+      },
+      {
+        "metricName": "Investment requirement",
+        "sector": "Power",
+        "sectorSegment": ["Not covered"],
+        "geography": ["Not covered"],
+        "timeResolution": "Not covered",
+        "dataFormat": "Not covered",
+        "granularity": ["Not covered"],
+        "scopeLimitations": "Not covered"
+      },
+      {
+        "metricName": "Asset lifetime",
+        "sector": "Power",
+        "sectorSegment": ["Power generation"],
+        "geography": ["GB"],
+        "timeResolution": "1-year steps",
+        "dataFormat": "Tabular",
+        "granularity": [
+          "High-carbon assets lifetime face early retirement policy"
+        ],
+        "scopeLimitations": "Retirement is visible only as capacity changes. Coal closes in 2025 under the phase-out policy. Oil declines from 1.12 GW to 0.20 GW, and existing nuclear falls to 2.83 GW by 2030 before new build. Plant-level lifetimes and retirement dates are not published."
+      }
+    ]
+  }
+}
