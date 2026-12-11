@@ -130,6 +130,35 @@ describe("publisherGroup", () => {
     expect(publisherGroup("International Energy Agency (IEA)")).toBe("IEA");
     expect(publisherGroup("ASEAN Centre for Energy (ACE)")).toBe("ACE");
     expect(publisherGroup("ACE")).toBe("ACE");
+    expect(
+      publisherGroup(
+        "Federal Ministry for Economic Affairs and Climate Action (BMWK)",
+      ),
+    ).toBe("BMWK");
+    expect(publisherGroup("BMWK")).toBe("BMWK");
+    expect(
+      publisherGroup(
+        "Federal Ministry for Economic Affairs and Climate Action",
+      ),
+    ).toBe("BMWK");
+    expect(
+      canonicalKey(
+        "Federal Ministry for Economic Affairs and Climate Action (BMWK)",
+        "With Existing Measures scenario (WEM)",
+      ),
+    ).toBe("BMWK:WEM:");
+    expect(TARGETS["BMWK:WEM:"]).toMatchObject({
+      file: "src/data/bmwk/BMWK-WEM-2024.json",
+    });
+    expect(
+      canonicalKey(
+        "Federal Ministry for Economic Affairs and Climate Action (BMWK)",
+        "With Additional Measures scenario (WAM)",
+      ),
+    ).toBe("BMWK:WAM:");
+    expect(TARGETS["BMWK:WAM:"]).toMatchObject({
+      file: "src/data/bmwk/BMWK-WAM-2024.json",
+    });
     expect(publisherGroup("Canada Energy Regulator (CER)")).toBe("CER");
     expect(publisherGroup("CER")).toBe("CER");
     expect(
