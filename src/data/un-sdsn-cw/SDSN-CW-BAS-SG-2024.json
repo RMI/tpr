@@ -58,13 +58,7 @@
         "value": "Significant increase"
       }
     ],
-    "energyEfficiency": [
-      {
-        "sector": "Power",
-        "geography": "SG",
-        "value": "Not applicable at this scope level"
-      }
-    ],
+    "energyEfficiency": [],
     "energyDemand": [
       {
         "sector": "Power",
