@@ -1,0 +1,3307 @@
+{
+  "$schema": "http://pathways.rmi.org/schema/pathwayMetadata.v2.json",
+  "id": "ENTSOE-ENTSOG-NTPLUS-2026",
+  "publication": {
+    "title": {
+      "full": "TYNDP 2026 Draft Scenarios Report"
+    },
+    "publisher": {
+      "full": "European Network of Transmission System Operators for Electricity and European Network of Transmission System Operators for Gas",
+      "short": "ENTSO-E, ENTSOG"
+    },
+    "year": 2026,
+    "month": 6,
+    "city": "Brussels",
+    "license": "CC BY 4.0",
+    "links": [
+      {
+        "description": "Report (PDF)",
+        "url": "https://www.entsog.eu/sites/default/files/2026-06/ENTSOs_TYNDP2026_Scenarios_Main_Report_260616.pdf"
+      },
+      {
+        "description": "Report annexes (PDF)",
+        "url": "https://www.entsog.eu/sites/default/files/2026-06/ENTSOs_TYNDP2026_Scenarios_Main_Report_Annexes_260616.pdf"
+      },
+      {
+        "description": "Methodology report (PDF)",
+        "url": "https://www.entsog.eu/sites/default/files/2026-06/ENTSOs_TYNDP2026_Scenarios_Methodology_Report_260611.pdf"
+      },
+      {
+        "description": "Dataset",
+        "url": "https://2026.entsos-tyndp-scenarios.eu/download/"
+      },
+      {
+        "description": "Data license",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ]
+  },
+  "name": {
+    "full": "National Trends+",
+    "short": "NT+"
+  },
+  "description": "Normative EU27 central scenario: national plans gap-filled to EU 2030 targets and 2050 net zero.",
+  "geography": {
+    "regions": {
+      "EU27": [
+        "AT",
+        "BE",
+        "BG",
+        "CY",
+        "CZ",
+        "DE",
+        "DK",
+        "EE",
+        "ES",
+        "FI",
+        "FR",
+        "GR",
+        "HR",
+        "HU",
+        "IE",
+        "IT",
+        "LT",
+        "LU",
+        "LV",
+        "MT",
+        "NL",
+        "PL",
+        "PT",
+        "RO",
+        "SE",
+        "SI",
+        "SK"
+      ]
+    },
+    "country": {
+      "AT": ["AT"],
+      "BE": ["BE"],
+      "BG": ["BG"],
+      "CY": ["CY"],
+      "CZ": ["CZ"],
+      "DE": ["DE"],
+      "DK": ["DK"],
+      "EE": ["EE"],
+      "ES": ["ES"],
+      "FI": ["FI"],
+      "FR": ["FR"],
+      "GR": ["GR"],
+      "HR": ["HR"],
+      "HU": ["HU"],
+      "IE": ["IE"],
+      "IT": ["IT"],
+      "LT": ["LT"],
+      "LU": ["LU"],
+      "LV": ["LV"],
+      "MT": ["MT"],
+      "NL": ["NL"],
+      "PL": ["PL"],
+      "PT": ["PT"],
+      "RO": ["RO"],
+      "SE": ["SE"],
+      "SI": ["SI"],
+      "SK": ["SK"]
+    }
+  },
+  "pathwayType": "Normative",
+  "modelYearStart": 2023,
+  "modelYearEnd": 2050,
+  "modelYearNetzero": 2050,
+  "sectors": [
+    {
+      "name": "Buildings",
+      "technologies": []
+    },
+    {
+      "name": "Gas (Upstream)",
+      "technologies": []
+    },
+    {
+      "name": "Power",
+      "technologies": [
+        "Coal",
+        "Oil",
+        "Gas",
+        "Nuclear",
+        "Hydro",
+        "Wind",
+        "Solar",
+        "Biomass",
+        "Energy storage",
+        "Other"
+      ]
+    },
+    {
+      "name": "Automotive",
+      "technologies": []
+    },
+    {
+      "name": "Other",
+      "technologies": []
+    }
+  ],
+  "pathwayDescription": "The European Network of Transmission System Operators for Electricity (ENTSO-E) and the European Network of Transmission System Operators for Gas (ENTSOG) jointly develop the scenarios to underpin the Union-wide Ten-Year Network Development Plans (TYNDPs). The TEN-E Regulation (EU) 2022/869 requires them to jointly develop scenarios for the future European energy system, following Framework Guidelines issued by ACER. The scenarios are the main input for identifying gaps in European electricity, gas and hydrogen infrastructure, and the framework for cost-benefit analysis of cross-border electricity and hydrogen projects.\nThe June 2026 draft report is the first cycle to apply ACER’s TYNDP Scenarios Framework Guidelines from the start of the process. The earlier structure, with a bottom-up NT+ scenario plus two deviation scenarios (Distributed Energy and Global Ambition), has been streamlined so that NT+ now serves as the single Central Scenario. It is complemented by a High and a Low Economic Variant, which act as stress tests and are not meant to be read as stand-alone scenarios. The variants cover the 2035 and 2040 horizons.\nThe Central Scenario starts from data that TSOs submit based on NECPs, national strategies and EU policies. A gap-filling step then adjusts this data to comply with EU targets. The data had a cut-off date of 24 December 2024, by which 24 of the 27 NECPs had been updated. Gap-filling cuts solids and then liquids demand at country level and leaves other carriers unchanged. This reduces 2030 final energy consumption by 12%. Demand trends follow from efficiency and electrification. Final energy demand falls 18% between 2023 and 2050. Total electricity demand in NT+ almost doubles, from 2030 to 2050, driven by end-use electrification, e-mobility and power for hydrogen and synthetic fuel production. By 2050, heat pumps reach more than half household heating. Methane demand declines and becomes fully decarbonised by 2050 through biomethane and synthetic gases. Hydrogen demand rises from 212 TWh in 2030 to 1,071 TWh in 2050, mostly in industry and non-energy uses.",
+  "metric": [
+    "Absolute Emissions",
+    "Emissions Intensity",
+    "Capacity",
+    "Generation",
+    "Technology Mix"
+  ],
+  "keyFeatures": {
+    "emissionsTrajectory": [
+      {
+        "sector": "across sectors",
+        "geography": "EU27",
+        "value": "Significant decrease"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "AT",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "BE",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "BG",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "CY",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "CZ",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "DE",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "DK",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "EE",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "ES",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "FI",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "FR",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "GR",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "HR",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "HU",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "IE",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "IT",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "LT",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "LU",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "LV",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "MT",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "NL",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "PL",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "PT",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "RO",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "SE",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "SI",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "SK",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "EU27",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "AT",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "BE",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "BG",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "CY",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "CZ",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "DE",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "DK",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "EE",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "ES",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "FI",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "FR",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "GR",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "HR",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "HU",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "IE",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "IT",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "LT",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "LU",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "LV",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "MT",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "NL",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "PL",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "PT",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "RO",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "SE",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "SI",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "SK",
+        "value": "No information"
+      }
+    ],
+    "energyEfficiency": [
+      {
+        "sector": "across sectors",
+        "geography": "EU27",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "AT",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "BE",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "BG",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "CY",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "CZ",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "DE",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "DK",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "EE",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "ES",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "FI",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "FR",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "GR",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "HR",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "HU",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "IE",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "IT",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "LT",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "LU",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "LV",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "MT",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "NL",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "PL",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "PT",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "RO",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "SE",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "SI",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "SK",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "EU27",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "AT",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "BE",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "BG",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "CY",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "CZ",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "DE",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "DK",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "EE",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "ES",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "FI",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "FR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "GR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "HR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "HU",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "IE",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "IT",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "LT",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "LU",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "LV",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "MT",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "NL",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "PL",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "PT",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "RO",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "SE",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "SI",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "SK",
+        "value": "Not applicable at this scope level"
+      }
+    ],
+    "energyDemand": [
+      {
+        "sector": "across sectors",
+        "geography": "EU27",
+        "value": "Moderate decrease"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "AT",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "BE",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "BG",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "CY",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "CZ",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "DE",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "DK",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "EE",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "ES",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "FI",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "FR",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "GR",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "HR",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "HU",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "IE",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "IT",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "LT",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "LU",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "LV",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "MT",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "NL",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "PL",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "PT",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "RO",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "SE",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "SI",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "SK",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "EU27",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "AT",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "BE",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "BG",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "CY",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "CZ",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "DE",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "DK",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "EE",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "ES",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "FI",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "FR",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "GR",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "HR",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "HU",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "IE",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "IT",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "LT",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "LU",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "LV",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "MT",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "NL",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "PL",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "PT",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "RO",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "SE",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "SI",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "SK",
+        "value": "No information"
+      }
+    ],
+    "electrification": [
+      {
+        "sector": "across sectors",
+        "geography": "EU27",
+        "value": "Moderate increase"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "AT",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "BE",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "BG",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "CY",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "CZ",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "DE",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "DK",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "EE",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "ES",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "FI",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "FR",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "GR",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "HR",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "HU",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "IE",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "IT",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "LT",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "LU",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "LV",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "MT",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "NL",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "PL",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "PT",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "RO",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "SE",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "SI",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "SK",
+        "value": "No information"
+      }
+    ],
+    "policyTypes": [
+      {
+        "sector": "across sectors",
+        "geography": "EU27",
+        "value": ["Carbon price", "Phaseout dates", "Other"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "AT",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "BE",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "BG",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "CY",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "CZ",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "DE",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "DK",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "EE",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "ES",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "FI",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "FR",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "GR",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "HR",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "HU",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "IE",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "IT",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "LT",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "LU",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "LV",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "MT",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "NL",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "PL",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "PT",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "RO",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "SE",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "SI",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "SK",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "EU27",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "AT",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "BE",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "BG",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "CY",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "CZ",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "DE",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "DK",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "EE",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "ES",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "FI",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "FR",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "GR",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "HR",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "HU",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "IE",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "IT",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "LT",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "LU",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "LV",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "MT",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "NL",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "PL",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "PT",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "RO",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "SE",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "SI",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "SK",
+        "value": ["Not applicable at this scope level"]
+      }
+    ],
+    "technologyCostTrend": [
+      {
+        "sector": "across sectors",
+        "geography": "EU27",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "AT",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "BE",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "BG",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "CY",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "CZ",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "DE",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "DK",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "EE",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "ES",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "FI",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "FR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "GR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "HR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "HU",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "IE",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "IT",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "LT",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "LU",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "LV",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "MT",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "NL",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "PL",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "PT",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "RO",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "SE",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "SI",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "SK",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "EU27",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "AT",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "BE",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "BG",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "CY",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "CZ",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "DE",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "DK",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "EE",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "ES",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "FI",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "FR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "GR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "HR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "HU",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "IE",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "IT",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "LT",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "LU",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "LV",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "MT",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "NL",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "PL",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "PT",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "RO",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "SE",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "SI",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "SK",
+        "value": "Not applicable at this scope level"
+      }
+    ],
+    "emissionsScope": [
+      {
+        "sector": "across sectors",
+        "geography": "EU27",
+        "value": "CO2e (Kyoto)"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "AT",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "BE",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "BG",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "CY",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "CZ",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "DE",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "DK",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "EE",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "ES",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "FI",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "FR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "GR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "HR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "HU",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "IE",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "IT",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "LT",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "LU",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "LV",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "MT",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "NL",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "PL",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "PT",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "RO",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "SE",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "SI",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "SK",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "EU27",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "AT",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "BE",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "BG",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "CY",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "CZ",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "DE",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "DK",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "EE",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "ES",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "FI",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "FR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "GR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "HR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "HU",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "IE",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "IT",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "LT",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "LU",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "LV",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "MT",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "NL",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "PL",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "PT",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "RO",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "SE",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "SI",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "SK",
+        "value": "Not applicable at this scope level"
+      }
+    ],
+    "policyAmbition": [
+      {
+        "sector": "across sectors",
+        "geography": "EU27",
+        "value": "High ambition policies"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "AT",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "BE",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "BG",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "CY",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "CZ",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "DE",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "DK",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "EE",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "ES",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "FI",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "FR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "GR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "HR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "HU",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "IE",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "IT",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "LT",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "LU",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "LV",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "MT",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "NL",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "PL",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "PT",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "RO",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "SE",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "SI",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "SK",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "EU27",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "AT",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "BE",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "BG",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "CY",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "CZ",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "DE",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "DK",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "EE",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "ES",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "FI",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "FR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "GR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "HR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "HU",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "IE",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "IT",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "LT",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "LU",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "LV",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "MT",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "NL",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "PL",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "PT",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "RO",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "SE",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "SI",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "SK",
+        "value": "Not applicable at this scope level"
+      }
+    ],
+    "technologyCostsDetail": [
+      {
+        "sector": "across sectors",
+        "geography": "EU27",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "AT",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "BE",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "BG",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "CY",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "CZ",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "DE",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "DK",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "EE",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "ES",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "FI",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "FR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "GR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "HR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "HU",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "IE",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "IT",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "LT",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "LU",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "LV",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "MT",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "NL",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "PL",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "PT",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "RO",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "SE",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "SI",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "SK",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "EU27",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "AT",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "BE",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "BG",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "CY",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "CZ",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "DE",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "DK",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "EE",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "ES",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "FI",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "FR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "GR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "HR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "HU",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "IE",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "IT",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "LT",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "LU",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "LV",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "MT",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "NL",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "PL",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "PT",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "RO",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "SE",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "SI",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "SK",
+        "value": "Not applicable at this scope level"
+      }
+    ],
+    "newTechnologiesIncluded": [
+      {
+        "sector": "across sectors",
+        "geography": "EU27",
+        "value": [
+          "CCUS",
+          "Green H2/ammonia",
+          "Battery storage",
+          "Other new technologies"
+        ]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "AT",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "BE",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "BG",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "CY",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "CZ",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "DE",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "DK",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "EE",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "ES",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "FI",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "FR",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "GR",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "HR",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "HU",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "IE",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "IT",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "LT",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "LU",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "LV",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "MT",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "NL",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "PL",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "PT",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "RO",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "SE",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "SI",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "across sectors",
+        "geography": "SK",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "EU27",
+        "value": ["Green H2/ammonia", "Battery storage"]
+      },
+      {
+        "sector": "Power",
+        "geography": "AT",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "BE",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "BG",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "CY",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "CZ",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "DE",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "DK",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "EE",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "ES",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "FI",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "FR",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "GR",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "HR",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "HU",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "IE",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "IT",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "LT",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "LU",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "LV",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "MT",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "NL",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "PL",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "PT",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "RO",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "SE",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "SI",
+        "value": ["Not applicable at this scope level"]
+      },
+      {
+        "sector": "Power",
+        "geography": "SK",
+        "value": ["Not applicable at this scope level"]
+      }
+    ],
+    "investmentNeeds": [
+      {
+        "sector": "across sectors",
+        "geography": "EU27",
+        "value": "No information"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "AT",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "BE",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "BG",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "CY",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "CZ",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "DE",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "DK",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "EE",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "ES",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "FI",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "FR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "GR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "HR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "HU",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "IE",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "IT",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "LT",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "LU",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "LV",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "MT",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "NL",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "PL",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "PT",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "RO",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "SE",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "SI",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "across sectors",
+        "geography": "SK",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "EU27",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "AT",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "BE",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "BG",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "CY",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "CZ",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "DE",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "DK",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "EE",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "ES",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "FI",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "FR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "GR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "HR",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "HU",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "IE",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "IT",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "LT",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "LU",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "LV",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "MT",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "NL",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "PL",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "PT",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "RO",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "SE",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "SI",
+        "value": "Not applicable at this scope level"
+      },
+      {
+        "sector": "Power",
+        "geography": "SK",
+        "value": "Not applicable at this scope level"
+      }
+    ]
+  },
+  "coreDrivers": {
+    "policies": "The European Commission’s recommended carbon price rises from €97.5/t in 2030 to €502.7/t in 2050, setting the dispatch order of power plants, including how much gas and coal run. Renewable, nuclear, gas and hydrogen capacities come from national energy and climate plans and strategies. National coal phase-out dates apply (e.g. Germany by 2038). The EU 2030 energy consumption cap is enforced by adjusting demand, cutting solid and liquid fuel demand by 1,215 TWh in 2030.",
+    "emissionsTargets": "The pathway is built to meet EU climate targets. These are a 55% cut in net greenhouse gas emissions by 2030 and climate neutrality by 2050, within a carbon budget of 16 Gt CO2e for 2030 to 2050. The pathway is also checked against an 85% cut in domestic emissions by 2040. Where national data fall short, additional carbon capture and storage of about 170 Mt CO2 per year by 2050 is added to reach net zero and keep cumulative emissions within the budget.",
+    "technologyCosts": null,
+    "investmentChange": null,
+    "macroeconomicDrivers": "Assumptions on GDP and sector activity come from national energy and climate plans. These include industrial production and growth in passenger and freight transport, and they drive all demand in the pathway. Economic variants with different GDP change total final demand by only about 1%, but demand for individual energy carriers moves by up to 10%.",
+    "behavioralShifts": "Each country sets the share of electric car charging that is fixed versus responsive to prices. This ranges from 70% flexible charging in a market-driven case to 15% in a business-as-usual case. Each country also sets vehicle-to-grid participation by year. These choices shape peak electricity demand and the flexibility available as electricity demand from passenger electric vehicles grows from 143 TWh to 573 TWh.",
+    "otherDrivers": "Each target year is modelled under three representative weather years drawn from future climate projections. These set wind, solar and hydro output as well as temperature-driven demand. Low-wind weather years lead to markedly higher electricity prices in 2040."
+  },
+  "dependencies": [
+    {
+      "dependency_name": "Policy strategy",
+      "dependency_description": "Power sector decarbonisation relies on national energy and climate plans and strategies, which set capacities for renewables, nuclear and hydrogen plants. These plans sit within binding EU targets, including the Energy Efficiency Directive, a 42.5% renewable energy share by 2030 and the European Climate Law. Wind and solar reach 75% of generation by 2050. The outcome depends on national plans being delivered, which the report says requires timely policy implementation.",
+      "sector": "Power",
+      "evidence_type": "Quantitative"
+    },
+    {
+      "dependency_name": "Regulatory framework",
+      "dependency_description": "Grid capacity in each year is limited by how far projects have progressed through permitting. Only projects under construction or with a completed environmental assessment are included in 2030, while projects in permitting or planning are included from 2035 to 2040. The pace of permitting therefore limits the cross-border capacity available to integrate growing wind and solar. EU rules on cross-border energy infrastructure govern how the scenarios themselves are developed.",
+      "sector": "Power",
+      "evidence_type": "Qualitative"
+    },
+    {
+      "dependency_name": "Market and economics",
+      "dependency_description": "Power dispatch minimises system cost as carbon prices rise from €97.5/t to €502.7/t and fuel prices change. This pushes gas plants down the dispatch order, and gas generation falls from 253 TWh to 55 TWh. Prices also determine how often electrolysers run and how much hydrogen is produced domestically rather than imported. The report cautions that price outcomes and the preference for electrolytic hydrogen reflect the assumed cost structure.",
+      "sector": "Power",
+      "evidence_type": "Quantitative"
+    },
+    {
+      "dependency_name": "Consumer and client behavior",
+      "dependency_description": "Each country sets the share of electric car charging that is fixed versus responsive to prices, along with vehicle-to-grid participation, based on a survey of national grid operators. These choices shape peak demand and demand-side flexibility as electricity demand from electric cars rises from 143 TWh to 573 TWh. Less flexible charging would raise peak demand and the need for firm capacity.",
+      "sector": "Power",
+      "evidence_type": "Quantitative"
+    },
+    {
+      "dependency_name": "Infrastructure and logistics",
+      "dependency_description": "ENTSO provided Infrastructure Gaps report based on TYNDP 2024, highlighting how additionnal invetsment in infrastructure and interconnection results in a diminution in system costs. Integrating 4,589 TWh of wind and solar generation by 2050 depends on the electricity grid and hydrogen network assumed in the scenario. Cross-border grid capacity expands over time, with additional conceptual projects added for 2050.",
+      "sector": "Power",
+      "evidence_type": "Quantitative"
+    },
+    {
+      "dependency_name": "Technology",
+      "dependency_description": "Balancing a power system with 75% wind and solar relies on technologies not yet deployed at scale. Battery capacity grows from 86 GW to 315 GW and hydrogen-fired plants grow from 2 GW to 83 GW. Grid-connected electrolysers use 1,291 TWh of electricity by 2050 as flexible demand. Their deployment is assumed rather than tested against technology readiness.",
+      "sector": "Power",
+      "evidence_type": "Quantitative"
+    },
+    {
+      "dependency_name": "Resource availability",
+      "dependency_description": "Power sector decarbonisation draws on limited resources. Biomass supply rises from 1,855 TWh to 2,690 TWh, hydrogen imports grow from 69 TWh to 310 TWh, and CO2 capture is capped at 425 Mt per year. Methane imports fall from 2,524 TWh to 611 TWh, so reliance on imported fossil gas for power plants declines over time.",
+      "sector": "Power",
+      "evidence_type": "Quantitative"
+    },
+    {
+      "dependency_name": "Environmental impacts and ecosystem services",
+      "dependency_description": "Power outcomes are tested against weather variability using three weather years per target year, drawn from future climate projections. Low-wind weather years lead to markedly higher electricity prices in 2040. Periods with little wind and sun require hydrogen plants, storage and imports. Climate-driven weather variability is treated as a design condition for security of supply.",
+      "sector": "Power",
+      "evidence_type": "Qualitative"
+    }
+  ],
+  "dataAvailability": {
+    "overall": null,
+    "byMetric": [
+      {
+        "metricName": "Emissions intensity",
+        "sector": "Power",
+        "sectorSegment": ["Power generation"],
+        "geography": ["EU27"],
+        "timeResolution": "5/10-year steps",
+        "dataFormat": "Tabular",
+        "granularity": ["Scope 1"],
+        "scopeLimitations": "EU27 power generation, gCO2e/kWh. Direct combustion emissions from generation (IPCC factors via the Supply Tool); no upstream or lifecycle emissions. Synthetic fuels are treated as net zero at the point of use. CHP heat allocation follows country fuel splits. Covers market nodes and modelled prosumer nodes."
+      },
+      {
+        "metricName": "Absolute Emissions",
+        "sector": "Power",
+        "sectorSegment": ["Power generation"],
+        "geography": ["EU27"],
+        "timeResolution": "5/10-year steps",
+        "dataFormat": "Tabular",
+        "granularity": ["Scope 1"],
+        "scopeLimitations": "EU27 electricity generation emissions, Mt CO2 (labelled CO2, not CO2e). Direct combustion only; synthetic fuels counted as net zero; excludes hydrogen production emissions, which are reported separately (Fig 99). Boundary is the power sector, not national energy emissions."
+      },
+      {
+        "metricName": "Capacity",
+        "sector": "Power",
+        "sectorSegment": ["Power generation", "Energy storage"],
+        "geography": ["EU27"],
+        "timeResolution": "5/10-year steps",
+        "dataFormat": "Tabular",
+        "granularity": [
+          "Coal",
+          "Oil",
+          "Gas",
+          "Nuclear",
+          "Hydro",
+          "Wind",
+          "Solar",
+          "Biomass",
+          "Energy storage",
+          "Other"
+        ],
+        "scopeLimitations": "EU27 installed net capacity, GW. Storage: battery capacity (utility plus prosumer) is reported separately as 'Batteries'; pumped storage is combined with hydro in 'Hydro and pumped storage' and not broken out. 'Other' includes hydrogen plants, shared RES for electrolysis, other RES, other non-RES and adequacy units. No separate captive series."
+      },
+      {
+        "metricName": "Generation",
+        "sector": "Power",
+        "sectorSegment": ["Power generation"],
+        "geography": ["EU27"],
+        "timeResolution": "5/10-year steps",
+        "dataFormat": "Tabular",
+        "granularity": [
+          "Coal",
+          "Oil",
+          "Gas",
+          "Nuclear",
+          "Hydro",
+          "Wind",
+          "Solar",
+          "Biomass",
+          "Other"
+        ],
+        "scopeLimitations": "EU27 annual generation by technology, TWh, from hourly dispatch (PLEXOS) averaged over the selected weather years. Hydro includes pumped-storage output. 'Other' covers hydrogen, shared RES, other RES, other non-RES and adequacy units. Prosumer rooftop PV is modelled behind the meter for only a few nodes."
+      },
+      {
+        "metricName": "Technology mix",
+        "sector": "Power",
+        "sectorSegment": ["Power generation"],
+        "geography": ["EU27"],
+        "timeResolution": "5/10-year steps",
+        "dataFormat": "Tabular",
+        "granularity": [
+          "Coal",
+          "Oil",
+          "Gas",
+          "Nuclear",
+          "Hydro",
+          "Wind",
+          "Solar",
+          "Biomass",
+          "Other"
+        ],
+        "scopeLimitations": "Derived as generation by technology divided by total generation, EU27 (same source, years and boundary). The publication reports only aggregate shares itself: wind and solar, other RES, and low carbon (Fig 56). Pumped-storage output sits within hydro."
+      },
+      {
+        "metricName": "Transmission lines",
+        "sector": "Power",
+        "sectorSegment": ["Transmission and distribution"],
+        "geography": ["EU27"],
+        "timeResolution": "5/10-year steps",
+        "dataFormat": "Figure",
+        "granularity": ["International connections only"],
+        "scopeLimitations": "Cross-border net transfer capacity per direction for the scenario grid, by horizon (maturity-based project selection; conceptual increases only in 2050). Zonal NTC representation; internal lines are not modelled explicitly. Maps cover the whole ENTSO perimeter, including non-EU countries. Distribution is represented only through loss shares (Table 39)."
+      },
+      {
+        "metricName": "Technology cost",
+        "sector": "Power",
+        "sectorSegment": ["Not covered"],
+        "geography": ["Not covered"],
+        "timeResolution": "Not covered",
+        "dataFormat": "Not covered",
+        "granularity": ["Not covered"],
+        "scopeLimitations": "Not covered"
+      },
+      {
+        "metricName": "Investment requirement",
+        "sector": "Power",
+        "sectorSegment": ["Not covered"],
+        "geography": ["Not covered"],
+        "timeResolution": "Not covered",
+        "dataFormat": "Not covered",
+        "granularity": ["Not covered"],
+        "scopeLimitations": "Not covered"
+      },
+      {
+        "metricName": "Asset lifetime",
+        "sector": "Power",
+        "sectorSegment": ["Power generation"],
+        "geography": ["EU27"],
+        "timeResolution": "5/10-year steps",
+        "dataFormat": "Text",
+        "granularity": [
+          "High-carbon assets lifetime face early retirement policy"
+        ],
+        "scopeLimitations": "Unit commissioning and decommissioning dates come from TSOs (PEMMDB) and embed national phase-out laws; lifetimes are not published as a parameter. Coal capacity falls from 31.8 to 0.4 GW (2030–2050), reflecting phase-outs such as Germany's by 2038. Nuclear lifetime assumptions vary by country (e.g. 60 years in Switzerland, which is outside Regions)."
+      }
+    ]
+  }
+}

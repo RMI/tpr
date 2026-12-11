@@ -165,6 +165,26 @@ describe("publisherGroup", () => {
     expect(publisherGroup("TransitionZero (TZ)")).toBe("TZ");
     expect(
       publisherGroup(
+        "European Network of Transmission System Operators for Electricity (ENTSO-E), European Network of Transmission System Operators for Gas (ENTSOG)",
+      ),
+    ).toBe("ENTSO");
+    expect(publisherGroup("ENTSO-E, ENTSOG")).toBe("ENTSO");
+    expect(
+      publisherGroup(
+        "European Network of Transmission System Operators for Electricity and European Network of Transmission System Operators for Gas",
+      ),
+    ).toBe("ENTSO");
+    expect(
+      canonicalKey(
+        "European Network of Transmission System Operators for Electricity (ENTSO-E), European Network of Transmission System Operators for Gas (ENTSOG)",
+        "National Trends+ (NT+)",
+      ),
+    ).toBe("ENTSO:NT+:");
+    expect(TARGETS["ENTSO:NT+:"]).toMatchObject({
+      file: "src/data/entso-e-entsog/ENTSOE-ENTSOG-NTPLUS-2026.json",
+    });
+    expect(
+      publisherGroup(
         "Electricity and Renewable Energy Authority of Viet Nam (EREA), Danish Energy Agency (DEA)",
       ),
     ).toBe("EREA");
