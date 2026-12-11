@@ -1,4 +1,12 @@
 import React from "react";
+import {
+  Factory,
+  FileDown,
+  GitFork,
+  Globe,
+  ScrollText,
+  Thermometer,
+} from "lucide-react";
 import SearchBox from "./SearchBox";
 import MultiSelectDropdown from "./MultiSelectDropdown";
 import { pathwayMetadata } from "../data/pathwayMetadata";
@@ -144,6 +152,7 @@ const SearchSection: React.FC<SearchSectionProps> = ({
         <div>
           <MultiSelectDropdown<string>
             label="Geography"
+            icon={Globe}
             options={geographyOptions}
             value={filters.geography}
             onChange={(arr) => onFilterChange("geography", arr)}
@@ -158,6 +167,7 @@ const SearchSection: React.FC<SearchSectionProps> = ({
         <div>
           <MultiSelectDropdown<string>
             label="Pathway Type"
+            icon={GitFork}
             options={pathwayTypeOptions}
             value={filters.pathwayType}
             onChange={(arr) => onFilterChange("pathwayType", arr)}
@@ -170,6 +180,7 @@ const SearchSection: React.FC<SearchSectionProps> = ({
         <div>
           <NumericRangeDropdown
             label="Temperature (°C)"
+            icon={Thermometer}
             minBound={limitMinTempIncrease}
             maxBound={limitMaxTempIncrease}
             step={getStep("temp")}
@@ -185,6 +196,7 @@ const SearchSection: React.FC<SearchSectionProps> = ({
         <div>
           <MultiSelectDropdown<string>
             label="Policy Ambition"
+            icon={ScrollText}
             options={policyAmbitionOptions}
             value={filters.policyAmbition}
             onChange={(arr) => onFilterChange("policyAmbition", arr)}
@@ -198,6 +210,7 @@ const SearchSection: React.FC<SearchSectionProps> = ({
         <div>
           <MultiSelectDropdown<string>
             label="Sector"
+            icon={Factory}
             options={sectorOptions}
             value={filters.sector}
             onChange={(arr) => onFilterChange("sector", arr)}
@@ -211,6 +224,7 @@ const SearchSection: React.FC<SearchSectionProps> = ({
         <div>
           <MultiSelectDropdown<string>
             label="Data Availability"
+            icon={FileDown}
             options={dataAvailabilityOptions}
             value={filters.dataAvailability}
             onChange={(arr) => onFilterChange("dataAvailability", arr)}
