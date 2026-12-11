@@ -155,6 +155,31 @@ describe("publisherGroup", () => {
     expect(publisherGroup("CGS, IESR")).toBe("CGS");
     expect(publisherGroup("CGS-IESR")).toBe("CGS");
     expect(
+      publisherGroup("Department for Energy Security and Net Zero (DESNZ)"),
+    ).toBe("DESNZ");
+    expect(publisherGroup("DESNZ")).toBe("DESNZ");
+    expect(publisherGroup("Department for Energy Security and Net Zero")).toBe(
+      "DESNZ",
+    );
+    expect(
+      canonicalKey(
+        "Department for Energy Security and Net Zero (DESNZ)",
+        "Reference Scenario (Reference)",
+      ),
+    ).toBe("DESNZ:Reference:");
+    expect(TARGETS["DESNZ:Reference:"]).toMatchObject({
+      file: "src/data/department-for-energy-security-and-net-zero/DESNZ-REFERENCE-2026.json",
+    });
+    expect(
+      canonicalKey(
+        "Department for Energy Security and Net Zero (DESNZ)",
+        "With Existing Measures Scenario (WEM)",
+      ),
+    ).toBe("DESNZ:WEM:");
+    expect(TARGETS["DESNZ:WEM:"]).toMatchObject({
+      file: "src/data/department-for-energy-security-and-net-zero/DESNZ-WEM-2026.json",
+    });
+    expect(
       publisherGroup("Network for Greening the Financial System (NGFS)"),
     ).toBe("NGFS");
     expect(

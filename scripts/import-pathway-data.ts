@@ -412,6 +412,15 @@ export const TARGETS: Record<string, Target> = {
     mode: "update",
     file: "src/data/un-sdsn-cw/SDSN-CW-NZE-TH-2024.json",
   },
+  // Department for Energy Security and Net Zero -- Energy and emissions projections 2024 to 2050 (UK).
+  "DESNZ:Reference:": {
+    mode: "update",
+    file: "src/data/department-for-energy-security-and-net-zero/DESNZ-REFERENCE-2026.json",
+  },
+  "DESNZ:WEM:": {
+    mode: "update",
+    file: "src/data/department-for-energy-security-and-net-zero/DESNZ-WEM-2026.json",
+  },
   // Philippines DOE. Excel Year of Publication is 2024 while the repo ids say
   // 2023 (id uses the plan's base year); same single report, so update in place.
   "PHDOE:REF:": {
@@ -670,6 +679,7 @@ const PUBLISHER_PATTERNS: ReadonlyArray<[string, readonly RegExp[]]> = [
   // The Philippines must be named: "Department of Energy" alone is any
   // country's (#1113).
   ["PHDOE", [/\bphilippines?\b/]],
+  ["DESNZ", [/\bdepartment for energy security and net zero\b/, /\bdesnz\b/]],
   ["JRC", [/\bjoint research cent(?:re|er)\b/, /\bjrc\b/]],
   ["JETP", [/\bjetp\b/]],
   [
