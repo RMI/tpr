@@ -399,6 +399,23 @@ export const TARGETS: Record<string, Target> = {
     mode: "update",
     file: "src/data/national-energy-system-operator/NESO-10YF-2025.json",
   },
+  // Energy Systems Catapult -- Innovating to Net Zero 2026 (GB).
+  "ESC:HD:": {
+    mode: "update",
+    file: "src/data/energy-systems-catapult/ESC-HD-2026.json",
+  },
+  "ESC:HR:": {
+    mode: "update",
+    file: "src/data/energy-systems-catapult/ESC-HR-2026.json",
+  },
+  "ESC:FOW:": {
+    mode: "update",
+    file: "src/data/energy-systems-catapult/ESC-FOW-2026.json",
+  },
+  "ESC:ST:": {
+    mode: "update",
+    file: "src/data/energy-systems-catapult/ESC-ST-2026.json",
+  },
   // UN SDSN / ClimateWorks -- Thailand.
   "SDSN:EXT TH:": {
     mode: "update",
@@ -665,6 +682,7 @@ const PUBLISHER_PATTERNS: ReadonlyArray<[string, readonly RegExp[]]> = [
   ["ACE", [/\basean cent(?:re|er) for energy\b/, /^ace$/]],
   ["CER", [/\bcanada energy regulator\b/, /^cer$/]],
   ["IET", [/\btrottier\b/, /^iet$/]],
+  ["ESC", [/\benergy systems catapult\b/, /^esc$/]],
   ["CCC", [/\bclimate change committee\b/, /^ccc$/]],
   ["NESO", [/\bnational energy system operator\b/, /^neso$/]],
   // The Philippines must be named: "Department of Energy" alone is any
