@@ -28,7 +28,9 @@ Every file declares its schema with its own `$schema` key: `pathwayMetadata.v2.j
 
 A file that names any other schema, including a v1 one or a shared fragment under `src/schema/common/`, or has no `$schema` at all, **always fails `npm run schema:check`**, locally and in CI, with `no schema preloaded for $schema "…"` (or `… is a shared fragment, not a document schema`, or `missing or non-string "$schema"`) as an error annotation on the file. The site never loads such a file: it is not shown as invalid, it is simply missing from the app. When you run `npm run dev`, the browser console lists any such files.
 
-That is stricter than an ordinary schema error, on purpose. In CI, `VITE_INCLUDE_INVALID` is `true` for every PR and push except those to `production` and `next` (#449), so a file that fails validation is only a warning there, and can still be previewed in the app. A file with the wrong `$schema` cannot be previewed at all, so it gets no such leniency.
+That is stricter than an ordinary schema error, on purpose. In CI, `VITE_INCLUDE_INVALID` is `true` for every PR and push except those to `production` and `next` (#449, #1117). It is set for both `npm run schema:check` and the build, so a pathway file that fails validation is only a warning there, and it is still shown in the PR preview and on the main deploy. For PRs into `production` or `next`, and pushes to them, the check fails on it, and the build leaves it out. A file with the wrong `$schema` cannot be shown at all, so it gets no such leniency. Neither does a timeseries file (see [Timeseries files](#timeseries-files)).
+
+Locally, `npm run schema:check` is strict unless you set `VITE_INCLUDE_INVALID=true`. `npm run dev` names every pathway file that fails validation in the browser console. It shows them only when `VITE_INCLUDE_INVALID=true` is set; otherwise they are missing from the app, as in production.
 
 The `.v1` in the names under `src/schema/common/` is the version of that shared definition, not of the document format — the v2 schemas use them.
 
@@ -78,6 +80,11 @@ If a feature does not vary, give it **one entry at the widest scope that applies
 **Some feature–sector pairs cannot hold a value.** `energyEfficiency` is recorded only `across sectors`: it is energy use per USD of GDP, and no pathway splits GDP out by sector. `electrification` has no `Power` entry, because power is already electricity. `npm run schema:check` rejects any entry at such a pair, so leave it out entirely — no value, not even `"No information"` or `"Not applicable at this scope level"`. The site then says the feature does not apply to that sector, and shows the `across sectors` value instead if the pathway has one. That holds for a single-sector pathway too: if the publisher reports an economy-wide energy efficiency, record it `across sectors`, even though the pathway has only one sector; if not, leave `energyEfficiency` an empty array. The rules live in `FORBIDDEN_KEY_FEATURE_SECTORS` and `ACROSS_SECTORS_ONLY_KEY_FEATURES` in [`src/utils/keyFeatureRules.ts`](../utils/keyFeatureRules.ts).
 
 An empty array means nothing is recorded at any scope. That is different from an entry whose `value` is `"No information"`, which is a deliberate statement that this scope has no data.
+
+Two values need particular care:
+
+- **Some feature–sector pairs cannot exist.** `electrification` has no `Power` entry, because power is already electricity. `npm run schema:check` rejects any entry at such a pair, so leave it out entirely — no value, not even `"No information"`; the site then says the feature does not apply to Power. For a Power-only pathway that leaves `electrification` as an empty array. The list of such pairs is `FORBIDDEN_KEY_FEATURE_SECTORS` in [`src/utils/keyFeatureRules.ts`](../utils/keyFeatureRules.ts).
+- **`"Not applicable at this scope level"`** says the value is recorded at a different scope, not at this one — for example, per sector rather than `across sectors`. It is not an answer: the site skips the entry and falls back to the next scope, as if the entry were missing. Every feature except `emissionsTrajectory` and `energyDemand` accepts it. In `policyTypes` and `newTechnologiesIncluded` it stands for the whole entry: an array that contains it would be skipped even if it held other values too, so give it alone (`["Not applicable at this scope level"]`); `npm run schema:check` rejects it mixed with other values.
 
 ### sectors carry their segments, and how the scope sentinels are spelled
 
@@ -196,7 +203,9 @@ A `*_timeseries.json` file holds the benchmark data series for one or more pathw
 
 **`sectorSegment` lists the segments of the row's sector that the value covers**, from the same vocabulary as `dataAvailability` (`src/schema/common/sectorSegment.v1.json`). Unlike there, the sentinels (`Unspecified`, `Not covered`, `No information`) are not allowed: a timeseries row is actual data, so it always covers a known part of the value chain.
 
-`npm run schema:check` enforces both rules against the metadata files, since JSON Schema alone cannot look into another file.
+**`sector`, `metric` and `technology` must be ones the site can publish.** The row's sector must be one that every pathway the file serves lists in its `sectors`, and the taxonomy in `src/utils/timeseriesTaxonomy.ts` must define the metric (and any non-null technology) for that sector. `npm run build:timeseries` looks every row up there to write the CSV download, so a row it cannot look up would stop the build. Today only Power defines metrics, so a Steel or Aviation row is rejected even when the pathway covers that sector, until its metrics are added to the taxonomy.
+
+`npm run schema:check` enforces these three rules against the metadata files, since JSON Schema alone cannot look into another file. Unlike a pathway file, an invalid timeseries file fails the check everywhere, CI included: the build publishes every timeseries file it finds, so there is no way to preview one while keeping it off the live site.
 
 **Timeseries files come from [RMI/tpr_benchmark_data_preparation](https://github.com/RMI/tpr_benchmark_data_preparation)**, which writes one v2 JSON file per dataset. Bring them in with:
 
@@ -204,7 +213,7 @@ A `*_timeseries.json` file holds the benchmark data series for one or more pathw
 npx ts-node --esm scripts/import-benchmark-data.ts --in <prep-repo-output-dir> --dry-run
 ```
 
-Drop `--dry-run` to write. The importer converts nothing: every file must already pass the v2 schema and both rules above, and any error blocks the whole import, listing every problem. A file whose `id` matches an existing timeseries overwrites it in place; a new one is written next to its first pathway's metadata, and never onto a path another file already holds. Writes are all-or-nothing too: if one fails, the files already written are restored. Existing files missing from the input are reported and left alone. Then run `npm run build:timeseries` and `npm run schema:check`. The prep repo can run the same command with `--dry-run` to check its output against this repo before handing it over.
+Drop `--dry-run` to write. The importer converts nothing: every file must already pass the v2 schema and the three rules above, and any error blocks the whole import, listing every problem. A file whose `id` matches an existing timeseries overwrites it in place; a new one is written next to its first pathway's metadata, and never onto a path another file already holds. Writes are all-or-nothing too: if one fails, the files already written are restored. Existing files missing from the input are reported and left alone. Then run `npm run build:timeseries` and `npm run schema:check`. The prep repo can run the same command with `--dry-run` to check its output against this repo before handing it over.
 
 ## Creating new pathway files
 

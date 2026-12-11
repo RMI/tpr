@@ -66,6 +66,7 @@ import {
 import {
   isForbiddenKeyFeatureSector,
   type KeyFeatureKey,
+  SCOPE_LEVEL_NOT_APPLICABLE,
 } from "./keyFeatureRules.ts";
 
 /** `$id` of the schema these checks apply to. */
@@ -325,6 +326,22 @@ export function validateScopedEntries(pathway: PathwayMetadataV2): string[] {
         errors.push(
           `${at} is ${field} for the ${entry.sector} sector, which it cannot` +
             ` apply to. Leave the entry out: no value, not even "No information".`,
+        );
+      }
+
+      // In an array-valued field (policyTypes, newTechnologiesIncluded) the
+      // scope-level sentinel stands for the whole cell: the resolver and search
+      // skip any array containing it (isScopeLevelNotApplicable), so a real
+      // value written beside it would be authored and then silently dropped.
+      if (
+        Array.isArray(entry.value) &&
+        entry.value.length > 1 &&
+        entry.value.includes(SCOPE_LEVEL_NOT_APPLICABLE)
+      ) {
+        errors.push(
+          `${at}/value "${SCOPE_LEVEL_NOT_APPLICABLE}" must stand alone: an` +
+            ` array containing it is skipped whole, so its other values would` +
+            ` never be shown. Give ["${SCOPE_LEVEL_NOT_APPLICABLE}"] or the values.`,
         );
       }
 
