@@ -1,0 +1,367 @@
+{
+  "$schema": "http://pathways.rmi.org/schema/pathwayMetadata.v2.json",
+  "id": "ESC-HR-2026",
+  "publication": {
+    "title": {
+      "full": "Innovating to Net Zero 2026: Scaling flexibility to meet the five peaks challenge"
+    },
+    "publisher": {
+      "full": "Energy Systems Catapult",
+      "short": "ESC"
+    },
+    "year": 2026,
+    "month": 2,
+    "city": "Birmingham",
+    "license": "Energy Systems Catapult Limited Licence",
+    "links": [
+      {
+        "description": "Report, technical annex and interactive dashboard",
+        "url": "https://es.catapult.org.uk/innovating-to-net-zero-2026-interactive-dashboard-and-report/"
+      },
+      {
+        "description": "Dataset (interactive workbook)",
+        "url": "https://public.tableau.com/views/ITNZworkbook/Consumption"
+      }
+    ]
+  },
+  "name": {
+    "full": "High Renewables",
+    "short": "HR"
+  },
+  "description": "Normative UK net-zero 2050 pathway; Clean Power 2030 met via rapid renewables and batteries.",
+  "geography": {
+    "country": {
+      "GB": ["GB"]
+    }
+  },
+  "pathwayType": "Normative",
+  "modelYearStart": 2024,
+  "modelYearEnd": 2050,
+  "modelYearNetzero": 2050,
+  "sectors": [
+    {
+      "name": "Buildings",
+      "technologies": []
+    },
+    {
+      "name": "Power",
+      "technologies": [
+        "Gas",
+        "Nuclear",
+        "Wind",
+        "Solar",
+        "Energy storage",
+        "Other"
+      ]
+    },
+    {
+      "name": "Automotive",
+      "technologies": []
+    },
+    {
+      "name": "Other",
+      "technologies": []
+    }
+  ],
+  "pathwayDescription": "Energy Systems Catapult’s High Renewables (HR) scenario is a normative pathway in which the UK energy system meets the Sixth Carbon Budget and reaches net zero by 2050, while delivering Clean Power 2030 largely through rapid deployment of renewables and batteries. Rather than letting the model choose the 2030 mix, HR prescribes 2030 wind, solar, battery and storage capacities from the National Energy System Operator’s (NESO’s) “New Dispatch” scenario, including at least 43 GW of offshore wind and around 23 GW of static batteries. Beyond 2030, the Energy Systems Modelling Environment (ESME) chooses the least-cost system. HR and Further Offshore Wind have the lowest total system costs to 2050, about 1.5% (around £70 billion) below the Steady Transition scenario. This result depends on enough flexibility being available. Higher renewables also enlarge the gaps between supply and demand: HR’s Peak Power Gap reaches around 74 GW by 2040, among the largest of the four scenarios. No further static batteries are added after 2030, as smart electric vehicle charging and vehicle-to-grid take over intra-day balancing. Hydrogen-fired turbines (around 11.5 GW by 2040), salt-cavern hydrogen storage and nuclear, including small modular reactors, cover longer periods of low wind. Electricity consumption rises by around 77% between 2024 and 2040. The publication does not report emissions trajectories or a temperature outcome, so the pathway is best used for its capacity and flexibility outputs.",
+  "metric": ["Capacity"],
+  "keyFeatures": {
+    "emissionsTrajectory": [
+      {
+        "sector": "across sectors",
+        "geography": "GB",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "GB",
+        "value": "No information"
+      }
+    ],
+    "energyEfficiency": [
+      {
+        "sector": "across sectors",
+        "geography": "GB",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "GB",
+        "value": "Not applicable at this scope level"
+      }
+    ],
+    "energyDemand": [
+      {
+        "sector": "across sectors",
+        "geography": "GB",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "GB",
+        "value": "No information"
+      }
+    ],
+    "electrification": [
+      {
+        "sector": "across sectors",
+        "geography": "GB",
+        "value": "No information"
+      }
+    ],
+    "policyTypes": [
+      {
+        "sector": "across sectors",
+        "geography": "GB",
+        "value": ["Phaseout dates", "Target technology shares", "Other"]
+      },
+      {
+        "sector": "Power",
+        "geography": "GB",
+        "value": ["Not applicable at this scope level"]
+      }
+    ],
+    "technologyCostTrend": [
+      {
+        "sector": "across sectors",
+        "geography": "GB",
+        "value": "Decrease"
+      },
+      {
+        "sector": "Power",
+        "geography": "GB",
+        "value": "Not applicable at this scope level"
+      }
+    ],
+    "emissionsScope": [
+      {
+        "sector": "across sectors",
+        "geography": "GB",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "GB",
+        "value": "Not applicable at this scope level"
+      }
+    ],
+    "policyAmbition": [
+      {
+        "sector": "across sectors",
+        "geography": "GB",
+        "value": "High ambition policies"
+      },
+      {
+        "sector": "Power",
+        "geography": "GB",
+        "value": "Not applicable at this scope level"
+      }
+    ],
+    "technologyCostsDetail": [
+      {
+        "sector": "across sectors",
+        "geography": "GB",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "GB",
+        "value": "No information"
+      }
+    ],
+    "newTechnologiesIncluded": [
+      {
+        "sector": "across sectors",
+        "geography": "GB",
+        "value": [
+          "CCUS",
+          "DAC",
+          "Battery storage",
+          "SMR",
+          "Other new technologies"
+        ]
+      },
+      {
+        "sector": "Power",
+        "geography": "GB",
+        "value": ["CCUS", "Battery storage", "SMR", "Other new technologies"]
+      }
+    ],
+    "investmentNeeds": [
+      {
+        "sector": "across sectors",
+        "geography": "GB",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "GB",
+        "value": "No information"
+      }
+    ]
+  },
+  "coreDrivers": {
+    "policies": "Clean Power 2030 is met by fixing 2030 wind, solar, battery and storage capacities to the National Energy System Operator's New Dispatch scenario, with at least 43.1 GW of offshore wind and 22.6 GW of batteries. Sales of new petrol, diesel and hybrid cars and vans end after 2030, and new heavy goods vehicles must be zero-emission between 2035 and 2040, which drives transport electrification.",
+    "emissionsTargets": "The UK energy system must stay within the Sixth Carbon Budget and interim carbon budgets and reach net zero by 2050. This pathway meets these limits with the fastest early renewables build in this report.",
+    "technologyCosts": "The pathway is a least-cost optimisation. With 2030 capacities fixed, costs mainly shape choices after 2030 and for technologies that are not fixed. No further static batteries or long-duration storage are added after 2030, and only 1.4 GW of gas with carbon capture and 11.5 GW of hydrogen turbines are built by 2040. System cost to 2050 is the joint lowest in this report, about 1.5% (around £70 billion) below the Steady Transition pathway.",
+    "investmentChange": null,
+    "macroeconomicDrivers": "Energy service demand rises with assumed population growth and new loads such as data centres and direct air capture plants. Data centres use about 28 TWh by 2040, around 5% of electricity demand. Together with electrification, this raises electricity consumption to about 77% above 2024 levels by 2040. The report does not name the source of its population or economic projections.",
+    "behavioralShifts": "Households are assumed to allow smart charging and vehicle-to-grid use of their electric vehicles, which replaces further static battery build after 2030. This only holds if consumers agree to it. By 2040, smart charging shifts up to 43 GW and vehicle-to-grid discharges up to 26 GW, alongside 22.6 GW of static batteries.",
+    "otherDrivers": null
+  },
+  "dependencies": [
+    {
+      "dependency_name": "Policy strategy",
+      "dependency_description": "The pathway's 2030 system follows the National Energy System Operator's New Dispatch build of 43.1 GW of offshore wind and 22.6 GW of batteries, so it depends on the Clean Power 2030 Action Plan delivering this capacity. After 2030 it relies on revenue support for small modular reactors, hydrogen business models and cap and floor rounds for long-duration storage, which the report says should favour longer durations and market signals.",
+      "sector": "Power",
+      "evidence_type": "Qualitative"
+    },
+    {
+      "dependency_name": "Regulatory framework",
+      "dependency_description": "The pathway depends on rules that let batteries and consumer flexibility earn value. These include detailed locational and five-minute price signals, extending the Local Constraints Market beyond Scotland, and better coordination between national and distribution system operators. Removing barriers to demand turn-up and allowing a second supplier, so electric vehicles can use separate dynamic tariffs, also matter.",
+      "sector": "Power",
+      "evidence_type": "Qualitative"
+    },
+    {
+      "dependency_name": "Market and economics",
+      "dependency_description": "The pathway's system cost is about 1.5% (around £70 billion) lower than the Steady Transition pathway, but this saving only happens if markets value flexibility. The report proposes sharper wholesale price signals, a rising carbon price with revenues returned to consumers, and a Clean Electricity Standard to replace Contracts for Difference. At current carbon prices, batteries and long-duration storage remain at a disadvantage.",
+      "sector": "Power",
+      "evidence_type": "Quantitative"
+    },
+    {
+      "dependency_name": "Public acceptance",
+      "dependency_description": "The pathway's 22.6 GW of static batteries face planning objections over noise, fire risk, safety and appearance, which the report lists as an innovation priority. Its 5.3 TWh of hydrogen storage by 2040 also raises public concerns about salt caverns and hydrogen networks.",
+      "sector": "Power",
+      "evidence_type": "Anecdotal"
+    },
+    {
+      "dependency_name": "Consumer and client behavior",
+      "dependency_description": "The pathway relies on up to 43 GW of smart charging and 26 GW of vehicle-to-grid by 2040, plus heat pumps, hybrid heating and thermal storage, all of which need consumers to opt in. Its 22.6 GW of static batteries provide a buffer if uptake falls short. The report calls for trials on minimum service levels, wellbeing and fairness.",
+      "sector": "Power",
+      "evidence_type": "Quantitative"
+    },
+    {
+      "dependency_name": "Infrastructure and logistics",
+      "dependency_description": "The renewables build depends on transmission upgrades to move wind power from the north to the south. The report says congestion persists in some areas even after the Great Grid Upgrade. The pathway also needs 5.3 TWh of hydrogen storage by 2040, a hydrogen network for turbines, and electric vehicle charging, including on-street options.",
+      "sector": "Power",
+      "evidence_type": "Qualitative"
+    },
+    {
+      "dependency_name": "Technology",
+      "dependency_description": "The pathway depends on small modular reactors scaling from 2030 to about 9 GW by 2040, plus 11.5 GW of hydrogen turbines, hydrogen storage and 1.4 GW of gas with carbon capture. Vehicle-to-grid must reach 26 GW, which needs cheaper, standardised hardware and better communication between vehicles and the grid. Long-duration storage stays at 4.6 GW because its cost has not fallen.",
+      "sector": "Power",
+      "evidence_type": "Quantitative"
+    },
+    {
+      "dependency_name": "Resource availability",
+      "dependency_description": "Biomass is capped at 141 TWh of domestic supply plus 34 TWh of imports by 2050. Hydrogen for turbines and storage (5.3 TWh by 2040) is made from imported natural gas with carbon capture and depends on suitable salt caverns. Keeping 25 GW of unabated gas in 2040 for rare peaks also ties the pathway to gas supply.",
+      "sector": "Power",
+      "evidence_type": "Quantitative"
+    },
+    {
+      "dependency_name": "Environmental impacts and ecosystem services",
+      "dependency_description": "The pathway is stress-tested with a weather-year analysis of the Peak Power, Peak Duration and Peak Heat Gaps. Its higher share of wind and solar increases exposure to long cold spells with low wind. These are met by batteries, consumer flexibility, hydrogen storage and hydrogen turbines.",
+      "sector": "Power",
+      "evidence_type": "Quantitative"
+    }
+  ],
+  "dataAvailability": {
+    "overall": null,
+    "byMetric": [
+      {
+        "metricName": "Emissions intensity",
+        "sector": "Power",
+        "sectorSegment": ["Not covered"],
+        "geography": ["Not covered"],
+        "timeResolution": "Not covered",
+        "dataFormat": "Not covered",
+        "granularity": ["Not covered"],
+        "scopeLimitations": "Not covered"
+      },
+      {
+        "metricName": "Absolute Emissions",
+        "sector": "Power",
+        "sectorSegment": ["Not covered"],
+        "geography": ["Not covered"],
+        "timeResolution": "Not covered",
+        "dataFormat": "Not covered",
+        "granularity": ["Not covered"],
+        "scopeLimitations": "Not covered"
+      },
+      {
+        "metricName": "Capacity",
+        "sector": "Power",
+        "sectorSegment": [
+          "Power generation",
+          "Energy storage",
+          "Transmission and distribution"
+        ],
+        "geography": ["GB"],
+        "timeResolution": "5/10-year steps",
+        "dataFormat": "Figure",
+        "granularity": ["Gas", "Nuclear", "Energy storage", "Other"],
+        "scopeLimitations": "GB energy-island system; national ESME outputs only, no captive or rooftop split. Renewables are one aggregate (no wind, solar, hydro or biomass split). Storage is broken down by type: static batteries (GW), pumped hydro and compressed air (GW, split), hydrogen salt-cavern storage (TWh, shallow/medium/deep). Unabated gas, gas CCS, large nuclear, SMRs, hydrogen turbines and interconnectors shown separately."
+      },
+      {
+        "metricName": "Generation",
+        "sector": "Power",
+        "sectorSegment": ["Not covered"],
+        "geography": ["Not covered"],
+        "timeResolution": "Not covered",
+        "dataFormat": "Not covered",
+        "granularity": ["Not covered"],
+        "scopeLimitations": "Not covered"
+      },
+      {
+        "metricName": "Technology mix",
+        "sector": "Power",
+        "sectorSegment": ["Not covered"],
+        "geography": ["Not covered"],
+        "timeResolution": "Not covered",
+        "dataFormat": "Not covered",
+        "granularity": ["Not covered"],
+        "scopeLimitations": "Not covered"
+      },
+      {
+        "metricName": "Transmission lines",
+        "sector": "Power",
+        "sectorSegment": ["Transmission and distribution"],
+        "geography": ["GB"],
+        "timeResolution": "5/10-year steps",
+        "dataFormat": "Figure",
+        "granularity": ["International connections only"],
+        "scopeLimitations": "Interconnector capacity in GW only. Interconnectors are modelled import-only and were not used to meet peak gaps (energy-island assumption)."
+      },
+      {
+        "metricName": "Technology cost",
+        "sector": "Power",
+        "sectorSegment": ["Not covered"],
+        "geography": ["Not covered"],
+        "timeResolution": "Not covered",
+        "dataFormat": "Not covered",
+        "granularity": ["Not covered"],
+        "scopeLimitations": "Not covered"
+      },
+      {
+        "metricName": "Investment requirement",
+        "sector": "Power",
+        "sectorSegment": ["Not covered"],
+        "geography": ["Not covered"],
+        "timeResolution": "Not covered",
+        "dataFormat": "Not covered",
+        "granularity": ["Not covered"],
+        "scopeLimitations": "Not covered"
+      },
+      {
+        "metricName": "Asset lifetime",
+        "sector": "Power",
+        "sectorSegment": ["Not covered"],
+        "geography": ["Not covered"],
+        "timeResolution": "Not covered",
+        "dataFormat": "Not covered",
+        "granularity": ["Not covered"],
+        "scopeLimitations": "Not covered"
+      }
+    ]
+  }
+}

@@ -138,6 +138,36 @@ describe("publisherGroup", () => {
       ),
     ).toBe("IET");
     expect(publisherGroup("IET")).toBe("IET");
+    expect(publisherGroup("Energy Systems Catapult (ESC)")).toBe("ESC");
+    expect(publisherGroup("ESC")).toBe("ESC");
+    expect(publisherGroup("Energy Systems Catapult")).toBe("ESC");
+    expect(
+      canonicalKey("Energy Systems Catapult (ESC)", "Higher Dispatch (HD)"),
+    ).toBe("ESC:HD:");
+    expect(TARGETS["ESC:HD:"]).toMatchObject({
+      file: "src/data/energy-systems-catapult/ESC-HD-2026.json",
+    });
+    expect(
+      canonicalKey("Energy Systems Catapult (ESC)", "High Renewables (HR)"),
+    ).toBe("ESC:HR:");
+    expect(TARGETS["ESC:HR:"]).toMatchObject({
+      file: "src/data/energy-systems-catapult/ESC-HR-2026.json",
+    });
+    expect(
+      canonicalKey(
+        "Energy Systems Catapult (ESC)",
+        "Further Offshore Wind (FOW)",
+      ),
+    ).toBe("ESC:FOW:");
+    expect(TARGETS["ESC:FOW:"]).toMatchObject({
+      file: "src/data/energy-systems-catapult/ESC-FOW-2026.json",
+    });
+    expect(
+      canonicalKey("Energy Systems Catapult (ESC)", "Steady Transition (ST)"),
+    ).toBe("ESC:ST:");
+    expect(TARGETS["ESC:ST:"]).toMatchObject({
+      file: "src/data/energy-systems-catapult/ESC-ST-2026.json",
+    });
     expect(publisherGroup("Climate Change Committee (CCC)")).toBe("CCC");
     expect(publisherGroup("CCC")).toBe("CCC");
     expect(publisherGroup("National Energy System Operator (NESO)")).toBe(
