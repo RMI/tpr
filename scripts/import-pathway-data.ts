@@ -611,6 +611,15 @@ export const TARGETS: Record<string, Target> = {
     mode: "update",
     file: "src/data/vn-erea-dea/EREA-DEA-GT-2024.json",
   },
+  // German Federal Ministry for Economic Affairs and Climate Action -- NECP update (August 2024).
+  "BMWK:WEM:": {
+    mode: "update",
+    file: "src/data/bmwk/BMWK-WEM-2024.json",
+  },
+  "BMWK:WAM:": {
+    mode: "update",
+    file: "src/data/bmwk/BMWK-WAM-2024.json",
+  },
   // JETP Indonesia.
   "JETP:CIPP:": {
     mode: "update",
@@ -688,6 +697,7 @@ const PUBLISHER_PATTERNS: ReadonlyArray<[string, readonly RegExp[]]> = [
   ["UTS", [/\buniversity of technology sydney\b/, /\buts[- ]isf\b/]],
   ["TZ", [/\btransitionzero\b/]],
   ["EREA", [/\brenewable energy authority\b/, /\berea\b/]],
+  ["BMWK", [/\bfederal ministry for economic affairs\b/, /\bbmwk\b/]],
 ];
 
 export function publisherGroup(label: string): string | null {

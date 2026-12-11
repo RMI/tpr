@@ -1,0 +1,375 @@
+{
+  "$schema": "http://pathways.rmi.org/schema/pathwayMetadata.v2.json",
+  "id": "BMWK-WAM-2024",
+  "publication": {
+    "title": {
+      "full": "Update of the Integrated National Energy and Climate Plan – Plan of the Federal Republic of Germany, August 2024"
+    },
+    "publisher": {
+      "full": "Federal Ministry for Economic Affairs and Climate Action",
+      "short": "BMWK"
+    },
+    "year": 2024,
+    "month": 8,
+    "city": "Berlin",
+    "links": [
+      {
+        "description": "Report (PDF)",
+        "url": "https://commission.europa.eu/document/download/cd8ba2d6-1af6-4f37-aa07-059989bb1264_en"
+      }
+    ]
+  },
+  "name": {
+    "full": "With Additional Measures Scenario",
+    "short": "WAM"
+  },
+  "description": "Exploratory DE pathway adding measures planned in autumn 2023 but still misses 2045 GHG neutrality.",
+  "geography": {
+    "country": {
+      "DE": ["DE"]
+    }
+  },
+  "pathwayType": "Exploratory",
+  "modelYearStart": 2023,
+  "modelYearEnd": 2050,
+  "sectors": [
+    {
+      "name": "Land Use",
+      "technologies": []
+    },
+    {
+      "name": "Agriculture",
+      "technologies": []
+    },
+    {
+      "name": "Buildings",
+      "technologies": []
+    },
+    {
+      "name": "Power",
+      "technologies": [
+        "Hydro",
+        "Wind",
+        "Solar",
+        "Biomass",
+        "Geothermal",
+        "Other"
+      ]
+    },
+    {
+      "name": "Other",
+      "technologies": []
+    }
+  ],
+  "pathwayDescription": "Federal Ministry for Economic Affairs and Climate Action (BMWK), Update of the Integrated National Energy and Climate Plan, August 2024, Section 4. The figures come from Germany's 2024 projection data under Article 18 of the EU Governance Regulation. They were modelled for the Federal Environment Agency (UBA) by Öko-Institut, Fraunhofer ISI, IREES and the Thünen Institute.\n\nThis is the baseline plus the further measures planned in autumn 2023. Measures planned later, and decisions to implement measures differently, are excluded. Renewables generate about as much power as in the baseline. Stronger electrification raises consumption, so the renewable share is slightly lower: 72.3% in 2030, 87.1% in 2035 and 94.8% in 2040. The 80% target is still met by 2032. Imported green hydrogen enters the power mix at 0.3% in 2030. Hard coal falls to 219 PJ and lignite to 36 PJ in 2030. Energy-sector emissions are 95 Mt in 2030, then 54 Mt in 2035 and 35 Mt in 2040. Total emissions reach 454 Mt in 2030 and 163 Mt in 2045. Effort Sharing emissions still overshoot Germany's 2021–2030 allocation by 111 Mt.\n\nWith Additionnal Measures (WAM) is built on the baseline with identical exogenous assumptions, so the differences between them show the policy effect. Electrifying transport, heat and industry raises power demand. Where that demand is met by fossil plants, power-sector emissions rise temporarily (95 versus 88 Mt in 2030), then fall below the baseline from 2035, which makes efficiency gains critical. Additional investment reaches about €690bn over 2023–2030. In 2030, GDP is 0.4% higher and 158,000 more full-time jobs are needed.",
+  "metric": ["Absolute Emissions", "Technology Mix"],
+  "keyFeatures": {
+    "emissionsTrajectory": [
+      {
+        "sector": "across sectors",
+        "geography": "DE",
+        "value": "Significant decrease"
+      },
+      {
+        "sector": "Power",
+        "geography": "DE",
+        "value": "Significant decrease"
+      }
+    ],
+    "energyEfficiency": [
+      {
+        "sector": "across sectors",
+        "geography": "DE",
+        "value": "Moderate improvement"
+      },
+      {
+        "sector": "Power",
+        "geography": "DE",
+        "value": "Not applicable at this scope level"
+      }
+    ],
+    "energyDemand": [
+      {
+        "sector": "across sectors",
+        "geography": "DE",
+        "value": "Significant decrease"
+      },
+      {
+        "sector": "Power",
+        "geography": "DE",
+        "value": "No information"
+      }
+    ],
+    "electrification": [
+      {
+        "sector": "across sectors",
+        "geography": "DE",
+        "value": "No information"
+      }
+    ],
+    "policyTypes": [
+      {
+        "sector": "across sectors",
+        "geography": "DE",
+        "value": [
+          "Carbon price",
+          "Phaseout dates",
+          "Subsidies",
+          "Performance standards"
+        ]
+      },
+      {
+        "sector": "Power",
+        "geography": "DE",
+        "value": ["Not applicable at this scope level"]
+      }
+    ],
+    "technologyCostTrend": [
+      {
+        "sector": "across sectors",
+        "geography": "DE",
+        "value": "Decrease"
+      },
+      {
+        "sector": "Power",
+        "geography": "DE",
+        "value": "Not applicable at this scope level"
+      }
+    ],
+    "emissionsScope": [
+      {
+        "sector": "across sectors",
+        "geography": "DE",
+        "value": "CO2e (Kyoto)"
+      },
+      {
+        "sector": "Power",
+        "geography": "DE",
+        "value": "Not applicable at this scope level"
+      }
+    ],
+    "policyAmbition": [
+      {
+        "sector": "across sectors",
+        "geography": "DE",
+        "value": "Current and drafted policies"
+      },
+      {
+        "sector": "Power",
+        "geography": "DE",
+        "value": "Not applicable at this scope level"
+      }
+    ],
+    "technologyCostsDetail": [
+      {
+        "sector": "across sectors",
+        "geography": "DE",
+        "value": "Total costs"
+      },
+      {
+        "sector": "Power",
+        "geography": "DE",
+        "value": "Total costs"
+      }
+    ],
+    "newTechnologiesIncluded": [
+      {
+        "sector": "across sectors",
+        "geography": "DE",
+        "value": ["Green H2/ammonia", "SAF", "Battery storage"]
+      },
+      {
+        "sector": "Power",
+        "geography": "DE",
+        "value": ["Green H2/ammonia", "Battery storage"]
+      }
+    ],
+    "investmentNeeds": [
+      {
+        "sector": "across sectors",
+        "geography": "DE",
+        "value": "Total investment"
+      },
+      {
+        "sector": "Power",
+        "geography": "DE",
+        "value": "No information"
+      }
+    ]
+  },
+  "coreDrivers": {
+    "policies": "This pathway adds measures planned in autumn 2023 to the existing mix of carbon pricing, the 2038 coal phase-out, renewable and efficiency subsidies, and building and efficiency standards. Later measures, such as the €45 national carbon price and the first solar package, are excluded. Results change only slightly: emissions reach 454 Mt in 2030 versus 455 Mt under existing measures. Energy-industry emissions are higher, at 95 Mt versus 88 Mt, as electricity use grows.",
+    "emissionsTargets": null,
+    "technologyCosts": "Technology costs are external inputs that favour low-carbon options. Onshore wind costs fall from €1,445/kW in 2023 to €410/kW in 2050, solar from €913/kW to €206/kW, large-scale batteries from €588/kWh to €163/kWh and electrolysers from €1,227/kW to €411/kW. These falling costs work alongside the planned measures and support higher electricity use. They also allow a small role for imported green hydrogen in power generation, which does not appear in the With Existing Measures scenario.",
+    "investmentChange": null,
+    "macroeconomicDrivers": "Population, GDP and sector output inputs are unchanged from the reference projection. Real GDP grows from €3,868bn in 2023 to €5,203bn in 2050, and population eases to 84.1 million by 2050. A separate impact assessment finds that the planned measures raise GDP by 0.4% in 2030 and 0.9% in 2035 compared with the With Existing Measures scenario. This uplift is a result of the analysis, not an input.",
+    "behavioralShifts": null,
+    "otherDrivers": "International fossil fuel prices are external inputs, and the oil price assumption roughly halves between 2023 and 2050. Together with carbon prices, fuel prices push coal out of the power sector early. By 2030, hard coal use falls to 219 PJ and lignite to 36 PJ, similar to the declines in the With Existing Measures scenario."
+  },
+  "dependencies": [
+    {
+      "dependency_name": "Policy strategy",
+      "dependency_description": "Power policy includes the Renewable Energy Sources Act, which targets 80% renewable electricity by 2030, the Offshore Wind Energy Act and the Coal Phase-out Act, plus measures planned in autumn 2023. Renewables reach 72.3% of gross electricity use in 2030, below the 74.2% in the With Existing Measures scenario because demand is higher. The 80% target is met only by 2032. Energy-industry emissions are 95 Mt in 2030, compared with 88 Mt, so power policy must carry more electrified demand.",
+      "sector": "Power",
+      "evidence_type": "Quantitative"
+    },
+    {
+      "dependency_name": "Regulatory framework",
+      "dependency_description": "Approval speed for renewables, storage and grids is critical, and higher electricity use means the same permitting pipeline must deliver more. Market design for firm capacity remains a constraint, which a planned capacity mechanism and hydrogen-ready gas plants under the Power Station Strategy are meant to resolve. Further approval reforms under examination are not included.",
+      "sector": "Power",
+      "evidence_type": "Qualitative"
+    },
+    {
+      "dependency_name": "Market and economics",
+      "dependency_description": "Carbon and fuel prices still drive the coal exit. The planned measures raise cumulative additional investment from 2023 to 2030 to about €690bn, compared with €630bn in the With Existing Measures scenario, with a peak of €122bn a year. About half of this is in the energy sector. Mobilising private capital, extra equity for utilities and blended finance are named as critical financing conditions.",
+      "sector": "Power",
+      "evidence_type": "Quantitative"
+    },
+    {
+      "dependency_name": "Public acceptance",
+      "dependency_description": "Visible wind and solar build-out in rural areas puts pressure on nature conservation, which species protection programmes aim to offset. Higher electricity use means a similar renewable fleet covers a lower share of demand, at 72.3% in 2030. Any delay from local opposition would therefore widen the gap to the 80% target.",
+      "sector": "Power",
+      "evidence_type": "Qualitative"
+    },
+    {
+      "dependency_name": "Consumer and client behavior",
+      "dependency_description": "Electrification by consumers plays a larger role than in the With Existing Measures scenario, with higher electricity use in 2030 consistent with more heat pumps and electric vehicles. Flexible demand through smart meters and dynamic tariffs is encouraged but is not modelled as a constraint on the power sector. Bidirectional charging is still under examination and is not included.",
+      "sector": "Power",
+      "evidence_type": "Anecdotal"
+    },
+    {
+      "dependency_name": "Infrastructure and logistics",
+      "dependency_description": "Congestion between north and south persists until large high-voltage direct current lines are built. Germany remains a net importer of electricity in 2030, at 84 PJ, and becomes a net exporter in 2050, at 143 PJ. Both flows are slightly smaller than in the With Existing Measures scenario, as more power is used at home. No hourly dispatch results are published.",
+      "sector": "Power",
+      "evidence_type": "Quantitative"
+    },
+    {
+      "dependency_name": "Technology",
+      "dependency_description": "Two technologies not yet at scale play a role in power. Battery storage is implied by the falling cost of large-scale batteries, from €588/kWh in 2023 to €163/kWh in 2050. Imported green hydrogen supplies 0.2% to 0.7% of gross electricity use from 2030, assuming imports are green, while it plays no role in the With Existing Measures scenario. Hydrogen use depends on import supply and hydrogen-ready plants, neither of which is yet at scale.",
+      "sector": "Power",
+      "evidence_type": "Quantitative"
+    },
+    {
+      "dependency_name": "Resource availability",
+      "dependency_description": "Land for wind and solar and the limited growth of biomass and hydropower constrain supply, with biomass at 4.2% and hydropower at 2.8% of electricity in 2030. Power also relies on imported hydrogen, and if these imports are not renewable, the 2030 renewable share falls from 72.3% to 72.0%. Remaining gas-fired generation depends on imported gas.",
+      "sector": "Power",
+      "evidence_type": "Quantitative"
+    },
+    {
+      "dependency_name": "Environmental impacts and ecosystem services",
+      "dependency_description": "Adaptation is handled at framework level through the Federal Climate Adaptation Act, and no physical climate risk is modelled for power assets. The main environmental concern for power is the impact of faster renewable build-out on nature, which is handled through species protection programmes.",
+      "sector": "Power",
+      "evidence_type": "Anecdotal"
+    },
+    {
+      "dependency_name": "Labor availability",
+      "dependency_description": "The coal phase-out removes jobs in mining regions, which is cushioned by the Just Transition Fund and regional policy. The planned measures also raise overall labour demand by 158,000 full-time positions in 2030 and 325,000 in 2035 compared with the With Existing Measures scenario, driven by extra investment. With technical and construction workers already scarce, labour supply is a tighter constraint on the power build-out.",
+      "sector": "Power",
+      "evidence_type": "Quantitative"
+    }
+  ],
+  "dataAvailability": {
+    "overall": null,
+    "byMetric": [
+      {
+        "metricName": "Emissions intensity",
+        "sector": "Power",
+        "sectorSegment": ["Not covered"],
+        "geography": ["Not covered"],
+        "timeResolution": "Not covered",
+        "dataFormat": "Not covered",
+        "granularity": ["Not covered"],
+        "scopeLimitations": "Not covered"
+      },
+      {
+        "metricName": "Absolute Emissions",
+        "sector": "Power",
+        "sectorSegment": ["Power generation"],
+        "geography": ["DE"],
+        "timeResolution": "5-year steps",
+        "dataFormat": "Tabular",
+        "granularity": ["Scope 1"],
+        "scopeLimitations": "'Energy industry' line in inventory delineation: public electricity and heat plus refineries and other energy industries, not power alone. Fugitive emissions are a separate line. Kyoto basket in CO2e (inference). Allocation of industrial captive plants is not stated. Path is non-monotonic, 35 Mt (2045) to 39 Mt (2050); 95 Mt in 2030 vs 88 Mt in WEM."
+      },
+      {
+        "metricName": "Capacity",
+        "sector": "Power",
+        "sectorSegment": ["Not covered"],
+        "geography": ["Not covered"],
+        "timeResolution": "Not covered",
+        "dataFormat": "Not covered",
+        "granularity": ["Not covered"],
+        "scopeLimitations": "Not covered"
+      },
+      {
+        "metricName": "Generation",
+        "sector": "Power",
+        "sectorSegment": ["Not covered"],
+        "geography": ["Not covered"],
+        "timeResolution": "Not covered",
+        "dataFormat": "Not covered",
+        "granularity": ["Not covered"],
+        "scopeLimitations": "Not covered"
+      },
+      {
+        "metricName": "Technology mix",
+        "sector": "Power",
+        "sectorSegment": ["Power generation"],
+        "geography": ["DE"],
+        "timeResolution": "5-year steps",
+        "dataFormat": "Tabular",
+        "granularity": [
+          "Hydro",
+          "Wind",
+          "Solar",
+          "Biomass",
+          "Geothermal",
+          "Other"
+        ],
+        "scopeLimitations": "Partial mix: renewable shares of gross electricity consumption, not of generation; fossil generation not split. Imported green hydrogen depends on the import-sourcing variant; total renewable share 72.0% (0% green) to 72.3% (100% green) in 2030. No on-grid/captive/rooftop split. RED II and national statistics coincide for electricity."
+      },
+      {
+        "metricName": "Transmission lines",
+        "sector": "Power",
+        "sectorSegment": ["Transmission and distribution"],
+        "geography": ["DE"],
+        "timeResolution": "5-year steps",
+        "dataFormat": "Tabular",
+        "granularity": ["International connections only"],
+        "scopeLimitations": "Model input assumption, not an output: average trading capacity from TYNDP 2022 Global Ambitions plus TSO project research, in MW per border and direction. No domestic transmission or distribution figures. Not restated for WAM; assumed unchanged from the reference scenario."
+      },
+      {
+        "metricName": "Technology cost",
+        "sector": "Power",
+        "sectorSegment": ["Power generation", "Energy storage"],
+        "geography": ["DE"],
+        "timeResolution": "5/10-year steps",
+        "dataFormat": "Tabular",
+        "granularity": ["Total costs"],
+        "scopeLimitations": "Capex only, in EUR2022/kW (batteries per kWh), real 2022 prices; no O&M or fuel costs. Storage covers PV home batteries and large-scale batteries, listed separately; no pumped hydro. Same exogenous paths as WEM."
+      },
+      {
+        "metricName": "Investment requirement",
+        "sector": "Power",
+        "sectorSegment": ["Not covered"],
+        "geography": ["Not covered"],
+        "timeResolution": "Not covered",
+        "dataFormat": "Not covered",
+        "granularity": ["Not covered"],
+        "scopeLimitations": "Not covered"
+      },
+      {
+        "metricName": "Asset lifetime",
+        "sector": "Power",
+        "sectorSegment": ["Power generation"],
+        "geography": ["DE"],
+        "timeResolution": "Other time resolution",
+        "dataFormat": "Text",
+        "granularity": [
+          "High-carbon assets lifetime face early retirement policy"
+        ],
+        "scopeLimitations": "The NECP gives statutory dates and states that model coal exit is earlier, but no plant-level retirement schedule or lifetime assumption. WAM coal use falls in line with WEM."
+      }
+    ]
+  }
+}
