@@ -66,13 +66,7 @@
         "value": "Moderate decrease"
       }
     ],
-    "energyEfficiency": [
-      {
-        "sector": "Power",
-        "geography": "TH",
-        "value": "No information"
-      }
-    ],
+    "energyEfficiency": [],
     "energyDemand": [
       {
         "sector": "Power",

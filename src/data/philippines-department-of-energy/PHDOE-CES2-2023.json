@@ -101,11 +101,6 @@
         "sector": "across sectors",
         "geography": "PH",
         "value": "Significant improvement"
-      },
-      {
-        "sector": "Power",
-        "geography": "PH",
-        "value": "Not applicable at this scope level"
       }
     ],
     "energyDemand": [

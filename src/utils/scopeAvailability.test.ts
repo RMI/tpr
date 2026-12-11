@@ -161,6 +161,22 @@ describe("scopeAvailability", () => {
       expect(av.hasGeography("VN")).toBe(false);
     });
 
+    it("ignore Energy efficiency of any sector (#1108)", () => {
+      const av = scopeAvailability(
+        {
+          dependencies: [],
+          keyFeatures: {
+            energyEfficiency: [entry("Steel", "VN", "Moderate improvement")],
+          },
+        } as unknown as PathwayMetadataType,
+        [],
+        { keyFeatures: true },
+      );
+
+      expect(av.hasSector("Steel")).toBe(false);
+      expect(av.hasGeography("VN")).toBe(false);
+    });
+
     it("count an array value with anything besides No information", () => {
       const av = scopeAvailability(
         withKeyFeatures(entry("Power", "TH", ["No information", "CCUS"])),

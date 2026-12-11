@@ -7,5 +7,10 @@
 import { buildTimeseriesFiles } from "./build-timeseries-files.ts";
 
 export default async function setup(): Promise<void> {
-  await buildTimeseriesFiles({ publicData: false });
+  const { errors } = await buildTimeseriesFiles({ publicData: false });
+  if (errors.length) {
+    throw new Error(
+      `build:timeseries found ${errors.length} problem(s); nothing was indexed:\n${errors.join("\n")}`,
+    );
+  }
 }
