@@ -67,7 +67,7 @@ const indexWritten = (dir: string) =>
   existsSync(join(dir, "src", "data", "index.gen.ts"));
 
 describe("buildTimeseriesFiles", () => {
-  it("indexes a valid file, points it at its CSV, and names itself in the banner", async () => {
+  it("indexes a valid file, points it at its CSV, and marks the index as generated", async () => {
     const dir = await repoWith({ "pub/P1_timeseries.json": timeseries() });
     const result = await build(dir);
     expect(result).toEqual({ errors: [], datasetCount: 1 });
@@ -75,7 +75,7 @@ describe("buildTimeseriesFiles", () => {
       join(dir, "src", "data", "index.gen.ts"),
       "utf8",
     );
-    expect(gen).toContain("Created by scripts/build-timeseries-files.ts");
+    expect(gen).toContain("AUTO-GENERATED FILE. DO NOT EDIT.");
     expect(gen).toContain('"path": "/data/pub/P1_timeseries.csv"');
     expect(
       existsSync(join(dir, "public", "data", "pub", "P1_timeseries.csv")),

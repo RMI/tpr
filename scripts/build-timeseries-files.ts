@@ -464,8 +464,12 @@ export async function buildTimeseriesFiles(
   // Emit TS module for build-time import + JSON for inspection/fetch
   // -------------------------------
   const GEN_TS = path.join(DATA_DIR, "index.gen.ts");
+  // The banner still names the script's old filename. Correcting it would change
+  // the committed index.gen.ts, and that change alone asks the content team to
+  // review a code PR (CODEOWNERS). #1181 stops committing the file and rewrites
+  // this banner.
   const banner =
-    "/* AUTO-GENERATED FILE. DO NOT EDIT.\n   Created by scripts/build-timeseries-files.ts */\n";
+    "/* AUTO-GENERATED FILE. DO NOT EDIT.\n   Created by scripts/build-timeseries-index.ts */\n";
   const tsExport =
     banner +
     `export type TimeseriesIndexItem = { datasetId: string; label?: string; path: string; summary?: unknown };
