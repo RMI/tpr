@@ -153,9 +153,21 @@ function toArray(v: unknown): string[] | null {
   return null;
 }
 
+export type BuildTimeseriesOptions = {
+  /**
+   * Also copy each dataset to public/data, write its CSV, and write
+   * public/data/index.json. Default true. The index points at the CSV URLs
+   * either way. Tests need only index.gen.ts, so the vitest globalSetup passes
+   * false and skips writing ~285 MB on every run.
+   */
+  publicData?: boolean;
+};
+
 // Exported so the vitest globalSetup (scripts/vitest-global-setup.ts) can run
 // it in process. It throws rather than exiting; the CLI wrapper below exits 1.
-export async function buildTimeseriesFiles(): Promise<void> {
+export async function buildTimeseriesFiles({
+  publicData = true,
+}: BuildTimeseriesOptions = {}): Promise<void> {
   if (!(await isDir(DATA_DIR))) {
     throw new Error(`Not found: ${DATA_DIR}`);
   }
@@ -320,7 +332,7 @@ export async function buildTimeseriesFiles(): Promise<void> {
   }
 
   const PUBLIC_DATA_DIR = path.join(ROOT, "public", "data");
-  await fs.mkdir(PUBLIC_DATA_DIR, { recursive: true });
+  if (publicData) await fs.mkdir(PUBLIC_DATA_DIR, { recursive: true });
 
   for (const [dsId, ds] of Object.entries(out.byDataset)) {
     logDebug(`Processing datasetId: ${dsId}`);
@@ -329,6 +341,20 @@ export async function buildTimeseriesFiles(): Promise<void> {
     const srcAbs = path.join(ROOT, "src", ds.path.replace(/^\//, "")); // -> "<root>/src/data/.../file.json"
     // Preserve subfolders under data/
     const relUnderData = ds.path.replace(/^\/?data\/?/, ""); // "foo/bar.json"
+    const publicUrl = `/data/${relUnderData.replace(/\.json$/i, ".csv")}`;
+    const pointAtCsv = () => {
+      // Rewrite in byDataset
+      ds.path = publicUrl;
+      // Rewrite all appearances in byPathway
+      const slots = itemsByDatasetId[dsId] ?? [];
+      for (const slot of slots) {
+        slot.arr[slot.idx].path = publicUrl;
+      }
+    };
+    if (!publicData) {
+      pointAtCsv();
+      continue;
+    }
     const destAbsJson = path.join(PUBLIC_DATA_DIR, relUnderData); // "<root>/public/data/foo/bar.json"
     await fs.mkdir(path.dirname(destAbsJson), { recursive: true });
     try {
@@ -470,16 +496,8 @@ export async function buildTimeseriesFiles(): Promise<void> {
       const csvData = exportRows.length > 0 ? jsonToCsv(exportRows) : "";
       const destAbsCsv = destAbsJson.replace(/\.json$/i, ".csv");
       await fs.writeFile(destAbsCsv, csvData, "utf8");
-      const publicUrl = `/data/${relUnderData.replace(/\.json$/i, ".csv")}`;
       logDebug(`  Generated CSV: ${publicUrl}`);
-
-      // Rewrite in byDataset
-      ds.path = publicUrl;
-      // Rewrite all appearances in byPathway
-      const slots = itemsByDatasetId[dsId] ?? [];
-      for (const slot of slots) {
-        slot.arr[slot.idx].path = publicUrl;
-      }
+      pointAtCsv();
     } catch (err) {
       console.error("Error copying or processing file:", srcAbs, err);
       if (err instanceof UnknownTaxonomyError) {
@@ -490,9 +508,11 @@ export async function buildTimeseriesFiles(): Promise<void> {
       if (DEBUG) logDebug("copyFile or CSV failed (skipping):", srcAbs);
     }
   }
-  logInfo(
-    `Copied dataset files to ${path.relative(ROOT, PUBLIC_DATA_DIR)} and generated CSVs.`,
-  );
+  if (publicData) {
+    logInfo(
+      `Copied dataset files to ${path.relative(ROOT, PUBLIC_DATA_DIR)} and generated CSVs.`,
+    );
+  }
   // -------------------------------
   // Emit TS module for build-time import + JSON for inspection/fetch
   // -------------------------------
@@ -519,9 +539,15 @@ export async function buildTimeseriesFiles(): Promise<void> {
     logInfo(`Wrote ${path.relative(ROOT, GEN_TS)}.`);
   }
 
-  const PUBLIC_INDEX = path.join(PUBLIC_DATA_DIR, "index.json");
-  await fs.writeFile(PUBLIC_INDEX, JSON.stringify(out, null, 2) + "\n", "utf8");
-  logInfo(`Wrote ${path.relative(ROOT, PUBLIC_INDEX)}`);
+  if (publicData) {
+    const PUBLIC_INDEX = path.join(PUBLIC_DATA_DIR, "index.json");
+    await fs.writeFile(
+      PUBLIC_INDEX,
+      JSON.stringify(out, null, 2) + "\n",
+      "utf8",
+    );
+    logInfo(`Wrote ${path.relative(ROOT, PUBLIC_INDEX)}`);
+  }
 
   if (DEBUG) {
     if (debugParseErrors.length) {

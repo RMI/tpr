@@ -1,28 +1,36 @@
 // @vitest-environment node
 // src/data/index.gen.ts is git-ignored, and scripts/vitest-global-setup.ts
-// generates it before the tests run. Check that it did, and that the module
-// agrees with the public/data copy the site fetches.
-import { existsSync, readFileSync } from "node:fs";
+// generates it before the tests run, without writing public/data. Check that it
+// did, and that the index points where the full build puts each dataset's CSV.
+import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { index } from "./index.gen";
 
-const ROOT = join(import.meta.dirname, "..", "..");
+const SRC = join(import.meta.dirname, "..");
 
 describe("generated timeseries index", () => {
-  it("matches public/data/index.json", () => {
-    const json: unknown = JSON.parse(
-      readFileSync(join(ROOT, "public", "data", "index.json"), "utf8"),
-    );
-    expect(index).toEqual(json);
+  const datasets = Object.values(index.byDataset);
+
+  it("lists at least one dataset", () => {
+    expect(datasets.length).toBeGreaterThan(0);
   });
 
-  it("lists at least one dataset, each with a file under public/", () => {
-    const datasets = Object.values(index.byDataset);
-    expect(datasets.length).toBeGreaterThan(0);
-    const missing = datasets
+  it("points each dataset at the CSV of a timeseries file in src/data", () => {
+    const bad = datasets
       .map((d) => d.path)
-      .filter((p) => !existsSync(join(ROOT, "public", p)));
-    expect(missing).toEqual([]);
+      .filter(
+        (p) =>
+          !/^\/data\/.+\.csv$/.test(p) ||
+          !existsSync(join(SRC, p.replace(/\.csv$/, ".json"))),
+      );
+    expect(bad).toEqual([]);
+  });
+
+  it("gives each pathway entry the same path as its dataset", () => {
+    const mismatched = Object.values(index.byPathway)
+      .flat()
+      .filter((item) => item.path !== index.byDataset[item.datasetId]?.path);
+    expect(mismatched).toEqual([]);
   });
 });

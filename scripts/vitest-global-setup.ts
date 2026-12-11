@@ -2,10 +2,10 @@
 //
 // src/data/index.gen.ts is generated from the timeseries files and git-ignored,
 // so a fresh clone has none. Generating it here covers every way tests start:
-// `npm test`, `npx vitest`, and the editor's runner. It also writes public/data,
-// as `npm run build:timeseries` does.
+// `npm test`, `npx vitest`, and the editor's runner. Tests don't read
+// public/data, so skip the dataset copies and CSVs that build and dev write.
 import { buildTimeseriesFiles } from "./build-timeseries-files.ts";
 
 export default async function setup(): Promise<void> {
-  await buildTimeseriesFiles();
+  await buildTimeseriesFiles({ publicData: false });
 }
