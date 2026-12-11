@@ -1,7 +1,8 @@
 // @vitest-environment node
 // src/data/index.gen.ts is git-ignored, and scripts/vitest-global-setup.ts
-// generates it before the tests run, without writing public/data. Check that it
-// did, and that the index points where the full build puts each dataset's CSV.
+// generates it before the tests run, index only (no public/data). Check that it
+// did, and that this index-only run points each dataset at its CSV URL, where a
+// successful full build puts it. It does not check a full build's own index.
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";

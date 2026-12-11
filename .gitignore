@@ -32,6 +32,8 @@ pnpm-debug.log*
 # and test run first)
 public/data/**/*
 src/data/index.gen.ts
+# A crashed write can leave its temp file behind
+src/data/index.gen.ts.*.tmp
 
 .tsbuildcache/node.tsbuildinfo
 tsconfig.app.tsbuildinfo

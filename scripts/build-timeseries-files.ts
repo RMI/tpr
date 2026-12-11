@@ -156,15 +156,18 @@ function toArray(v: unknown): string[] | null {
 export type BuildTimeseriesOptions = {
   /**
    * Also copy each dataset to public/data, write its CSV, and write
-   * public/data/index.json. Default true. The index points at the CSV URLs
-   * either way. Tests need only index.gen.ts, so the vitest globalSetup passes
-   * false and skips writing ~285 MB on every run.
+   * public/data/index.json. Default true. With false, each dataset still
+   * points at its CSV URL, as after a successful full build. (A full build
+   * whose CSV step fails for a dataset, other than on unknown taxonomy, leaves
+   * that one pointing at its .json.) Tests and lint need only index.gen.ts, so
+   * they pass false and skip writing ~285 MB on every run.
    */
   publicData?: boolean;
 };
 
-// Exported so the vitest globalSetup (scripts/vitest-global-setup.ts) can run
-// it in process. It throws rather than exiting; the CLI wrapper below exits 1.
+// Called by the CLI (build-timeseries-files.cli.ts) and, in process, by the
+// vitest globalSetup (vitest-global-setup.ts). It throws rather than exiting;
+// the CLI exits 1. This module has no top-level side effects.
 export async function buildTimeseriesFiles({
   publicData = true,
 }: BuildTimeseriesOptions = {}): Promise<void> {
@@ -530,12 +533,21 @@ export async function buildTimeseriesFiles({
   export default index;
   `;
   // Write only when the content changed, so a dev server or test watcher
-  // doesn't see a change on every run.
+  // doesn't see a change on every run. Write a temp file and rename it over
+  // the old one, so a dev server or another run (dev, test and lint all
+  // generate it) never reads a half-written module.
   const current = await fs.readFile(GEN_TS, "utf8").catch(() => null);
   if (current === tsExport) {
     logInfo(`${path.relative(ROOT, GEN_TS)} is up to date.`);
   } else {
-    await fs.writeFile(GEN_TS, tsExport, "utf8");
+    const tmp = `${GEN_TS}.${process.pid}.tmp`;
+    try {
+      await fs.writeFile(tmp, tsExport, "utf8");
+      await fs.rename(tmp, GEN_TS);
+    } catch (e) {
+      await fs.rm(tmp, { force: true });
+      throw e;
+    }
     logInfo(`Wrote ${path.relative(ROOT, GEN_TS)}.`);
   }
 
@@ -571,17 +583,4 @@ export async function buildTimeseriesFiles({
       throw new Error("STRICT mode: failing due to invalid timeseries.");
     }
   }
-}
-
-// Run only when executed directly (`npm run build:timeseries`), not when
-// imported.
-const isCli =
-  process.argv[1] !== undefined &&
-  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
-
-if (isCli) {
-  buildTimeseriesFiles().catch((e) => {
-    logError("Fatal:", e instanceof Error ? e.message : String(e));
-    process.exit(1);
-  });
 }
