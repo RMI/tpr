@@ -71,10 +71,10 @@ Running the preparation pipeline as it stands and bringing its output into the s
    - **Clean:** the report lists every file as `NEW` (a dataset the site doesn't have yet) or `UPD` (one it has). The pipeline prepares every source each time, so most files will be `UPD` with no real change. Say how many are new, name them, and **ask the person to confirm** before going on.
    - **"Not in this import, left as they are":** datasets the site has but this run didn't produce. The import never deletes them. On an up-to-date `main` of the preparation repository there should be none; if there are, say which and suggest checking with a developer before going on.
 
-7. **Import.** Run the same command without `--dry-run`, then `npm run build:timeseries` and `npm run schema:check`.
+7. **Import.** Run the same command without `--dry-run`, then `npm run build:timeseries` and `npm run schema:check`. `build:timeseries` fails on an unknown sector, metric or technology; treat that like an import error. What it writes (`src/data/index.gen.ts`, `public/data/`) is git-ignored and never part of the pull request.
 
 8. **Check what changed.** Run `git status --short`.
-   - Only files under `src/data/` may have changed, and the generated `src/data/index.gen.ts` counts as one of them. Anything else: stop and ask a developer.
+   - Only JSON files under `src/data/` may have changed. Anything else, including a `src/data/index.gen.ts` line (it is git-ignored, so it should never appear): stop and ask a developer.
    - Summarise the changes by publication: new files are the `??` lines of `git status --short`, and `git diff --stat` shows how much the existing ones changed. `git diff` alone leaves out new files.
    - No changes at all means the site already has this data. Say so, and stop without a pull request.
 
