@@ -89,16 +89,6 @@
         "sector": "across sectors",
         "geography": "ASEAN",
         "value": "Significant improvement"
-      },
-      {
-        "sector": "Buildings",
-        "geography": "ASEAN",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "ASEAN",
-        "value": "Not applicable at this scope level"
       }
     ],
     "energyDemand": [

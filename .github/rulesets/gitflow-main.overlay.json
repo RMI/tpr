@@ -31,10 +31,6 @@
           {
             "context": "Unit Tests / Run unit tests",
             "integration_id": 15368
-          },
-          {
-            "context": "Check generated timeseries index / Check generated timeseries index",
-            "integration_id": 15368
           }
         ]
       }

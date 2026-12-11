@@ -90,11 +90,6 @@
         "sector": "across sectors",
         "geography": "Global",
         "value": "Moderate improvement"
-      },
-      {
-        "sector": "Steel",
-        "geography": "North America",
-        "value": "No information"
       }
     ],
     "energyDemand": [

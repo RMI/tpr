@@ -7,6 +7,8 @@ export default defineConfig({
     globals: true,
     environment: "jsdom",
     pool: "threads",
+    // Generates src/data/index.gen.ts (git-ignored) once, before any worker.
+    globalSetup: ["./scripts/vitest-global-setup.ts"],
     setupFiles: ["./src/test/setup.ts", "./src/test/failOnReactWarnings.ts"],
     restoreMocks: true,
     // Vitest only skips node_modules and .git by default; never run tests
