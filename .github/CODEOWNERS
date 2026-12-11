@@ -19,11 +19,6 @@
 /src/content/**/*.json  @Antoine-Lalechere @htbarton @Birdwalker5 @RMI/pbtar @jacobvjk
 /docs/content/          @Antoine-Lalechere @htbarton @Birdwalker5 @RMI/pbtar @jacobvjk
 
-# Generated from the timeseries files by `npm run build:timeseries`, so every
-# benchmark data PR changes it. The required "Check generated timeseries index"
-# check fails if it doesn't match the data, so it can't carry hand edits.
-/src/data/index.gen.ts  @Antoine-Lalechere @htbarton @Birdwalker5 @RMI/pbtar @jacobvjk
-
 # The list of publishers, which the content team extends when a new pathway
 # needs one (#1172). Only this file: the rest of the publication schema stays
 # developer-only.
