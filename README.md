@@ -101,6 +101,8 @@ Neither part is edited by hand. Data people fill in a shared workbook or run a p
    npm run schema:check
    ```
 
+   `npm run build:timeseries` checks that the data builds: an unknown sector, metric or technology fails it. What it writes (`src/data/index.gen.ts` and `public/data/`) is git-ignored, so only your data files go in the pull request.
+
 3. **Review and publish.** Open a pull request, check the charts and the data download on the preview site, then merge.
 
 The file formats and every validation rule are described in [`src/data/README.md`](src/data/README.md).
@@ -119,6 +121,8 @@ To install Node.js, follow the [official installation guide](https://nodejs.org/
 cd tpr
 npm install
 ```
+
+`src/data/index.gen.ts` is generated from the timeseries files and git-ignored. `npm run dev`, `npm run build`, `npm run lint` and `npm test` all generate it first. On a fresh clone, until one of them (or `npm run build:timeseries`) has run, your editor reports the `../data/index.gen` import as missing.
 
 2. Running the Frontend
    You can locally serve the frontend _alone_ with:

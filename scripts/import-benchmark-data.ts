@@ -293,7 +293,7 @@ async function main() {
   );
   await commitWrites(staged);
   console.info(
-    `\nWrote ${planned.length} file(s). Run \`npm run build:timeseries\` and \`npm run schema:check\` next.`,
+    `\nWrote ${planned.length} file(s). Run \`npm run build:timeseries\` (it checks the data builds; what it writes is git-ignored) and \`npm run schema:check\` next.`,
   );
 }
 

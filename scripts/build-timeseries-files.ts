@@ -4,14 +4,19 @@
 //
 // Every problem is fatal (#1121): a file that does not parse, a timeseries
 // without an `id` or `pathwayId`, two files with the same `id`, and any error
-// while copying a file or writing its CSV. The script exits 1 without writing
-// the index. It works in two passes: first it reads and indexes every file, and
-// lists every problem that pass finds; only if there are none does it copy the
-// files and write the CSVs, listing every problem of that pass. So a copy or CSV
-// problem (an unknown metric, say) shows up once the first pass is clean.
+// while copying a file or writing its CSV. Nothing is written, and the CLI
+// (build-timeseries-files.cli.ts) exits 1. It works in two passes: first it
+// reads and indexes every file, and lists every problem that pass finds; only
+// if there are none does it copy the files and write the CSVs, listing every
+// problem of that pass. So a copy or CSV problem (an unknown metric, say) shows
+// up once the first pass is clean. The index-only mode (`publicData: false`,
+// `--index-only`), used by tests and lint, skips the second pass.
 // `npm run schema:check` reports all of these files in one run, with more
-// detail; this is the build's own guard, for when it runs alone (`prebuild`,
-// `predev`).
+// detail, and also rejects an unknown sector, metric or technology; this is
+// the build's own guard, for when it runs alone (`prebuild`, `predev`).
+//
+// This module has no side effects on import. The CLI runs it, and so does the
+// vitest globalSetup (vitest-global-setup.ts), in process.
 //
 // Env flags:
 //   - TS_INDEX_DEBUG=1 : verbose logs for skipped non-timeseries files & rows
@@ -39,6 +44,13 @@ import {
 } from "./timeseries-csv.ts";
 
 const DEBUG = process.env.TS_INDEX_DEBUG === "1";
+
+// The repo root, from this file's location rather than the cwd, so the vitest
+// globalSetup finds it whatever directory the runner starts in.
+const DEFAULT_ROOT = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "..",
+);
 
 type Header = {
   $schema?: string;
@@ -76,9 +88,6 @@ function logDebug(...args: any[]) {
 }
 function logInfo(...args: any[]) {
   console.log("[timeseries-index]", ...args);
-}
-function logError(...args: any[]) {
-  console.error("[timeseries-index]", ...args);
 }
 
 function sanitizeStrings<T>(obj: T): T {
@@ -323,17 +332,35 @@ function computeSummary(rawData: unknown): Record<string, unknown> {
   return computed;
 }
 
+export type BuildTimeseriesOptions = {
+  /** The repo root. Default: the parent of this script's folder. */
+  root?: string;
+  /**
+   * Also copy each dataset to public/data, write its CSV, and write
+   * public/data/index.json. Default true. With false, only index.gen.ts is
+   * written, with each dataset pointing at its CSV URL as a full build would
+   * (a full build that can't write a CSV fails instead). The copy and CSV
+   * pass, and the problems it would find, are skipped. Tests and lint need
+   * only index.gen.ts, so they pass false and skip writing ~285 MB.
+   */
+  publicData?: boolean;
+};
+
 /**
- * Build the index and the public copies for the repo rooted at `root`.
+ * Build the index, and the public copies unless `publicData` is false.
  *
  * Returns the problems found rather than exiting, so tests can call it. The
  * index files are written only when there are none. Problems reading and
  * indexing the files are all listed together; the copy and CSV pass runs only
  * once those are fixed, then lists all of its own.
  */
-export async function buildTimeseriesFiles(
-  root: string = process.cwd(),
-): Promise<{ errors: string[]; datasetCount: number }> {
+export async function buildTimeseriesFiles({
+  root = DEFAULT_ROOT,
+  publicData = true,
+}: BuildTimeseriesOptions = {}): Promise<{
+  errors: string[];
+  datasetCount: number;
+}> {
   const DATA_DIR = path.join(root, "src", "data");
   const PUBLIC_DATA_DIR = path.join(root, "public", "data");
   const rel = (p: string) => path.relative(root, p);
@@ -426,7 +453,7 @@ export async function buildTimeseriesFiles(
   // -------------------------------
   // Copy dataset files to public/ and point the index at the CSV download
   // -------------------------------
-  await fs.mkdir(PUBLIC_DATA_DIR, { recursive: true });
+  if (publicData) await fs.mkdir(PUBLIC_DATA_DIR, { recursive: true });
 
   for (const [dsId, ds] of Object.entries(out.byDataset)) {
     logDebug(`Processing datasetId: ${dsId}`);
@@ -434,6 +461,18 @@ export async function buildTimeseriesFiles(
     // Preserve subfolders under data/
     const relUnderData = ds.path.replace(/^\/?data\/?/, ""); // "foo/bar.json"
     const destAbsJson = path.join(PUBLIC_DATA_DIR, relUnderData);
+    const publicUrl = `/data/${relUnderData.replace(/\.json$/i, ".csv")}`;
+    // Point both views of the dataset at the download.
+    const pointAtCsv = () => {
+      ds.path = publicUrl;
+      for (const pid of ds.pathwayIds)
+        for (const item of out.byPathway[pid])
+          if (item.datasetId === dsId) item.path = publicUrl;
+    };
+    if (!publicData) {
+      pointAtCsv();
+      continue;
+    }
     try {
       await fs.mkdir(path.dirname(destAbsJson), { recursive: true });
       await fs.copyFile(srcAbs, destAbsJson);
@@ -445,14 +484,8 @@ export async function buildTimeseriesFiles(
       const csvData = exportRows.length > 0 ? jsonToCsv(exportRows) : "";
       const destAbsCsv = destAbsJson.replace(/\.json$/i, ".csv");
       await fs.writeFile(destAbsCsv, csvData, "utf8");
-      const publicUrl = `/data/${relUnderData.replace(/\.json$/i, ".csv")}`;
       logDebug(`  Generated CSV: ${publicUrl}`);
-
-      // Point both views of the dataset at the download.
-      ds.path = publicUrl;
-      for (const pid of ds.pathwayIds)
-        for (const item of out.byPathway[pid])
-          if (item.datasetId === dsId) item.path = publicUrl;
+      pointAtCsv();
     } catch (e) {
       // Fatal (#1121): leaving the entry on its source .json path would
       // publish a download link that points nowhere.
@@ -462,20 +495,18 @@ export async function buildTimeseriesFiles(
     }
   }
   if (errors.length) return { errors, datasetCount: 0 };
-  logInfo(
-    `Copied dataset files to ${rel(PUBLIC_DATA_DIR)} and generated CSVs.`,
-  );
+  if (publicData) {
+    logInfo(
+      `Copied dataset files to ${rel(PUBLIC_DATA_DIR)} and generated CSVs.`,
+    );
+  }
 
   // -------------------------------
   // Emit TS module for build-time import + JSON for inspection/fetch
   // -------------------------------
   const GEN_TS = path.join(DATA_DIR, "index.gen.ts");
-  // The banner still names the script's old filename. Correcting it would change
-  // the committed index.gen.ts, and that change alone asks the content team to
-  // review a code PR (CODEOWNERS). #1181 stops committing the file and rewrites
-  // this banner.
   const banner =
-    "/* AUTO-GENERATED FILE. DO NOT EDIT.\n   Created by scripts/build-timeseries-index.ts */\n";
+    "/* AUTO-GENERATED FILE. DO NOT EDIT OR COMMIT (it is git-ignored).\n   Created by scripts/build-timeseries-files.ts: npm run build:timeseries */\n";
   const tsExport =
     banner +
     `export type TimeseriesIndexItem = { datasetId: string; label?: string; path: string; summary?: unknown };
@@ -486,30 +517,34 @@ export async function buildTimeseriesFiles(
   export const index: TimeseriesIndex = ${JSON.stringify(out, null, 2)} as const;
   export default index;
   `;
-  await fs.writeFile(GEN_TS, tsExport, "utf8");
-  logInfo(`Wrote ${rel(GEN_TS)}.`);
+  // Write only when the content changed, so a dev server or test watcher
+  // doesn't see a change on every run. Write a temp file and rename it over
+  // the old one, so a dev server or another run (dev, test and lint all
+  // generate it) never reads a half-written module.
+  const current = await fs.readFile(GEN_TS, "utf8").catch(() => null);
+  if (current === tsExport) {
+    logInfo(`${rel(GEN_TS)} is up to date.`);
+  } else {
+    const tmp = `${GEN_TS}.${process.pid}.tmp`;
+    try {
+      await fs.writeFile(tmp, tsExport, "utf8");
+      await fs.rename(tmp, GEN_TS);
+    } catch (e) {
+      await fs.rm(tmp, { force: true });
+      throw e;
+    }
+    logInfo(`Wrote ${rel(GEN_TS)}.`);
+  }
 
-  const PUBLIC_INDEX = path.join(PUBLIC_DATA_DIR, "index.json");
-  await fs.writeFile(PUBLIC_INDEX, JSON.stringify(out, null, 2) + "\n", "utf8");
-  logInfo(`Wrote ${rel(PUBLIC_INDEX)}`);
+  if (publicData) {
+    const PUBLIC_INDEX = path.join(PUBLIC_DATA_DIR, "index.json");
+    await fs.writeFile(
+      PUBLIC_INDEX,
+      JSON.stringify(out, null, 2) + "\n",
+      "utf8",
+    );
+    logInfo(`Wrote ${rel(PUBLIC_INDEX)}`);
+  }
 
   return { errors, datasetCount: Object.keys(byDataset).length };
-}
-
-async function main() {
-  const { errors } = await buildTimeseriesFiles();
-  if (errors.length) {
-    for (const e of errors) logError(e);
-    logError(
-      `${errors.length} problem(s); nothing was indexed. Run \`npm run schema:check\` for details.`,
-    );
-    process.exit(1);
-  }
-}
-
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
-  main().catch((e) => {
-    logError("Fatal:", e instanceof Error ? e.message : String(e));
-    process.exit(1);
-  });
 }

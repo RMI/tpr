@@ -58,9 +58,9 @@ afterEach(async () => {
 });
 
 /** Build quietly: the script logs its progress. */
-async function build(dir: string) {
+async function build(dir: string, opts: { publicData?: boolean } = {}) {
   vi.spyOn(console, "log").mockImplementation(() => {});
-  return buildTimeseriesFiles(dir);
+  return buildTimeseriesFiles({ root: dir, ...opts });
 }
 
 const indexWritten = (dir: string) =>
@@ -75,7 +75,8 @@ describe("buildTimeseriesFiles", () => {
       join(dir, "src", "data", "index.gen.ts"),
       "utf8",
     );
-    expect(gen).toContain("AUTO-GENERATED FILE. DO NOT EDIT.");
+    expect(gen).toContain("AUTO-GENERATED FILE. DO NOT EDIT OR COMMIT");
+    expect(gen).toContain("Created by scripts/build-timeseries-files.ts");
     expect(gen).toContain('"path": "/data/pub/P1_timeseries.csv"');
     expect(
       existsSync(join(dir, "public", "data", "pub", "P1_timeseries.csv")),
@@ -166,6 +167,56 @@ describe("buildTimeseriesFiles", () => {
       "pub/P1_timeseries.json": timeseries(),
     });
     expect(await build(dir)).toEqual({ errors: [], datasetCount: 1 });
+  });
+
+  it("leaves an unchanged index.gen.ts alone", async () => {
+    const dir = await repoWith({ "pub/P1_timeseries.json": timeseries() });
+    await build(dir, { publicData: false });
+    const log = vi.spyOn(console, "log").mockImplementation(() => {});
+    await buildTimeseriesFiles({ root: dir, publicData: false });
+    expect(log).toHaveBeenCalledWith(
+      "[timeseries-index]",
+      "src/data/index.gen.ts is up to date.",
+    );
+  });
+
+  describe("with publicData: false (tests and lint)", () => {
+    it("writes only index.gen.ts, pointing at the CSV a full build writes", async () => {
+      const dir = await repoWith({ "pub/P1_timeseries.json": timeseries() });
+      expect(await build(dir, { publicData: false })).toEqual({
+        errors: [],
+        datasetCount: 1,
+      });
+      const gen = await readFile(
+        join(dir, "src", "data", "index.gen.ts"),
+        "utf8",
+      );
+      expect(gen).toContain('"path": "/data/pub/P1_timeseries.csv"');
+      expect(existsSync(join(dir, "public"))).toBe(false);
+    });
+
+    it("still fails on the indexing pass's problems, writing nothing", async () => {
+      const dir = await repoWith({
+        "pub/a_timeseries.json": timeseries({ id: undefined }),
+      });
+      const { errors } = await build(dir, { publicData: false });
+      expect(errors).toEqual([
+        'src/data/pub/a_timeseries.json: timeseries has no "id"',
+      ]);
+      expect(indexWritten(dir)).toBe(false);
+    });
+
+    it("skips the CSV pass, so a row the taxonomy can't look up is left to schema:check", async () => {
+      const dir = await repoWith({
+        "pub/P1_timeseries.json": timeseries({
+          data: [row({ sector: "steel", technology: null })],
+        }),
+      });
+      expect(await build(dir, { publicData: false })).toEqual({
+        errors: [],
+        datasetCount: 1,
+      });
+    });
   });
 
   it("lists every problem of the indexing pass in one run", async () => {

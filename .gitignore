@@ -28,8 +28,12 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# Generated/copied files
+# Generated/copied files, by `npm run build:timeseries` (which build, dev, lint
+# and test run first)
 public/data/**/*
+src/data/index.gen.ts
+# A crashed write can leave its temp file behind
+src/data/index.gen.ts.*.tmp
 
 .tsbuildcache/node.tsbuildinfo
 tsconfig.app.tsbuildinfo
