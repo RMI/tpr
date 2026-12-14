@@ -30,7 +30,7 @@
       "ASEAN": ["BN", "KH", "ID", "LA", "MY", "MM", "PH", "SG", "TH", "VN"]
     }
   },
-  "pathwayType": "Exploratory",
+  "pathwayType": "Not a real pathway type",
   "modelYearStart": 2022,
   "modelYearEnd": 2050,
   "sectors": [
