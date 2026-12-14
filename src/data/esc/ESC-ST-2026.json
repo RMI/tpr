@@ -1,6 +1,6 @@
 {
   "$schema": "http://pathways.rmi.org/schema/pathwayMetadata.v2.json",
-  "id": "ESC-FOW-2026",
+  "id": "ESC-ST-2026",
   "publication": {
     "title": {
       "full": "Innovating to Net Zero 2026: Scaling flexibility to meet the five peaks challenge"
@@ -10,25 +10,28 @@
       "short": "ESC"
     },
     "year": 2026,
-    "month": 2,
     "city": "Birmingham",
-    "license": "Energy Systems Catapult Limited Licence",
+    "license": "2026 Energy Systems Catapult",
     "links": [
       {
-        "description": "Report, technical annex and interactive dashboard",
+        "description": "Report",
         "url": "https://es.catapult.org.uk/innovating-to-net-zero-2026-interactive-dashboard-and-report/"
       },
       {
-        "description": "Dataset (interactive workbook)",
+        "description": "Technical Annex",
+        "url": "https://es.catapult.org.uk/innovating-to-net-zero-2026-interactive-dashboard-and-report/"
+      },
+      {
+        "description": "Dataset",
         "url": "https://public.tableau.com/views/ITNZworkbook/Consumption"
       }
     ]
   },
   "name": {
-    "full": "Further Offshore Wind",
-    "short": "FOW"
+    "full": "Steady Transition",
+    "short": "ST"
   },
-  "description": "Normative UK net-zero 2050 pathway; Clean Power 2030 met with extra offshore wind and batteries.",
+  "description": "Normative UK net-zero 2050 pathway; misses Clean Power 2030 but meets Carbon Budget 6.",
   "geography": {
     "country": {
       "GB": ["GB"]
@@ -63,7 +66,7 @@
       "technologies": []
     }
   ],
-  "pathwayDescription": "Energy Systems Catapult’s Further Offshore Wind (FOW) scenario is a normative pathway in which the UK energy system meets the Sixth Carbon Budget and reaches net zero by 2050, delivering Clean Power 2030 through the most renewables-heavy build of the four scenarios. FOW prescribes 2030 capacities from the National Energy System Operator’s (NESO’s) “Further Flex and Renewables” scenario: at least 50.6 GW of offshore wind, 27.4 GW of static batteries and 7.9 GW of long-duration storage, including the only compressed air energy storage in the publication. Beyond 2030, the Energy Systems Modelling Environment (ESME) chooses the least-cost system. Together with High Renewables, FOW has the lowest total system costs to 2050, about 1.5% (around £70 billion) below the Steady Transition scenario. Because existing gas plants, renewables and batteries cover most needs early on, FOW builds hydrogen-fired turbines more slowly than the other scenarios and adds no gas with carbon capture until 2035. FOW is the publication’s main case study for flexibility: most of its hourly dispatch charts show this scenario, illustrating how batteries, smart electric vehicle charging, vehicle-to-grid and hydrogen storage balance a wind-dominated system. It is also the only scenario mapped for network congestion. Without reinforcement, Scotland, North Wales and the East of England face serious congestion by 2040, and southern Scotland remains constrained even after planned upgrades. The publication does not report emissions trajectories or a temperature outcome.",
+  "pathwayDescription": "Energy Systems Catapult’s Steady Transition (ST) scenario is a normative pathway in which the UK energy system still meets the Sixth Carbon Budget and reaches net zero by 2050, but does not achieve Clean Power 2030. Power-sector decarbonisation proceeds more slowly, with lower renewable deployment and greater reliance on unabated gas generation through the 2030s. ST serves as the publication’s comparator for the three Clean Power 2030 scenarios: it is the most expensive of the four, with total system costs to 2050 about 1.5% (around £70 billion) higher than High Renewables and Further Offshore Wind. With fewer renewables, ST leans more on firm low-carbon generation. It has the largest nuclear fleet (around 29 GW by 2040) and the most gas power with carbon capture and storage (3.7 GW). This keeps its supply and demand gaps the smallest of the four, including a Peak Duration Gap of around 9 TWh in 2040, and it needs the least hydrogen storage (around 2.5 TWh by 2040). At the same time, ST holds static batteries at 10 GW and relies most heavily on households for intra-day flexibility, with smart electric vehicle charging shifting up to 49 GW of demand by 2040. Electricity consumption rises by around 67% between 2024 and 2040. The publication does not report emissions trajectories or a temperature outcome, so the pathway is best used to compare capacity and flexibility needs against the faster Clean Power 2030 scenarios.",
   "metric": ["Capacity", "Generation"],
   "keyFeatures": {
     "emissionsTrajectory": [
@@ -83,11 +86,6 @@
         "sector": "across sectors",
         "geography": "GB",
         "value": "No information"
-      },
-      {
-        "sector": "Power",
-        "geography": "GB",
-        "value": "Not applicable at this scope level"
       }
     ],
     "energyDemand": [
@@ -113,7 +111,7 @@
       {
         "sector": "across sectors",
         "geography": "GB",
-        "value": ["Phaseout dates", "Target technology shares", "Other"]
+        "value": ["Phaseout dates", "Other"]
       },
       {
         "sector": "Power",
@@ -201,66 +199,66 @@
     ]
   },
   "coreDrivers": {
-    "policies": "Clean Power 2030 is met by fixing 2030 capacities to the National Energy System Operator's Further Flex and Renewables scenario, the most renewables-heavy option. This sets at least 50.6 GW of offshore wind, 27.4 GW of batteries and 7.9 GW of long-duration storage by 2030. Sales of new petrol, diesel and hybrid cars and vans end after 2030, and new heavy goods vehicles must be zero-emission between 2035 and 2040, which drives transport electrification.",
-    "emissionsTargets": "The UK energy system must stay within the Sixth Carbon Budget and interim carbon budgets and reach net zero by 2050. This pathway meets these limits with the most offshore wind and batteries in this report.",
-    "technologyCosts": "The pathway is a least-cost optimisation. Long-duration storage is fixed at 7.9 GW but not expanded because of its cost. Gas with carbon capture is not built until 2035 (1 GW), and hydrogen turbines scale slowly at first because renewables, batteries and existing gas plants are enough. System cost to 2050 is the joint lowest in this report, about 1.5% (around £70 billion) below the Steady Transition pathway.",
+    "policies": "Clean Power 2030 is not applied, so the power sector decarbonises more slowly and relies on unabated gas for longer. Minimum builds are limited to existing offshore wind and 10 GW of batteries by 2030. Sales of new petrol, diesel and hybrid cars and vans end after 2030, and new heavy goods vehicles must be zero-emission between 2035 and 2040, which drives transport electrification.",
+    "emissionsTargets": "The UK energy system must stay within the Sixth Carbon Budget and interim carbon budgets and reach net zero by 2050. This is the only pathway in this report that meets these limits without the Clean Power 2030 constraint.",
+    "technologyCosts": "The pathway is a least-cost optimisation under slower renewables growth, which makes it the most expensive pathway in this report. Costs favour more firm low-carbon plant, with 3.7 GW of gas with carbon capture by 2040, the most in this report. Removing this option raises system cost by about 0.5% (£22 billion). Static batteries stay at 10 GW because electric vehicle flexibility is cheaper.",
     "investmentChange": null,
-    "macroeconomicDrivers": "Energy service demand rises with assumed population growth and new loads such as data centres and direct air capture plants. Data centres use about 28 TWh by 2040, around 5% of electricity demand. Together with electrification, this raises electricity consumption to about 78% above 2024 levels by 2040. The report does not name the source of its population or economic projections.",
-    "behavioralShifts": "Households are assumed to allow smart charging and vehicle-to-grid use of their electric vehicles, which replaces further static battery build after 2030. This only holds if consumers agree to it. By 2040, smart charging shifts up to 43 GW and vehicle-to-grid discharges up to 26 GW. With the largest static battery fleet in this report (27.4 GW), this pathway relies least on consumers.",
+    "macroeconomicDrivers": "Energy service demand rises with assumed population growth and new loads such as data centres and direct air capture plants. Data centres use about 28 TWh by 2040, around 5% of electricity demand. Together with electrification, this raises electricity consumption to about 67% above 2024 levels by 2040. The report does not name the source of its population or economic projections.",
+    "behavioralShifts": "Households are assumed to allow smart charging and vehicle-to-grid use of their electric vehicles, which replaces further static battery build after 2030. This only holds if consumers agree to it. This pathway relies on consumers the most, with smart charging shifting up to 49 GW by 2040, the highest in this report, plus 26 GW of vehicle-to-grid and only 10 GW of static batteries.",
     "otherDrivers": null
   },
   "dependencies": [
     {
       "dependency_name": "Policy strategy",
-      "dependency_description": "The pathway is only reachable if Clean Power 2030 delivers the National Energy System Operator's Further Flex and Renewables build, the most ambitious option. This means 50.6 GW of offshore wind, 27.4 GW of batteries and 7.9 GW of long-duration storage by 2030. It also needs cap and floor support for long-duration storage, and support for small modular reactors and hydrogen after 2030.",
+      "dependency_description": "The pathway does not rely on Clean Power 2030, so near-term renewables policy matters less. It still needs support for firm low-carbon plant after 2030, including a competitive revenue mechanism for small modular reactors and business models for 3.7 GW of gas with carbon capture. Nuclear reaches about 29 GW by 2040, the most in this report. More unabated gas is kept under a reformed capacity market.",
       "sector": "Power",
       "evidence_type": "Qualitative"
     },
     {
       "dependency_name": "Regulatory framework",
-      "dependency_description": "With the most batteries and offshore wind in this report, the pathway is most exposed to rules on network congestion. Without locational pricing, the system operator must often redispatch plants, and small assets struggle to access its markets. The report calls for local constraint markets and five-minute settlement, and for nodal pricing to be reconsidered after 2030.",
+      "dependency_description": "The pathway builds about 29 GW of nuclear and 3.7 GW of gas with carbon capture by 2040, which depends on simpler nuclear regulation. The report cites a government review that found risk aversion and high process costs. With only 10 GW of static batteries, the pathway also needs retail rules and a standard for two-way charging to unlock electric vehicle flexibility.",
       "sector": "Power",
       "evidence_type": "Qualitative"
     },
     {
       "dependency_name": "Market and economics",
-      "dependency_description": "The pathway has the joint lowest system cost in this report, about 1.5% (around £70 billion) below the Steady Transition pathway. This depends on revenue for its large battery, long-duration storage and offshore wind fleet. The report finds current carbon prices fail to reward batteries and long-duration storage, so stronger price signals and cap and floor support for storage are needed.",
+      "dependency_description": "This is the most expensive pathway in this report, so its outcome depends less on new flexibility markets and more on financing firm low-carbon plant. Removing gas with carbon capture raises system cost by about 0.5% (£22 billion). Without new nuclear, costs rise by up to 1.1% (£50 billion), so access to capital for nuclear and carbon capture is the main economic constraint.",
       "sector": "Power",
       "evidence_type": "Quantitative"
     },
     {
       "dependency_name": "Public acceptance",
-      "dependency_description": "The pathway has the largest static battery fleet in this report (27.4 GW), so planning objections over noise, fire risk, safety and appearance matter most here. It also uses 5.3 TWh of hydrogen storage, and the report flags public safety and environmental concerns about hydrogen networks and salt caverns.",
+      "dependency_description": "The pathway has 10 GW of static batteries and about 2.2 TWh of hydrogen storage by 2040, the least hydrogen storage in this report. The acceptance issues the report raises for batteries and hydrogen therefore apply on a smaller scale. The report does not discuss public opposition to the larger nuclear fleet.",
       "sector": "Power",
       "evidence_type": "Anecdotal"
     },
     {
       "dependency_name": "Consumer and client behavior",
-      "dependency_description": "The pathway assumes 43 GW of smart charging and 26 GW of vehicle-to-grid by 2040. However, its static battery fleet of 27.4 GW, the largest in this report, reduces its dependence on consumer uptake. The report notes that consumer acceptance of turning down heat pumps and of hybrid heating remains uncertain.",
+      "dependency_description": "The pathway relies on consumers more than any other in this report, with up to 49 GW of smart charging and 26 GW of vehicle-to-grid by 2040, and only 10 GW of static batteries. If electric vehicle flexibility falls short, the report expects more static batteries to be built. It also stresses rolling out two-way chargers before consumers commit to vehicles that cannot use them.",
       "sector": "Power",
       "evidence_type": "Quantitative"
     },
     {
       "dependency_name": "Infrastructure and logistics",
-      "dependency_description": "This is the only pathway in this report with mapped network congestion. Without reinforcement, Scotland, North Wales and the East of England face serious congestion in 2040 from concentrated offshore wind. Planned upgrades help, but southern Scotland stays constrained. Hourly modelling shows batteries, electric vehicles and storage balancing the system, while interconnectors only import and are not used at peak times.",
+      "dependency_description": "With fewer renewables and more nuclear and gas with carbon capture, the pathway adds less remote generation that needs new transmission. It still needs CO2 transport and storage for 3.7 GW of gas with carbon capture, and the existing gas network for unabated peaking plant. Hourly modelling of the 2040 Peak Duration Gap shows nuclear running close to constantly as baseload.",
       "sector": "Power",
-      "evidence_type": "Quantitative"
+      "evidence_type": "Qualitative"
     },
     {
       "dependency_name": "Technology",
-      "dependency_description": "The pathway needs 12.4 GW of hydrogen turbines by 2040, small modular reactors, vehicle-to-grid and 1 GW of compressed air storage, which appears only in this pathway. The report says long-duration storage will only scale if innovation cuts its cost. Gas with carbon capture is not built until 2035, making this the pathway least reliant on this technology in this report.",
+      "dependency_description": "The pathway relies most in this report on gas with carbon capture (3.7 GW by 2040), which the report finds too expensive to deploy widely without better capture rates and process innovation. It also needs small modular reactors and 11.1 GW of hydrogen turbines. Hydrogen storage is about 2.2 TWh by 2040, less than half that of any other pathway in this report.",
       "sector": "Power",
       "evidence_type": "Quantitative"
     },
     {
       "dependency_name": "Resource availability",
-      "dependency_description": "Biomass is capped at 141 TWh of domestic supply plus 34 TWh of imports by 2050, and hydrogen made from gas with carbon capture depends on gas imports. The pathway keeps about 26 GW of unabated gas capacity in 2040, the most in this report. Offshore wind siting depends on available sea area and grid connection points.",
+      "dependency_description": "With the most gas with carbon capture in this report (3.7 GW), the pathway depends most on natural gas supply for baseload generation. Biomass is capped at 141 TWh of domestic supply plus 34 TWh of imports by 2050. Removing gas with carbon capture adds up to 0.5 GW of biomass with carbon capture, which puts pressure on the capped biomass supply.",
       "sector": "Power",
       "evidence_type": "Quantitative"
     },
     {
       "dependency_name": "Environmental impacts and ecosystem services",
-      "dependency_description": "The pathway is stress-tested with a weather-year analysis of the Peak Power, Peak Duration and Peak Heat Gaps, which are identified from historic weather data.",
+      "dependency_description": "The pathway is stress-tested with a weather-year analysis of the Peak Power, Peak Duration and Peak Heat Gaps. The report finds nuclear reduces the Peak Duration Gap, so the larger nuclear fleet lowers exposure to low-wind spells. The Peak Heat Gap from extreme cold still applies.",
       "sector": "Power",
       "evidence_type": "Quantitative"
     }
@@ -299,14 +297,7 @@
         "geography": ["GB"],
         "timeResolution": "5/10-year steps",
         "dataFormat": "Figure",
-        "granularity": [
-          "Gas",
-          "Nuclear",
-          "Wind",
-          "Solar",
-          "Energy storage",
-          "Other"
-        ],
+        "granularity": ["Gas", "Nuclear", "Energy storage", "Other"],
         "scopeLimitations": "GB energy-island system; national ESME outputs only, no captive or rooftop split. Renewables are one aggregate (no wind, solar, hydro or biomass split). Storage is broken down by type: static batteries (GW), pumped hydro and compressed air (GW, split), hydrogen salt-cavern storage (TWh, shallow/medium/deep). Unabated gas, gas CCS, large nuclear, SMRs, hydrogen turbines and interconnectors shown separately."
       },
       {
@@ -337,7 +328,7 @@
         "timeResolution": "5/10-year steps",
         "dataFormat": "Figure",
         "granularity": ["International connections only"],
-        "scopeLimitations": "Interconnector capacity in GW only. Interconnectors are modelled import-only and were not used to meet peak gaps (energy-island assumption). For FOW, domestic congestion is shown as modelled redispatch volumes by SSEP zone for 2040 before and after planned reinforcement (annex Fig. 7), not line capacity."
+        "scopeLimitations": "Interconnector capacity in GW only. Interconnectors are modelled import-only and were not used to meet peak gaps (energy-island assumption)."
       },
       {
         "metricName": "Technology cost",

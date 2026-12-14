@@ -10,16 +10,19 @@
       "short": "ESC"
     },
     "year": 2026,
-    "month": 2,
     "city": "Birmingham",
-    "license": "Energy Systems Catapult Limited Licence",
+    "license": "2026 Energy Systems Catapult",
     "links": [
       {
-        "description": "Report, technical annex and interactive dashboard",
+        "description": "Report",
         "url": "https://es.catapult.org.uk/innovating-to-net-zero-2026-interactive-dashboard-and-report/"
       },
       {
-        "description": "Dataset (interactive workbook)",
+        "description": "Technical Annex",
+        "url": "https://es.catapult.org.uk/innovating-to-net-zero-2026-interactive-dashboard-and-report/"
+      },
+      {
+        "description": "Dataset",
         "url": "https://public.tableau.com/views/ITNZworkbook/Consumption"
       }
     ]
@@ -83,11 +86,6 @@
         "sector": "across sectors",
         "geography": "GB",
         "value": "No information"
-      },
-      {
-        "sector": "Power",
-        "geography": "GB",
-        "value": "Not applicable at this scope level"
       }
     ],
     "energyDemand": [
