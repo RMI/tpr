@@ -3,40 +3,38 @@
  * Reads the values out of `pathway_data_prepared.xlsx` and writes them onto the
  * metadata files.
  *
- *   npx ts-node --esm scripts/import-pathway-data.ts --dry-run
- *   npx ts-node --esm scripts/import-pathway-data.ts
- *   npx ts-node --esm scripts/import-pathway-data.ts --xlsx other.xlsx --sheet-prefix pathway_
- *   npx ts-node --esm scripts/import-pathway-data.ts --dry-run --allow-unmatched
- *
- * A workbook row the import cannot place -- a metadata row with no TARGETS
- * entry, or a sub-sheet row matching no metadata row -- stops the import (#993).
- * `--allow-unmatched` lists and skips such rows instead, for a workbook that
- * holds pathways not ready to import.
+ *   npx ts-node --esm scripts/import-pathway-data.ts --xlsx <workbook.xlsx> --dry-run
+ *   npx ts-node --esm scripts/import-pathway-data.ts --xlsx <workbook.xlsx>
  *
  * Then run `npm run schema:check` and prettier over the written src/data JSON.
+ *
+ * Every workbook row names its pathway by Pathway ID, and the metadata sheet's
+ * Import column says what to do with it (#1162):
+ *  - New creates `<publisher folder>/<ID>.json`, and stops if the site already
+ *    has the ID;
+ *  - Update rewrites the file with that ID, and stops if the site has none;
+ *  - No change and Not yet rows are left alone, with their sub-sheet rows.
+ * The workbook is the only source: an update takes its name, description and
+ * publication (from the Publications sheet) from the workbook too, so the next
+ * import overwrites any hand edit to a pathway file -- correct the workbook
+ * instead. Region memberships come from each pathway's Regions cell.
  *
  * This is a development tool, not a runtime path. It prints a report of
  * everything it could not map cleanly (unresolved scopes, enum/vocabulary
  * mismatches), and stops on authoring errors -- over-length prose (the
  * cookbook's limits, tpr-tpc decision 0028), conflicting rows, Excel error
- * cells, and any built file that `npm run schema:check` would reject
- * (validateBuiltDocs). When there are none it writes every file, or none
- * (commitWrites).
- *
- * Sheet names are parameterized (`--sheet-prefix`, default `draft_`) because the
- * final `pathway_*` sheets are not populated yet; switch the prefix once they are.
- *
- * TARGETS lists every pathway metadata file in src/data -- updates to existing
- * files, and the files new pathways create from a template. So the next import
- * overwrites any hand edit to these files: correct the workbook instead. Region
- * memberships come from each pathway's Regions cell.
+ * cells, a row it cannot place, and any built file that `npm run schema:check`
+ * would reject (validateBuiltDocs). When there are none it writes every file,
+ * or none (commitWrites).
  *
  * The workbook has no column for `sectors[].segments` or
  * `dataAvailability.overall`, so an update does not carry them over (#1128).
  * No file uses either today; one that starts to needs a column first.
  */
 import { promises as fs } from "node:fs";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { parseArgs } from "node:util";
 import ExcelJS from "exceljs";
 import { commitWrites } from "./commit-writes.ts";
 import isoCountries from "i18n-iso-countries";
@@ -62,6 +60,7 @@ import emissionsScopeSchema from "../src/schema/common/emissionsScope.v1.json" w
 import dataAvailabilitySchema from "../src/schema/common/dataAvailability.v1.json" with { type: "json" };
 import dataAvailabilityMetricSchema from "../src/schema/common/dataAvailabilityMetric.v1.json" with { type: "json" };
 import sectorSegmentSchema from "../src/schema/common/sectorSegment.v1.json" with { type: "json" };
+import publisherSchema from "../src/schema/common/publisher.v1.json" with { type: "json" };
 
 /** Valid ISO 3166-1 alpha-2 codes, from the schema (rejects e.g. "XK"). */
 const VALID_COUNTRIES = new Set<string>(
@@ -78,24 +77,17 @@ const GLOBAL_SCOPE = "Global";
 const ACROSS_REGIONS = "across regions";
 
 /**
- * Workbook sheet selection -- the single source of truth. The data is not
- * finalized, so this is expected to change:
- *  - `SHEET_PREFIX` picks which set to read. It currently reads the populated
- *    `draft_` sheets; change it to `"pathway_"` (or override for one run with
- *    `--sheet-prefix pathway_`) once the final sheets are filled in.
- *  - `SHEET_BASENAMES` maps each logical sheet to its un-prefixed name; edit
- *    here if a sheet is renamed.
- *  - The `draft_` sheets carry two header rows (row 1 is a prose instruction);
- *    the final `pathway_` sheets carry one. `TWO_HEADER_ROW_PREFIX` selects that.
+ * The workbook's sheets (#1162). Pathways are read from the draft_ sheets,
+ * matched by their Pathway ID column, and publication details from the
+ * Publications sheet.
  */
-const SHEET_PREFIX = "draft_";
-const TWO_HEADER_ROW_PREFIX = "draft_";
-const SHEET_BASENAMES = {
-  metadata: "metadata",
-  keyFeatures: "key_features",
-  coreDrivers: "core_drivers",
-  dependencies: "dependencies",
-  dataAvailability: "data_availability",
+const SHEETS = {
+  metadata: "draft_metadata",
+  keyFeatures: "draft_key_features",
+  coreDrivers: "draft_core_drivers",
+  dependencies: "draft_dependencies",
+  dataAvailability: "draft_data_availability",
+  publications: "Publications",
 } as const;
 
 // --------------------------------------------------------------------------
@@ -272,479 +264,52 @@ const GEO_ALIASES: Record<string, string> = {
 };
 
 // --------------------------------------------------------------------------
-// Row -> target file mapping, keyed as canonicalKey() builds it: the only
-// stable join key across sheets is (publisher group, scenario code,
-// country), since pathway-name strings and publisher labels vary between
-// sheets (e.g. "State" vs "States" in ATS). IEA keys also carry the WEO
-// edition year, because the workbook holds both WEO 2024 and WEO 2025 under
-// the same scenario codes. The 2025 rows create new files and the 2024 rows
-// update the existing ones, per the "keep both" decision. Everyone else maps
-// 1:1 onto an existing file and is updated in place.
+// Pathway IDs, the Import column and pathway names (#1162). Every workbook row
+// names its pathway by ID, so rows are matched on that alone.
 // --------------------------------------------------------------------------
 
-type Target =
-  | { mode: "update"; file: string; note?: string }
-  | {
-      mode: "new";
-      file: string;
-      id: string;
-      templateFile: string;
-      note?: string;
-    };
-
-export const TARGETS: Record<string, Target> = {
-  // IEA World Energy Outlook 2025 -- new edition, new files.
-  "IEA:CPS 2025:": {
-    mode: "new",
-    file: "src/data/iea/IEA-CPS-2025.json",
-    id: "IEA-CPS-2025",
-    templateFile: "src/data/iea/IEA-STEPS-2024.json",
-    note: "new WEO-2025 scenario (no 2024 equivalent)",
-  },
-  "IEA:STEPS 2025:": {
-    mode: "new",
-    file: "src/data/iea/IEA-STEPS-2025.json",
-    id: "IEA-STEPS-2025",
-    templateFile: "src/data/iea/IEA-STEPS-2024.json",
-    note: "WEO-2025 edition; IEA-STEPS-2024 kept",
-  },
-  "IEA:NZE 2025:": {
-    mode: "new",
-    file: "src/data/iea/IEA-NZE-2025.json",
-    id: "IEA-NZE-2025",
-    templateFile: "src/data/iea/IEA-NZE-2024.json",
-    note: "WEO-2025 edition; IEA-NZE-2024 kept",
-  },
-  // IEA World Energy Outlook 2024 -- already v2, refreshed.
-  "IEA:STEPS 2024:": {
-    mode: "update",
-    file: "src/data/iea/IEA-STEPS-2024.json",
-  },
-  "IEA:APS 2024:": { mode: "update", file: "src/data/iea/IEA-APS-2024.json" },
-  "IEA:NZE 2024:": { mode: "update", file: "src/data/iea/IEA-NZE-2024.json" },
-  // ACE 8th ASEAN Energy Outlook -- already v2, refreshed.
-  "ACE:BAS:": {
-    mode: "update",
-    file: "src/data/asean-centre-for-energy/ACE-BAS-2024.json",
-  },
-  "ACE:ATS:": {
-    mode: "update",
-    file: "src/data/asean-centre-for-energy/ACE-ATS-2024.json",
-  },
-  "ACE:RAS:": {
-    mode: "update",
-    file: "src/data/asean-centre-for-energy/ACE-RAS-2024.json",
-  },
-  "ACE:CNS:": {
-    mode: "update",
-    file: "src/data/asean-centre-for-energy/ACE-CNS-2024.json",
-  },
-  // Canada Energy Regulator -- Canada's Energy Future 2026.
-  "CER:CM:": {
-    mode: "update",
-    file: "src/data/canada-energy-regulator/CER-CM-2026.json",
-  },
-  "CER:Higher:": {
-    mode: "update",
-    file: "src/data/canada-energy-regulator/CER-HIGHER-2026.json",
-  },
-  "CER:Lower:": {
-    mode: "update",
-    file: "src/data/canada-energy-regulator/CER-LOWER-2026.json",
-  },
-  "CER:CNZ:": {
-    mode: "update",
-    file: "src/data/canada-energy-regulator/CER-CNZ-2026.json",
-  },
-  // Institut de l'énergie Trottier -- Canadian Energy Outlook, 3rd edition (2024).
-  "IET:REF:": {
-    mode: "update",
-    file: "src/data/institut-energie-trottier/IET-REF-2024.json",
-  },
-  "IET:NZ50:": {
-    mode: "update",
-    file: "src/data/institut-energie-trottier/IET-NZ50-2024.json",
-  },
-  "IET:NZ50PS:": {
-    mode: "update",
-    file: "src/data/institut-energie-trottier/IET-NZ50PS-2024.json",
-  },
-  // Climate Change Committee -- The Seventh Carbon Budget (UK, 2025).
-  "CCC:BP:": {
-    mode: "update",
-    file: "src/data/climate-change-committee/CCC-BP-2025.json",
-  },
-  "CCC:BL:": {
-    mode: "update",
-    file: "src/data/climate-change-committee/CCC-BL-2025.json",
-  },
-  // National Energy System Operator -- Future Energy Scenarios 2025 (GB).
-  "NESO:HT:": {
-    mode: "update",
-    file: "src/data/national-energy-system-operator/NESO-HT-2025.json",
-  },
-  "NESO:EE:": {
-    mode: "update",
-    file: "src/data/national-energy-system-operator/NESO-EE-2025.json",
-  },
-  "NESO:HE:": {
-    mode: "update",
-    file: "src/data/national-energy-system-operator/NESO-HE-2025.json",
-  },
-  "NESO:FB:": {
-    mode: "update",
-    file: "src/data/national-energy-system-operator/NESO-FB-2025.json",
-  },
-  "NESO:10YF:": {
-    mode: "update",
-    file: "src/data/national-energy-system-operator/NESO-10YF-2025.json",
-  },
-  // UN SDSN / ClimateWorks -- Thailand.
-  "SDSN:EXT TH:": {
-    mode: "update",
-    file: "src/data/un-sdsn-cw/SDSN-CW-EXT-TH-2024.json",
-  },
-  "SDSN:MAP TH:": {
-    mode: "update",
-    file: "src/data/un-sdsn-cw/SDSN-CW-MAP-TH-2024.json",
-  },
-  "SDSN:NZE TH:": {
-    mode: "update",
-    file: "src/data/un-sdsn-cw/SDSN-CW-NZE-TH-2024.json",
-  },
-  // Philippines DOE. Excel Year of Publication is 2024 while the repo ids say
-  // 2023 (id uses the plan's base year); same single report, so update in place.
-  "PHDOE:REF:": {
-    mode: "update",
-    file: "src/data/philippines-department-of-energy/PHDOE-REFERENCE-2023.json",
-    note: "Excel year 2024 vs repo id year 2023 (same report)",
-  },
-  "PHDOE:CES1:": {
-    mode: "update",
-    file: "src/data/philippines-department-of-energy/PHDOE-CES1-2023.json",
-    note: "Excel year 2024 vs repo id year 2023 (same report)",
-  },
-  "PHDOE:CES2:": {
-    mode: "update",
-    file: "src/data/philippines-department-of-energy/PHDOE-CES2-2023.json",
-    note: "Excel year 2024 vs repo id year 2023 (same report)",
-  },
-  // ASEAN Green Future -- stored under un-sdsn-cw. The workbook now publishes
-  // these as "UN SDSN, CW" with the country inside the code ("EPP MM"), not as
-  // "ASEAN Green Future ... [MM]", so the keys follow that spelling. Under the
-  // old keys all seven silently stopped matching.
-  "SDSN:EPP MM:": {
-    mode: "update",
-    file: "src/data/un-sdsn-cw/SDSN-CW-EPP-MM-2025.json",
-  },
-  "SDSN:OEPP MM:": {
-    mode: "update",
-    file: "src/data/un-sdsn-cw/SDSN-CW-OEPP-MM-2025.json",
-  },
-  "SDSN:OMAP MM:": {
-    mode: "update",
-    file: "src/data/un-sdsn-cw/SDSN-CW-OMAP-MM-2025.json",
-  },
-  "SDSN:EP LA:": {
-    mode: "update",
-    file: "src/data/un-sdsn-cw/SDSN-CW-EP-LA-2025.json",
-  },
-  "SDSN:OEP LA:": {
-    mode: "update",
-    file: "src/data/un-sdsn-cw/SDSN-CW-OEP-LA-2025.json",
-  },
-  "SDSN:MAP LA:": {
-    mode: "update",
-    file: "src/data/un-sdsn-cw/SDSN-CW-MAP-LA-2025.json",
-  },
-  "SDSN:OMAP LA:": {
-    mode: "update",
-    file: "src/data/un-sdsn-cw/SDSN-CW-OMAP-LA-2025.json",
-  },
-  // UN SDSN / ClimateWorks -- Singapore. Existing files, updated in place.
-  "SDSN:BAS SG:": {
-    mode: "update",
-    file: "src/data/un-sdsn-cw/SDSN-CW-BAS-SG-2024.json",
-  },
-  "SDSN:BAU SG:": {
-    mode: "update",
-    file: "src/data/un-sdsn-cw/SDSN-CW-BAU-SG-2024.json",
-  },
-  "SDSN:HA1S SG:": {
-    mode: "update",
-    file: "src/data/un-sdsn-cw/SDSN-CW-HA1S-SG-2024.json",
-  },
-  "SDSN:HA2S SG:": {
-    mode: "update",
-    file: "src/data/un-sdsn-cw/SDSN-CW-HA2S-SG-2024.json",
-  },
-  "SDSN:HA1O SG:": {
-    mode: "update",
-    file: "src/data/un-sdsn-cw/SDSN-CW-HA1O-SG-2024.json",
-  },
-  "SDSN:HA2O SG:": {
-    mode: "update",
-    file: "src/data/un-sdsn-cw/SDSN-CW-HA2O-SG-2024.json",
-  },
-  // UN SDSN / ClimateWorks -- Malaysia. The workbook carries the Phase 2.2
-  // report, which replaces Phase 2.1. EP MY keeps its id and file but is
-  // rebuilt as "new" so its name, description and publication come from the
-  // workbook rather than the 2.1 file. All three take the publisher block from
-  // EP MY, whose links point at the 2.2 report. The 2.1-only MAP MY and
-  // MAP1 MY pathways have been removed: 2.2 has no counterpart for them.
-  "SDSN:EP MY:": {
-    mode: "new",
-    file: "src/data/un-sdsn-cw/SDSN-CW-EP-MY-2024.json",
-    id: "UNSDSN-CW-EP-MY-2024",
-    templateFile: "src/data/un-sdsn-cw/SDSN-CW-EP-MY-2024.json",
-    note: "Phase 2.2 replaces Phase 2.1",
-  },
-  "SDSN:OEP MY:": {
-    mode: "new",
-    file: "src/data/un-sdsn-cw/SDSN-CW-OEP-MY-2024.json",
-    id: "UNSDSN-CW-OEP-MY-2024",
-    templateFile: "src/data/un-sdsn-cw/SDSN-CW-EP-MY-2024.json",
-    note: "new Phase 2.2 pathway",
-  },
-  "SDSN:OMAP MY:": {
-    mode: "new",
-    file: "src/data/un-sdsn-cw/SDSN-CW-OMAP-MY-2024.json",
-    id: "UNSDSN-CW-OMAP-MY-2024",
-    templateFile: "src/data/un-sdsn-cw/SDSN-CW-EP-MY-2024.json",
-    note: "new Phase 2.2 pathway",
-  },
-  // UN SDSN / ClimateWorks -- Philippines. MAP3 and MAP4 are new pathways
-  // from the same report and take its publisher block from SEP PH.
-  "SDSN:SEP PH:": {
-    mode: "update",
-    file: "src/data/un-sdsn-cw/SDSN-CW-SEP-PH-2024.json",
-  },
-  "SDSN:OEP PH:": {
-    mode: "update",
-    file: "src/data/un-sdsn-cw/SDSN-CW-OEP-PH-2024.json",
-  },
-  "SDSN:MAP1 PH:": {
-    mode: "update",
-    file: "src/data/un-sdsn-cw/SDSN-CW-MAP1-PH-2024.json",
-  },
-  "SDSN:MAP2 PH:": {
-    mode: "update",
-    file: "src/data/un-sdsn-cw/SDSN-CW-MAP2-PH-2024.json",
-  },
-  "SDSN:MAP3 PH:": {
-    mode: "new",
-    file: "src/data/un-sdsn-cw/SDSN-CW-MAP3-PH-2024.json",
-    id: "UNSDSN-CW-MAP3-PH-2024",
-    templateFile: "src/data/un-sdsn-cw/SDSN-CW-SEP-PH-2024.json",
-    note: "new pathway",
-  },
-  "SDSN:MAP4 PH:": {
-    mode: "new",
-    file: "src/data/un-sdsn-cw/SDSN-CW-MAP4-PH-2024.json",
-    id: "UNSDSN-CW-MAP4-PH-2024",
-    templateFile: "src/data/un-sdsn-cw/SDSN-CW-SEP-PH-2024.json",
-    note: "new pathway",
-  },
-  // CGS / IESR Indonesia. Existing files, updated in place.
-  "CGS:BaU:": {
-    mode: "update",
-    file: "src/data/cgs-iesr/CGS-IESR-BAU-2024.json",
-  },
-  "CGS:1.5°C:": {
-    mode: "update",
-    file: "src/data/cgs-iesr/CGS-IESR-1-5-2024.json",
-  },
-  // JRC GECO -- repo files already year 2025, same edition; update in place.
-  // The workbook now writes the codes "(Reference)" and "(1.5°C)".
-  "JRC:Reference:": {
-    mode: "update",
-    file: "src/data/jrc/JRC-GECO-REFERENCE-2025.json",
-  },
-  "JRC:NDC-LTS:": {
-    mode: "update",
-    file: "src/data/jrc/JRC-GECO-NDC-LTS-2025.json",
-  },
-  "JRC:1.5°C:": {
-    mode: "update",
-    file: "src/data/jrc/JRC-GECO-1-5-2025.json",
-  },
-  // UTS-ISF, TransitionZero and Viet Nam EREA/DEA -- existing files,
-  // updated in place. Viet Nam's baseline is "(BSL)" in the workbook and
-  // keeps its existing short name, "Baseline".
-  "UTS:OECM:": {
-    mode: "update",
-    file: "src/data/uts-isf/UTS-ISF-OECM-2024.json",
-  },
-  "TZ:BAU:": {
-    mode: "update",
-    file: "src/data/transitionzero/TZ-BAU-2024.json",
-  },
-  "TZ:EBAU:": {
-    mode: "update",
-    file: "src/data/transitionzero/TZ-EBAU-2024.json",
-  },
-  "TZ:REGI:": {
-    mode: "update",
-    file: "src/data/transitionzero/TZ-REGI-2024.json",
-  },
-  "TZ:ISG:": {
-    mode: "update",
-    file: "src/data/transitionzero/TZ-ISG-2024.json",
-  },
-  "EREA:BSL:": {
-    mode: "update",
-    file: "src/data/vn-erea-dea/EREA-DEA-VN-BASELINE-2024.json",
-  },
-  "EREA:NZ:": {
-    mode: "update",
-    file: "src/data/vn-erea-dea/EREA-DEA-NZ-2024.json",
-  },
-  "EREA:NZ+:": {
-    mode: "update",
-    file: "src/data/vn-erea-dea/EREA-DEA-NZPLUS-2024.json",
-  },
-  "EREA:GG:": {
-    mode: "update",
-    file: "src/data/vn-erea-dea/EREA-DEA-GG-2024.json",
-  },
-  "EREA:GT:": {
-    mode: "update",
-    file: "src/data/vn-erea-dea/EREA-DEA-GT-2024.json",
-  },
-  // German Federal Ministry for Economic Affairs and Climate Action -- NECP update (August 2024).
-  "BMWK:WEM:": {
-    mode: "update",
-    file: "src/data/bmwk/BMWK-WEM-2024.json",
-  },
-  "BMWK:WAM:": {
-    mode: "update",
-    file: "src/data/bmwk/BMWK-WAM-2024.json",
-  },
-  // JETP Indonesia.
-  "JETP:CIPP:": {
-    mode: "update",
-    file: "src/data/jetp-id/JETP-CIPP-2023.json",
-  },
-  ...ngfsTargets(),
-};
-
 /**
- * NGFS Phase V: one pathway per scenario and model, replacing the seven
- * per-scenario files. The workbook carries every per-model value, so the
- * template supplies only the publication block, which all 21 share. It is one
- * of the 21 themselves: the old files it was first copied from are gone.
+ * What a metadata row's Import cell asks for. New and Update are imported; a
+ * "No change" row is live and unchanged, and a "Not yet" row is not ready, so
+ * both are left alone.
  */
-function ngfsTargets(): Record<string, Target> {
-  const scenarios = ["LD", "NZ2050", "B2C", "DT", "NDC", "CP", "FW"];
-  const models = ["GCAM", "MESSAGE", "REMIND"];
-  return Object.fromEntries(
-    scenarios.flatMap((scenario) =>
-      models.map((model): [string, Target] => {
-        const id = `NGFS-${scenario}-${model}-2024`;
-        return [
-          `NGFS:${scenario} ${model}:`,
-          {
-            mode: "new",
-            file: `src/data/ngfs/${id}.json`,
-            id,
-            templateFile: "src/data/ngfs/NGFS-NZ2050-GCAM-2024.json",
-            note: "NGFS Phase V, per model",
-          },
-        ];
-      }),
-    ),
-  );
+export const IMPORT_STATUSES = [
+  "New",
+  "Update",
+  "No change",
+  "Not yet",
+] as const;
+export type ImportStatus = (typeof IMPORT_STATUSES)[number];
+
+/** An Import cell as one of {@link IMPORT_STATUSES}, ignoring case; else null. */
+export function parseImportStatus(raw: string): ImportStatus | null {
+  const cell = raw.trim().toLowerCase();
+  return IMPORT_STATUSES.find((s) => s.toLowerCase() === cell) ?? null;
 }
 
 /**
- * Publisher label (any sheet's spelling) -> canonical group used in the key.
- *
- * Checked in order; the first group with a matching pattern wins (AGF before
- * SDSN). Every pattern is anchored: an acronym matches only as a whole word,
- * a name only as a whole phrase, and the bare short labels the sheets use
- * (`ACE`, `CER`, ...) only as the entire cell (#1113). Plain substrings used to
- * let another publisher's row through -- "U.S. Department of Energy (DOE)"
- * keyed as PHDOE, and any label containing "iea", "jrc" or "sdsn" -- and since
- * scenario codes like REF and BAU repeat across publishers, such a row
- * overwrote an unrelated pathway.
+ * A new pathway's ID: capital letters and numbers, joined by single hyphens.
+ * Live pathways keep their IDs, even those that predate this rule: the ID is
+ * the pathway page's address.
  */
-const PUBLISHER_PATTERNS: ReadonlyArray<[string, readonly RegExp[]]> = [
-  ["AGF", [/\basean green future\b/, /\bagf\b/]],
-  ["IEA", [/\binternational energy agency\b/, /\biea\b/]],
-  ["ACE", [/\basean cent(?:re|er) for energy\b/, /^ace$/]],
-  ["CER", [/\bcanada energy regulator\b/, /^cer$/]],
-  ["IET", [/\btrottier\b/, /^iet$/]],
-  ["CCC", [/\bclimate change committee\b/, /^ccc$/]],
-  ["NESO", [/\bnational energy system operator\b/, /^neso$/]],
-  // The Philippines must be named: "Department of Energy" alone is any
-  // country's (#1113).
-  ["PHDOE", [/\bphilippines?\b/]],
-  ["JRC", [/\bjoint research cent(?:re|er)\b/, /\bjrc\b/]],
-  ["JETP", [/\bjetp\b/]],
-  [
-    "SDSN",
-    [
-      /\bsustainable development solutions network\b/,
-      /\bsdsn\b/,
-      /\bclimateworks\b/,
-    ],
-  ],
-  [
-    "CGS",
-    [/\bcent(?:re|er) for global sustainability\b/, /\bcgs\b/, /\biesr\b/],
-  ],
-  ["NGFS", [/\bgreening the financial system\b/, /\bngfs\b/]],
-  ["UTS", [/\buniversity of technology sydney\b/, /\buts[- ]isf\b/]],
-  ["TZ", [/\btransitionzero\b/]],
-  ["EREA", [/\brenewable energy authority\b/, /\berea\b/]],
-  ["BMWK", [/\bfederal ministry for economic affairs\b/, /\bbmwk\b/]],
-];
+const NEW_ID_PATTERN = /^[A-Z0-9]+(?:-[A-Z0-9]+)*$/;
 
-export function publisherGroup(label: string): string | null {
-  const l = label.trim().toLowerCase().replace(/\s+/g, " ");
-  for (const [group, patterns] of PUBLISHER_PATTERNS)
-    if (patterns.some((p) => p.test(l))) return group;
-  return null;
-}
-
-/** Scenario code + optional [CC] country, from the pathway name. */
-export function scenarioParts(name: string): { code: string; country: string } {
-  const country = /\[([A-Z]{2})\]/.exec(name)?.[1] ?? "";
-  const parens = [...name.matchAll(/\(([^)]+)\)/g)].map((m) => m[1]);
-  let code = parens.length > 0 ? parens[parens.length - 1] : "";
-  if (!code) {
-    // A JRC name written without its code in brackets: the same codes the
-    // workbook uses, so the row still reaches its TARGETS entry.
-    const l = name.toLowerCase();
-    if (l.startsWith("reference")) code = "Reference";
-    else if (l.includes("ndc-lts")) code = "NDC-LTS";
-    else if (l.includes("1.5")) code = "1.5°C";
-  }
-  return { code, country };
-}
-
-export function canonicalKey(
-  publisher: string,
-  pathwayName: string,
-  publication = "",
-): string | null {
-  const group = publisherGroup(publisher);
-  if (!group) return null;
-  const { code, country } = scenarioParts(pathwayName);
-  if (!code) return null;
-  // WEO editions share scenario codes, so the edition year is part of the
-  // key: the year after "Outlook" or "WEO", else the first year in the title.
-  // A row whose publication names no year matches no IEA target and is
-  // reported as unmatched.
-  if (group === "IEA") {
-    const year =
-      /(?:Outlook|WEO)[^0-9]{0,3}(20\d\d)/i.exec(publication)?.[1] ??
-      /\b(20\d\d)\b/.exec(publication)?.[1];
-    return year
-      ? `${group}:${code} ${year}:${country}`
-      : `${group}:${code}:${country}`;
-  }
-  return `${group}:${code}:${country}`;
+/**
+ * A "Name of Pathway" cell, written "Full name (SHORT) [CC]", as the file's
+ * name label: the last parenthesised part is the short name, and the full name
+ * is the cell without any parenthesised part or [CC] country tag.
+ */
+export function parsePathwayName(cell: string): {
+  full: string;
+  short?: string;
+} {
+  const parens = [...cell.matchAll(/\(([^)]+)\)/g)].map((m) => m[1].trim());
+  const short = parens.at(-1);
+  const full = cell
+    .replace(/\s*\([^)]*\)/g, "")
+    .replace(/\s*\[[A-Z]{2}\]/g, "")
+    .trim();
+  return short ? { full, short } : { full };
 }
 
 // --------------------------------------------------------------------------
@@ -753,12 +318,13 @@ export function canonicalKey(
 
 type Row = Record<string, string>;
 
-interface Sheets {
+export interface Sheets {
   metadata: Row[];
   keyFeatures: Row[];
   coreDrivers: Row[];
   dependencies: Row[];
   dataAvailability: Row[];
+  publications: Row[];
 }
 
 /** A cell value that has no text to import, and why. */
@@ -798,10 +364,10 @@ function cellText(value: ExcelJS.CellValue): string {
 }
 
 /**
- * Read one sheet into records. Draft sheets have two header rows -- row 1 is a
- * prose instruction, row 2 is the field name -- so field names come from row 2
- * and data from row 3 on. `CHECK *` and blank-header helper columns are dropped.
- * The final `pathway_*` sheets carry a single header row; `headerRow` handles that.
+ * Read one sheet into records, field names from `headerRow` and data below it.
+ * The draft_ sheets have two header rows -- row 1 is a prose instruction, row 2
+ * the field name -- and the Publications sheet one. `CHECK *` and blank-header
+ * helper columns are dropped.
  *
  * A cell with no text to import ({@link cellText}) is an authoring error naming
  * sheet, cell and column, and reads as blank so the rest is still checked.
@@ -844,38 +410,22 @@ export function readSheet(
   return rows;
 }
 
-async function readWorkbook(
-  path: string,
-  prefix: string,
-  report: Report,
-): Promise<Sheets> {
+async function readWorkbook(path: string, report: Report): Promise<Sheets> {
   const wb = new ExcelJS.Workbook();
   await wb.xlsx.readFile(path);
-  // Draft sheets: two header rows. Final `pathway_` sheets: one.
-  const headerRow = prefix === TWO_HEADER_ROW_PREFIX ? 2 : 1;
-  const sheet = (base: string) => wb.getWorksheet(`${prefix}${base}`);
+  const read = (name: string, headerRow: number): Row[] => {
+    const ws = wb.getWorksheet(name);
+    if (!ws) report.error(`${path}: no sheet named "${name}"`);
+    return readSheet(ws, headerRow, report);
+  };
+  // The draft_ sheets carry two header rows, the Publications sheet one.
   return {
-    metadata: readSheet(sheet(SHEET_BASENAMES.metadata), headerRow, report),
-    keyFeatures: readSheet(
-      sheet(SHEET_BASENAMES.keyFeatures),
-      headerRow,
-      report,
-    ),
-    coreDrivers: readSheet(
-      sheet(SHEET_BASENAMES.coreDrivers),
-      headerRow,
-      report,
-    ),
-    dependencies: readSheet(
-      sheet(SHEET_BASENAMES.dependencies),
-      headerRow,
-      report,
-    ),
-    dataAvailability: readSheet(
-      sheet(SHEET_BASENAMES.dataAvailability),
-      headerRow,
-      report,
-    ),
+    metadata: read(SHEETS.metadata, 2),
+    keyFeatures: read(SHEETS.keyFeatures, 2),
+    coreDrivers: read(SHEETS.coreDrivers, 2),
+    dependencies: read(SHEETS.dependencies, 2),
+    dataAvailability: read(SHEETS.dataAvailability, 2),
+    publications: read(SHEETS.publications, 1),
   };
 }
 
@@ -2050,7 +1600,42 @@ function parseTemp(raw: string): number | undefined {
 
 type Json = Record<string, unknown>;
 
-/** Assemble the full v2 document for one pathway. */
+/** What {@link buildDoc} builds: a new pathway, or an update of a live one. */
+export interface Target {
+  mode: "new" | "update";
+  id: string;
+}
+
+/** JSON text with object keys sorted, to compare values whatever their key order. */
+function canonicalJson(value: unknown): string {
+  const sort = (v: unknown): unknown =>
+    Array.isArray(v)
+      ? v.map(sort)
+      : v !== null && typeof v === "object"
+        ? Object.fromEntries(
+            Object.keys(v)
+              .sort()
+              .map((k) => [k, sort((v as Json)[k])]),
+          )
+        : v;
+  return JSON.stringify(sort(value));
+}
+
+/**
+ * `built`, or `existing` when it holds the same value in another key order,
+ * so a re-import of an unchanged pathway leaves its file as it is.
+ */
+function sameOrExisting(built: unknown, existing: unknown): unknown {
+  return existing !== undefined &&
+    canonicalJson(existing) === canonicalJson(built)
+    ? existing
+    : built;
+}
+
+/**
+ * Assemble the full v2 document for one pathway. `publication` is the block
+ * built from the Publications sheet ({@link buildPublication}).
+ */
 export function buildDoc(
   target: Target,
   meta: Row,
@@ -2061,11 +1646,10 @@ export function buildDoc(
     dataAvailability: Row[];
   },
   existing: Json | null,
-  template: Json | null,
+  publication: Json,
   report: Report,
 ): Json {
-  const id =
-    target.mode === "new" ? target.id : String(existing?.id ?? target.file);
+  const { id } = target;
 
   // Geography: rebuilt from Excel where present, else keep existing.
   let geography = buildGeography(
@@ -2075,8 +1659,7 @@ export function buildDoc(
   ) as Geography | null;
   if (!geography) {
     // A blank Regions cell (#1115): an update keeps its own geography and says
-    // so; a new pathway must not take the template's, which is another
-    // scenario's coverage.
+    // so; a new pathway has none to keep.
     if (target.mode === "new") {
       report.error(
         `${id}: Regions is blank -- a new pathway takes geography from the workbook only`,
@@ -2253,10 +1836,10 @@ export function buildDoc(
     Scalars (#1115): the workbook's value when the cell is valid. Otherwise an
     update keeps its own value and the report says so; it used to happen
     silently, so an edit that failed to parse looked like no edit. A new
-    pathway has no value of its own, and the template's belongs to another
-    scenario -- inheriting it gave new files a sibling's temperature and
-    net-zero year -- so an invalid cell is an error, a blank required one too,
-    and a blank optional one leaves the field out.
+    pathway has no value of its own -- it used to inherit a template's, giving
+    new files a sibling's temperature and net-zero year -- so an invalid cell
+    is an error, a blank required one too, and a blank optional one leaves the
+    field out.
   */
   const scalar = <T>(
     column: string,
@@ -2322,53 +1905,36 @@ export function buildDoc(
     parseTemp,
   );
 
-  // Publication / name / description.
-  let publication: unknown;
-  let name: unknown;
-  let description: unknown;
-  if (target.mode === "new") {
-    // Checked only here: an update keeps its existing name, description and
-    // publication, so those cells are not imported for it.
-    const pathwayName = (meta["Name of Pathway"] ?? "").trim();
-    withinLimit(pathwayName, 200, `${id}/name`, report);
-    const { code } = scenarioParts(pathwayName);
-    withinLimit(code, 20, `${id}/name: short name "(${code})"`, report);
-    const full = pathwayName
-      .replace(/\s*\([^)]*\)/g, "")
-      .replace(/\s*\[[A-Z]{2}\]/g, "")
-      .trim();
-    // #1128 I9: a new pathway has no name or description to fall back on, and
-    // a blank cell used to give `{full: "", short: ""}` and the description ".".
-    if (!full)
-      report.error(
-        pathwayName
-          ? `${id}: Name of Pathway "${pathwayName}" is only a code -- a new pathway needs a full name`
-          : `${id}: Name of Pathway is blank -- a new pathway needs one`,
-      );
-    name = { full, short: code };
-    const rawDesc = (meta["Description"] ?? "").trim();
-    if (isAbsent(rawDesc))
-      report.error(`${id}: Description is blank -- a new pathway needs one`);
-    const desc = ensurePeriod(rawDesc);
-    withinLimit(desc, 100, `${id}/description`, report);
-    description = desc;
-    publication = buildPublicationForNew(
-      template?.publication as Json,
-      meta,
-      report,
-      id,
+  // Name, description and publication: from the workbook, for an update as
+  // for a new pathway, since the workbook is the only source (#1162). A blank
+  // cell is an error for both (#1128 I9): it used to give `{full: "",
+  // short: ""}` and the description ".".
+  const pathwayName = (meta["Name of Pathway"] ?? "").trim();
+  const name = parsePathwayName(pathwayName);
+  if (!name.full)
+    report.error(
+      pathwayName
+        ? `${id}: Name of Pathway "${pathwayName}" is only a code -- it needs a full name`
+        : `${id}: Name of Pathway is blank`,
     );
-  } else {
-    publication = existing?.publication;
-    name = existing?.name;
-    description = existing?.description;
-  }
+  withinLimit(name.full, 200, `${id}/name`, report);
+  if (name.short)
+    withinLimit(
+      name.short,
+      20,
+      `${id}/name: short name "(${name.short})"`,
+      report,
+    );
+  const rawDesc = (meta["Description"] ?? "").trim();
+  if (isAbsent(rawDesc)) report.error(`${id}: Description is blank`);
+  const description = ensurePeriod(rawDesc);
+  withinLimit(description, 100, `${id}/description`, report);
 
   const doc: Json = {
     $schema: V2_ID,
     id,
-    publication,
-    name,
+    publication: sameOrExisting(publication, existing?.publication),
+    name: sameOrExisting(name, existing?.name),
     description,
     geography,
     pathwayType,
@@ -2388,168 +1954,421 @@ export function buildDoc(
   return doc;
 }
 
-/** Publication block for a new file: template's publisher block + Excel title/year. */
-function buildPublicationForNew(
-  template: Json | undefined,
-  meta: Row,
-  report: Report,
-  id: string,
-): Json {
-  const pub: Json = template ? JSON.parse(JSON.stringify(template)) : {};
-  const title = (meta["Name of publication"] ?? "").trim();
-  withinLimit(title, 200, `${id}/publication.title`, report);
-  const year = parseYear(meta["Year of Publication"] ?? "");
-  const oldYear = pub.year as number | undefined;
-  if (title) pub.title = { ...(pub.title as Json), full: title };
-  if (year !== undefined) pub.year = year;
-  /*
-    Links come from the template, which is another edition when the years
-    differ. The first occurrence of the template's year in each URL is bumped
-    (WEO 2024 -> 2025), but that is a guess: in `/2024/10/weo-2024.pdf` it
-    changes the folder date and not the file name, and replacing every
-    occurrence would be wrong too, since a folder date is not the edition
-    year. So every link of a new pathway from another edition is listed in the
-    report, rewritten or not, for someone to check it resolves (#1005).
-  */
-  if (oldYear && year && oldYear !== year && Array.isArray(pub.links)) {
-    const from = String(oldYear);
-    const to = String(year);
-    pub.links = (
-      pub.links as Array<{ url?: string; description?: string }>
-    ).map((l) => {
-      const url = l.url;
-      if (!url) return l;
-      if (!url.includes(from)) {
-        report.note(
-          `${id}/publication.links: kept "${url}" from the ${from} template unchanged -- check it is right for ${to}`,
-        );
-        return l;
-      }
-      const rewritten = url.replace(from, to);
-      const leftover = rewritten.includes(from)
-        ? ` (it still mentions ${from})`
-        : "";
-      report.note(
-        `${id}/publication.links: rewrote "${url}" -> "${rewritten}"${leftover} -- check it resolves`,
-      );
-      return { ...l, url: rewritten };
-    });
-  }
-  if (!template)
-    report.note(
-      `${id}: no template for publication -- block may be incomplete`,
+/** The site's publishers: a Publications row must name one of them. */
+const PUBLISHERS = (
+  publisherSchema as { enum: Array<{ full: string; short?: string }> }
+).enum;
+
+/**
+ * The publication block for one row of the Publications sheet (#1162). The
+ * publisher is written as its entry in the site's list (publisher.v1.json),
+ * short name included. Errors name the publication rather than a pathway,
+ * since several pathways share one; validateBuiltDocs catches the rest, such
+ * as a malformed DOI or URL.
+ */
+export function buildPublication(row: Row, report: Report): Json {
+  const title = (row["Publication"] ?? "").trim();
+  const where = `Publications "${title}"`;
+  const cell = (column: string): string => {
+    const raw = (row[column] ?? "").trim();
+    return isAbsent(raw) ? "" : raw;
+  };
+  const whole = (
+    column: string,
+    min: number,
+    max: number,
+    required = false,
+  ): number | undefined => {
+    const raw = cell(column);
+    if (!raw) {
+      if (required) report.error(`${where}: ${column} is blank`);
+      return undefined;
+    }
+    const n = Number(raw);
+    if (Number.isInteger(n) && n >= min && n <= max) return n;
+    report.error(
+      `${where}: ${column} "${raw}" is not a whole number from ${min} to ${max}`,
     );
+    return undefined;
+  };
+
+  const pub: Json = {};
+  const shortTitle = cell("Short title");
+  withinLimit(title, 200, `${where}: Publication`, report);
+  withinLimit(shortTitle, 20, `${where}: Short title`, report);
+  pub.title = shortTitle ? { full: title, short: shortTitle } : { full: title };
+  const subtitle = cell("Subtitle");
+  if (subtitle) pub.subtitle = subtitle;
+  const authors = cell("Authors")
+    .split(";")
+    .map((a) => a.trim())
+    .filter(Boolean);
+  if (authors.length > 0) pub.author = authors;
+
+  const publisherName = cell("Publisher");
+  const publisher = PUBLISHERS.find((p) => p.full === publisherName);
+  if (!publisherName) report.error(`${where}: Publisher is blank`);
+  else if (!publisher)
+    report.error(
+      `${where}: Publisher "${publisherName}" is not on the site's list -- ` +
+        "pick it from the dropdown, or ask a developer to add it to src/schema/common/publisher.v1.json",
+    );
+  pub.publisher = publisher ? { ...publisher } : { full: publisherName };
+
+  const year = whole("Year", 1900, 2100, true);
+  if (year !== undefined) pub.year = year;
+  const month = whole("Month", 1, 12);
+  if (month !== undefined) pub.month = month;
+  const day = whole("Day", 1, 31);
+  if (day !== undefined) pub.day = day;
+  for (const [column, field] of [
+    ["City", "city"],
+    ["DOI", "doi"],
+    ["ISSN", "issn"],
+    ["Licence", "license"],
+  ] as const) {
+    const value = cell(column);
+    if (value) pub[field] = value;
+  }
+  withinLimit(cell("Licence"), 100, `${where}: Licence`, report);
+
+  const links: Array<{ description?: string; url: string }> = [];
+  for (let i = 1; i <= 4; i++) {
+    const label = cell(`Link ${i} label`);
+    const url = cell(`Link ${i} URL`);
+    if (!url) {
+      if (label)
+        report.error(`${where}: Link ${i} label "${label}" has no URL`);
+      continue;
+    }
+    links.push(label ? { description: label, url } : { url });
+  }
+  if (links.length === 0)
+    report.error(
+      `${where}: Link 1 URL is blank -- every publication needs one`,
+    );
+  pub.links = links;
   return pub;
+}
+
+// --------------------------------------------------------------------------
+// Planning: which rows to import, and into which file.
+// --------------------------------------------------------------------------
+
+const DATA_DIR = "src/data";
+
+/** A pathway file on the site. */
+export interface SitePathway {
+  file: string;
+  doc: Json;
+}
+
+/**
+ * Every pathway file under `dir`, by its `id` -- not its file name, which
+ * differs from the ID for some older files. Only files on the current schema
+ * count, and the large `_timeseries.json` files are not read at all; `paths`
+ * holds every JSON path, so a new file never overwrites one. Two files with
+ * one ID are an error: an Update could not tell which to rewrite.
+ */
+export async function readSite(
+  dir: string,
+  report: Report,
+): Promise<{ byId: Map<string, SitePathway>; paths: Set<string> }> {
+  const byId = new Map<string, SitePathway>();
+  const paths = new Set<string>();
+  const walk = async (folder: string): Promise<void> => {
+    for (const entry of await fs.readdir(folder, { withFileTypes: true })) {
+      const path = join(folder, entry.name);
+      if (entry.isDirectory()) await walk(path);
+      else if (entry.name.endsWith(".json")) {
+        paths.add(path);
+        if (entry.name.endsWith("_timeseries.json")) continue;
+        let doc: Json;
+        try {
+          doc = JSON.parse(await fs.readFile(path, "utf8")) as Json;
+        } catch {
+          continue; // not a data document; schema:check reports it
+        }
+        if (doc.$schema !== V2_ID) continue;
+        const id = String(doc.id);
+        const other = byId.get(id);
+        if (other)
+          report.error(
+            `${id} is the id of both ${other.file} and ${path} -- each pathway file needs its own id`,
+          );
+        else byId.set(id, { file: path, doc });
+      }
+    }
+  };
+  await walk(dir);
+  return { byId, paths };
+}
+
+/** A folder name: lower case, ASCII letters and digits, hyphens between. */
+export function slugify(text: string): string {
+  return text
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+/**
+ * The folder a new pathway file goes in: the one already holding the
+ * publisher's pathways, else one named after the publisher's short name, or
+ * its full name when it has none.
+ */
+export function folderFor(
+  publisher: { full: string; short?: string },
+  site: ReadonlyMap<string, SitePathway>,
+): string {
+  const counts = new Map<string, number>();
+  for (const { file, doc } of site.values()) {
+    const pub = doc.publication as
+      { publisher?: { full?: string } } | undefined;
+    if (pub?.publisher?.full !== publisher.full) continue;
+    const folder = dirname(file);
+    counts.set(folder, (counts.get(folder) ?? 0) + 1);
+  }
+  const [best] = [...counts].sort(
+    (a, b) => b[1] - a[1] || a[0].localeCompare(b[0]),
+  );
+  return best
+    ? best[0]
+    : join(DATA_DIR, slugify(publisher.short ?? publisher.full));
+}
+
+/** A row's Pathway ID, trimmed. */
+function idOf(row: Row): string {
+  return (row["Pathway ID"] ?? "").trim();
+}
+
+/** How a row is named in messages when its ID cannot be used. */
+function rowLabel(row: Row): string {
+  return `"${row["Name of Publisher"] ?? ""} | ${row["Name of Pathway"] ?? ""}"`;
+}
+
+/** Group sub-sheet rows by Pathway ID; rows without one are left out. */
+function groupById(rows: Row[]): Map<string, Row[]> {
+  const map = new Map<string, Row[]>();
+  for (const row of rows) {
+    const id = idOf(row);
+    if (id) (map.get(id) ?? map.set(id, []).get(id)!).push(row);
+  }
+  return map;
+}
+
+/** Pathway IDs on more than one metadata row, one error each. */
+export function duplicateIds(metadata: Row[]): string[] {
+  const counts = new Map<string, number>();
+  for (const row of metadata) {
+    const id = idOf(row);
+    if (id) counts.set(id, (counts.get(id) ?? 0) + 1);
+  }
+  return [...counts]
+    .filter(([, n]) => n > 1)
+    .map(
+      ([id, n]) =>
+        `metadata: Pathway ID ${id} is on ${n} rows -- each pathway has one metadata row with its own ID`,
+    );
+}
+
+/**
+ * Sub-sheet rows the import cannot place: no Pathway ID, or one that no
+ * metadata row has. One message per sheet and pathway. Such rows are never
+ * imported, so each stops the import rather than losing a pathway's key
+ * features or drivers without a word (#993).
+ */
+export function orphanSubRows(
+  metadata: Row[],
+  subSheets: Record<string, Row[]>,
+): string[] {
+  const ids = new Set(metadata.map(idOf).filter(Boolean));
+  const out = new Set<string>();
+  for (const [sheet, rows] of Object.entries(subSheets))
+    for (const row of rows) {
+      const id = idOf(row);
+      if (!id)
+        out.add(
+          `${sheet}: a row for ${rowLabel(row)} has no Pathway ID -- pick it from the dropdown`,
+        );
+      else if (!ids.has(id))
+        out.add(
+          `${sheet}: Pathway ID ${id} is on no metadata row -- fix the ID, or add the pathway's metadata row`,
+        );
+    }
+  return [...out];
+}
+
+/** What {@link planPathways} found: the files to write, and the tallies. */
+export interface Plan {
+  pending: Array<{ file: string; doc: Json }>;
+  created: number;
+  updated: number;
+  unchanged: number;
+  notYet: number;
+}
+
+/**
+ * Turn the workbook into the files to write (#1162). A metadata row's Import
+ * cell decides what happens: New creates a file, Update rewrites the file
+ * with that ID, and No change and Not yet rows are left alone, with their
+ * sub-sheet rows. New stops on an ID the site already has, and Update on one
+ * it doesn't, so a mistyped ID is caught either way.
+ */
+export function planPathways(
+  sheets: Sheets,
+  site: { byId: ReadonlyMap<string, SitePathway>; paths: ReadonlySet<string> },
+  report: Report,
+): Plan {
+  const plan: Plan = {
+    pending: [],
+    created: 0,
+    updated: 0,
+    unchanged: 0,
+    notYet: 0,
+  };
+  for (const e of duplicateIds(sheets.metadata)) report.error(e);
+  const keyFeatures = groupById(sheets.keyFeatures);
+  const coreDrivers = groupById(sheets.coreDrivers);
+  const dependencies = groupById(sheets.dependencies);
+  const dataAvailability = groupById(sheets.dataAvailability);
+
+  // Built once per title, as several pathways share a publication.
+  const publicationRows = new Map<string, Row[]>();
+  for (const row of sheets.publications) {
+    const title = (row["Publication"] ?? "").trim();
+    if (title)
+      (
+        publicationRows.get(title) ?? publicationRows.set(title, []).get(title)!
+      ).push(row);
+  }
+  // Checked for the whole sheet, not only the publications imported now: a
+  // repeated title makes the dropdown and the import ambiguous for any row.
+  for (const [title, rows] of publicationRows)
+    if (rows.length > 1)
+      report.error(
+        `Publications: "${title}" is on ${rows.length} rows -- each publication has one row`,
+      );
+  const built = new Map<string, Json | null>();
+  const publicationFor = (id: string, title: string): Json | null => {
+    if (!title) {
+      report.error(`${id}: Name of publication is blank`);
+      return null;
+    }
+    const rows = publicationRows.get(title) ?? [];
+    if (rows.length === 0) {
+      report.error(
+        `${id}: publication "${title}" is not on the Publications sheet -- pick it from the dropdown, or add a row for it there`,
+      );
+      return null;
+    }
+    if (!built.has(title))
+      built.set(
+        title,
+        rows.length > 1 ? null : buildPublication(rows[0], report),
+      );
+    return built.get(title) ?? null;
+  };
+
+  report.section("Per-pathway");
+  for (const meta of sheets.metadata) {
+    const id = idOf(meta);
+    if (!id) {
+      report.error(`metadata: the row for ${rowLabel(meta)} has no Pathway ID`);
+      continue;
+    }
+    const rawStatus = (meta["Import"] ?? "").trim();
+    const status = parseImportStatus(rawStatus);
+    if (!status) {
+      report.error(
+        `${id}: Import ${rawStatus ? `"${rawStatus}"` : "is blank, and"} must be one of ${IMPORT_STATUSES.join(", ")}`,
+      );
+      continue;
+    }
+    if (status === "No change") {
+      plan.unchanged++;
+      continue;
+    }
+    if (status === "Not yet") {
+      plan.notYet++;
+      continue;
+    }
+    const live = site.byId.get(id);
+    if (status === "New" && live) {
+      report.error(
+        `${id}: Import is New, but ${live.file} already has this ID -- use Update to change that pathway, or give the new one its own ID`,
+      );
+      continue;
+    }
+    if (status === "Update" && !live) {
+      report.error(
+        `${id}: Import is Update, but no pathway on the site has this ID -- check the ID, or use New for a pathway that is not live yet`,
+      );
+      continue;
+    }
+    if (status === "New" && (!NEW_ID_PATTERN.test(id) || charCount(id) > 100)) {
+      report.error(
+        `${id}: a new Pathway ID may use only capital letters, numbers and single hyphens, at most 100 characters (e.g. IEA-STEPS-2025)`,
+      );
+      continue;
+    }
+    const publication = publicationFor(
+      id,
+      (meta["Name of publication"] ?? "").trim(),
+    );
+    if (!publication) continue;
+    const file =
+      live?.file ??
+      join(
+        folderFor(
+          publication.publisher as { full: string; short?: string },
+          site.byId,
+        ),
+        `${id}.json`,
+      );
+    if (!live && site.paths.has(file)) {
+      report.error(
+        `${id}: ${file} already exists, but holds another pathway -- give the new pathway another ID`,
+      );
+      continue;
+    }
+
+    const sub = {
+      keyFeatures: keyFeatures.get(id) ?? [],
+      coreDrivers: pickCoreDriversRow(coreDrivers.get(id) ?? [], report, id),
+      dependencies: dependencies.get(id) ?? [],
+      dataAvailability: dataAvailability.get(id) ?? [],
+    };
+    const mode = status === "New" ? "new" : "update";
+    const doc = buildDoc(
+      { mode, id },
+      meta,
+      sub,
+      live?.doc ?? null,
+      publication,
+      report,
+    );
+    plan.pending.push({ file, doc });
+    if (mode === "new") plan.created++;
+    else plan.updated++;
+    report.note(`${mode === "new" ? "NEW" : "UPD"}  ${file}`);
+  }
+
+  for (const e of orphanSubRows(sheets.metadata, {
+    key_features: sheets.keyFeatures,
+    core_drivers: sheets.coreDrivers,
+    dependencies: sheets.dependencies,
+    data_availability: sheets.dataAvailability,
+  }))
+    report.error(e);
+  return plan;
 }
 
 // --------------------------------------------------------------------------
 // Main.
 // --------------------------------------------------------------------------
-
-async function readJson(file: string): Promise<Json | null> {
-  try {
-    return JSON.parse(await fs.readFile(file, "utf8")) as Json;
-  } catch {
-    return null;
-  }
-}
-
-/**
- * The file an update rewrites, or the template a new file copies its
- * publication block from; null when the pathway cannot be built. A missing
- * template is an authoring error, so the import stops instead of writing a
- * file without a publication block.
- */
-export async function loadTargetFiles(
-  key: string,
-  target: Target,
-  report: Report,
-): Promise<{ existing: Json | null; template: Json | null } | null> {
-  if (target.mode === "new") {
-    const template = await readJson(target.templateFile);
-    if (!template) {
-      report.error(
-        `template ${target.templateFile} for ${key} not found or unreadable -- fix TARGETS or restore the file`,
-      );
-      return null;
-    }
-    return { existing: null, template };
-  }
-  const existing = await readJson(target.file);
-  if (!existing) {
-    report.note(`${key}: target file ${target.file} not found -- skipped`);
-    return null;
-  }
-  // Updates build on the file's own v2 fields, so anything else (a retired v1
-  // file, #981) would be rebuilt from the workbook alone and lose them. The v1
-  // codemods were deleted with v1 itself, so the message says where to get one.
-  if (existing.$schema !== V2_ID) {
-    report.error(
-      `${key}: target file ${target.file} has $schema ${JSON.stringify(existing.$schema)}, expected ${V2_ID}. ` +
-        `Convert it to v2 first: a v1 file can go through scripts/codemod-v1-to-v2.ts, ` +
-        `which was deleted when v1 was retired (#981) -- restore it from git history to run it.`,
-    );
-    return null;
-  }
-  return { existing, template: null };
-}
-
-/** Group sub-sheet rows by canonical key. */
-function groupByKey(rows: Row[]): Map<string, Row[]> {
-  const map = new Map<string, Row[]>();
-  for (const row of rows) {
-    const key = rowKey(row);
-    if (!key) continue;
-    (map.get(key) ?? map.set(key, []).get(key)!).push(row);
-  }
-  return map;
-}
-
-function rowKey(row: Row): string | null {
-  return canonicalKey(
-    row["Name of Publisher"] ?? "",
-    row["Name of Pathway"] ?? "",
-    row["Name of publication"] ?? "",
-  );
-}
-
-/**
- * Sub-sheet rows that belong to no metadata row, one line per pathway and
- * sheet. Such rows are never imported, so a spelling that differs from the
- * metadata sheet (a year-less WEO title, a changed code) would otherwise lose
- * a pathway's key features or drivers without a word.
- */
-/**
- * Metadata rows that would write the same file, one error per file (#1113).
- *
- * Each would be built and written in turn, the last silently winning -- and
- * with scenario codes like REF repeated across publishers, the rows need not
- * even be the same pathway. Grouped by file rather than key so that two keys
- * mapped onto one file are caught too.
- */
-export function duplicateTargets(
-  metadata: Row[],
-  targets: Record<string, Target> = TARGETS,
-): string[] {
-  const byFile = new Map<string, { key: string; labels: string[] }>();
-  for (const row of metadata) {
-    const key = rowKey(row);
-    const target = key === null ? undefined : targets[key];
-    if (!key || !target) continue;
-    const label = `"${row["Name of Publisher"] ?? ""} | ${row["Name of Pathway"] ?? ""}"`;
-    const hit = byFile.get(target.file);
-    if (hit) hit.labels.push(label);
-    else byFile.set(target.file, { key, labels: [label] });
-  }
-  return [...byFile]
-    .filter(([, { labels }]) => labels.length > 1)
-    .map(
-      ([file, { key, labels }]) =>
-        `metadata: ${labels.length} rows resolve to ${file} (key ${key}): ` +
-        `${labels.join(", ")} -- only one row may import into a file; ` +
-        "fix the publisher or pathway name of the others",
-    );
-}
 
 /**
  * Check every built file the way `schema:check` will (#1128 I6): the JSON
@@ -2576,164 +2395,66 @@ export function validateBuiltDocs(
       report.error(`${name}: scope: ${e}`);
 }
 
-/**
- * Workbook rows the import cannot place (#993): metadata rows with no TARGETS
- * entry, and sub-sheet rows that match no metadata row. Skipping them with
- * only a report line made a pathway easy to miss -- a typo in a code, a
- * publisher spelled differently, or a pathway not yet set up -- so by default
- * each kind is an authoring error and nothing is written. `--allow-unmatched`
- * is for a workbook that deliberately holds pathways not ready to import: the
- * rows are then listed and skipped, as before.
- */
-export function reportUnrecognizedRows(
-  unmatched: readonly string[],
-  orphans: readonly string[],
-  allowUnmatched: boolean,
-  report: Report,
-): void {
-  const kinds: Array<[string, readonly string[], string]> = [
-    [
-      "workbook metadata row(s) with no TARGETS entry",
-      unmatched,
-      "add a TARGETS entry, or fix the publisher or pathway name",
-    ],
-    [
-      "sub-sheet row(s) matching no metadata row",
-      orphans,
-      "fix the publisher or pathway name to match the metadata row",
-    ],
-  ];
-  for (const [what, rows, fix] of kinds) {
-    if (rows.length === 0) continue;
-    const list = `${rows.length} ${what}: ${rows.join(" ;; ")}`;
-    if (allowUnmatched)
-      report.note(`${list} -- not imported (--allow-unmatched)`);
-    else
-      report.error(
-        `${list} -- ${fix}, or re-run with --allow-unmatched to skip them`,
-      );
-  }
-}
+const USAGE =
+  "Usage: import-pathway-data.ts [--xlsx <workbook.xlsx>] [--dry-run]";
 
-export function orphanSubRows(
-  metadata: Row[],
-  subSheets: Record<string, Row[]>,
-): string[] {
-  const metaKeys = new Set(metadata.map(rowKey).filter((k) => k !== null));
-  const out: string[] = [];
-  for (const [sheet, rows] of Object.entries(subSheets)) {
-    const seen = new Set<string>();
-    for (const row of rows) {
-      const key = rowKey(row);
-      if (key !== null && metaKeys.has(key)) continue;
-      const label = `${sheet}: ${row["Name of Publisher"] ?? ""} | ${row["Name of Pathway"] ?? ""} (key=${key ?? "?"})`;
-      if (!seen.has(label)) {
-        seen.add(label);
-        out.push(label);
-      }
-    }
+/**
+ * The command line, read by node's parseArgs: an unknown option, a stray
+ * argument, `--xlsx` without a path (or followed by another option) and a
+ * repeated `--xlsx` are problems, reported with the usage.
+ */
+export function parseOptions(
+  args: string[],
+): { xlsx: string; dryRun: boolean } | { problem: string } {
+  try {
+    const { values, tokens } = parseArgs({
+      args,
+      options: { "xlsx": { type: "string" }, "dry-run": { type: "boolean" } },
+      strict: true,
+      allowPositionals: false,
+      tokens: true,
+    });
+    const repeated = ["xlsx", "dry-run"].filter(
+      (name) =>
+        tokens.filter((t) => t.kind === "option" && t.name === name).length > 1,
+    );
+    if (repeated.length > 0)
+      return { problem: `--${repeated[0]} is given more than once` };
+    return {
+      xlsx: values.xlsx ?? "pathway_data_prepared.xlsx",
+      dryRun: values["dry-run"] ?? false,
+    };
+  } catch (e) {
+    return { problem: e instanceof Error ? e.message : String(e) };
   }
-  return out;
 }
 
 async function main() {
-  const args = process.argv.slice(2);
-  const dryRun = args.includes("--dry-run");
-  const allowUnmatched = args.includes("--allow-unmatched");
-  const getArg = (flag: string, def: string) => {
-    const i = args.indexOf(flag);
-    return i >= 0 && args[i + 1] ? args[i + 1] : def;
-  };
-  const xlsx = getArg("--xlsx", "pathway_data_prepared.xlsx");
-  const prefix = getArg("--sheet-prefix", SHEET_PREFIX);
-  const outRoot = getArg("--out", "src/data");
-  void outRoot; // targets carry explicit paths; --out reserved for future use.
+  const options = parseOptions(process.argv.slice(2));
+  if ("problem" in options) {
+    console.error(`${options.problem}\n${USAGE}`);
+    process.exit(2);
+  }
+  const { xlsx, dryRun } = options;
 
   const report = new Report();
-  const sheets = await readWorkbook(xlsx, prefix, report);
+  const sheets = await readWorkbook(xlsx, report);
   report.note(
-    `Read ${xlsx} sheets ${prefix}{metadata,key_features,core_drivers,dependencies,data_availability}: ` +
-      `${sheets.metadata.length} pathways, ${sheets.keyFeatures.length} key-feature rows, ` +
-      `${sheets.dataAvailability.length} data-availability rows.`,
+    `Read ${xlsx}: ${sheets.metadata.length} pathways, ` +
+      `${sheets.keyFeatures.length} key-feature rows, ` +
+      `${sheets.dataAvailability.length} data-availability rows, ` +
+      `${sheets.publications.length} publications.`,
   );
-
-  const kfByKey = groupByKey(sheets.keyFeatures);
-  const cdByKey = groupByKey(sheets.coreDrivers);
-  const depByKey = groupByKey(sheets.dependencies);
-  const daByKey = groupByKey(sheets.dataAvailability);
-
-  const seenKeys = new Set<string>();
-  let updated = 0;
-  let created = 0;
-  const unmatched: string[] = [];
-  // Written only once every pathway has been built without an error, so a
-  // workbook with mistakes leaves src/data untouched rather than half-imported.
-  const pending: { file: string; doc: Json }[] = [];
-
-  for (const e of duplicateTargets(sheets.metadata)) report.error(e);
-
-  report.section("Per-pathway");
-  for (const meta of sheets.metadata) {
-    const publisher = meta["Name of Publisher"] ?? "";
-    const pathway = meta["Name of Pathway"] ?? "";
-    const key = canonicalKey(
-      publisher,
-      pathway,
-      meta["Name of publication"] ?? "",
-    );
-    if (!key || !TARGETS[key]) {
-      unmatched.push(`${publisher} | ${pathway} (key=${key ?? "?"})`);
-      continue;
-    }
-    seenKeys.add(key);
-    const target = TARGETS[key];
-    const files = await loadTargetFiles(key, target, report);
-    if (!files) continue;
-    const { existing, template } = files;
-
-    const sub = {
-      keyFeatures: kfByKey.get(key) ?? [],
-      coreDrivers: pickCoreDriversRow(cdByKey.get(key) ?? [], report, key),
-      dependencies: depByKey.get(key) ?? [],
-      dataAvailability: daByKey.get(key) ?? [],
-    };
-
-    const doc = buildDoc(target, meta, sub, existing, template, report);
-
-    pending.push({ file: target.file, doc });
-    if (target.mode === "new") {
-      created++;
-      report.note(
-        `NEW  ${target.file}${target.note ? ` (${target.note})` : ""}`,
-      );
-    } else {
-      updated++;
-      report.note(
-        `UPD  ${target.file}${target.note ? ` (${target.note})` : ""}`,
-      );
-    }
-  }
-
-  // Targets in the table that no metadata row hit.
-  for (const [key, t] of Object.entries(TARGETS)) {
-    if (!seenKeys.has(key))
-      report.note(`table entry ${key} -> ${t.file} had no matching Excel row`);
-  }
+  const plan = planPathways(sheets, await readSite(DATA_DIR, report), report);
 
   report.section("Summary");
   report.note(
-    `${dryRun ? "Would update" : "Updated"} ${updated} file(s), ` +
-      `${dryRun ? "would create" : "created"} ${created} new file(s).`,
+    `${dryRun ? "Would update" : "Updated"} ${plan.updated} file(s), ` +
+      `${dryRun ? "would create" : "created"} ${plan.created} new file(s). ` +
+      `Left alone: ${plan.unchanged} "No change", ${plan.notYet} "Not yet".`,
   );
   // Last, so it sees each file exactly as it would be written.
-  validateBuiltDocs(pending, report);
-  const orphans = orphanSubRows(sheets.metadata, {
-    key_features: sheets.keyFeatures,
-    core_drivers: sheets.coreDrivers,
-    dependencies: sheets.dependencies,
-    data_availability: sheets.dataAvailability,
-  });
-  reportUnrecognizedRows(unmatched, orphans, allowUnmatched, report);
+  validateBuiltDocs(plan.pending, report);
   console.info(report.lines.join("\n"));
 
   if (report.errors.length > 0) {
@@ -2749,7 +2470,7 @@ async function main() {
   // All or nothing (#1128 I7): a missing publisher folder is created, and a
   // failed write puts back every file already written.
   await commitWrites(
-    pending.map(({ file, doc }) => ({
+    plan.pending.map(({ file, doc }) => ({
       path: file,
       text: `${JSON.stringify(doc, null, 2)}\n`,
     })),
