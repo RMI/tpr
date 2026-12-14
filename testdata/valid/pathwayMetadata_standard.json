@@ -42,7 +42,7 @@
     ],
     "energyEfficiency": [
       {
-        "sector": "Land Use",
+        "sector": "across sectors",
         "geography": "Global",
         "value": "Moderate improvement"
       }

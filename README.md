@@ -75,12 +75,12 @@ Neither part is edited by hand. Data people fill in a shared workbook or run a p
 
 ### Adding or updating benchmark data
 
-**Who:** the benchmark data is prepared in a separate repository, [RMI/tpr_benchmark_data_preparation](https://github.com/RMI/tpr_benchmark_data_preparation) (RMI internal), by someone with access to the raw publication files; a developer does the import.
+**Who:** the benchmark data is prepared in a separate repository, [RMI/tpr_benchmark_data_preparation](https://github.com/RMI/tpr_benchmark_data_preparation) (RMI internal), by someone with access to the raw publication files. A developer does the import, or the content team with Claude Code, which runs all of the steps below: see [docs/content/add-benchmark-data.md](docs/content/add-benchmark-data.md).
 
 1. **Prepare the data.** Run the preparation pipeline as its README describes. It produces two things:
    - `benchmark_data_prepared.xlsx`, a workbook for checking the numbers by eye. Review it before going on.
    - a `tpr_timeseries` folder with one file per dataset, ready to import. A dataset usually belongs to one pathway but can be shared by several.
-2. **Import (developer).** Again, a dry run first. This import is stricter: if anything is wrong it writes nothing at all, and it lists every problem in one go:
+2. **Import** (a developer, or the content team with Claude Code). Again, a dry run first. This import is stricter: if anything is wrong it writes nothing at all, and it lists every problem in one go:
 
    ```bash
    npx ts-node --esm scripts/import-benchmark-data.ts --in <path/to/tpr_timeseries> --dry-run
@@ -101,6 +101,8 @@ Neither part is edited by hand. Data people fill in a shared workbook or run a p
    npm run schema:check
    ```
 
+   `npm run build:timeseries` checks that the data builds: an unknown sector, metric or technology fails it. What it writes (`src/data/index.gen.ts` and `public/data/`) is git-ignored, so only your data files go in the pull request.
+
 3. **Review and publish.** Open a pull request, check the charts and the data download on the preview site, then merge.
 
 The file formats and every validation rule are described in [`src/data/README.md`](src/data/README.md).
@@ -119,6 +121,8 @@ To install Node.js, follow the [official installation guide](https://nodejs.org/
 cd tpr
 npm install
 ```
+
+`src/data/index.gen.ts` is generated from the timeseries files and git-ignored. `npm run dev`, `npm run build`, `npm run lint` and `npm test` all generate it first. On a fresh clone, until one of them (or `npm run build:timeseries`) has run, your editor reports the `../data/index.gen` import as missing.
 
 2. Running the Frontend
    You can locally serve the frontend _alone_ with:
