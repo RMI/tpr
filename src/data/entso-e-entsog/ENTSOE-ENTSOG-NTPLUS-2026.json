@@ -10,8 +10,9 @@
       "short": "ENTSO-E, ENTSOG"
     },
     "year": 2026,
+    "month": 6,
     "city": "Brussels",
-    "license": "CC-BY 4.0",
+    "license": "CC BY 4.0",
     "links": [
       {
         "description": "Report",
@@ -22,7 +23,7 @@
         "url": "https://www.entsog.eu/sites/default/files/2026-06/ENTSOs_TYNDP2026_Scenarios_Main_Report_Annexes_260616.pdf"
       },
       {
-        "description": "Technical Annex",
+        "description": "Methodology",
         "url": "https://www.entsog.eu/sites/default/files/2026-06/ENTSOs_TYNDP2026_Scenarios_Methodology_Report_260611.pdf"
       },
       {
