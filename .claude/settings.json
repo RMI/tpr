@@ -2,6 +2,8 @@
   "permissions": {
     "allow": [
       "Bash(npx ts-node --esm scripts/import-benchmark-data.ts *)",
+      "Bash(npx ts-node --esm scripts/import-pathway-data.ts *)",
+      "Bash(npx prettier --write \"src/data/**/*.json\")",
       "Bash(npm run build:timeseries)",
       "Bash(npm run schema:check)",
       "Bash(Rscript .claude/skills/content-setup/check-r.R)"

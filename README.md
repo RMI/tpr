@@ -51,7 +51,7 @@ Neither part is edited by hand. Data people fill in a shared workbook or run a p
 
 ### Adding or updating a pathway description
 
-**Who:** someone who knows the publication fills in the workbook; a developer does the import.
+**Who:** someone who knows the publication fills in the workbook. A developer does the import, or the content team with Claude Code, which runs steps 2 to 4 below with a review of the result: see [docs/content/add-pathway.md](docs/content/add-pathway.md).
 
 1. **Fill in the workbook.** Descriptions are written in the shared workbook `pathway_data_prepared.xlsx` (on RMI's SharePoint; ask the TPR data team for access). The classification cookbook says which values are allowed and how to choose them. For a new pathway, work through the tabs in this order, because each tab's dropdowns read from the tabs before it:
    1. **Publisher.** Check that the publisher is on the **Lists** tab, which is hidden (right-click any tab → Unhide) and holds the site's list of publishers. If it isn't, first check that it isn't another spelling of one that is, such as "IEA" for "International Energy Agency". Then add its full and short name to the Lists tab, and the same to `src/schema/common/publisher.v1.json` in the pull request that adds the pathway. The content team can approve that file.
@@ -72,11 +72,13 @@ Neither part is edited by hand. Data people fill in a shared workbook or run a p
 
    A few metadata columns are not read: **Name of Publisher** and **Year of Publication** (the publisher and year come from the publication's row on the Publications tab), and **Data Source** and **Data License** (the licence comes from the Publications tab too). Keep them for reading if useful, but a change there does not reach the site.
 
-3. **Import (developer).** Run a dry run first. It writes nothing and prints a report of everything it could not take over cleanly, such as a value that isn't allowed or a missing field. Some problems stop the import (for example a data-availability row that is only partly "Not covered"); others are skipped and listed in the report, so read it all:
+3. **Import.** Run a dry run first. It writes nothing and prints a report of everything it could not take over cleanly, such as a value that isn't allowed or a missing field. Some problems stop the import (for example a data-availability row that is only partly "Not covered"); others are skipped and listed in the report, so read it all:
 
    ```bash
-   npx ts-node --esm scripts/import-pathway-data.ts --xlsx <path/to/pathway_data_prepared.xlsx> --dry-run
+   npx ts-node --esm scripts/import-pathway-data.ts --xlsx <path/to/pathway_data_prepared.xlsx> --only <ID,ID,...> --dry-run
    ```
+
+   `--only` takes the Pathway IDs of one publication, separated by commas, and leaves every other row alone, so one pull request holds one publication even while other rows are on "New". It stops on a listed ID whose Import is "No change" or "Not yet". Without `--only`, the import takes every row on "New" or "Update".
 
    Fix problems in the workbook (not in the files here) and repeat until the report shows nothing you want to fix. Then run the same command without `--dry-run`, followed by:
 

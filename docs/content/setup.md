@@ -1,6 +1,6 @@
 # Setting up your computer for content work
 
-You do this once. Afterwards you can add benchmark data, and later pathway descriptions, with Claude's help. Allow about an hour. Some installs may need IT approval, so ask early.
+You do this once. Afterwards you can add pathway descriptions and benchmark data with Claude's help. Pathway descriptions need only Node.js, git, GitHub and Claude; R and the Azure token are for benchmark data. Allow about an hour. Some installs may need IT approval, so ask early.
 
 ## What you need
 
