@@ -19,7 +19,7 @@
     ]
   },
   "name": {
-    "full": "With Existing Measures scenario",
+    "full": "With Existing Measures Scenario",
     "short": "WEM"
   },
   "description": "Predictive DE baseline with policies in force by Oct 2023 but misses 2030 and 2045 GHG targets.",
