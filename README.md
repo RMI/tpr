@@ -53,11 +53,25 @@ Neither part is edited by hand. Data people fill in a shared workbook or run a p
 
 **Who:** someone who knows the publication fills in the workbook; a developer does the import.
 
-1. **Fill in the workbook.** Descriptions are written in the shared workbook `pathway_data_prepared.xlsx` (on RMI's SharePoint; ask the TPR data team for access). Each pathway gets a row in the metadata sheet and rows in the sheets for key features, core drivers, dependencies and data availability. The classification cookbook says which values are allowed and how to choose them.
-2. **Tell the developer what's new.** The importer only handles pathways on its own list (`TARGETS` in `scripts/import-pathway-data.ts`); a workbook row it doesn't know stops the import. If the workbook deliberately holds pathways that aren't ready yet, add `--allow-unmatched` to the import command: those rows are then listed in the report and skipped.
-   - **Updating a pathway on that list** needs nothing extra. Every pathway on the site is on it, so the next import overwrites any change made directly to a pathway file: correct the workbook instead.
-   - **A new pathway** needs a line on the list, naming the file to create and an existing pathway file to use as a template. The importer takes the publication's title and year from the workbook but copies the rest of the publication details (publisher, licence, links) from the template, so pick one from the same publisher and check those details afterwards. When the template is another edition, the report lists every link it copied or rewrote; open each one. Everything else (pathway type, years, temperature, regions, name, description) comes from the workbook only.
-   - **A new publisher** has no such template. Someone adds it to the list of publishers, `src/schema/common/publisher.v1.json` (one entry; the content team can approve this file), a developer teaches the importer to recognise its name (`publisherGroup` in the same script), and writes the new file's publication details by hand after the import.
+1. **Fill in the workbook.** Descriptions are written in the shared workbook `pathway_data_prepared.xlsx` (on RMI's SharePoint; ask the TPR data team for access). The classification cookbook says which values are allowed and how to choose them. For a new pathway, work through the tabs in this order, because each tab's dropdowns read from the tabs before it:
+   1. **Publisher.** Check that the publisher is on the **Lists** tab, which is hidden (right-click any tab → Unhide) and holds the site's list of publishers. If it isn't, first check that it isn't another spelling of one that is, such as "IEA" for "International Energy Agency". Then add its full and short name to the Lists tab, and the same to `src/schema/common/publisher.v1.json` in the pull request that adds the pathway. The content team can approve that file.
+   2. **Publications tab.** One row per publication, shared by all its pathways. Required: the title, the publisher (from the dropdown), the year and at least one link. Optional: short title, subtitle, month, day, city, authors (separated by semicolons), DOI, ISSN, licence and up to four links.
+   3. **Metadata tab.** One row per pathway. Give it a new Pathway ID (see step 2), set Import to "Not yet" while it is being written, and pick its publication from the dropdown. The other columns follow the cookbook.
+   4. **Key features, core drivers, dependencies and data availability tabs.** The pathway's rows, each with its Pathway ID in column A: pick it from the dropdown in the first row, then fill down.
+
+   **Pasting a classification from tpr-tpc** works too. Paste each of its sheets into the matching tab, starting at the "Name of Publisher" column (column C on the metadata tab, column B on the others) and leaving out its `_Justification` columns, so that every value lands under the header of the same name. On the metadata tab, paste only up to "Metric": the workbook has a "Pathway Overview" column next, which the classification doesn't. Data Source and Data license can be pasted after it separately; the import reads neither, and takes the licence from the Publications tab. Then fill in the Pathway ID on every pasted row, and Import on the metadata row. A paste skips the dropdowns, but the import checks every value and names the cell to fix.
+
+   **To change a live pathway,** edit its rows and set Import to "Update".
+
+2. **Say what to import.** Every row starts with the pathway's **Pathway ID**, and the import matches rows by that alone. The metadata sheet's **Import** column says what happens to each pathway:
+   - **New** adds it to the site. Give it an ID of capital letters, numbers and hyphens, such as `IEA-STEPS-2025`; a new edition is a new pathway with its own ID. The file is created in the folder that already holds the publisher's pathways. The import stops if the site already has the ID.
+   - **Update** rewrites the pathway that has this ID. The import stops if the site has none. An ID never changes once the pathway is live, because it is the pathway page's address.
+   - **No change** and **Not yet** rows are left alone: the first for live pathways nobody changed, the second for pathways that aren't ready.
+
+   The workbook is the only source: the name, description and everything else come from it, and the publication details from its **Publications** sheet. So the next import overwrites any change made directly to a pathway file: correct the workbook instead.
+
+   A few metadata columns are not read: **Name of Publisher** and **Year of Publication** (the publisher and year come from the publication's row on the Publications tab), and **Data Source** and **Data License** (the licence comes from the Publications tab too). Keep them for reading if useful, but a change there does not reach the site.
+
 3. **Import (developer).** Run a dry run first. It writes nothing and prints a report of everything it could not take over cleanly, such as a value that isn't allowed or a missing field. Some problems stop the import (for example a data-availability row that is only partly "Not covered"); others are skipped and listed in the report, so read it all:
 
    ```bash
@@ -71,7 +85,9 @@ Neither part is edited by hand. Data people fill in a shared workbook or run a p
    npm run schema:check
    ```
 
-4. **Review and publish.** Open a pull request. Check the pathway on the preview site, then merge.
+   The report lists every pathway it will create or update. Check that every pathway you changed is on that list: a row left on "No change" is not imported, and the report does not compare it with the site.
+
+4. **Review and publish.** Open a pull request. Check the pathway on the preview site, then merge. Afterwards, set the imported rows back to "No change" in the workbook.
 
 ### Adding or updating benchmark data
 
