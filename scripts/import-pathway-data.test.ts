@@ -1,14 +1,11 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import ExcelJS from "exceljs";
 import {
   Report,
-  publisherGroup,
-  scenarioParts,
-  canonicalKey,
   matchEnum,
   normalizeSector,
   splitList,
@@ -16,7 +13,6 @@ import {
   isAbsent,
   resolveGeography,
   buildGeography,
-  TARGETS,
   parseSegments,
   parseCoverage,
   parseGranularity,
@@ -28,15 +24,37 @@ import {
   buildDependencies,
   buildDoc,
   parseSectorGroups,
-  orphanSubRows,
-  loadTargetFiles,
   readSheet,
-  duplicateTargets,
   allowedGeographies,
   pickCoreDriversRow,
   validateBuiltDocs,
-  reportUnrecognizedRows,
+  parseImportStatus,
+  parsePathwayName,
+  buildPublication,
+  planPathways,
+  readSite,
+  parseOptions,
+  folderFor,
+  slugify,
+  type Sheets,
+  type SitePathway,
 } from "./import-pathway-data.ts";
+
+type Row = Record<string, string>;
+type Json = Record<string, unknown>;
+
+/** A publication block, as buildPublication builds it. */
+const PUBLICATION = {
+  title: { full: "World Energy Outlook 2025" },
+  publisher: { full: "International Energy Agency", short: "IEA" },
+  year: 2025,
+  links: [
+    {
+      description: "Report",
+      url: "https://www.iea.org/reports/world-energy-outlook-2025",
+    },
+  ],
+};
 
 /** A pathway with no sub-sheet rows. */
 const EMPTY_SUB = {
@@ -122,291 +140,6 @@ describe("readSheet: cells with no text to import (#1112)", () => {
     expect(report.errors).toEqual([
       "pathway_metadata!B1 (header): Excel error #NAME? -- fix the cell in the workbook",
     ]);
-  });
-});
-
-describe("publisherGroup", () => {
-  it("maps each sheet's spelling to one group", () => {
-    expect(publisherGroup("International Energy Agency (IEA)")).toBe("IEA");
-    expect(publisherGroup("ASEAN Centre for Energy (ACE)")).toBe("ACE");
-    expect(publisherGroup("ACE")).toBe("ACE");
-    expect(publisherGroup("Canada Energy Regulator (CER)")).toBe("CER");
-    expect(publisherGroup("CER")).toBe("CER");
-    expect(
-      publisherGroup(
-        "Institut de l'énergie Trottier (IET), Polytechnique Montréal",
-      ),
-    ).toBe("IET");
-    expect(publisherGroup("IET")).toBe("IET");
-    expect(publisherGroup("Climate Change Committee (CCC)")).toBe("CCC");
-    expect(publisherGroup("CCC")).toBe("CCC");
-    expect(publisherGroup("National Energy System Operator (NESO)")).toBe(
-      "NESO",
-    );
-    expect(publisherGroup("NESO")).toBe("NESO");
-    // AGF must win over the SDSN check even though both live under un-sdsn-cw.
-    expect(publisherGroup("ASEAN Green Future (AGF)")).toBe("AGF");
-    expect(publisherGroup("UN SDSN, CW")).toBe("SDSN");
-    expect(
-      publisherGroup(
-        "Center for Global Sustainability, University of Maryland (CGS), Institute for Essential Services Reform (IESR)",
-      ),
-    ).toBe("CGS");
-    expect(publisherGroup("CGS, IESR")).toBe("CGS");
-    expect(publisherGroup("CGS-IESR")).toBe("CGS");
-    expect(
-      publisherGroup("Department for Energy Security and Net Zero (DESNZ)"),
-    ).toBe("DESNZ");
-    expect(publisherGroup("DESNZ")).toBe("DESNZ");
-    expect(publisherGroup("Department for Energy Security and Net Zero")).toBe(
-      "DESNZ",
-    );
-    expect(
-      canonicalKey(
-        "Department for Energy Security and Net Zero (DESNZ)",
-        "Reference Scenario (Reference)",
-      ),
-    ).toBe("DESNZ:Reference:");
-    expect(TARGETS["DESNZ:Reference:"]).toMatchObject({
-      file: "src/data/department-for-energy-security-and-net-zero/DESNZ-REFERENCE-2026.json",
-    });
-    expect(
-      canonicalKey(
-        "Department for Energy Security and Net Zero (DESNZ)",
-        "With Existing Measures Scenario (WEM)",
-      ),
-    ).toBe("DESNZ:WEM:");
-    expect(TARGETS["DESNZ:WEM:"]).toMatchObject({
-      file: "src/data/department-for-energy-security-and-net-zero/DESNZ-WEM-2026.json",
-    });
-    expect(
-      publisherGroup("Network for Greening the Financial System (NGFS)"),
-    ).toBe("NGFS");
-    expect(
-      publisherGroup(
-        "University of Technology Sydney – Institute for Sustainable Futures (UTS ISF)",
-      ),
-    ).toBe("UTS");
-    expect(publisherGroup("TransitionZero (TZ)")).toBe("TZ");
-    expect(
-      publisherGroup(
-        "Electricity and Renewable Energy Authority of Viet Nam (EREA), Danish Energy Agency (DEA)",
-      ),
-    ).toBe("EREA");
-    expect(publisherGroup("Some Unknown Org")).toBeNull();
-  });
-
-  it("maps the publisher names the data files carry", () => {
-    for (const [label, group] of [
-      ["European Commission, Joint Research Centre", "JRC"],
-      ["Philippines Department of Energy", "PHDOE"],
-      ["Department of Energy (DOE), Philippines", "PHDOE"],
-      [
-        "Sustainable Development Solutions Network and ClimateWorks Centre",
-        "SDSN",
-      ],
-      [
-        "Center for Global Sustainability and Institute for Essential Services Reform",
-        "CGS",
-      ],
-      [
-        "Network of Central Banks and Supervisors for Greening the Financial System",
-        "NGFS",
-      ],
-      [
-        "Institute for Sustainable Futures, University of Technology Sydney",
-        "UTS",
-      ],
-      [
-        "Electricity and Renewable Energy Authority in Viet Nam, Danish Energy Agency",
-        "EREA",
-      ],
-      ["  International   Energy Agency ", "IEA"],
-    ])
-      expect(publisherGroup(label), label).toBe(group);
-  });
-
-  it("does not match another publisher by a loose substring (#1113)", () => {
-    for (const label of [
-      // Any country's energy department used to key as the Philippines'.
-      "U.S. Department of Energy (DOE)",
-      "Department of Energy",
-      // Acronyms used to match inside other words.
-      "Hieatt Institute",
-      "JRCC Consulting",
-      "Grace Energy",
-      "CERN",
-    ])
-      expect(publisherGroup(label), label).toBeNull();
-  });
-
-  it("no longer sends the US DOE's REF row to the Philippines pathway", () => {
-    expect(
-      canonicalKey("U.S. Department of Energy (DOE)", "Reference case (REF)"),
-    ).toBeNull();
-    expect(
-      canonicalKey("Philippines Department of Energy", "Reference case (REF)"),
-    ).toBe("PHDOE:REF:");
-  });
-});
-
-describe("duplicateTargets (#1113)", () => {
-  const meta = (publisher: string, pathway: string) => ({
-    "Name of Publisher": publisher,
-    "Name of Pathway": pathway,
-  });
-
-  it("is quiet when every row has its own file", () => {
-    expect(
-      duplicateTargets([
-        meta("Philippines Department of Energy", "Reference (REF)"),
-        meta("Philippines Department of Energy", "Clean Energy (CES1)"),
-        meta("Unknown Org", "Reference (REF)"),
-      ]),
-    ).toEqual([]);
-  });
-
-  it("names every row that resolves to the same file", () => {
-    const errors = duplicateTargets([
-      meta("Philippines Department of Energy", "Reference (REF)"),
-      meta("DOE Philippines", "Reference case (REF)"),
-    ]);
-    expect(errors).toHaveLength(1);
-    expect(errors[0]).toContain("2 rows resolve to");
-    expect(errors[0]).toContain("(key PHDOE:REF:)");
-    expect(errors[0]).toContain(
-      '"Philippines Department of Energy | Reference (REF)", "DOE Philippines | Reference case (REF)"',
-    );
-  });
-
-  it("catches two keys mapped onto one file", () => {
-    const errors = duplicateTargets(
-      [meta("CCC", "Balanced Pathway (BP)"), meta("NESO", "Holistic (HT)")],
-      {
-        "CCC:BP:": { mode: "update", file: "same.json" },
-        "NESO:HT:": { mode: "update", file: "same.json" },
-      },
-    );
-    expect(errors).toHaveLength(1);
-    expect(errors[0]).toContain("2 rows resolve to same.json");
-  });
-});
-
-describe("scenarioParts", () => {
-  it("reads the trailing (CODE) and [CC]", () => {
-    expect(scenarioParts("Current Policies Scenario (CPS)")).toEqual({
-      code: "CPS",
-      country: "",
-    });
-    expect(
-      scenarioParts("Optimised More Ambitious Pathway (OMAP) [MM]"),
-    ).toEqual({ code: "OMAP", country: "MM" });
-  });
-  it("derives JRC codes from names with no parenthetical", () => {
-    expect(scenarioParts("Reference scenario").code).toBe("Reference");
-    expect(scenarioParts("NDC-LTS scenario").code).toBe("NDC-LTS");
-    expect(scenarioParts("1.5°C scenario").code).toBe("1.5°C");
-    // ...which are the TARGETS keys, so such a row still finds its pathway.
-    for (const name of [
-      "Reference scenario",
-      "NDC-LTS scenario",
-      "1.5°C scenario",
-    ]) {
-      const key = canonicalKey("JRC", name);
-      expect(key && TARGETS[key], `${name} -> ${key}`).toBeTruthy();
-    }
-  });
-});
-
-describe("canonicalKey", () => {
-  it("joins the sheets across their name/publisher variations", () => {
-    // "State" vs "States" typo in the sub-sheets must not break the join.
-    expect(
-      canonicalKey("ACE", "ASEAN Member State Targets Scenario (ATS)"),
-    ).toBe("ACE:ATS:");
-    expect(
-      canonicalKey(
-        "ASEAN Centre for Energy (ACE)",
-        "ASEAN Member States Targets Scenario (ATS)",
-      ),
-    ).toBe("ACE:ATS:");
-    expect(
-      canonicalKey("Canada Energy Regulator (CER)", "Current Measures (CM)"),
-    ).toBe("CER:CM:");
-    expect(TARGETS["CER:CM:"]).toMatchObject({
-      file: "src/data/canada-energy-regulator/CER-CM-2026.json",
-    });
-    // Every IET workbook row reaches its own file.
-    for (const [name, code] of [
-      ["Reference scenario (REF)", "REF"],
-      ["Net-zero by 2050 scenario (NZ50)", "NZ50"],
-      ["Net-zero by 2050, pessimistic SMR costs (NZ50PS)", "NZ50PS"],
-    ]) {
-      const key = canonicalKey(
-        "Institut de l'énergie Trottier (IET), Polytechnique Montréal",
-        name,
-      );
-      expect(key, name).toBe(`IET:${code}:`);
-      expect(TARGETS[`IET:${code}:`], name).toMatchObject({
-        file: `src/data/institut-energie-trottier/IET-${code}-2024.json`,
-      });
-    }
-    expect(
-      canonicalKey("Climate Change Committee (CCC)", "Balanced Pathway (BP)"),
-    ).toBe("CCC:BP:");
-    expect(TARGETS["CCC:BP:"]).toMatchObject({
-      file: "src/data/climate-change-committee/CCC-BP-2025.json",
-    });
-    for (const [name, code] of [
-      ["Holistic Transition (HT)", "HT"],
-      ["Electric Engagement (EE)", "EE"],
-      ["Hydrogen Evolution (HE)", "HE"],
-      ["Falling Behind (FB)", "FB"],
-      ["Ten Year Forecast (10YF)", "10YF"],
-    ]) {
-      const key = canonicalKey("National Energy System Operator (NESO)", name);
-      expect(key, name).toBe(`NESO:${code}:`);
-      expect(TARGETS[`NESO:${code}:`], name).toMatchObject({
-        file: `src/data/national-energy-system-operator/NESO-${code}-2025.json`,
-      });
-    }
-    // Myanmar and Laos OMAP resolve to distinct keys.
-    expect(
-      canonicalKey(
-        "ASEAN Green Future (AGF)",
-        "Optimised More Ambitious Pathway (OMAP) [MM]",
-      ),
-    ).toBe("AGF:OMAP:MM");
-    expect(
-      canonicalKey(
-        "ASEAN Green Future (AGF)",
-        "Optimized More Ambitious Policy (OMAP)",
-      ),
-    ).toBe("AGF:OMAP:");
-  });
-
-  it("keeps the WEO editions apart by the publication year", () => {
-    const iea = "International Energy Agency (IEA)";
-    const steps = "Stated Policies Scenario (STEPS)";
-    expect(canonicalKey(iea, steps, "World Energy Outlook 2024")).toBe(
-      "IEA:STEPS 2024:",
-    );
-    // Sub-sheets spell the same publication differently.
-    expect(
-      canonicalKey(iea, steps, "World Energy Outlook 2025 (WEO-2025)"),
-    ).toBe("IEA:STEPS 2025:");
-    // The edition year, not another year the title mentions first.
-    expect(
-      canonicalKey(iea, steps, "2025 update: World Energy Outlook 2024"),
-    ).toBe("IEA:STEPS 2024:");
-    // No year: matches no IEA target, so it is reported as unmatched.
-    const noYear = canonicalKey(iea, steps, "World Energy Outlook");
-    expect(noYear).toBe("IEA:STEPS:");
-    expect(TARGETS[noYear!]).toBeUndefined();
-    // Other publishers ignore the publication.
-    expect(
-      canonicalKey("UN SDSN, CW", "Existing Policy (EP MY)", "Report 2024"),
-    ).toBe("SDSN:EP MY:");
   });
 });
 
@@ -654,135 +387,6 @@ describe("a country is keyed by its code (#998, #1071)", () => {
         country: { JP: ["JP"], PH: ["PH"] },
       });
     });
-  });
-});
-
-describe("TARGETS", () => {
-  it("matches every row of the current workbook's renamed SDSN spellings", () => {
-    // The workbook now writes the Myanmar/Laos pathways as "UN SDSN, CW" with
-    // the country inside the code. Under the old "AGF:...:MM" keys all seven
-    // silently stopped matching, and the six Singapore files were never listed.
-    for (const name of [
-      "Existing Policies Pathway (EPP MM)",
-      "Optimised More Ambitious Pathway (OMAP MM)",
-      "Optimized More Ambitious Policy Scenario (OMAP LA)",
-      "Existing Policy Scenario (EP LA)",
-      "Baseline Scenario (BAS SG)",
-      "Highly Ambitious Scenario 2 Simulated (HA2S SG)",
-    ]) {
-      const key = canonicalKey("UN SDSN, CW", name);
-      expect(key && TARGETS[key], `${name} -> ${key}`).toBeTruthy();
-    }
-  });
-
-  it("matches the Malaysia, Philippines and CGS/IESR rows", () => {
-    const rows: [string, string][] = [
-      ["UN SDSN, CW", "Existing Policy (EP MY)"],
-      ["UN SDSN, CW", "Optimised More Ambitious Policy (OMAP MY)"],
-      ["UN SDSN, CW", "Simulated Existing Policy Pathway (SEP PH)"],
-      ["UN SDSN, CW", "Most Ambitious Policy Scenario 4 (MAP4 PH)"],
-      [
-        "Center for Global Sustainability, University of Maryland (CGS), Institute for Essential Services Reform (IESR)",
-        "Business as Usual Scenario (BaU)",
-      ],
-      [
-        "Center for Global Sustainability, University of Maryland (CGS), Institute for Essential Services Reform (IESR)",
-        "1.5°C-Aligned Scenario (1.5°C)",
-      ],
-    ];
-    for (const [publisher, name] of rows) {
-      const key = canonicalKey(publisher, name);
-      expect(key && TARGETS[key], `${name} -> ${key}`).toBeTruthy();
-    }
-  });
-
-  it("matches the WEO 2024, JRC, UTS-ISF, TransitionZero and Viet Nam rows", () => {
-    const rows: [string, string, string, string][] = [
-      [
-        "International Energy Agency (IEA)",
-        "Announced Pledges Scenario (APS)",
-        "World Energy Outlook 2024",
-        "src/data/iea/IEA-APS-2024.json",
-      ],
-      [
-        "International Energy Agency (IEA)",
-        "Stated Policies Scenario (STEPS)",
-        "World Energy Outlook 2025",
-        "src/data/iea/IEA-STEPS-2025.json",
-      ],
-      [
-        "JRC",
-        "Reference Scenario (Reference)",
-        "",
-        "src/data/jrc/JRC-GECO-REFERENCE-2025.json",
-      ],
-      [
-        "JRC",
-        "1.5°C Scenario (1.5°C)",
-        "",
-        "src/data/jrc/JRC-GECO-1-5-2025.json",
-      ],
-      [
-        "University of Technology Sydney – Institute for Sustainable Futures (UTS ISF)",
-        "One Earth Climate Model (OECM) 1.5 °C pathway",
-        "",
-        "src/data/uts-isf/UTS-ISF-OECM-2024.json",
-      ],
-      [
-        "TransitionZero (TZ)",
-        "Indonesia Supergrid (ISG)",
-        "",
-        "src/data/transitionzero/TZ-ISG-2024.json",
-      ],
-      [
-        "Electricity and Renewable Energy Authority of Viet Nam (EREA), Danish Energy Agency (DEA)",
-        "Baseline scenario (BSL)",
-        "",
-        "src/data/vn-erea-dea/EREA-DEA-VN-BASELINE-2024.json",
-      ],
-      [
-        "Electricity and Renewable Energy Authority of Viet Nam (EREA), Danish Energy Agency (DEA)",
-        "Net-Zero+ variation (NZ+)",
-        "",
-        "src/data/vn-erea-dea/EREA-DEA-NZPLUS-2024.json",
-      ],
-    ];
-    for (const [publisher, name, publication, file] of rows) {
-      const key = canonicalKey(publisher, name, publication);
-      expect(key && TARGETS[key]?.file, `${name} -> ${key}`).toBe(file);
-    }
-  });
-
-  it("gives each NGFS scenario and model its own pathway", () => {
-    const ngfs = "Network for Greening the Financial System (NGFS)";
-    const ids = new Set<string>();
-    for (const name of [
-      "Below 2°C, GCAM 6.0 NGFS (B2C GCAM)",
-      "Below 2°C, MESSAGEix-GLOBIOM 2.0-M-R12-NGFS (B2C MESSAGE)",
-      "Net Zero 2050, REMIND-MAgPIE 3.3-4.8 (NZ2050 REMIND)",
-    ]) {
-      const key = canonicalKey(ngfs, name);
-      const target = key ? TARGETS[key] : undefined;
-      expect(target?.mode, `${name} -> ${key}`).toBe("new");
-      if (target?.mode === "new") ids.add(target.id);
-    }
-    expect(ids).toEqual(
-      new Set([
-        "NGFS-B2C-GCAM-2024",
-        "NGFS-B2C-MESSAGE-2024",
-        "NGFS-NZ2050-REMIND-2024",
-      ]),
-    );
-    expect(
-      Object.keys(TARGETS).filter((k) => k.startsWith("NGFS:")),
-    ).toHaveLength(21);
-  });
-
-  it("rebuilds every new pathway from a template that exists", async () => {
-    const { access } = await import("node:fs/promises");
-    for (const t of Object.values(TARGETS))
-      if (t.mode === "new")
-        await expect(access(t.templateFile)).resolves.toBeUndefined();
   });
 });
 
@@ -1460,11 +1064,11 @@ describe("character limits (tpr-tpc decision 0028)", () => {
     const newDoc = (over: Record<string, string> = {}) =>
       errorsOf((r) =>
         buildDoc(
-          { mode: "new", file: "T.json", id: "T", templateFile: "t.json" },
+          { mode: "new", id: "T" },
           meta(over),
           sub,
           null,
-          null,
+          PUBLICATION,
           r,
         ),
       );
@@ -1473,8 +1077,7 @@ describe("character limits (tpr-tpc decision 0028)", () => {
       expect(
         newDoc({
           // Cookbook format: geography suffix inside the brackets, counted in the 20.
-          "Name of Pathway": `${"a".repeat(177)} (${"B".repeat(17)} ID)`,
-          "Name of publication": "p".repeat(200),
+          "Name of Pathway": `${"a".repeat(200)} (${"B".repeat(17)} ID)`,
           "Description": text(100),
           "Pathway Overview": text(2500),
         }),
@@ -1482,16 +1085,13 @@ describe("character limits (tpr-tpc decision 0028)", () => {
     });
 
     it("errors on each field one over its limit", () => {
-      expect(newDoc({ "Name of Pathway": `${"a".repeat(194)} (CODE)` })).toBe(
+      expect(newDoc({ "Name of Pathway": `${"a".repeat(201)} (CODE)` })).toBe(
         "T/name: 201 chars > 200 -- shorten it in the workbook",
       );
       expect(
         newDoc({ "Name of Pathway": "Plan (Indonesia on-grid power)" }),
       ).toContain(
         'T/name: short name "(Indonesia on-grid power)": 23 chars > 20',
-      );
-      expect(newDoc({ "Name of publication": "p".repeat(201) })).toContain(
-        "T/publication.title: 201 chars > 200",
       );
       expect(newDoc({ Description: text(101) })).toContain(
         "T/description: 101 chars > 100",
@@ -1501,22 +1101,25 @@ describe("character limits (tpr-tpc decision 0028)", () => {
       );
     });
 
-    it("does not check the name, description or publication of an update, which keeps its own", () => {
+    it("checks an update's name and description too, as they come from the workbook", () => {
       const errors = errorsOf((r) =>
         buildDoc(
-          { mode: "update", file: "T.json" },
+          { mode: "update", id: "T" },
           meta({
-            "Name of Pathway": `${"a".repeat(300)} (${"B".repeat(30)})`,
-            "Name of publication": "p".repeat(300),
-            "Description": text(150),
+            "Name of Pathway": `${"a".repeat(201)} (${"B".repeat(21)})`,
+            "Description": text(101),
           }),
           sub,
           { id: "T", name: { full: "Kept" }, description: "Kept." },
-          null,
+          PUBLICATION,
           r,
         ),
       );
-      expect(errors).toBe("");
+      expect(errors).toContain("T/name: 201 chars > 200");
+      expect(errors).toContain(
+        `T/name: short name "(${"B".repeat(21)})": 21 chars > 20`,
+      );
+      expect(errors).toContain("T/description: 101 chars > 100");
     });
   });
 });
@@ -1541,7 +1144,7 @@ describe("per-sector list cells (Technology coverage, Metric)", () => {
     const build = (tech: string, metric: string) => {
       const report = new Report();
       const doc = buildDoc(
-        { mode: "new", file: "T.json", id: "T", templateFile: "t.json" },
+        { mode: "new", id: "T" },
         {
           "Name of Pathway": "Scenario (S)",
           "Description": "A short description.",
@@ -1551,7 +1154,7 @@ describe("per-sector list cells (Technology coverage, Metric)", () => {
         },
         sub,
         null,
-        null,
+        PUBLICATION,
         report,
       );
       return {
@@ -1583,7 +1186,7 @@ describe("per-sector list cells (Technology coverage, Metric)", () => {
   it("reports a cell from which no technologies could be read", () => {
     const report = new Report();
     buildDoc(
-      { mode: "new", file: "T.json", id: "T", templateFile: "t.json" },
+      { mode: "new", id: "T" },
       {
         "Name of Pathway": "Scenario (S)",
         "Description": "A short description.",
@@ -1592,7 +1195,7 @@ describe("per-sector list cells (Technology coverage, Metric)", () => {
       },
       EMPTY_SUB,
       null,
-      null,
+      PUBLICATION,
       report,
     );
     const notes = report.lines.join("\n");
@@ -1608,11 +1211,11 @@ describe("per-sector list cells (Technology coverage, Metric)", () => {
     const sectorsOf = (sectors: string, tech: string) => {
       const report = new Report();
       const doc = buildDoc(
-        { mode: "update", file: "T.json" },
+        { mode: "update", id: "T" },
         { "Sectors": sectors, "Technology coverage": tech },
         EMPTY_SUB,
         { id: "T" },
-        null,
+        PUBLICATION,
         report,
       );
       return {
@@ -1723,11 +1326,11 @@ describe("scalar cells that are blank or invalid (#1115)", () => {
   const update = (cells: Record<string, string>) => {
     const report = new Report();
     const doc = buildDoc(
-      { mode: "update", file: "T.json" },
+      { mode: "update", id: "T" },
       { ...VALID, ...cells },
       EMPTY_SUB,
       EXISTING,
-      null,
+      PUBLICATION,
       report,
     );
     return { doc, notes: report.lines.join("\n"), errors: report.errors };
@@ -1735,7 +1338,7 @@ describe("scalar cells that are blank or invalid (#1115)", () => {
   const create = (cells: Record<string, string>) => {
     const report = new Report();
     const doc = buildDoc(
-      { mode: "new", file: "T.json", id: "T", templateFile: "t.json" },
+      { mode: "new", id: "T" },
       { ...VALID, ...cells },
       EMPTY_SUB,
       null,
@@ -1897,11 +1500,11 @@ describe("scalar cells that are blank or invalid (#1115)", () => {
   });
 });
 
-describe("a new pathway's name and description (#1128 I9)", () => {
+describe("a pathway's name and description (#1128 I9, #1162)", () => {
   const create = (cells: Record<string, string>) => {
     const report = new Report();
     const doc = buildDoc(
-      { mode: "new", file: "T.json", id: "T", templateFile: "t.json" },
+      { mode: "new", id: "T" },
       {
         "Name of Pathway": "Current Policies Scenario (CPS)",
         "Description": "A short description.",
@@ -1912,7 +1515,7 @@ describe("a new pathway's name and description (#1128 I9)", () => {
       },
       EMPTY_SUB,
       null,
-      null,
+      PUBLICATION,
       report,
     );
     return { doc, errors: report.errors };
@@ -1930,101 +1533,72 @@ describe("a new pathway's name and description (#1128 I9)", () => {
 
   it("refuses a blank name", () => {
     expect(create({ "Name of Pathway": "" }).errors).toEqual([
-      "T: Name of Pathway is blank -- a new pathway needs one",
+      "T: Name of Pathway is blank",
     ]);
   });
 
   it("refuses a name that is only a code", () => {
     expect(create({ "Name of Pathway": "(CPS)" }).errors).toEqual([
-      'T: Name of Pathway "(CPS)" is only a code -- a new pathway needs a full name',
+      'T: Name of Pathway "(CPS)" is only a code -- it needs a full name',
     ]);
   });
 
   it.each(["", "  ", "NULL"])("refuses a blank description %j", (cell) => {
     expect(create({ Description: cell }).errors).toEqual([
-      "T: Description is blank -- a new pathway needs one",
+      "T: Description is blank",
     ]);
   });
 
-  it("leaves an update's own name and description alone", () => {
+  const update = (cells: Record<string, string>, existing: Json) => {
     const report = new Report();
     const doc = buildDoc(
-      { mode: "update", file: "T.json" },
-      { "Sectors": "Power", "Name of Pathway": "", "Description": "" },
+      { mode: "update", id: "T" },
+      { Sectors: "Power", ...cells },
       EMPTY_SUB,
-      { id: "T", name: { full: "Kept", short: "K" }, description: "Kept." },
-      null,
+      existing,
+      PUBLICATION,
       report,
     );
-    expect(report.errors).toEqual([]);
-    expect(doc.name).toEqual({ full: "Kept", short: "K" });
-    expect(doc.description).toBe("Kept.");
-  });
-});
-
-describe("template links for a new pathway (#1005)", () => {
-  const FOLDER_AND_FILE = "https://iea.org/2024/10/weo-2024.pdf";
-  const FILE_ONLY = "https://iea.org/reports/weo-2024";
-  const NO_YEAR = "https://iea.org/data-and-statistics";
-  const create = (yearCell: string) => {
-    const report = new Report();
-    const doc = buildDoc(
-      { mode: "new", file: "T.json", id: "T", templateFile: "t.json" },
-      {
-        "Name of Pathway": "Scenario (S)",
-        "Description": "A short description.",
-        "Sectors": "Power",
-        "Regions": "TH",
-        "Pathway Type": "Exploratory",
-        "Year of Publication": yearCell,
-      },
-      EMPTY_SUB,
-      null,
-      {
-        publication: {
-          year: 2024,
-          links: [
-            { url: FOLDER_AND_FILE },
-            { url: FILE_ONLY },
-            { url: NO_YEAR },
-          ],
-        },
-      },
-      report,
-    );
-    const links = (doc.publication as { links: { url: string }[] }).links;
-    return { urls: links.map((l) => l.url), notes: report.lines.join("\n") };
+    return { doc, errors: report.errors };
   };
 
-  it("lists every link it rewrites, for someone to check", () => {
-    const { urls, notes } = create("2025");
-    expect(urls[1]).toBe("https://iea.org/reports/weo-2025");
-    expect(notes).toContain(
-      `T/publication.links: rewrote "${FILE_ONLY}" -> "https://iea.org/reports/weo-2025" -- check it resolves`,
+  it("takes an update's name, description and publication from the workbook too", () => {
+    const { doc, errors } = update(
+      { "Name of Pathway": "New name (NN)", "Description": "New text" },
+      {
+        id: "T",
+        name: { full: "Old", short: "O" },
+        description: "Old.",
+        publication: { ...PUBLICATION, year: 2024 },
+      },
     );
+    expect(errors).toEqual([]);
+    expect(doc.name).toEqual({ full: "New name", short: "NN" });
+    expect(doc.description).toBe("New text.");
+    expect(doc.publication).toEqual(PUBLICATION);
   });
 
-  it("flags a rewritten link that still mentions the template's year", () => {
-    const { urls, notes } = create("2025");
-    // Only the first occurrence changes: here, the folder date.
-    expect(urls[0]).toBe("https://iea.org/2025/10/weo-2024.pdf");
-    expect(notes).toContain(
-      `rewrote "${FOLDER_AND_FILE}" -> "https://iea.org/2025/10/weo-2024.pdf" (it still mentions 2024) -- check it resolves`,
-    );
+  it("refuses an update's blank name or description rather than keeping the file's", () => {
+    expect(
+      update(
+        { "Name of Pathway": "", "Description": "" },
+        { id: "T", name: { full: "Kept", short: "K" }, description: "Kept." },
+      ).errors,
+    ).toEqual(["T: Name of Pathway is blank", "T: Description is blank"]);
   });
 
-  it("lists a link copied unchanged from another edition's template", () => {
-    const { urls, notes } = create("2025");
-    expect(urls[2]).toBe(NO_YEAR);
-    expect(notes).toContain(
-      `T/publication.links: kept "${NO_YEAR}" from the 2024 template unchanged -- check it is right for 2025`,
+  it("keeps the file's own objects when they hold the same values", () => {
+    // Same values, other key order: the file is left exactly as it is.
+    const name = { short: "NN", full: "New name" };
+    const publication = Object.fromEntries(
+      Object.entries(PUBLICATION).reverse(),
     );
-  });
-
-  it("says nothing about links when the template is the same edition", () => {
-    const { urls, notes } = create("2024");
-    expect(urls).toEqual([FOLDER_AND_FILE, FILE_ONLY, NO_YEAR]);
-    expect(notes).not.toContain("publication.links");
+    const { doc } = update(
+      { "Name of Pathway": "New name (NN)", "Description": "New text." },
+      { id: "T", name, publication },
+    );
+    expect(doc.name).toBe(name);
+    expect(doc.publication).toBe(publication);
   });
 });
 
@@ -2047,18 +1621,24 @@ describe("a sub-sheet with no rows for a pathway (#1106)", () => {
     ],
     dataAvailability: { overall: null, byMetric: [] },
   };
-  const META = { Sectors: "Power" };
-  const UPDATE = { mode: "update", file: "T.json" } as const;
-  const NEW = {
-    mode: "new",
-    file: "T.json",
-    id: "T",
-    templateFile: "t.json",
-  } as const;
+  const META = {
+    "Sectors": "Power",
+    "Name of Pathway": "Scenario (S)",
+    "Description": "A short description.",
+  };
+  const UPDATE = { mode: "update", id: "T" } as const;
+  const NEW = { mode: "new", id: "T" } as const;
 
   it("keeps an update's existing values for every empty sheet, and says so", () => {
     const report = new Report();
-    const doc = buildDoc(UPDATE, META, EMPTY_SUB, EXISTING, null, report);
+    const doc = buildDoc(
+      UPDATE,
+      META,
+      EMPTY_SUB,
+      EXISTING,
+      PUBLICATION,
+      report,
+    );
     expect(doc.keyFeatures).toEqual(EXISTING.keyFeatures);
     expect(doc.coreDrivers).toEqual(EXISTING.coreDrivers);
     expect(doc.dependencies).toEqual(EXISTING.dependencies);
@@ -2084,7 +1664,7 @@ describe("a sub-sheet with no rows for a pathway (#1106)", () => {
         coreDrivers: { "Policy": "", "Technology costs": "Falling costs" },
       },
       EXISTING,
-      null,
+      PUBLICATION,
       report,
     );
     expect(doc.coreDrivers).toMatchObject({
@@ -2098,7 +1678,7 @@ describe("a sub-sheet with no rows for a pathway (#1106)", () => {
 
   it("leaves a new pathway empty, and says so per sheet", () => {
     const report = new Report();
-    const doc = buildDoc(NEW, META, EMPTY_SUB, null, null, report);
+    const doc = buildDoc(NEW, META, EMPTY_SUB, null, PUBLICATION, report);
     expect(
       Object.values(doc.keyFeatures as Record<string, unknown[]>).every(
         (entries) => entries.length === 0,
@@ -2125,7 +1705,14 @@ describe("a sub-sheet with no rows for a pathway (#1106)", () => {
 
   it("leaves an update empty when its file has nothing to keep", () => {
     const report = new Report();
-    const doc = buildDoc(UPDATE, META, EMPTY_SUB, { id: "T" }, null, report);
+    const doc = buildDoc(
+      UPDATE,
+      META,
+      EMPTY_SUB,
+      { id: "T" },
+      PUBLICATION,
+      report,
+    );
     expect(doc.dependencies).toEqual([]);
     expect(report.lines.join("\n")).toContain(
       "T: no dependencies rows -- dependencies left empty",
@@ -2149,7 +1736,14 @@ describe("a sub-sheet with no rows for a pathway (#1106)", () => {
 
     it("keeps an update's existing dataAvailability, and says so", () => {
       const report = new Report();
-      const doc = buildDoc(UPDATE, META, STEEL_ONLY, EXISTING, null, report);
+      const doc = buildDoc(
+        UPDATE,
+        META,
+        STEEL_ONLY,
+        EXISTING,
+        PUBLICATION,
+        report,
+      );
       expect(doc.dataAvailability).toEqual(EXISTING.dataAvailability);
       expect(report.lines.join("\n")).toContain(
         "T: no usable data_availability rows -- kept existing dataAvailability",
@@ -2158,7 +1752,7 @@ describe("a sub-sheet with no rows for a pathway (#1106)", () => {
 
     it("leaves a new pathway without one", () => {
       const report = new Report();
-      const doc = buildDoc(NEW, META, STEEL_ONLY, null, null, report);
+      const doc = buildDoc(NEW, META, STEEL_ONLY, null, PUBLICATION, report);
       expect(doc).not.toHaveProperty("dataAvailability");
     });
   });
@@ -2169,11 +1763,11 @@ describe("metric list", () => {
   const update = (metricCell: string, existing: Record<string, unknown>) => {
     const report = new Report();
     const doc = buildDoc(
-      { mode: "update", file: "T.json" },
+      { mode: "update", id: "T" },
       { Sectors: "Power", Metric: metricCell },
       sub,
       { id: "T", ...existing },
-      null,
+      PUBLICATION,
       report,
     );
     return { metric: doc.metric, notes: report.lines.join("\n") };
@@ -2238,17 +1832,20 @@ describe("validateBuiltDocs: what schema:check would reject (#1128 I6)", () => {
 
   it("passes an update rebuilt from a committed file with no sub-sheet rows", () => {
     const existing = load();
+    const name = existing.name as { full: string; short: string };
     const doc = buildDoc(
-      { mode: "update", file: FILE },
+      { mode: "update", id: String(existing.id) },
       {
-        Sectors: (existing.sectors as { name: string }[])
+        "Sectors": (existing.sectors as { name: string }[])
           .map((s) => s.name)
           .join("; "),
-        Regions: "PH",
+        "Regions": "PH",
+        "Name of Pathway": `${name.full} (${name.short})`,
+        "Description": String(existing.description),
       },
       EMPTY_SUB,
       existing,
-      null,
+      existing.publication as Json,
       new Report(),
     );
     expect(check(doc)).toEqual([]);
@@ -2281,125 +1878,16 @@ describe("validateBuiltDocs: what schema:check would reject (#1128 I6)", () => {
   });
 });
 
-describe("reportUnrecognizedRows (#993)", () => {
-  const UNMATCHED = ["Some Org | Plan (P) (key=?)"];
-  const ORPHANS = ["key_features: IEA | STEPS (key=IEA:STEPS:)"];
-
-  it("is quiet when every row was placed", () => {
-    const report = new Report();
-    reportUnrecognizedRows([], [], false, report);
-    expect(report.errors).toEqual([]);
-    expect(report.lines).toEqual([]);
-  });
-
-  it("stops the import on unrecognised rows by default, one error per kind", () => {
-    const report = new Report();
-    reportUnrecognizedRows(UNMATCHED, ORPHANS, false, report);
-    expect(report.errors).toEqual([
-      "1 workbook metadata row(s) with no TARGETS entry: Some Org | Plan (P) (key=?)" +
-        " -- add a TARGETS entry, or fix the publisher or pathway name," +
-        " or re-run with --allow-unmatched to skip them",
-      "1 sub-sheet row(s) matching no metadata row: key_features: IEA | STEPS (key=IEA:STEPS:)" +
-        " -- fix the publisher or pathway name to match the metadata row," +
-        " or re-run with --allow-unmatched to skip them",
-    ]);
-    expect(report.lines).toEqual([]);
-  });
-
-  it("lists and skips them with --allow-unmatched", () => {
-    const report = new Report();
-    reportUnrecognizedRows(UNMATCHED, ORPHANS, true, report);
-    expect(report.errors).toEqual([]);
-    expect(report.lines).toEqual([
-      "  - 1 workbook metadata row(s) with no TARGETS entry: Some Org | Plan (P) (key=?) -- not imported (--allow-unmatched)",
-      "  - 1 sub-sheet row(s) matching no metadata row: key_features: IEA | STEPS (key=IEA:STEPS:) -- not imported (--allow-unmatched)",
-    ]);
-  });
-});
-
-describe("rows the import would otherwise lose without a word", () => {
-  const row = (pathway: string, publication = "World Energy Outlook 2025") => ({
-    "Name of Publisher": "International Energy Agency (IEA)",
-    "Name of publication": publication,
-    "Name of Pathway": pathway,
-  });
-
-  it("reports sub-sheet rows that belong to no metadata row", () => {
-    const orphans = orphanSubRows([row("Stated Policies Scenario (STEPS)")], {
-      key_features: [
-        row("Stated Policies Scenario (STEPS)"),
-        // Year-less title: keys to "IEA:STEPS:", which no metadata row has.
-        row("Stated Policies Scenario (STEPS)", "World Energy Outlook"),
-        row("Stated Policies Scenario (STEPS)", "World Energy Outlook"),
-      ],
-      core_drivers: [row("Stated Policies Scenario (STEPS)")],
-    });
-    expect(orphans).toEqual([
-      "key_features: International Energy Agency (IEA) | Stated Policies Scenario (STEPS) (key=IEA:STEPS:)",
-    ]);
-  });
-
-  it("stops on a new pathway whose template is missing", async () => {
-    const report = new Report();
-    const files = await loadTargetFiles(
-      "T:NEW:",
-      {
-        mode: "new",
-        file: "T.json",
-        id: "T",
-        templateFile: "does/not/exist.json",
-      },
-      report,
-    );
-    expect(files).toBeNull();
-    expect(report.errors.join("\n")).toContain(
-      "template does/not/exist.json for T:NEW: not found or unreadable",
-    );
-  });
-
-  it("refuses to update a file that is not on the v2 schema", async () => {
-    const dir = await mkdtemp(join(tmpdir(), "import-pathway-"));
-    const file = join(dir, "T.json");
-    const v1 = "http://pathways.rmi.org/schema/pathwayMetadata.v1.json";
-    try {
-      await writeFile(file, JSON.stringify({ $schema: v1, id: "T" }));
-      const report = new Report();
-      const files = await loadTargetFiles(
-        "T:OLD:",
-        { mode: "update", file },
-        report,
-      );
-      expect(files).toBeNull();
-      expect(report.errors.join("\n")).toContain(
-        `T:OLD:: target file ${file} has $schema "${v1}"`,
-      );
-    } finally {
-      await rm(dir, { recursive: true, force: true });
-    }
-  });
-
-  it("loads a v2 file for update", async () => {
-    const report = new Report();
-    const files = await loadTargetFiles(
-      "T:V2:",
-      { mode: "update", file: "testdata/valid/pathwayMetadata_v2_full.json" },
-      report,
-    );
-    expect(files?.existing?.$schema).toBe(
-      "http://pathways.rmi.org/schema/pathwayMetadata.v2.json",
-    );
-    expect(report.errors).toEqual([]);
-  });
-
+describe("an update's metrics", () => {
   it("never lets a partly unreadable Metric cell remove an update's metrics", () => {
     const update = (cell: string, metric: string[]) => {
       const report = new Report();
       const doc = buildDoc(
-        { mode: "update", file: "T.json" },
+        { mode: "update", id: "T" },
         { Sectors: "Power", Metric: cell },
         EMPTY_SUB,
         { id: "T", metric },
-        null,
+        PUBLICATION,
         report,
       );
       return { metric: doc.metric, notes: report.lines.join("\n") };
@@ -2420,5 +1908,439 @@ describe("rows the import would otherwise lose without a word", () => {
         "Absolute Emissions",
       ]).metric,
     ).toEqual(["Absolute Emissions", "Capacity"]);
+  });
+});
+
+describe("matching rows by Pathway ID (#1162)", () => {
+  const V2 = "http://pathways.rmi.org/schema/pathwayMetadata.v2.json";
+  const PUB_ROW = {
+    "Publication": "World Energy Outlook 2025",
+    "Short title": "WEO",
+    "Publisher": "International Energy Agency",
+    "Year": "2025",
+    "Link 1 label": "Report",
+    "Link 1 URL": "https://www.iea.org/reports/world-energy-outlook-2025",
+  };
+  const metaRow = (
+    id: string,
+    status: string,
+    over: Record<string, string> = {},
+  ): Row => ({
+    "Pathway ID": id,
+    "Import": status,
+    "Name of Publisher": "International Energy Agency (IEA)",
+    "Name of publication": "World Energy Outlook 2025",
+    "Name of Pathway": "Stated Policies Scenario (STEPS)",
+    "Description": "A short description.",
+    "Regions": "TH",
+    "Pathway Type": "Exploratory",
+    "Sectors": "Power",
+    ...over,
+  });
+  const sheets = (metadata: Row[], over: Partial<Sheets> = {}): Sheets => ({
+    metadata,
+    keyFeatures: [],
+    coreDrivers: [],
+    dependencies: [],
+    dataAvailability: [],
+    publications: [PUB_ROW],
+    ...over,
+  });
+  const live = (id: string, file: string): SitePathway => ({
+    file,
+    doc: {
+      $schema: V2,
+      id,
+      publication: {
+        publisher: { full: "International Energy Agency", short: "IEA" },
+      },
+    },
+  });
+  const site = (...pathways: SitePathway[]) => ({
+    byId: new Map(pathways.map((p) => [String(p.doc.id), p])),
+    paths: new Set(pathways.map((p) => p.file)),
+  });
+  const LIVE = live("IEA-STEPS-2024", "src/data/iea/IEA-STEPS-2024.json");
+  const run = (s: Sheets, st = site(LIVE)) => {
+    const report = new Report();
+    const plan = planPathways(s, st, report);
+    return { ...plan, errors: report.errors.join("\n") };
+  };
+
+  it("leaves No change and Not yet rows alone, with their sub-sheet rows", () => {
+    const got = run(
+      sheets(
+        [
+          metaRow("IEA-STEPS-2024", "No change"),
+          metaRow("ESC-HD-2026", "not yet"),
+        ],
+        {
+          coreDrivers: [
+            { "Pathway ID": "IEA-STEPS-2024", "Policy": "Carbon pricing" },
+            { "Pathway ID": "ESC-HD-2026", "Policy": "Carbon pricing" },
+          ],
+        },
+      ),
+    );
+    expect(got.errors).toBe("");
+    expect(got.pending).toEqual([]);
+    expect([got.unchanged, got.notYet]).toEqual([1, 1]);
+  });
+
+  it("creates a New pathway in its publisher's folder, from the workbook alone", () => {
+    const got = run(sheets([metaRow("IEA-STEPS-2025", "New")]));
+    expect(got.errors).toBe("");
+    expect(got.created).toBe(1);
+    const [{ file, doc }] = got.pending;
+    expect(file).toBe("src/data/iea/IEA-STEPS-2025.json");
+    expect(doc.id).toBe("IEA-STEPS-2025");
+    expect(doc.name).toEqual({
+      full: "Stated Policies Scenario",
+      short: "STEPS",
+    });
+    expect(doc.publication).toEqual({
+      title: { full: "World Energy Outlook 2025", short: "WEO" },
+      publisher: { full: "International Energy Agency", short: "IEA" },
+      year: 2025,
+      links: [
+        {
+          description: "Report",
+          url: "https://www.iea.org/reports/world-energy-outlook-2025",
+        },
+      ],
+    });
+  });
+
+  it("updates the file that has the ID, whatever its file name", () => {
+    const renamed = live("IEA-STEPS-2024", "src/data/iea/steps-old-name.json");
+    const got = run(
+      sheets([metaRow("IEA-STEPS-2024", "Update")]),
+      site(renamed),
+    );
+    expect(got.errors).toBe("");
+    expect(got.updated).toBe(1);
+    expect(got.pending.map((p) => p.file)).toEqual([
+      "src/data/iea/steps-old-name.json",
+    ]);
+  });
+
+  it("takes sub-sheet rows by Pathway ID only, whatever their names say", () => {
+    const got = run(
+      sheets([metaRow("IEA-STEPS-2024", "Update")], {
+        coreDrivers: [
+          {
+            "Pathway ID": "IEA-STEPS-2024",
+            "Name of Publisher": "Someone else",
+            "Name of Pathway": "Another scenario (X)",
+            "Policy": "Carbon pricing",
+          },
+        ],
+      }),
+    );
+    expect(got.errors).toBe("");
+    expect(got.pending[0].doc.coreDrivers).toMatchObject({
+      policies: "Carbon pricing.",
+    });
+  });
+
+  it("stops on New for an ID the site has, and on Update for one it lacks", () => {
+    const got = run(
+      sheets([
+        metaRow("IEA-STEPS-2024", "New"),
+        metaRow("IEA-STEPS-2026", "Update"),
+      ]),
+    );
+    expect(got.pending).toEqual([]);
+    expect(got.errors).toContain(
+      "IEA-STEPS-2024: Import is New, but src/data/iea/IEA-STEPS-2024.json already has this ID",
+    );
+    expect(got.errors).toContain(
+      "IEA-STEPS-2026: Import is Update, but no pathway on the site has this ID",
+    );
+  });
+
+  it("refuses a new ID that is not capital letters, numbers and hyphens", () => {
+    for (const id of ["iea-steps-2025", "IEA STEPS 2025", "IEA--STEPS", "-IEA"])
+      expect(run(sheets([metaRow(id, "New")])).errors, id).toContain(
+        `${id}: a new Pathway ID may use only capital letters, numbers and single hyphens`,
+      );
+  });
+
+  it("refuses a row with no ID, a blank or unknown Import, and a repeated ID", () => {
+    const errors = run(
+      sheets([
+        metaRow("", "New"),
+        metaRow("IEA-STEPS-2024", ""),
+        metaRow("IEA-NZE-2024", "Maybe"),
+        metaRow("IEA-APS-2024", "Not yet"),
+        metaRow("IEA-APS-2024", "Not yet"),
+      ]),
+    ).errors;
+    expect(errors).toContain(
+      'metadata: the row for "International Energy Agency (IEA) | Stated Policies Scenario (STEPS)" has no Pathway ID',
+    );
+    expect(errors).toContain(
+      "IEA-STEPS-2024: Import is blank, and must be one of New, Update, No change, Not yet",
+    );
+    expect(errors).toContain(
+      'IEA-NZE-2024: Import "Maybe" must be one of New, Update, No change, Not yet',
+    );
+    expect(errors).toContain("metadata: Pathway ID IEA-APS-2024 is on 2 rows");
+  });
+
+  it("stops on sub-sheet rows with no ID or an ID no metadata row has", () => {
+    const errors = run(
+      sheets([metaRow("IEA-STEPS-2024", "No change")], {
+        keyFeatures: [
+          { "Pathway ID": "IEA-STEPS-2024" },
+          { "Pathway ID": "IEA-STEPS-2099" },
+          { "Pathway ID": "IEA-STEPS-2099" },
+        ],
+        dependencies: [
+          {
+            "Pathway ID": "",
+            "Name of Publisher": "IEA",
+            "Name of Pathway": "STEPS",
+          },
+        ],
+      }),
+    ).errors.split("\n");
+    expect(errors).toEqual([
+      "key_features: Pathway ID IEA-STEPS-2099 is on no metadata row -- fix the ID, or add the pathway's metadata row",
+      'dependencies: a row for "IEA | STEPS" has no Pathway ID -- pick it from the dropdown',
+    ]);
+  });
+
+  it("stops on a publication that is not on the Publications sheet, or is there twice", () => {
+    expect(
+      run(
+        sheets([
+          metaRow("IEA-STEPS-2025", "New", {
+            "Name of publication": "WEO 2025",
+          }),
+        ]),
+      ).errors,
+    ).toContain(
+      'IEA-STEPS-2025: publication "WEO 2025" is not on the Publications sheet',
+    );
+    expect(
+      run(
+        sheets([metaRow("IEA-STEPS-2025", "New")], {
+          publications: [PUB_ROW, PUB_ROW],
+        }),
+      ).errors,
+    ).toContain('Publications: "World Energy Outlook 2025" is on 2 rows');
+    // Also when no pathway uses it now.
+    expect(
+      run(
+        sheets([metaRow("IEA-STEPS-2024", "No change")], {
+          publications: [PUB_ROW, PUB_ROW],
+        }),
+      ).errors,
+    ).toBe(
+      'Publications: "World Energy Outlook 2025" is on 2 rows -- each publication has one row',
+    );
+  });
+
+  it("puts a new publisher's first pathway in a folder named after it", () => {
+    const empty = new Map<string, SitePathway>();
+    expect(
+      folderFor({ full: "Energy Systems Catapult", short: "ESC" }, empty),
+    ).toBe("src/data/esc");
+    expect(folderFor({ full: "TransitionZero" }, empty)).toBe(
+      "src/data/transitionzero",
+    );
+    expect(
+      folderFor(
+        { full: "International Energy Agency", short: "IEA" },
+        site(LIVE).byId,
+      ),
+    ).toBe("src/data/iea");
+    expect(
+      slugify("Institut de l'énergie Trottier, Polytechnique Montréal"),
+    ).toBe("institut-de-l-energie-trottier-polytechnique-montreal");
+    expect(slugify("UN SDSN, CW")).toBe("un-sdsn-cw");
+  });
+});
+
+describe("the Import column and pathway names (#1162)", () => {
+  it("reads each Import value, ignoring case and spaces", () => {
+    expect(parseImportStatus(" no change ")).toBe("No change");
+    expect(parseImportStatus("NEW")).toBe("New");
+    expect(parseImportStatus("Updated")).toBeNull();
+    expect(parseImportStatus("")).toBeNull();
+  });
+
+  it("splits a name into its full and short parts, dropping the country tag", () => {
+    expect(parsePathwayName("Existing Policy (EP MY) [MY]")).toEqual({
+      full: "Existing Policy",
+      short: "EP MY",
+    });
+    expect(
+      parsePathwayName("Net Zero 2050, GCAM 6.0 NGFS (NZ2050 GCAM)"),
+    ).toEqual({ full: "Net Zero 2050, GCAM 6.0 NGFS", short: "NZ2050 GCAM" });
+    expect(parsePathwayName("Reference scenario")).toEqual({
+      full: "Reference scenario",
+    });
+  });
+});
+
+describe("buildPublication (#1162)", () => {
+  const ROW = {
+    "Publication": "NGFS Climate Scenarios",
+    "Short title": "",
+    "Subtitle": "Technical documentation",
+    "Publisher":
+      "Network of Central Banks and Supervisors for Greening the Financial System",
+    "Year": "2024",
+    "Month": "11",
+    "Day": "5",
+    "City": "Paris",
+    "Authors": "Richters, Oliver; Kriegler, Elmar ;",
+    "DOI": "10.5281/zenodo.13989530",
+    "ISSN": "",
+    "Licence": "CC BY 4.0",
+    "Link 1 label": "Report",
+    "Link 1 URL": "https://www.ngfs.net/report",
+    "Link 2 label": "",
+    "Link 2 URL": "https://data.ece.iiasa.ac.at/ngfs",
+  };
+  const build = (over: Record<string, string> = {}) => {
+    const report = new Report();
+    const pub = buildPublication({ ...ROW, ...over }, report);
+    return { pub, errors: report.errors.join("\n") };
+  };
+
+  it("builds the block from the row, the publisher from the site's list", () => {
+    const { pub, errors } = build();
+    expect(errors).toBe("");
+    expect(pub).toEqual({
+      title: { full: "NGFS Climate Scenarios" },
+      subtitle: "Technical documentation",
+      author: ["Richters, Oliver", "Kriegler, Elmar"],
+      publisher: {
+        full: "Network of Central Banks and Supervisors for Greening the Financial System",
+        short: "NGFS",
+      },
+      year: 2024,
+      month: 11,
+      day: 5,
+      city: "Paris",
+      doi: "10.5281/zenodo.13989530",
+      license: "CC BY 4.0",
+      links: [
+        { description: "Report", url: "https://www.ngfs.net/report" },
+        { url: "https://data.ece.iiasa.ac.at/ngfs" },
+      ],
+    });
+  });
+
+  it("stops on a publisher that is not on the site's list", () => {
+    expect(build({ Publisher: "NGFS" }).errors).toContain(
+      'Publications "NGFS Climate Scenarios": Publisher "NGFS" is not on the site\'s list',
+    );
+    expect(build({ Publisher: "" }).errors).toContain("Publisher is blank");
+  });
+
+  it("stops on a missing year or link, a bad month, and a label with no URL", () => {
+    const { errors } = build({
+      "Year": "",
+      "Month": "13",
+      "Link 1 URL": "",
+      "Link 2 URL": "",
+    });
+    expect(errors).toContain("Year is blank");
+    expect(errors).toContain('Month "13" is not a whole number from 1 to 12');
+    expect(errors).toContain('Link 1 label "Report" has no URL');
+    expect(errors).toContain(
+      "Link 1 URL is blank -- every publication needs one",
+    );
+  });
+
+  it("stops on text over the schema's limits", () => {
+    const { errors } = build({
+      "Publication": "p".repeat(201),
+      "Short title": "s".repeat(21),
+      "Licence": "l".repeat(101),
+    });
+    expect(errors).toContain(": Publication: 201 chars > 200");
+    expect(errors).toContain(": Short title: 21 chars > 20");
+    expect(errors).toContain(": Licence: 101 chars > 100");
+  });
+});
+
+describe("readSite (#1162)", () => {
+  const V2 = "http://pathways.rmi.org/schema/pathwayMetadata.v2.json";
+  const withSite = async (
+    files: Record<string, string>,
+    check: (dir: string) => Promise<void>,
+  ) => {
+    const dir = await mkdtemp(join(tmpdir(), "import-pathway-"));
+    try {
+      await mkdir(join(dir, "iea"));
+      for (const [name, text] of Object.entries(files))
+        await writeFile(join(dir, name), text);
+      await check(dir);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  };
+
+  it("finds pathways by their id, not their file name, and keeps every path", async () => {
+    await withSite(
+      {
+        "iea/old-name.json": JSON.stringify({
+          $schema: V2,
+          id: "IEA-STEPS-2024",
+        }),
+        // Not valid JSON: proves timeseries files are never read.
+        "iea/IEA-STEPS-2024_timeseries.json": "{",
+        "broken.json": "{",
+      },
+      async (dir) => {
+        const report = new Report();
+        const site = await readSite(dir, report);
+        expect(report.errors).toEqual([]);
+        expect([...site.byId.keys()]).toEqual(["IEA-STEPS-2024"]);
+        expect(site.byId.get("IEA-STEPS-2024")?.file).toBe(
+          join(dir, "iea", "old-name.json"),
+        );
+        expect(site.paths.size).toBe(3);
+      },
+    );
+  });
+
+  it("stops on two files with the same id", async () => {
+    const doc = JSON.stringify({ $schema: V2, id: "IEA-STEPS-2024" });
+    await withSite({ "iea/a.json": doc, "iea/b.json": doc }, async (dir) => {
+      const report = new Report();
+      await readSite(dir, report);
+      expect(report.errors.join("\n")).toContain(
+        "IEA-STEPS-2024 is the id of both",
+      );
+    });
+  });
+});
+
+describe("parseOptions (#1162)", () => {
+  it("reads the workbook path and --dry-run", () => {
+    expect(parseOptions(["--xlsx", "a.xlsx", "--dry-run"])).toEqual({
+      xlsx: "a.xlsx",
+      dryRun: true,
+    });
+    expect(parseOptions([])).toEqual({
+      xlsx: "pathway_data_prepared.xlsx",
+      dryRun: false,
+    });
+  });
+
+  it.each([
+    [["--xlsx"]],
+    [["--xlsx", "--dry-run"]],
+    [["--xlsx", "a.xlsx", "--xlsx", "b.xlsx"]],
+    [["--allow-unmatched"]],
+    [["a.xlsx"]],
+  ])("refuses %j", (args) => {
+    expect(parseOptions(args)).toHaveProperty("problem");
   });
 });
