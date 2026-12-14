@@ -6,33 +6,28 @@
       "full": "TYNDP 2026 Draft Scenarios Report"
     },
     "publisher": {
-      "full": "European Network of Transmission System Operators for Electricity and European Network of Transmission System Operators for Gas",
+      "full": "European Network of Transmission System Operators for Electricity, European Network of Transmission System Operators for Gas",
       "short": "ENTSO-E, ENTSOG"
     },
     "year": 2026,
-    "month": 6,
     "city": "Brussels",
-    "license": "CC BY 4.0",
+    "license": "CC-BY 4.0",
     "links": [
       {
-        "description": "Report (PDF)",
+        "description": "Report",
         "url": "https://www.entsog.eu/sites/default/files/2026-06/ENTSOs_TYNDP2026_Scenarios_Main_Report_260616.pdf"
       },
       {
-        "description": "Report annexes (PDF)",
+        "description": "Technical Annex",
         "url": "https://www.entsog.eu/sites/default/files/2026-06/ENTSOs_TYNDP2026_Scenarios_Main_Report_Annexes_260616.pdf"
       },
       {
-        "description": "Methodology report (PDF)",
+        "description": "Technical Annex",
         "url": "https://www.entsog.eu/sites/default/files/2026-06/ENTSOs_TYNDP2026_Scenarios_Methodology_Report_260611.pdf"
       },
       {
         "description": "Dataset",
         "url": "https://2026.entsos-tyndp-scenarios.eu/download/"
-      },
-      {
-        "description": "Data license",
-        "url": "https://creativecommons.org/licenses/by/4.0/"
       }
     ]
   },
@@ -542,146 +537,6 @@
         "sector": "across sectors",
         "geography": "SK",
         "value": "No information"
-      },
-      {
-        "sector": "Power",
-        "geography": "EU27",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "AT",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "BE",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "BG",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "CY",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "CZ",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "DE",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "DK",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "EE",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "ES",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "FI",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "FR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "GR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "HR",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "HU",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "IE",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "IT",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "LT",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "LU",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "LV",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "MT",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "NL",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "PL",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "PT",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "RO",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "SE",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "SI",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "SK",
-        "value": "Not applicable at this scope level"
       }
     ],
     "energyDemand": [
