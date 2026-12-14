@@ -92,11 +92,6 @@
         "sector": "across sectors",
         "geography": "MY",
         "value": "No information"
-      },
-      {
-        "sector": "Power",
-        "geography": "MY",
-        "value": "Not applicable at this scope level"
       }
     ],
     "energyDemand": [
@@ -239,7 +234,7 @@
       "dependency_name": "Public acceptance",
       "dependency_description": "OMAP raises large hydro to 13.6 GW, small hydro to 4.2 GW and biomass to 23.9 GW. The report warns that hydropower can displace indigenous communities and that biomass expansion must respect land rights and sustainability to win social and political acceptance; large-hydro growth warrants environmental impact assessment.",
       "sector": "Power",
-      "evidence_type": "No evidence"
+      "evidence_type": "Anecdotal"
     },
     {
       "dependency_name": "Consumer and client behavior",

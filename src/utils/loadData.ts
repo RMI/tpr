@@ -112,15 +112,14 @@ export function assembleData<T>(
     validateDataCollect(entries, schema, referencedSchemas);
 
   if (invalid.length && opts?.warn) {
-    const totalInvalid = invalid.length;
+    const n = invalid.length;
     opts.warn(
-      `[assembleData] Warning: ${totalInvalid} invalid data files${
-        totalInvalid !== 1 ? "s" : ""
-      } found in ${invalid.length} file${invalid.length !== 1 ? "s" : ""}. ${
-        includeInvalid
-          ? "These will be included in the output."
-          : "These will be excluded from the output."
-      }`,
+      `[assembleData] ${n} data file${n !== 1 ? "s" : ""} failed the schema: ` +
+        `${invalid.map((v) => v.name).join(", ")}. ` +
+        (includeInvalid
+          ? "They are included anyway (VITE_INCLUDE_INVALID=true). "
+          : "They are left out; set VITE_INCLUDE_INVALID=true to include them. ") +
+        "Run `npm run schema:check` for details.",
     );
     if (onInvalid) onInvalid(invalid);
   }

@@ -93,11 +93,6 @@
         "sector": "across sectors",
         "geography": "MY",
         "value": "No information"
-      },
-      {
-        "sector": "Power",
-        "geography": "MY",
-        "value": "Not applicable at this scope level"
       }
     ],
     "energyDemand": [
