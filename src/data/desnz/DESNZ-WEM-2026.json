@@ -10,22 +10,19 @@
       "short": "DESNZ"
     },
     "year": 2026,
-    "month": 2,
-    "day": 3,
-    "city": "London",
-    "license": "Open Government Licence v3.0",
+    "license": "Crown copyright 2026",
     "links": [
       {
-        "description": "Report (PDF)",
+        "description": "Report",
         "url": "https://assets.publishing.service.gov.uk/media/6981e958015e2ba11991bb7a/energy-emissions-projections-report-2024-2050.pdf"
       },
       {
-        "description": "Publication page, annexes and data tables",
+        "description": "Annex URL",
         "url": "https://www.gov.uk/government/publications/energy-and-emissions-projections-2024-to-2050"
       },
       {
-        "description": "Data license",
-        "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+        "description": "Dataset",
+        "url": "https://www.gov.uk/government/publications/energy-and-emissions-projections-2024-to-2050"
       }
     ]
   },
@@ -125,11 +122,6 @@
         "sector": "across sectors",
         "geography": "GB",
         "value": "Moderate improvement"
-      },
-      {
-        "sector": "Power",
-        "geography": "GB",
-        "value": "Not applicable at this scope level"
       }
     ],
     "energyDemand": [
