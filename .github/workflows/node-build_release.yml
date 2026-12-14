@@ -61,10 +61,31 @@ jobs:
       - name: Verify the integrity of provenance attestations and registry signatures for installed dependencies
         run: npm audit signatures
 
+      - name: Set VITE_INCLUDE_INVALID
+        id: set-include
+        # Keep schema-invalid pathways in the build (#1117), so a PR preview
+        # or the main deploy shows them, under the same condition as the
+        # lenient schema:check in node-json-schema.yml -- keep the two in step:
+        # - All PRs EXCEPT those targeting production or next
+        # - Pushes to any non-production, non-next branch (main included)
+        # Production and next stay strict: their schema:check fails on an
+        # invalid pathway, and this build leaves it out.
+        if: |
+          (github.event_name == 'pull_request'
+            && github.base_ref != 'production'
+            && github.base_ref != 'next')
+          || (github.event_name != 'pull_request'
+            && startsWith(github.ref, 'refs/heads/')
+            && github.ref != 'refs/heads/production'
+            && github.ref != 'refs/heads/next')
+        run: |
+          echo "vite-include-invalid=true" >> "$GITHUB_OUTPUT"
+
       - name: Build & Release
         id: build-release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VITE_INCLUDE_INVALID: ${{ steps.set-include.outputs.vite-include-invalid }}
           VITE_BUILD_MODE: |
             ${{
               (github.event_name == 'push' && github.ref_name) ||

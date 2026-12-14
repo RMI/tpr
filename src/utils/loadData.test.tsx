@@ -140,3 +140,49 @@ describe("validate files on disk", () => {
     expect(warn).toBeTypeOf("function");
   });
 });
+
+describe("assembleData warning", () => {
+  const schema = {
+    $id: "http://example.test/schema.json",
+    type: "object",
+    required: ["$schema", "id"],
+    properties: { $schema: { type: "string" }, id: { type: "string" } },
+  };
+  const entries = [
+    {
+      name: "good.json",
+      data: { $schema: "http://example.test/schema.json", id: "A" },
+    },
+    {
+      name: "bad.json",
+      data: { $schema: "http://example.test/schema.json", id: 7 },
+    },
+  ];
+
+  it.each([
+    [false, /left out; set VITE_INCLUDE_INVALID=true/, 1],
+    [true, /included anyway/, 2],
+  ])(
+    "names each invalid file and says what happens to it (includeInvalid=%s)",
+    async (includeInvalid, outcome, kept) => {
+      const warn = vi.fn<(msg: string) => void>();
+      const { assembleData } = await importModule();
+      const list = assembleData(entries, schema, [], { includeInvalid, warn });
+      expect(list).toHaveLength(kept);
+      expect(warn).toHaveBeenCalledOnce();
+      const [message] = warn.mock.calls[0];
+      expect(message).toMatch(
+        /^\[assembleData\] 1 data file failed the schema: bad\.json\. /,
+      );
+      expect(message).toMatch(outcome);
+      expect(message).toMatch(/Run `npm run schema:check` for details\.$/);
+    },
+  );
+
+  it("stays quiet when every file is valid", async () => {
+    const warn = vi.fn();
+    const { assembleData } = await importModule();
+    assembleData(entries.slice(0, 1), schema, [], { warn });
+    expect(warn).not.toHaveBeenCalled();
+  });
+});

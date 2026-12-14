@@ -123,21 +123,6 @@
         "sector": "across sectors",
         "geography": "VN",
         "value": "Significant improvement"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "VN",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Power",
-        "geography": "VN",
-        "value": "Not applicable at this scope level"
-      },
-      {
-        "sector": "Steel",
-        "geography": "VN",
-        "value": "Not applicable at this scope level"
       }
     ],
     "energyDemand": [

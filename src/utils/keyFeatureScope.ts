@@ -25,6 +25,7 @@ import {
   ACROSS_REGIONS,
   ACROSS_SECTORS,
   GLOBAL_SCOPE,
+  isScopeLevelNotApplicable,
 } from "./keyFeatureRules";
 
 // Defined in keyFeatureRules, which the validator can share; re-exported so the
@@ -50,9 +51,17 @@ export function asEntries(value: unknown): readonly ScopedEntry[] {
   return Array.isArray(value) ? (value as readonly ScopedEntry[]) : [];
 }
 
-/** Flatten one field's entries to the values they carry, array-valued or not. */
+/**
+ * Flatten one field's entries to the values they carry, array-valued or not.
+ *
+ * A scope-level sentinel cell carries no value: it says the field is recorded
+ * at another scope, and the resolver skips it the same way (#1107). Search reads
+ * its options and its matches from here, so without this it offered "Not
+ * applicable at this scope level" as a Policy Ambition choice.
+ */
 export function entryValues(entries: unknown): string[] {
   return asEntries(entries).flatMap((e) => {
+    if (isScopeLevelNotApplicable(e.value)) return [];
     if (Array.isArray(e.value)) return e.value;
     return e.value != null ? [e.value] : [];
   });

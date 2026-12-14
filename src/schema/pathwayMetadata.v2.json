@@ -149,7 +149,7 @@
           }
         },
         "energyEfficiency": {
-          "description": "Indicates how efficiently energy is used to produce economic output across the sectors covered in the pathway. Scoped: see keyFeatures.",
+          "description": "Indicates how efficiently energy is used to produce economic output across the sectors covered in the pathway. Scoped: see keyFeatures. Recorded only across sectors, never for a single sector, because GDP is not split out by sector (validateScopes enforces this).",
           "type": "array",
           "uniqueItems": true,
           "items": {

@@ -142,63 +142,7 @@
         "value": "No information"
       }
     ],
-    "energyEfficiency": [
-      {
-        "sector": "Power",
-        "geography": "ASEAN",
-        "value": "No information"
-      },
-      {
-        "sector": "Power",
-        "geography": "BN",
-        "value": "No information"
-      },
-      {
-        "sector": "Power",
-        "geography": "ID",
-        "value": "No information"
-      },
-      {
-        "sector": "Power",
-        "geography": "KH",
-        "value": "No information"
-      },
-      {
-        "sector": "Power",
-        "geography": "LA",
-        "value": "No information"
-      },
-      {
-        "sector": "Power",
-        "geography": "MM",
-        "value": "No information"
-      },
-      {
-        "sector": "Power",
-        "geography": "MY",
-        "value": "No information"
-      },
-      {
-        "sector": "Power",
-        "geography": "PH",
-        "value": "No information"
-      },
-      {
-        "sector": "Power",
-        "geography": "SG",
-        "value": "No information"
-      },
-      {
-        "sector": "Power",
-        "geography": "TH",
-        "value": "No information"
-      },
-      {
-        "sector": "Power",
-        "geography": "VN",
-        "value": "No information"
-      }
-    ],
+    "energyEfficiency": [],
     "energyDemand": [
       {
         "sector": "Power",

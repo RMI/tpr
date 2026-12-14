@@ -282,7 +282,7 @@ export interface PathwayMetadataV2 {
         | "Significant decrease";
     }[];
     /**
-     * Indicates how efficiently energy is used to produce economic output across the sectors covered in the pathway. Scoped: see keyFeatures.
+     * Indicates how efficiently energy is used to produce economic output across the sectors covered in the pathway. Scoped: see keyFeatures. Recorded only across sectors, never for a single sector, because GDP is not split out by sector (validateScopes enforces this).
      */
     energyEfficiency: {
       sector: ScopeSector1;
