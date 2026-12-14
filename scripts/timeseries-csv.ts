@@ -1,6 +1,5 @@
 /**
- * CSV pieces of the timeseries download, kept out of
- * build-timeseries-files.ts so they can be tested: that script runs on import.
+ * CSV pieces of the timeseries download, used by build-timeseries-files.ts.
  */
 import {
   getSectorDefinition,

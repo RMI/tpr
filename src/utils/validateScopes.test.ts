@@ -316,11 +316,89 @@ describe("validateScopedEntries — forbidden field × sector", () => {
     expect(electrification("across sectors", "Moderate increase")).toEqual([]);
   });
 
+  it.each([
+    ["Power", "Not applicable at this scope level"],
+    ["Power", "No information"],
+    ["Steel", "Moderate improvement"],
+    ["Aviation", "Not applicable at this scope level"],
+  ])("rejects Energy efficiency of %s holding %s (#1108)", (sector, value) => {
+    const errors = validateScopedEntries(
+      pathway({
+        sectors: [
+          { name: "Power", technologies: [] },
+          { name: "Steel", technologies: [] },
+          { name: "Aviation", technologies: [] },
+        ],
+        keyFeatures: {
+          energyEfficiency: [{ sector, geography: "SG", value }],
+        } as unknown as PathwayMetadataV2["keyFeatures"],
+      }),
+    );
+    expect(errors).toHaveLength(1);
+    expect(errors[0]).toContain("/keyFeatures/energyEfficiency/0 ");
+    expect(errors[0]).toContain("Leave the entry out");
+  });
+
+  it("accepts Energy efficiency across sectors", () => {
+    const errors = validateScopedEntries(
+      pathway({
+        keyFeatures: {
+          energyEfficiency: [
+            {
+              sector: "across sectors",
+              geography: "SG",
+              value: "Minor improvement",
+            },
+          ],
+        } as unknown as PathwayMetadataV2["keyFeatures"],
+      }),
+    );
+    expect(errors).toEqual([]);
+  });
+
   it("accepts other fields for Power", () => {
     const errors = validateScopedEntries(
       pathway({
         keyFeatures: {
           emissionsTrajectory: [entry("Power", "SG")],
+        } as unknown as PathwayMetadataV2["keyFeatures"],
+      }),
+    );
+    expect(errors).toEqual([]);
+  });
+});
+
+describe("validateScopedEntries — the scope-level sentinel stands alone", () => {
+  const SENTINEL = "Not applicable at this scope level";
+  const policyTypes = (value: unknown) =>
+    validateScopedEntries(
+      pathway({
+        keyFeatures: {
+          policyTypes: [{ sector: "Power", geography: "SG", value }],
+        } as unknown as PathwayMetadataV2["keyFeatures"],
+      }),
+    );
+
+  it("rejects it beside a real value, which would never be shown", () => {
+    const errors = policyTypes([SENTINEL, "Carbon pricing"]);
+    expect(errors).toHaveLength(1);
+    expect(errors[0]).toMatch(
+      /^\/keyFeatures\/policyTypes\/0\/value "Not applicable at this scope level" must stand alone/,
+    );
+  });
+
+  it("accepts it alone, and real values without it", () => {
+    expect(policyTypes([SENTINEL])).toEqual([]);
+    expect(policyTypes(["Carbon pricing"])).toEqual([]);
+  });
+
+  it("accepts it as a scalar value", () => {
+    const errors = validateScopedEntries(
+      pathway({
+        keyFeatures: {
+          policyAmbition: [
+            { sector: "Power", geography: "SG", value: SENTINEL },
+          ],
         } as unknown as PathwayMetadataV2["keyFeatures"],
       }),
     );

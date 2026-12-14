@@ -387,3 +387,70 @@ describe("getGlobalFacetOptions over scoped entries", () => {
     );
   });
 });
+
+describe("the scope-level sentinel in search (#1107)", () => {
+  const SENTINEL = "Not applicable at this scope level";
+  // TransitionZero's shape: a regional value, and the sentinel at each member.
+  const tz = pathway("tz", {
+    policyAmbition: [
+      e("Power", "South East Asia", "Current policies"),
+      e("Power", "TH", SENTINEL),
+      e("Power", "VN", SENTINEL),
+    ],
+  });
+  const onlySentinel = pathway("onlySentinel", {
+    policyAmbition: [e("Power", "TH", SENTINEL)],
+  });
+
+  it("is never offered as a facet option", () => {
+    const { policyAmbitionOptions } = getGlobalFacetOptions([tz, onlySentinel]);
+    expect(policyAmbitionOptions.map((o) => o.value)).toEqual([
+      "Current policies",
+      ABSENT_FILTER_TOKEN,
+    ]);
+  });
+
+  it("is skipped in an array-valued cell too, like the resolver does", () => {
+    const mixed = pathway("mixed", {
+      policyAmbition: [
+        {
+          sector: "Power",
+          geography: "TH",
+          value: [SENTINEL, "Stated"],
+        } as unknown as Entry,
+      ],
+    });
+    const { policyAmbitionOptions } = getGlobalFacetOptions([mixed]);
+    expect(policyAmbitionOptions.map((o) => o.value)).toEqual([
+      ABSENT_FILTER_TOKEN,
+    ]);
+  });
+
+  it("does not match a search for it", () => {
+    expect(
+      filterPathways([tz, onlySentinel], {
+        policyAmbition: [SENTINEL],
+      }),
+    ).toEqual([]);
+  });
+
+  it("still lets the value recorded at the wider scope match", () => {
+    expect(
+      ids(
+        filterPathways([tz, onlySentinel], {
+          policyAmbition: ["Current policies"],
+        }),
+      ),
+    ).toEqual(["tz"]);
+  });
+
+  it("counts a pathway holding only the sentinel as having no value", () => {
+    expect(
+      ids(
+        filterPathways([tz, onlySentinel], {
+          policyAmbition: [ABSENT_FILTER_TOKEN],
+        }),
+      ),
+    ).toEqual(["onlySentinel"]);
+  });
+});

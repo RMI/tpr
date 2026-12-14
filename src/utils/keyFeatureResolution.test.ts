@@ -420,6 +420,84 @@ describe("resolveKeyFeature — edge cases", () => {
     });
   });
 
+  it("inherits Energy efficiency of any sector from across sectors (#1108)", () => {
+    // The sector cell is never read, so its sentinel cannot end the walk.
+    const p = withEntries("energyEfficiency", [
+      e("Buildings", "TH", SENTINEL),
+      e("across sectors", "TH", "Moderate improvement"),
+    ]);
+    expect(
+      resolveKeyFeature(p, "energyEfficiency", at("Buildings", "TH")),
+    ).toEqual({
+      status: "resolved",
+      value: "Moderate improvement",
+      sourceScope: { sector: "across sectors", geography: "TH" },
+      requestedScope: { sector: "Buildings", geography: "TH" },
+      isFallback: true,
+      notApplicableSector: "Buildings",
+    });
+  });
+
+  it("says Energy efficiency does not apply to a Power-only pathway (#1108)", () => {
+    // The SDSN Singapore shape, once its Power sentinel is gone.
+    const p = withEntries("energyEfficiency", [], {
+      sectors: [{ name: "Power", technologies: [] }],
+      geography: { country: { SG: ["SG"] } },
+    });
+    expect(resolveKeyFeature(p, "energyEfficiency", at("Power", "SG"))).toEqual(
+      {
+        status: "unavailable",
+        requestedScope: { sector: "Power", geography: "SG" },
+        notApplicableSector: "Power",
+      },
+    );
+  });
+
+  it("shows an authored across sectors Energy efficiency on a Power-only pathway", () => {
+    // The SDSN Philippines shape: the publisher's answer is kept and shown.
+    const p = withEntries(
+      "energyEfficiency",
+      [e("across sectors", "PH", "No information")],
+      {
+        sectors: [{ name: "Power", technologies: [] }],
+        geography: { country: { PH: ["PH"] } },
+      },
+    );
+    expect(
+      resolveKeyFeature(p, "energyEfficiency", at("Power", "PH")),
+    ).toMatchObject({
+      status: "resolved",
+      value: "No information",
+      sourceScope: { sector: "across sectors", geography: "PH" },
+      notApplicableSector: "Power",
+    });
+  });
+
+  it("opens a single-sector pathway on its sector, though Energy efficiency is across sectors", () => {
+    // The shape the data README recommends. Opening on `across sectors` would
+    // leave every field recorded at Power unresolved.
+    const p = pathway({
+      sectors: [{ name: "Power", technologies: [] }],
+      geography: { country: { SG: ["SG"] } },
+      keyFeatures: {
+        emissionsTrajectory: [e("Power", "SG", "Moderate decrease")],
+        energyEfficiency: [e("across sectors", "SG", "Moderate improvement")],
+      },
+    });
+    const resolve = createKeyFeatureResolver(p, at(null, null));
+    expect(resolve("emissionsTrajectory")).toMatchObject({
+      status: "resolved",
+      value: "Moderate decrease",
+      requestedScope: { sector: "Power", geography: "SG" },
+    });
+    expect(resolve("energyEfficiency")).toMatchObject({
+      status: "resolved",
+      value: "Moderate improvement",
+      sourceScope: { sector: "across sectors", geography: "SG" },
+      notApplicableSector: "Power",
+    });
+  });
+
   it("leaves Electrification of other sectors alone", () => {
     const p = withEntries("electrification", [
       e("Buildings", "TH", "Minor increase"),
