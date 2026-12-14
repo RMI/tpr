@@ -54,10 +54,13 @@ Neither part is edited by hand. Data people fill in a shared workbook or run a p
 **Who:** someone who knows the publication fills in the workbook; a developer does the import.
 
 1. **Fill in the workbook.** Descriptions are written in the shared workbook `pathway_data_prepared.xlsx` (on RMI's SharePoint; ask the TPR data team for access). Each pathway gets a row in the metadata sheet and rows in the sheets for key features, core drivers, dependencies and data availability. The classification cookbook says which values are allowed and how to choose them.
-2. **Tell the developer what's new.** The importer only handles pathways on its own list (`TARGETS` in `scripts/import-pathway-data.ts`); a workbook row it doesn't know stops the import. If the workbook deliberately holds pathways that aren't ready yet, add `--allow-unmatched` to the import command: those rows are then listed in the report and skipped.
-   - **Updating a pathway on that list** needs nothing extra. Every pathway on the site is on it, so the next import overwrites any change made directly to a pathway file: correct the workbook instead.
-   - **A new pathway** needs a line on the list, naming the file to create and an existing pathway file to use as a template. The importer takes the publication's title and year from the workbook but copies the rest of the publication details (publisher, licence, links) from the template, so pick one from the same publisher and check those details afterwards. When the template is another edition, the report lists every link it copied or rewrote; open each one. Everything else (pathway type, years, temperature, regions, name, description) comes from the workbook only.
-   - **A new publisher** has no such template. Someone adds it to the list of publishers, `src/schema/common/publisher.v1.json` (one entry; the content team can approve this file), a developer teaches the importer to recognise its name (`publisherGroup` in the same script), and writes the new file's publication details by hand after the import.
+2. **Say what to import.** Every row starts with the pathway's **Pathway ID**, and the import matches rows by that alone. The metadata sheet's **Import** column says what happens to each pathway:
+   - **New** adds it to the site. Give it an ID of capital letters, numbers and hyphens, such as `IEA-STEPS-2025`; a new edition is a new pathway with its own ID. The file is created in the folder that already holds the publisher's pathways. The import stops if the site already has the ID.
+   - **Update** rewrites the pathway that has this ID. The import stops if the site has none. An ID never changes once the pathway is live, because it is the pathway page's address.
+   - **No change** and **Not yet** rows are left alone: the first for live pathways nobody changed, the second for pathways that aren't ready.
+
+   The workbook is the only source: the name, description and everything else come from it, and the publication details from its **Publications** sheet. So the next import overwrites any change made directly to a pathway file: correct the workbook instead. A publication's publisher must be on the site's list of publishers, `src/schema/common/publisher.v1.json`; adding one is a one-line change the content team can approve.
+
 3. **Import (developer).** Run a dry run first. It writes nothing and prints a report of everything it could not take over cleanly, such as a value that isn't allowed or a missing field. Some problems stop the import (for example a data-availability row that is only partly "Not covered"); others are skipped and listed in the report, so read it all:
 
    ```bash
@@ -71,7 +74,9 @@ Neither part is edited by hand. Data people fill in a shared workbook or run a p
    npm run schema:check
    ```
 
-4. **Review and publish.** Open a pull request. Check the pathway on the preview site, then merge.
+   The report lists every pathway marked New or Update, so a changed row left on "No change" shows up there.
+
+4. **Review and publish.** Open a pull request. Check the pathway on the preview site, then merge. Afterwards, set the imported rows back to "No change" in the workbook.
 
 ### Adding or updating benchmark data
 
