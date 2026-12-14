@@ -64,12 +64,16 @@ jobs:
       - name: Set VITE_INCLUDE_INVALID
         id: set-include
         # Keep schema-invalid pathways in the build (#1117), so a PR preview
-        # or the main deploy shows them, under the same condition as the
-        # lenient schema:check in node-json-schema.yml -- keep the two in step:
+        # or the main deploy shows them:
         # - All PRs EXCEPT those targeting production or next
         # - Pushes to any non-production, non-next branch (main included)
         # Production and next stay strict: their schema:check fails on an
         # invalid pathway, and this build leaves it out.
+        # This matches the lenient schema:check in node-json-schema.yml with
+        # one deliberate difference (#1161): for PRs to main the check is
+        # strict, so an invalid pathway can't be merged, but this build stays
+        # lenient, so the preview still shows what is wrong. Keep the rest of
+        # the two conditions in step.
         if: |
           (github.event_name == 'pull_request'
             && github.base_ref != 'production'

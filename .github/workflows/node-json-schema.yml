@@ -23,14 +23,16 @@ jobs:
       - name: Set VITE_INCLUDE_INVALID
         id: set-include
         # Set VITE_INCLUDE_INVALID=true for:
-        # - All PRs EXCEPT those targeting production or next
+        # - All PRs EXCEPT those targeting main, production or next
         # - Pushes to main
         # - Pushes to any non-production, non-next branch
-        # node-build_release.yml sets it under the same condition, so the
-        # builds this check lets through really show the invalid pathways
-        # (#1117). Keep the two in step.
+        # PRs to main are strict on purpose (#1161): an invalid pathway file
+        # can't be merged into main. node-build_release.yml stays lenient for
+        # those PRs, so their preview still shows the invalid pathway (#1117).
+        # Otherwise the two conditions match; keep them that way.
         if: |
           (github.event_name == 'pull_request'
+            && github.base_ref != 'main'
             && github.base_ref != 'production'
             && github.base_ref != 'next')
           || (github.event_name != 'pull_request'
