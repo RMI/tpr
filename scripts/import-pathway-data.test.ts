@@ -2164,6 +2164,9 @@ describe("matching rows by Pathway ID (#1162)", () => {
       ]);
       expect([got.created, got.updated, got.notSelected]).toEqual([1, 0, 3]);
       expect(got.notes).toContain(
+        'NEW  src/data/iea/IEA-STEPS-2025.json  (publication: "World Energy Outlook 2025")',
+      );
+      expect(got.notes).toContain(
         "SKIP IEA-APS-2025: Import is New, but --only leaves it out",
       );
       expect(got.notes).toContain(

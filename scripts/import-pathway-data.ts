@@ -2348,10 +2348,8 @@ export function planPathways(
       );
       continue;
     }
-    const publication = publicationFor(
-      id,
-      (meta["Name of publication"] ?? "").trim(),
-    );
+    const title = (meta["Name of publication"] ?? "").trim();
+    const publication = publicationFor(id, title);
     if (!publication) continue;
     const file =
       live?.file ??
@@ -2387,7 +2385,11 @@ export function planPathways(
     plan.pending.push({ file, doc });
     if (mode === "new") plan.created++;
     else plan.updated++;
-    report.note(`${mode === "new" ? "NEW" : "UPD"}  ${file}`);
+    // The publication is named so a person can check that one pull request
+    // holds one publication (#1165).
+    report.note(
+      `${mode === "new" ? "NEW" : "UPD"}  ${file}  (publication: "${title}")`,
+    );
   }
 
   for (const e of orphanSubRows(sheets.metadata, {

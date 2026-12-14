@@ -47,7 +47,7 @@ Bringing the rows of one publication from the workbook `pathway_data_prepared.xl
    ```
 
    - **Errors** ("authoring error(s) -- nothing written"): explain each one in a sentence: which tab, which pathway or publication, what's wrong, and what to pick instead. The person fixes them in the workbook on SharePoint, downloads a fresh copy, and you run the dry run again. A publisher "not on the site's list" is step 5.
-   - **Clean:** the report lists a `NEW` or `UPD` line for each pathway. They must be exactly the IDs from step 2. Say which are new and which are updates, and **ask the person to confirm** before going on.
+   - **Clean:** the report lists a `NEW` or `UPD` line for each pathway, ending with its publication. They must be exactly the IDs from step 2, and **all must name the same publication**. If they name more than one, stop: one pull request holds one publication, so ask which IDs belong to this one and run the dry run again with only those. Then say which pathways are new and which are updates, and **ask the person to confirm** before going on.
    - `SKIP` lines are other rows on "New" or "Update" that this import leaves alone. Mention them in one sentence, in case one of them belongs to this publication too.
 
 5. **A new publisher.** Only when the dry run says a publisher "is not on the site's list":
