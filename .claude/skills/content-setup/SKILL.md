@@ -1,6 +1,6 @@
 ---
 name: content-setup
-description: Check that this computer is ready for TPR content work (adding benchmark data or pathway descriptions) and explain how to fix anything missing. Use when someone sets up their laptop, or when an import fails because a tool, the Azure token or the preparation repository is missing.
+description: Check that this computer is ready for TPR content work (adding pathway descriptions, benchmark data or both) and explain how to fix anything missing. Use when someone sets up their laptop, or when an import fails because a tool, the Azure token or the preparation repository is missing.
 disable-model-invocation: true
 ---
 
@@ -16,13 +16,15 @@ The person running this is on the content team and may not be a developer. Use p
 
 ## Checks
 
-Run them in this order, then show a short table: check, result (OK / needs fixing), what to do.
+First ask what the person will work on: **pathway descriptions only**, or **benchmark data too**. Pathway descriptions need checks 1–4. Benchmark data also needs checks 5 and 6 (R, the Azure token and the preparation repository); skip those for pathway descriptions only, and don't report them as missing.
+
+Run them in this order, then show a short table: check, result (OK / needs fixing / not needed), what to do.
 
 1. **Node.js** (runs the import scripts): `node --version`. It must meet `engines.node` in `package.json` (at least 22.22.0 today); `.nvmrc` names the exact version the project is tested with. Missing or older: install the current Node.js 22 LTS from https://nodejs.org/en/download.
 2. **This project's packages:** check that `node_modules` exists. If not, offer to run `npm ci`. It takes a minute or two.
 3. **git** (saves and shares changes): `git --version`, and `git remote get-url origin` should point to `RMI/tpr`.
 4. **GitHub CLI** (opens pull requests): `gh --version` and `gh auth status`. Not signed in: the person runs `gh auth login` themselves and follows the prompts (GitHub.com, HTTPS, log in with a web browser).
-5. **R and its packages, the Azure token and the TPR path** (prepare benchmark data), with the check script next to this skill:
+5. _Benchmark data only._ **R and its packages, the Azure token and the TPR path** (prepare benchmark data), with the check script next to this skill:
 
    ```sh
    Rscript .claude/skills/content-setup/check-r.R
@@ -34,7 +36,7 @@ Run them in this order, then show a short table: check, result (OK / needs fixin
    - **Azure token set: FALSE:** the person adds `PBTA_SAS_TOKEN=<their token>` to the file `.Renviron` in their home folder, then opens a new terminal or restarts the app. They can open the file from R with `file.edit("~/.Renviron")`. They edit it themselves; you can't read or change it. No token yet: see `docs/renewing-the-sas-token.md` in the preparation repository, or ask a developer.
    - **TPR_REPO_PATH** must be this folder's full path (compare with `pwd`). Blank or different: the person adds or corrects `TPR_REPO_PATH=<this folder>` in the same `.Renviron` file. Give them the exact line to add.
 
-6. **The preparation repository** (`RMI/tpr_benchmark_data_preparation`): look for it next to this folder (`../tpr_benchmark_data_preparation`). If it isn't there, ask where it is, and put that path in single quotes in every command (stop if it contains a single quote). Not cloned at all: offer to run `git clone https://github.com/RMI/tpr_benchmark_data_preparation.git` next to this folder. Then check:
+6. _Benchmark data only._ **The preparation repository** (`RMI/tpr_benchmark_data_preparation`): look for it next to this folder (`../tpr_benchmark_data_preparation`). If it isn't there, ask where it is, and put that path in single quotes in every command (stop if it contains a single quote). Not cloned at all: offer to run `git clone https://github.com/RMI/tpr_benchmark_data_preparation.git` next to this folder. Then check:
    - `git -C '<path>' remote get-url origin` must be `https://github.com/RMI/tpr_benchmark_data_preparation.git` (or the same repository over SSH, `git@github.com:RMI/tpr_benchmark_data_preparation.git`). Anything else: stop and ask a developer. The benchmark skill runs R code from this folder while the token is available, so it must be the real repository.
    - `git -C '<path>' status -sb`: it should be on `main` with no changed files. Anything else: say so and ask a developer before changing it.
 
@@ -42,4 +44,4 @@ A token that is set can still have expired. Only a run shows that: the add-bench
 
 ## When everything is OK
 
-Say the computer is ready. Suggest `/add-benchmark-data` as the next step, and remind them that Claude will ask before running some commands: they can approve each one after reading what it does.
+Say the computer is ready for what they'll work on. Suggest the next step: `/add-pathway-description` for a pathway description, `/add-benchmark-data` for benchmark data, and remind them that Claude will ask before running some commands: they can approve each one after reading what it does.

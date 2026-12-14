@@ -28,7 +28,7 @@ The person running this is on the content team and may not be a developer. Use p
 
 3. **Fill in the form.** Read the chosen form file. Go through its fields in order, skipping `type: markdown` blocks (but read them: they explain what the developers need):
    - use what the conversation already says, and ask the person for the rest. Ask for required fields first, and offer to skip optional ones;
-   - for a `dropdown`, the answer must be one of its `options`, written exactly;
+   - for a `dropdown`, the answer must be one of its `options`, written exactly. If the dropdown has `multiple: true` (e.g. Sector in "Add a technology"), the answer can be several options: ask for every one that applies, and write them separated by `, `, the way GitHub shows them;
    - for an `upload` field (e.g. the spreadsheet in "Add a sector"), the file can't be attached from here. Note it for step 6 and write "Attached in a comment below." as the answer.
 
 4. **Show the draft.** Write the title as the form's `title` followed by a short summary, e.g. `Add technology: Hydrogen in Power`. Write the body the way GitHub shows a filled-in form: for each field, in order, a line `### <label>`, a blank line, and the answer. Write `_No response_` for an optional field left empty. Show the person the title and body, and **wait until they agree**. Change anything they ask.
