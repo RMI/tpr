@@ -26,6 +26,9 @@ jobs:
         # - All PRs EXCEPT those targeting production or next
         # - Pushes to main
         # - Pushes to any non-production, non-next branch
+        # node-build_release.yml sets it under the same condition, so the
+        # builds this check lets through really show the invalid pathways
+        # (#1117). Keep the two in step.
         if: |
           (github.event_name == 'pull_request'
             && github.base_ref != 'production'

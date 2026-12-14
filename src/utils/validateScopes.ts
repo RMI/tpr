@@ -19,8 +19,9 @@
  * values are "unique" to the schema while being contradictory as data.
  *
  * It also rejects any entry at a field × sector that cannot apply
- * (`FORBIDDEN_KEY_FEATURE_SECTORS` in `keyFeatureRules.ts`, today Electrification
- * × Power). Such a pair carries no value at all. Unlike the rules around it,
+ * (`isForbiddenKeyFeatureSector` in `keyFeatureRules.ts`: Electrification ×
+ * Power, and Energy efficiency × every sector but `across sectors`). Such a pair
+ * carries no value at all. Unlike the rules around it,
  * this one reads only the entry's own `sector`, so draft-07 could express it per
  * item; it lives here so that the validator, the importer and the page all read
  * the one declaration in `keyFeatureRules.ts` rather than a copy in the schema.
@@ -65,6 +66,7 @@ import {
 import {
   isForbiddenKeyFeatureSector,
   type KeyFeatureKey,
+  SCOPE_LEVEL_NOT_APPLICABLE,
 } from "./keyFeatureRules.ts";
 
 /** `$id` of the schema these checks apply to. */
@@ -315,14 +317,31 @@ export function validateScopedEntries(pathway: PathwayMetadataV2): string[] {
         );
       }
 
-      // A field that cannot apply to a sector (Electrification × Power) has no
-      // value there at all. Not "Not Applicable" and not "No information": the
-      // resolver never reads the cell, and the page says the feature does not
-      // apply, so any value would be authored and then silently ignored.
+      // A field that cannot apply to a sector (Electrification × Power, Energy
+      // efficiency × any single sector) has no value there at all. Not "Not
+      // Applicable" and not "No information": the resolver never reads the
+      // cell, and the page says the feature does not apply, so any value would
+      // be authored and then silently ignored.
       if (isForbiddenKeyFeatureSector(field as KeyFeatureKey, entry.sector)) {
         errors.push(
           `${at} is ${field} for the ${entry.sector} sector, which it cannot` +
             ` apply to. Leave the entry out: no value, not even "No information".`,
+        );
+      }
+
+      // In an array-valued field (policyTypes, newTechnologiesIncluded) the
+      // scope-level sentinel stands for the whole cell: the resolver and search
+      // skip any array containing it (isScopeLevelNotApplicable), so a real
+      // value written beside it would be authored and then silently dropped.
+      if (
+        Array.isArray(entry.value) &&
+        entry.value.length > 1 &&
+        entry.value.includes(SCOPE_LEVEL_NOT_APPLICABLE)
+      ) {
+        errors.push(
+          `${at}/value "${SCOPE_LEVEL_NOT_APPLICABLE}" must stand alone: an` +
+            ` array containing it is skipped whole, so its other values would` +
+            ` never be shown. Give ["${SCOPE_LEVEL_NOT_APPLICABLE}"] or the values.`,
         );
       }
 

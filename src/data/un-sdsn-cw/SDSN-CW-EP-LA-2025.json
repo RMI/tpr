@@ -59,13 +59,7 @@
         "value": "Moderate increase"
       }
     ],
-    "energyEfficiency": [
-      {
-        "sector": "Power",
-        "geography": "LA",
-        "value": "Not applicable at this scope level"
-      }
-    ],
+    "energyEfficiency": [],
     "energyDemand": [
       {
         "sector": "Power",

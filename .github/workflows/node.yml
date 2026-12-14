@@ -44,6 +44,6 @@ jobs:
     name: "Check for forbidden patterns"
     uses: ./.github/workflows/admin-forbidden-patterns.yml
 
-  timeseries:
-    name: "Check generated timeseries index"
+  generated-files:
+    name: "Check generated files"
     uses: ./.github/workflows/node-build-committed-files.yml

@@ -107,11 +107,6 @@
         "sector": "across sectors",
         "geography": "GB",
         "value": "Moderate improvement"
-      },
-      {
-        "sector": "Aviation",
-        "geography": "GB",
-        "value": "Not applicable at this scope level"
       }
     ],
     "energyDemand": [

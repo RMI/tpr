@@ -2,7 +2,6 @@ import React, { useState, useEffect, useMemo, useRef } from "react";
 import PathwayCard from "../components/PathwayCard";
 import EditionsModal from "../components/EditionsModal";
 import SearchSection from "../components/SearchSection";
-import StepByStepGuide from "../components/StepByStepGuide";
 import ComparisonRibbon from "../components/ComparisonRibbon";
 import { pathwayMetadata } from "../data/pathwayMetadata";
 import { filterPathways } from "../utils/searchUtils";
@@ -140,11 +139,6 @@ const PathwaySearch: React.FC = () => {
 
   return (
     <div className="container mx-auto px-4 py-8 bg-gray-50">
-      <StepByStepGuide
-        filters={filters}
-        onFilterChange={handleFilterChange}
-      />
-      <div className="border-t border-slate-200"></div>
       <div
         ref={searchSectionRef}
         className={`sticky rounded-lg top-(--env-banner-height) z-10 bg-gray-50 inset-x-0 transition-shadow duration-200 ${isSticky ? "shadow-md" : ""}`}
@@ -199,8 +193,8 @@ const PathwaySearch: React.FC = () => {
             No pathways found for your filter selection
           </h3>
           <p className="text-rmigray-500 mb-4">
-            You can try other combinations of filters in the pathway guide or
-            add more options in the drop down filters to find more pathways.
+            Try selecting more options in the filters, or clear them and start
+            again.
           </p>
           <button
             onClick={handleClear}

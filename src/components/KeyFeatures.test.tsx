@@ -464,10 +464,12 @@ describe("ScopedFeature: the scope tab", () => {
   });
 
   it("names both scopes, grey, where the publisher records it more broadly", async () => {
-    renderResolved("energyEfficiency", [
+    // Not Energy efficiency: it cannot apply to Power at all (#1108), so its
+    // sector half would read "does not apply" rather than "recorded broadly".
+    renderResolved("technologyCostTrend", [
       e("Power", "TH", SENTINEL),
       e("across sectors", "TH", SENTINEL),
-      e("across sectors", "South East Asia", "Minor improvement"),
+      e("across sectors", "South East Asia", "Decrease"),
     ]);
 
     expect(tabHalves()).toEqual([
@@ -579,7 +581,31 @@ describe("ScopedFeature: the scope tab", () => {
       "Electrification does not apply to the Power sector.",
     );
     expect(half("Power")).toHaveClass(NEUTRAL);
+    // The tab agrees with the badge rather than saying nothing was recorded.
+    expect(await tooltipOf("Power")).toBe(
+      "Electrification does not apply to the Power sector.",
+    );
+    expect(await tooltipOf("Thailand")).toBe(
+      "Electrification does not apply to the Power sector.",
+    );
   });
+
+  it.each(["Power", "Buildings"])(
+    "shows Not applicable for Energy efficiency of %s with nothing across sectors (#1108)",
+    async (sector) => {
+      // The SDSN shape: a sector entry holding only the scope-level sentinel
+      // used to end the chain at "No information".
+      renderResolved("energyEfficiency", [], { sector, geography: "TH" });
+
+      expect(screen.queryByText("No information")).not.toBeInTheDocument();
+      expect(await tooltipOf("Not applicable")).toBe(
+        `Energy efficiency does not apply to the ${sector} sector.`,
+      );
+      expect(await tooltipOf(sector)).toBe(
+        `Energy efficiency does not apply to the ${sector} sector.`,
+      );
+    },
+  );
 
   it("still shows No information for Electrification of another sector", async () => {
     renderResolved("electrification", [], {
@@ -594,11 +620,13 @@ describe("ScopedFeature: the scope tab", () => {
   });
 
   it("never renders the scope-level sentinel", () => {
-    const { unmount } = renderResolved("energyEfficiency", [
+    // Not Energy efficiency: that skips Power as a forbidden sector (#1108)
+    // before the sentinel is ever read.
+    const { unmount } = renderResolved("technologyCostTrend", [
       e("Power", "TH", SENTINEL),
-      e("across sectors", "TH", "Minor improvement"),
+      e("across sectors", "TH", "Decrease"),
     ]);
-    expect(screen.getByText("Minor improvement")).toBeInTheDocument();
+    expect(screen.getByText("Decrease")).toBeInTheDocument();
     expect(tabHalves()).toEqual([["Across sectors < Power", "Thailand"]]);
     expect(screen.queryByText(SENTINEL)).not.toBeInTheDocument();
     unmount();

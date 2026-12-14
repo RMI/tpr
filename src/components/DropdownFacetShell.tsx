@@ -1,11 +1,13 @@
 import React from "react";
 import clsx from "clsx";
-import { X, ChevronDown } from "lucide-react";
+import { X, ChevronDown, type LucideIcon } from "lucide-react";
 import { useDropdown } from "../hooks/useDropdown";
 
 type ShellProps = {
   /** e.g., "Temperature (°C)" */
   label: string;
+  /** Optional small icon shown before the label, hinting at what the facet is about */
+  icon?: LucideIcon;
   /** is this facet currently filtering? (controls pill coloring + clear-X) */
   active: boolean;
   /** short summary shown on the pill, e.g., "1.2–1.6", "≥ 1.2", "3 selected", "all" */
@@ -34,6 +36,7 @@ type ShellProps = {
 
 export default function DropdownFacetShell({
   label,
+  icon: Icon,
   active,
   summary,
   onClear,
@@ -80,18 +83,27 @@ export default function DropdownFacetShell({
         aria-haspopup="dialog"
         aria-expanded={open}
       >
-        <span className="truncate inline-flex items-baseline">
-          <span className="relative inline-block [font-variant-numeric:tabular-nums]">
-            {/* ghost text keeps pill width stable */}
-            <span
+        <span className="flex min-w-0 items-center gap-1.5">
+          {Icon && (
+            <Icon
+              size={16}
               aria-hidden
-              className="opacity-0 select-none whitespace-pre"
-            >
-              {label}: {"9".repeat(reserveSpace)}
-            </span>
-            <span className="absolute inset-0 whitespace-pre">
-              {label}
-              {summary ? <strong>{": " + summary}</strong> : "..."}
+              className="flex-shrink-0"
+            />
+          )}
+          <span className="truncate inline-flex items-baseline">
+            <span className="relative inline-block [font-variant-numeric:tabular-nums]">
+              {/* ghost text keeps pill width stable */}
+              <span
+                aria-hidden
+                className="opacity-0 select-none whitespace-pre"
+              >
+                {label}: {"9".repeat(reserveSpace)}
+              </span>
+              <span className="absolute inset-0 whitespace-pre">
+                {label}
+                {summary ? <strong>{": " + summary}</strong> : "..."}
+              </span>
             </span>
           </span>
         </span>
