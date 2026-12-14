@@ -10,17 +10,16 @@
       "short": "BMWK"
     },
     "year": 2024,
-    "month": 8,
     "city": "Berlin",
     "links": [
       {
-        "description": "Report (PDF)",
+        "description": "Report",
         "url": "https://commission.europa.eu/document/download/cd8ba2d6-1af6-4f37-aa07-059989bb1264_en"
       }
     ]
   },
   "name": {
-    "full": "With Existing Measures Scenario",
+    "full": "With Existing Measures scenario",
     "short": "WEM"
   },
   "description": "Predictive DE baseline with policies in force by Oct 2023 but misses 2030 and 2045 GHG targets.",
@@ -81,11 +80,6 @@
         "sector": "across sectors",
         "geography": "DE",
         "value": "Moderate improvement"
-      },
-      {
-        "sector": "Power",
-        "geography": "DE",
-        "value": "Not applicable at this scope level"
       }
     ],
     "energyDemand": [

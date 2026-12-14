@@ -10,17 +10,16 @@
       "short": "BMWK"
     },
     "year": 2024,
-    "month": 8,
     "city": "Berlin",
     "links": [
       {
-        "description": "Report (PDF)",
+        "description": "Report",
         "url": "https://commission.europa.eu/document/download/cd8ba2d6-1af6-4f37-aa07-059989bb1264_en"
       }
     ]
   },
   "name": {
-    "full": "With Additional Measures Scenario",
+    "full": "With Additional Measures scenario",
     "short": "WAM"
   },
   "description": "Exploratory DE pathway adding measures planned in autumn 2023 but still misses 2045 GHG neutrality.",
@@ -81,11 +80,6 @@
         "sector": "across sectors",
         "geography": "DE",
         "value": "Moderate improvement"
-      },
-      {
-        "sector": "Power",
-        "geography": "DE",
-        "value": "Not applicable at this scope level"
       }
     ],
     "energyDemand": [
