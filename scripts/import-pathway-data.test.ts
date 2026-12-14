@@ -33,6 +33,7 @@ import {
   buildPublication,
   planPathways,
   readSite,
+  parseOptions,
   folderFor,
   slugify,
   type Sheets,
@@ -2129,6 +2130,16 @@ describe("matching rows by Pathway ID (#1162)", () => {
         }),
       ).errors,
     ).toContain('Publications: "World Energy Outlook 2025" is on 2 rows');
+    // Also when no pathway uses it now.
+    expect(
+      run(
+        sheets([metaRow("IEA-STEPS-2024", "No change")], {
+          publications: [PUB_ROW, PUB_ROW],
+        }),
+      ).errors,
+    ).toBe(
+      'Publications: "World Energy Outlook 2025" is on 2 rows -- each publication has one row',
+    );
   });
 
   it("puts a new publisher's first pathway in a folder named after it", () => {
@@ -2259,28 +2270,77 @@ describe("buildPublication (#1162)", () => {
 });
 
 describe("readSite (#1162)", () => {
-  it("finds pathways by their id, not their file name, and keeps every path", async () => {
+  const V2 = "http://pathways.rmi.org/schema/pathwayMetadata.v2.json";
+  const withSite = async (
+    files: Record<string, string>,
+    check: (dir: string) => Promise<void>,
+  ) => {
     const dir = await mkdtemp(join(tmpdir(), "import-pathway-"));
-    const v2 = "http://pathways.rmi.org/schema/pathwayMetadata.v2.json";
     try {
       await mkdir(join(dir, "iea"));
-      await writeFile(
-        join(dir, "iea", "old-name.json"),
-        JSON.stringify({ $schema: v2, id: "IEA-STEPS-2024" }),
-      );
-      await writeFile(
-        join(dir, "iea", "IEA-STEPS-2024.timeseries.json"),
-        JSON.stringify({ $schema: "other", id: "IEA-STEPS-2024" }),
-      );
-      await writeFile(join(dir, "broken.json"), "{");
-      const site = await readSite(dir);
-      expect([...site.byId.keys()]).toEqual(["IEA-STEPS-2024"]);
-      expect(site.byId.get("IEA-STEPS-2024")?.file).toBe(
-        join(dir, "iea", "old-name.json"),
-      );
-      expect(site.paths.size).toBe(3);
+      for (const [name, text] of Object.entries(files))
+        await writeFile(join(dir, name), text);
+      await check(dir);
     } finally {
       await rm(dir, { recursive: true, force: true });
     }
+  };
+
+  it("finds pathways by their id, not their file name, and keeps every path", async () => {
+    await withSite(
+      {
+        "iea/old-name.json": JSON.stringify({
+          $schema: V2,
+          id: "IEA-STEPS-2024",
+        }),
+        // Not valid JSON: proves timeseries files are never read.
+        "iea/IEA-STEPS-2024_timeseries.json": "{",
+        "broken.json": "{",
+      },
+      async (dir) => {
+        const report = new Report();
+        const site = await readSite(dir, report);
+        expect(report.errors).toEqual([]);
+        expect([...site.byId.keys()]).toEqual(["IEA-STEPS-2024"]);
+        expect(site.byId.get("IEA-STEPS-2024")?.file).toBe(
+          join(dir, "iea", "old-name.json"),
+        );
+        expect(site.paths.size).toBe(3);
+      },
+    );
+  });
+
+  it("stops on two files with the same id", async () => {
+    const doc = JSON.stringify({ $schema: V2, id: "IEA-STEPS-2024" });
+    await withSite({ "iea/a.json": doc, "iea/b.json": doc }, async (dir) => {
+      const report = new Report();
+      await readSite(dir, report);
+      expect(report.errors.join("\n")).toContain(
+        "IEA-STEPS-2024 is the id of both",
+      );
+    });
+  });
+});
+
+describe("parseOptions (#1162)", () => {
+  it("reads the workbook path and --dry-run", () => {
+    expect(parseOptions(["--xlsx", "a.xlsx", "--dry-run"])).toEqual({
+      xlsx: "a.xlsx",
+      dryRun: true,
+    });
+    expect(parseOptions([])).toEqual({
+      xlsx: "pathway_data_prepared.xlsx",
+      dryRun: false,
+    });
+  });
+
+  it.each([
+    [["--xlsx"]],
+    [["--xlsx", "--dry-run"]],
+    [["--xlsx", "a.xlsx", "--xlsx", "b.xlsx"]],
+    [["--allow-unmatched"]],
+    [["a.xlsx"]],
+  ])("refuses %j", (args) => {
+    expect(parseOptions(args)).toHaveProperty("problem");
   });
 });

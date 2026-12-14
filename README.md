@@ -70,6 +70,8 @@ Neither part is edited by hand. Data people fill in a shared workbook or run a p
 
    The workbook is the only source: the name, description and everything else come from it, and the publication details from its **Publications** sheet. So the next import overwrites any change made directly to a pathway file: correct the workbook instead.
 
+   A few metadata columns are not read: **Name of Publisher** and **Year of Publication** (the publisher and year come from the publication's row on the Publications tab), and **Data Source** and **Data License** (the licence comes from the Publications tab too). Keep them for reading if useful, but a change there does not reach the site.
+
 3. **Import (developer).** Run a dry run first. It writes nothing and prints a report of everything it could not take over cleanly, such as a value that isn't allowed or a missing field. Some problems stop the import (for example a data-availability row that is only partly "Not covered"); others are skipped and listed in the report, so read it all:
 
    ```bash
@@ -83,7 +85,7 @@ Neither part is edited by hand. Data people fill in a shared workbook or run a p
    npm run schema:check
    ```
 
-   The report lists every pathway marked New or Update, so a changed row left on "No change" shows up there.
+   The report lists every pathway it will create or update. Check that every pathway you changed is on that list: a row left on "No change" is not imported, and the report does not compare it with the site.
 
 4. **Review and publish.** Open a pull request. Check the pathway on the preview site, then merge. Afterwards, set the imported rows back to "No change" in the workbook.
 

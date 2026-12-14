@@ -34,6 +34,7 @@
 import { promises as fs } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { parseArgs } from "node:util";
 import ExcelJS from "exceljs";
 import { commitWrites } from "./commit-writes.ts";
 import isoCountries from "i18n-iso-countries";
@@ -2065,10 +2066,13 @@ export interface SitePathway {
 /**
  * Every pathway file under `dir`, by its `id` -- not its file name, which
  * differs from the ID for some older files. Only files on the current schema
- * count; `paths` holds every JSON path, so a new file never overwrites one.
+ * count, and the large `_timeseries.json` files are not read at all; `paths`
+ * holds every JSON path, so a new file never overwrites one. Two files with
+ * one ID are an error: an Update could not tell which to rewrite.
  */
 export async function readSite(
-  dir = DATA_DIR,
+  dir: string,
+  report: Report,
 ): Promise<{ byId: Map<string, SitePathway>; paths: Set<string> }> {
   const byId = new Map<string, SitePathway>();
   const paths = new Set<string>();
@@ -2078,14 +2082,21 @@ export async function readSite(
       if (entry.isDirectory()) await walk(path);
       else if (entry.name.endsWith(".json")) {
         paths.add(path);
+        if (entry.name.endsWith("_timeseries.json")) continue;
         let doc: Json;
         try {
           doc = JSON.parse(await fs.readFile(path, "utf8")) as Json;
         } catch {
           continue; // not a data document; schema:check reports it
         }
-        if (doc.$schema === V2_ID)
-          byId.set(String(doc.id), { file: path, doc });
+        if (doc.$schema !== V2_ID) continue;
+        const id = String(doc.id);
+        const other = byId.get(id);
+        if (other)
+          report.error(
+            `${id} is the id of both ${other.file} and ${path} -- each pathway file needs its own id`,
+          );
+        else byId.set(id, { file: path, doc });
       }
     }
   };
@@ -2097,7 +2108,7 @@ export async function readSite(
 export function slugify(text: string): string {
   return text
     .normalize("NFKD")
-    .replace(/[̀-ͯ]/g, "")
+    .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
@@ -2233,6 +2244,13 @@ export function planPathways(
         publicationRows.get(title) ?? publicationRows.set(title, []).get(title)!
       ).push(row);
   }
+  // Checked for the whole sheet, not only the publications imported now: a
+  // repeated title makes the dropdown and the import ambiguous for any row.
+  for (const [title, rows] of publicationRows)
+    if (rows.length > 1)
+      report.error(
+        `Publications: "${title}" is on ${rows.length} rows -- each publication has one row`,
+      );
   const built = new Map<string, Json | null>();
   const publicationFor = (id: string, title: string): Json | null => {
     if (!title) {
@@ -2246,14 +2264,11 @@ export function planPathways(
       );
       return null;
     }
-    if (!built.has(title)) {
-      if (rows.length > 1) {
-        report.error(
-          `Publications: "${title}" is on ${rows.length} rows -- each publication has one row`,
-        );
-        built.set(title, null);
-      } else built.set(title, buildPublication(rows[0], report));
-    }
+    if (!built.has(title))
+      built.set(
+        title,
+        rows.length > 1 ? null : buildPublication(rows[0], report),
+      );
     return built.get(title) ?? null;
   };
 
@@ -2383,20 +2398,44 @@ export function validateBuiltDocs(
 const USAGE =
   "Usage: import-pathway-data.ts [--xlsx <workbook.xlsx>] [--dry-run]";
 
-async function main() {
-  const args = process.argv.slice(2);
-  const xlsxAt = args.indexOf("--xlsx");
-  const unknown = args.filter(
-    (a, i) => a !== "--dry-run" && a !== "--xlsx" && i !== xlsxAt + 1,
-  );
-  if (unknown.length > 0 || (xlsxAt >= 0 && !args[xlsxAt + 1])) {
-    console.error(
-      `Unknown or incomplete option(s): ${unknown.join(" ") || "--xlsx"}\n${USAGE}`,
+/**
+ * The command line, read by node's parseArgs: an unknown option, a stray
+ * argument, `--xlsx` without a path (or followed by another option) and a
+ * repeated `--xlsx` are problems, reported with the usage.
+ */
+export function parseOptions(
+  args: string[],
+): { xlsx: string; dryRun: boolean } | { problem: string } {
+  try {
+    const { values, tokens } = parseArgs({
+      args,
+      options: { "xlsx": { type: "string" }, "dry-run": { type: "boolean" } },
+      strict: true,
+      allowPositionals: false,
+      tokens: true,
+    });
+    const repeated = ["xlsx", "dry-run"].filter(
+      (name) =>
+        tokens.filter((t) => t.kind === "option" && t.name === name).length > 1,
     );
+    if (repeated.length > 0)
+      return { problem: `--${repeated[0]} is given more than once` };
+    return {
+      xlsx: values.xlsx ?? "pathway_data_prepared.xlsx",
+      dryRun: values["dry-run"] ?? false,
+    };
+  } catch (e) {
+    return { problem: e instanceof Error ? e.message : String(e) };
+  }
+}
+
+async function main() {
+  const options = parseOptions(process.argv.slice(2));
+  if ("problem" in options) {
+    console.error(`${options.problem}\n${USAGE}`);
     process.exit(2);
   }
-  const dryRun = args.includes("--dry-run");
-  const xlsx = xlsxAt >= 0 ? args[xlsxAt + 1] : "pathway_data_prepared.xlsx";
+  const { xlsx, dryRun } = options;
 
   const report = new Report();
   const sheets = await readWorkbook(xlsx, report);
@@ -2406,7 +2445,7 @@ async function main() {
       `${sheets.dataAvailability.length} data-availability rows, ` +
       `${sheets.publications.length} publications.`,
   );
-  const plan = planPathways(sheets, await readSite(), report);
+  const plan = planPathways(sheets, await readSite(DATA_DIR, report), report);
 
   report.section("Summary");
   report.note(
