@@ -47,6 +47,9 @@ Bringing the rows of one publication from the workbook `pathway_data_prepared.xl
    ```
 
    - **Errors** ("authoring error(s) -- nothing written"): explain each one in a sentence: which tab, which pathway or publication, what's wrong, and what to pick instead. The person fixes them in the workbook on SharePoint, downloads a fresh copy, and you run the dry run again. A publisher "not on the site's list" is step 5.
+
+     Some checks cover the whole workbook, not just the IDs from step 2: repeated Pathway IDs or titles, metadata rows without a Pathway ID, and rows on other tabs that match no metadata row. These still stop the import, on purpose. If such an error names an ID that isn't in the list from step 2, or a row with no ID, it's probably someone else's work in progress. Say so, and don't suggest editing that row: the person checks with whoever is working on it, and runs the dry run again once it's sorted out.
+
    - **Not taken from the workbook:** a section at the end of the report, also when there are no errors. It lists values the import would drop or skip, or where it would keep the site's old value instead, e.g. a technology that isn't valid for the sector, a country code that isn't ISO, or a blank Regions cell on an update. The import still goes ahead without them, so go through every one. Explain each in a sentence: which pathway, which tab and column, which value, and why it isn't used. Then the person chooses, item by item:
      - fix it in the workbook, download a fresh copy, and you run the dry run again;
      - ask for a value the site doesn't have yet (a technology, metric, sector or region) with `/request-developer-change`;
