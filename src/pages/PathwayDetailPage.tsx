@@ -220,6 +220,12 @@ const PathwayDetailPage: React.FC = () => {
   if (!pathway) {
     return (
       <div className="container mx-auto px-4 py-8 text-center">
+        {/* The host answers with status 200, so keep this out of search
+            results. React hoists the tag into <head>. */}
+        <meta
+          name="robots"
+          content="noindex"
+        />
         <h2 className="text-2xl font-bold text-rmigray-800 mb-4">
           Pathway Not Found
         </h2>

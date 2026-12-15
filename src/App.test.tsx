@@ -60,6 +60,33 @@ describe("App component", () => {
     );
   });
 
+  it("shows a not-found page that search engines won't index for unknown paths (#1203)", () => {
+    render(
+      <MemoryRouter initialEntries={["/no-such-page"]}>
+        <AppContent />
+      </MemoryRouter>,
+    );
+
+    expect(
+      screen.getByRole("heading", { name: "Page Not Found" }),
+    ).toBeInTheDocument();
+    expect(document.head.querySelector('meta[name="robots"]')).toHaveAttribute(
+      "content",
+      "noindex",
+    );
+  });
+
+  it("leaves known routes indexable", () => {
+    render(
+      <MemoryRouter initialEntries={["/contact"]}>
+        <AppContent />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByTestId("mock-contact-page")).toBeInTheDocument();
+    expect(document.head.querySelector('meta[name="robots"]')).toBeNull();
+  });
+
   it("renders the case studies route at the top level", () => {
     render(
       <MemoryRouter initialEntries={["/case-studies"]}>
