@@ -1,6 +1,10 @@
 // Which public pathway addresses a change would break, kept free of file and
 // git access so it can be tested on its own. check-pathway-ids.cli.ts reads
 // the production branch, the working tree and staticwebapp.config.json.
+import { assembleData } from "../src/utils/loadData.ts";
+import pathwayMetadataV2 from "../src/schema/pathwayMetadata.v2.json" with { type: "json" };
+import { commonSchemas } from "../src/schema/common/index.ts";
+import type { PathwayMetadataV2 } from "../src/types/pathwayMetadata.v2.d.ts";
 
 /** Pathway ids in parsed data files. Timeseries files are skipped by name. */
 export function pathwayIds(
@@ -13,6 +17,29 @@ export function pathwayIds(
     if (typeof id === "string") ids.add(id);
   }
   return ids;
+}
+
+/**
+ * Ids of the pathways a production build would show: metadata files valid
+ * against today's schema. Production leaves invalid pathways out, so an
+ * invalid file doesn't keep a live address working.
+ */
+export function shownPathwayIds(
+  files: ReadonlyArray<{ name: string; data: unknown }>,
+): Set<string> {
+  const metadata = files.filter(
+    (f) => f.data !== null && !f.name.endsWith("_timeseries.json"),
+  );
+  return new Set(
+    assembleData<PathwayMetadataV2>(
+      metadata,
+      pathwayMetadataV2,
+      commonSchemas,
+      {
+        includeInvalid: false,
+      },
+    ).map((p) => p.id),
+  );
 }
 
 const PATHWAY_ROUTE = /^\/pathway\/([^/*]+)$/;

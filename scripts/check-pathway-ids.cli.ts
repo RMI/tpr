@@ -2,8 +2,10 @@
 // pathways.rmi.org would lose its address.
 //
 // "Live" means present on the production branch (origin/production, or the
-// ref in PUBLISHED_REF). A pathway that is there must still exist in src/data,
-// or have a redirect in staticwebapp.config.json. New pathways need nothing.
+// ref in PUBLISHED_REF). A pathway that is there must still be one production
+// would show -- in src/data and valid against the metadata schema, since
+// production builds leave invalid pathways out -- or have a redirect in
+// staticwebapp.config.json. New pathways need nothing.
 // CI fetches the production branch first; locally, `git fetch origin
 // production` does the same.
 import { execFileSync } from "node:child_process";
@@ -14,6 +16,7 @@ import {
   findRemovedIds,
   pathwayIds,
   redirectedPathwayIds,
+  shownPathwayIds,
 } from "./removed-pathways.ts";
 
 const PREFIX = "[pathway-ids]";
@@ -70,17 +73,19 @@ try {
   const currentNames = (
     await fs.readdir(path.join(ROOT, DATA_DIR), { recursive: true })
   ).filter((n) => n.endsWith(".json") && !n.endsWith("_timeseries.json"));
-  const current = pathwayIds(
-    await Promise.all(
-      currentNames.map(async (name) => ({
+  // Published ids are taken as they are: production's files may follow an
+  // older schema, so validating them with today's would drop live pathways.
+  // Current ids are only those production would show.
+  const currentFiles = await Promise.all(
+    currentNames.map(async (name) => ({
+      name,
+      data: parse(
         name,
-        data: parse(
-          name,
-          await fs.readFile(path.join(ROOT, DATA_DIR, name), "utf8"),
-        ),
-      })),
-    ),
+        await fs.readFile(path.join(ROOT, DATA_DIR, name), "utf8"),
+      ),
+    })),
   );
+  const current = shownPathwayIds(currentFiles);
 
   const config = JSON.parse(
     await fs.readFile(path.join(ROOT, "staticwebapp.config.json"), "utf8"),
@@ -92,7 +97,7 @@ try {
   );
 
   if (removed.length === 0) {
-    console.log(
+    console.info(
       `${PREFIX} All ${published.size} live pathways still have an address.`,
     );
     process.exit(0);

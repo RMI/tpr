@@ -3,7 +3,9 @@ import {
   findRemovedIds,
   pathwayIds,
   redirectedPathwayIds,
+  shownPathwayIds,
 } from "./removed-pathways.ts";
+import v2Minimal from "../testdata/valid/pathwayMetadata_v2_minimal.json" with { type: "json" };
 
 describe("pathwayIds", () => {
   it("reads ids from metadata files and skips timeseries and id-less files", () => {
@@ -21,6 +23,30 @@ describe("pathwayIds", () => {
       { name: "readme.md", data: { id: "not-json" } },
     ]);
     expect([...ids]).toEqual(["NGFS-CP-GCAM-2024"]);
+  });
+});
+
+describe("shownPathwayIds", () => {
+  // Production leaves out pathways that fail the schema, so such a file must
+  // not count as keeping a live address working.
+  it("counts only pathways valid against the metadata schema", () => {
+    const ids = shownPathwayIds([
+      { name: "a/valid.json", data: v2Minimal },
+      {
+        name: "a/invalid.json",
+        data: { ...v2Minimal, id: "invalid", pathwayType: 42 },
+      },
+      {
+        name: "a/no-schema.json",
+        data: { ...v2Minimal, id: "no-schema", $schema: undefined },
+      },
+      { name: "a/unparseable.json", data: null },
+      {
+        name: "a/x_timeseries.json",
+        data: { ...v2Minimal, id: "timeseries" },
+      },
+    ]);
+    expect([...ids]).toEqual(["pathway-v2-minimal"]);
   });
 });
 

@@ -39,6 +39,30 @@ export type SitemapUrl = {
   lastmod?: string;
 };
 
+/**
+ * For each pathway id, the files that hold its content: its metadata file and
+ * every timeseries file whose `pathwayId` lists it. Timeseries files are
+ * matched by content, not name: ATS-2024_timeseries.json serves ACE-ATS-2024.
+ */
+export function pathwayFiles(
+  files: ReadonlyArray<{ name: string; data: unknown }>,
+): Map<string, string[]> {
+  const byId = new Map<string, string[]>();
+  const add = (id: string, name: string) =>
+    byId.set(id, [...(byId.get(id) ?? []), name]);
+  for (const { name, data } of files) {
+    if (name.endsWith("_timeseries.json")) {
+      const ids = (data as { pathwayId?: unknown } | null)?.pathwayId;
+      if (Array.isArray(ids))
+        for (const id of ids) if (typeof id === "string") add(id, name);
+    } else {
+      const id = (data as { id?: unknown } | null)?.id;
+      if (typeof id === "string") add(id, name);
+    }
+  }
+  return byId;
+}
+
 export const pathwayPath = (id: string): string =>
   `/pathway/${encodeURIComponent(id)}`;
 

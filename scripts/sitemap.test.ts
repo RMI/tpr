@@ -4,6 +4,7 @@ import {
   STATIC_PATHS,
   UNLISTED_PATHS,
   buildSitemapXml,
+  pathwayFiles,
   pathwayPath,
 } from "./sitemap.ts";
 
@@ -38,6 +39,30 @@ describe("buildSitemapXml", () => {
 
   it("encodes characters a pathway id can't carry in a URL as-is", () => {
     expect(pathwayPath("A B/C")).toBe("/pathway/A%20B%2FC");
+  });
+});
+
+describe("pathwayFiles", () => {
+  it("matches timeseries files to pathways by their pathwayId, not their name", () => {
+    const files = pathwayFiles([
+      { name: "ace/ACE-ATS-2024.json", data: { id: "ACE-ATS-2024" } },
+      // Named without the publisher prefix, as in the real repository.
+      {
+        name: "ace/ATS-2024_timeseries.json",
+        data: { pathwayId: ["ACE-ATS-2024"] },
+      },
+      { name: "x/A.json", data: { id: "A" } },
+      { name: "x/B.json", data: { id: "B" } },
+      // One timeseries file can serve several pathways.
+      { name: "x/shared_timeseries.json", data: { pathwayId: ["A", "B"] } },
+      { name: "x/notes.json", data: { title: "no id" } },
+    ]);
+
+    expect(Object.fromEntries(files)).toEqual({
+      "ACE-ATS-2024": ["ace/ACE-ATS-2024.json", "ace/ATS-2024_timeseries.json"],
+      "A": ["x/A.json", "x/shared_timeseries.json"],
+      "B": ["x/B.json", "x/shared_timeseries.json"],
+    });
   });
 });
 

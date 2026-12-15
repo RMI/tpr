@@ -4,7 +4,7 @@
 // The pathways are the ones the built app shows: the same schema check and the
 // same rule for schema-invalid files (decideIncludeInvalid) as
 // src/data/pathwayMetadata.ts. Each pathway's lastmod is the last commit date
-// of its metadata or timeseries file. Without full git history (a shallow
+// of its metadata file or any timeseries file that serves it. Without full git history (a shallow
 // clone) there is no true date, so lastmod is left out rather than guessed.
 import { execFileSync } from "node:child_process";
 import { promises as fs } from "node:fs";
@@ -17,6 +17,7 @@ import type { PathwayMetadataV2 } from "../src/types/pathwayMetadata.v2.d.ts";
 import {
   STATIC_PATHS,
   buildSitemapXml,
+  pathwayFiles,
   pathwayPath,
   type SitemapUrl,
 } from "./sitemap.ts";
@@ -41,14 +42,16 @@ function hasFullHistory(): boolean {
 
 /** Last commit date (YYYY-MM-DD) touching any of `files`, if committed. */
 function lastCommitDate(files: string[]): string | undefined {
+  // With no paths, git log would date the whole repository instead.
+  if (files.length === 0) return undefined;
   return git(["log", "-1", "--format=%cs", "--", ...files]) || undefined;
 }
 
 try {
   const names = (await fs.readdir(DATA_DIR, { recursive: true }))
-    .filter((n) => n.endsWith(".json") && !n.endsWith("_timeseries.json"))
+    .filter((n) => n.endsWith(".json"))
     .sort();
-  const entries = await Promise.all(
+  const files = await Promise.all(
     names.map(async (name) => ({
       name,
       data: JSON.parse(
@@ -58,31 +61,14 @@ try {
   );
 
   const pathways = assembleData<PathwayMetadataV2>(
-    entries,
+    files.filter((f) => !f.name.endsWith("_timeseries.json")),
     pathwayMetadataV2,
     commonSchemas,
     { includeInvalid: decideIncludeInvalid() },
   );
 
-  // Every file that belongs to a pathway, for its lastmod.
-  const filesById = new Map<string, string[]>();
-  for (const { name, data } of entries) {
-    const id = (data as { id?: unknown }).id;
-    if (typeof id !== "string") continue;
-    const metadataFile = path.join(DATA_DIR, name);
-    const timeseriesFile = path.join(
-      path.dirname(metadataFile),
-      `${id}_timeseries.json`,
-    );
-    const files = [metadataFile];
-    try {
-      await fs.access(timeseriesFile);
-      files.push(timeseriesFile);
-    } catch {
-      // No benchmark data for this pathway.
-    }
-    filesById.set(id, files);
-  }
+  // Every file that holds a pathway's content, for its lastmod.
+  const filesById = pathwayFiles(files);
 
   const dated = hasFullHistory();
   if (!dated) {
@@ -98,12 +84,16 @@ try {
       .sort()
       .map((id) => ({
         path: pathwayPath(id),
-        lastmod: dated ? lastCommitDate(filesById.get(id) ?? []) : undefined,
+        lastmod: dated
+          ? lastCommitDate(
+              (filesById.get(id) ?? []).map((n) => path.join(DATA_DIR, n)),
+            )
+          : undefined,
       })),
   ];
 
   await fs.writeFile(OUT_FILE, buildSitemapXml(urls));
-  console.log(
+  console.info(
     `${PREFIX} Wrote ${path.relative(ROOT, OUT_FILE)}: ${urls.length} URLs (${pathways.length} pathways).`,
   );
 } catch (e) {
