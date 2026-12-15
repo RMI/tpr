@@ -19,7 +19,7 @@ These guides are for the content team: how to add and update what the Transition
 
 ## How a change gets onto the site
 
-Every change takes the same route, whoever makes it:
+Pathway descriptions and benchmark data take the same route, whoever makes the change:
 
 1. **Prepare it** in the workbook (pathway descriptions) or the preparation repository (benchmark data).
 2. **Import it** with Claude. The import checks everything and writes nothing if there's a single problem. Claude explains each problem and where to fix it.
@@ -28,7 +28,12 @@ Every change takes the same route, whoever makes it:
 5. **Get an approval** from another content team member or a developer. GitHub doesn't count an approval from the person who made the last change.
 6. **Merge it.** The change shows on the [development site](https://proud-glacier-0f640931e-main.westus2.2.azurestaticapps.net/) within a few minutes, and on the live site with the next release.
 
-A problem is always fixed at its source, the workbook or the preparation repository, never in the site's files: the next import would overwrite a fix made there.
+A problem is always fixed at its source, the workbook or the preparation repository, never in the pathway or benchmark files themselves: the next import would overwrite a fix made there.
+
+**Two changes edit a file directly** instead of going through an import. They still take steps 3 to 6: a pull request, the preview, an approval and the merge.
+
+- **A new publisher:** Claude adds it to the publisher list during the pathway import ([A new publisher](new-publisher.md)).
+- **The coverage text:** you edit `src/content/coverage.json` on GitHub ([Updating site text](update-site-text.md)).
 
 ## Glossary
 

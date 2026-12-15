@@ -14,7 +14,7 @@ The landing page and the FAQ say, for example, "the TPR has pathways built for S
   ],
   "comingAfterThat": [
     { "name": "India", "countries": ["IN"] },
-    { "name": "China", "countries": ["CN"] }
+    { "name": "East Asia", "countries": ["CN", "HK", "JP", "KR", "TW"] }
   ]
 }
 ```
