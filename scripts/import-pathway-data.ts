@@ -2515,6 +2515,29 @@ export function parseOptions(
   }
 }
 
+/**
+ * The report's summary line. With `--only`, every row it doesn't list is left
+ * alone as "not in --only", and a listed No change or Not yet row is an error,
+ * so the No change and Not yet counts would always be 0: name only the first.
+ */
+export function summaryLine(
+  plan: Pick<
+    Plan,
+    "created" | "updated" | "unchanged" | "notYet" | "notSelected"
+  >,
+  dryRun: boolean,
+  only: boolean,
+): string {
+  const left = only
+    ? `${plan.notSelected} not in --only`
+    : `${plan.unchanged} "No change", ${plan.notYet} "Not yet"`;
+  return (
+    `${dryRun ? "Would update" : "Updated"} ${plan.updated} file(s), ` +
+    `${dryRun ? "would create" : "created"} ${plan.created} new file(s). ` +
+    `Left alone: ${left}.`
+  );
+}
+
 async function main() {
   const options = parseOptions(process.argv.slice(2));
   if ("problem" in options) {
@@ -2539,12 +2562,7 @@ async function main() {
   );
 
   report.section("Summary");
-  report.note(
-    `${dryRun ? "Would update" : "Updated"} ${plan.updated} file(s), ` +
-      `${dryRun ? "would create" : "created"} ${plan.created} new file(s). ` +
-      `Left alone: ${plan.unchanged} "No change", ${plan.notYet} "Not yet"` +
-      (only ? `, ${plan.notSelected} not in --only.` : "."),
-  );
+  report.note(summaryLine(plan, dryRun, only !== null));
   // Last, so it sees each file exactly as it would be written.
   validateBuiltDocs(plan.pending, report);
   reportLosses(report);

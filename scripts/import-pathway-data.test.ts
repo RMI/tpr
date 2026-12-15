@@ -29,6 +29,7 @@ import {
   pickCoreDriversRow,
   validateBuiltDocs,
   reportLosses,
+  summaryLine,
   parseImportStatus,
   parsePathwayName,
   buildPublication,
@@ -2564,5 +2565,30 @@ describe("values not taken from the workbook (#1165)", () => {
       "  - T: a",
       "  - T: c",
     ]);
+  });
+});
+
+describe("summaryLine (#1165)", () => {
+  const plan = {
+    created: 1,
+    updated: 2,
+    unchanged: 3,
+    notYet: 4,
+    notSelected: 5,
+  };
+
+  it("counts No change and Not yet rows without --only", () => {
+    expect(summaryLine(plan, true, false)).toBe(
+      'Would update 2 file(s), would create 1 new file(s). Left alone: 3 "No change", 4 "Not yet".',
+    );
+    expect(summaryLine(plan, false, false)).toBe(
+      'Updated 2 file(s), created 1 new file(s). Left alone: 3 "No change", 4 "Not yet".',
+    );
+  });
+
+  it("counts only the rows --only leaves out, with --only", () => {
+    expect(summaryLine(plan, true, true)).toBe(
+      "Would update 2 file(s), would create 1 new file(s). Left alone: 5 not in --only.",
+    );
   });
 });
