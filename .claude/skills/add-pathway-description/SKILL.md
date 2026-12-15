@@ -75,7 +75,10 @@ Bringing the rows of one publication from the workbook `pathway_data_prepared.xl
    - **Names:** pathway names follow the site's style, e.g. "Reference Scenario" with a capital S, and the short name in brackets in the workbook gives the short name on the site.
    - **Year and month:** the year matches the publication. The month is optional; mention it if it's blank.
 
-   Present these as suggestions: the person decides. Each fix is made in the workbook, followed by a fresh copy and the steps again from step 4. Before running the import again, undo this import with `git restore src/data` and `git clean -fd -- src/data` (only `src/data`). Show the person the list of files `git clean -nd -- src/data` would remove first.
+   Present these as suggestions: the person decides. Each fix is made in the workbook. Then, in this order:
+   1. **Undo this import first.** The dry run compares the workbook with the files in `src/data`, so after an import it would see the new pathways as already on the site, and every "New" row would fail. Show the person the list of files `git clean -nd -- src/data` would remove, then run `git restore src/data` and `git clean -fd -- src/data` (only `src/data`). A publisher added in step 5 stays: it's outside `src/data`.
+   2. The person downloads a fresh copy of the workbook.
+   3. Go through the steps again from step 4.
 
 8. **Check what changed.** Run `git status --short`.
    - Only JSON files under `src/data/` may have changed, plus `src/schema/common/publisher.v1.json` if step 5 added a publisher. Anything else: stop and ask a developer.
