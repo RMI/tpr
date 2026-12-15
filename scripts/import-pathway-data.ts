@@ -550,15 +550,43 @@ export class Report {
    * stops the import: main() writes no files while the list is non-empty.
    */
   readonly errors: string[] = [];
+  /**
+   * Notes about a workbook value the import did not use: dropped, skipped, or
+   * replaced by the value the site already has. The import still goes ahead,
+   * so these are easy to miss among the other notes; {@link reportLosses}
+   * lists them again in a section of their own (#1165).
+   */
+  readonly losses: string[] = [];
   section(title: string) {
     this.lines.push(`\n## ${title}`);
   }
   note(text: string) {
     this.lines.push(`  - ${text}`);
   }
+  /** A note about a workbook value the import did not use. */
+  loss(text: string) {
+    this.note(text);
+    this.losses.push(text);
+  }
   error(text: string) {
     this.errors.push(text);
   }
+}
+
+/**
+ * List the report's losses again in a section of their own, at the end of the
+ * report, so a person can go through every value the import would leave out
+ * and fix it, request it or accept it (#1165). Adds nothing if there are none.
+ */
+export function reportLosses(report: Report) {
+  const losses = [...report.losses];
+  if (losses.length === 0) return;
+  report.section(`Not taken from the workbook: ${losses.length}`);
+  report.lines.push(
+    "  Each value below was dropped or skipped, or the site's old value was kept. " +
+      "Fix it in the workbook, ask a developer to add it to the site, or accept the loss.",
+  );
+  for (const text of losses) report.lines.push(`  - ${text}`);
 }
 
 /**
@@ -692,7 +720,7 @@ export function buildGeography(
       const members = [...new Set(all.filter((c) => VALID_COUNTRIES.has(c)))];
       const dropped = all.filter((c) => !VALID_COUNTRIES.has(c));
       if (dropped.length) {
-        report.note(
+        report.loss(
           `${id}: geography region "${label}" dropped non-ISO code(s) {${dropped.join(", ")}}`,
         );
       }
@@ -731,7 +759,7 @@ export function buildGeography(
     } else if (/^[A-Z]{2}$/.test(part.toUpperCase()) && part.length === 2) {
       const c = part.toUpperCase();
       if (VALID_COUNTRIES.has(c)) addCountry(c, [c]);
-      else report.note(`${id}: geography dropped non-ISO country "${part}"`);
+      else report.loss(`${id}: geography dropped non-ISO country "${part}"`);
     } else {
       // A region label with no bracketed member list.
       report.error(memberless(id, part, []));
@@ -969,7 +997,9 @@ export function buildKeyFeatures(
     );
   if (dupScopes)
     parts.push(`${dupScopes} identical duplicate-scope value(s) collapsed`);
-  if (parts.length > 1) report.note(`${id}: ${parts.join("; ")}`);
+  if (badSectors.size || badGeos.size || badValues.size)
+    report.loss(`${id}: ${parts.join("; ")}`);
+  else if (parts.length > 1) report.note(`${id}: ${parts.join("; ")}`);
 
   for (const [key, values] of conflicts) {
     const [field, sector, geography] = key.split("\u0000");
@@ -1041,7 +1071,7 @@ export function buildCoreDrivers(
     const raw = row?.[column] ?? "";
     const na = notApplicableProse(raw);
     if (na.extra) {
-      report.note(
+      report.loss(
         `${id}/coreDrivers.${field}: "${raw.trim()}" read as not applicable -- text dropped`,
       );
     }
@@ -1068,13 +1098,13 @@ export function buildDependencies(
   for (const row of rows) {
     const sector = normalizeSector(row["Sector"] ?? "");
     if (!sector) {
-      report.note(
+      report.loss(
         `${id}/dependencies: sector "${row["Sector"]}" not a valid sector -- rows skipped`,
       );
       continue;
     }
     if (!declaredSectors.has(sector)) {
-      report.note(
+      report.loss(
         `${id}/dependencies: sector "${sector}" not declared by pathway -- rows skipped`,
       );
       continue;
@@ -1083,7 +1113,7 @@ export function buildDependencies(
       const prose = row[column] ?? "";
       const na = notApplicableProse(prose);
       if (na.extra) {
-        report.note(
+        report.loss(
           `${id}/dependencies "${name}" (${sector}): "${prose.trim()}" read as not applicable -- row dropped`,
         );
       }
@@ -1389,7 +1419,8 @@ export function buildDataAvailability(
   if (skipped.length)
     parts.push(`${skipped.length} skipped {${skipped.join("; ")}}`);
   if (bad.size) parts.push(`unrecognised values {${[...bad].join(", ")}}`);
-  report.note(`${id}: ${parts.join("; ")}`);
+  if (skipped.length || bad.size) report.loss(`${id}: ${parts.join("; ")}`);
+  else report.note(`${id}: ${parts.join("; ")}`);
 
   return byMetric.length > 0 ? { overall: null, byMetric } : null;
 }
@@ -1471,7 +1502,7 @@ function buildSectors(
   // `Coal; Power: [Gas, Solar]`, Coal used to be dropped without a note).
   const unlabelled = techGroups[""] ?? [];
   if (unlabelled.length > 0 && declared.length > 1)
-    report.note(
+    report.loss(
       `${id}/sectors: Technology coverage has item(s) with no sector label {${unlabelled.join(", ")}} ` +
         `but the pathway has ${declared.length} sectors -- write them as "Sector: [a, b]"; ` +
         `those technologies were dropped`,
@@ -1480,12 +1511,12 @@ function buildSectors(
     if (label === "") continue;
     const s = normalizeSector(label);
     if (!s)
-      report.note(
+      report.loss(
         `${id}/sectors: Technology coverage groups {${items.join(", ")}} under "${label}", ` +
           `which is not a sector -- dropped; label them with the sector they belong to`,
       );
     else if (!declared.includes(s))
-      report.note(
+      report.loss(
         `${id}/sectors: Technology coverage lists ${s} {${items.join(", ")}}, a sector ` +
           `the pathway does not declare -- dropped`,
       );
@@ -1495,7 +1526,7 @@ function buildSectors(
   for (const rawName of splitList(sectorsCell)) {
     const name = normalizeSector(rawName);
     if (!name) {
-      report.note(`${id}/sectors: "${rawName}" not a valid sector -- skipped`);
+      report.loss(`${id}/sectors: "${rawName}" not a valid sector -- skipped`);
       continue;
     }
     if (seen.has(name)) continue;
@@ -1510,7 +1541,7 @@ function buildSectors(
       if (tech && technologyBelongsToSector(tech, name) === "yes") {
         if (!technologies.includes(tech)) technologies.push(tech);
       } else if (rawTech) {
-        report.note(
+        report.loss(
           `${id}/sectors.${name}: technology "${rawTech}" not valid for sector -- dropped`,
         );
       }
@@ -1525,7 +1556,7 @@ function buildSectors(
     out.length > 0 &&
     out.every((s) => s.technologies.length === 0)
   )
-    report.note(
+    report.loss(
       `${id}/sectors: no technologies could be read from Technology coverage "${techCell}"`,
     );
   return out;
@@ -1574,7 +1605,7 @@ function buildMetrics(
         if (!metrics.includes(m)) metrics.push(m);
       } else if (raw) {
         unknown.push(raw);
-        report.note(
+        report.loss(
           `${id}/metric: "${raw}" not in metric vocabulary -- dropped`,
         );
       }
@@ -1668,7 +1699,7 @@ export function buildDoc(
     } else {
       geography = (existing?.geography as Geography | undefined) ?? null;
       if (geography)
-        report.note(`${id}: Regions is blank -- kept existing geography`);
+        report.loss(`${id}: Regions is blank -- kept existing geography`);
     }
   } else if (existing?.geography) {
     const before = JSON.stringify(existing.geography);
@@ -1695,7 +1726,7 @@ export function buildDoc(
     id,
   );
   if (sectors.length === 0 && existing?.sectors) {
-    report.note(
+    report.loss(
       `${id}: Excel declared no parseable sectors -- kept existing sectors`,
     );
   }
@@ -1728,7 +1759,7 @@ export function buildDoc(
     ? existingMetric.filter((m) => !fromWorkbook.includes(m))
     : [];
   if (kept.length > 0)
-    report.note(
+    report.loss(
       `${id}/metric: kept ${kept.map((m) => `"${m}"`).join(", ")} although the Metric column omits it, because the column has item(s) outside the vocabulary`,
     );
   const metric =
@@ -1761,10 +1792,10 @@ export function buildDoc(
     if (hasRows) return build();
     const kept = existing?.[field];
     if (target.mode === "update" && kept !== undefined) {
-      report.note(`${id}: no ${sheet} rows -- kept existing ${field}`);
+      report.loss(`${id}: no ${sheet} rows -- kept existing ${field}`);
       return kept as T;
     }
-    report.note(`${id}: no ${sheet} rows -- ${field} left empty`);
+    report.loss(`${id}: no ${sheet} rows -- ${field} left empty`);
     return build();
   };
   const keyFeatures = keepExisting(
@@ -1811,7 +1842,7 @@ export function buildDoc(
       // if it no longer fits the pathway, validateBuiltDocs refuses it.
       const kept = existing?.dataAvailability;
       if (target.mode === "update" && kept !== undefined) {
-        report.note(
+        report.loss(
           `${id}: no usable data_availability rows -- kept existing dataAvailability`,
         );
         return kept;
@@ -1864,10 +1895,10 @@ export function buildDoc(
     }
     const kept = existing?.[field] as T | undefined;
     if (kept !== undefined)
-      report.note(
+      report.loss(
         `${id}: ${what} -- kept existing ${field} ${JSON.stringify(kept)}`,
       );
-    else if (!blank) report.note(`${id}: ${what} -- ${field} left out`);
+    else if (!blank) report.loss(`${id}: ${what} -- ${field} left out`);
     return kept;
   };
   const pathwayType = scalar(
@@ -2516,6 +2547,7 @@ async function main() {
   );
   // Last, so it sees each file exactly as it would be written.
   validateBuiltDocs(plan.pending, report);
+  reportLosses(report);
   console.info(report.lines.join("\n"));
 
   if (report.errors.length > 0) {

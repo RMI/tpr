@@ -28,6 +28,7 @@ import {
   allowedGeographies,
   pickCoreDriversRow,
   validateBuiltDocs,
+  reportLosses,
   parseImportStatus,
   parsePathwayName,
   buildPublication,
@@ -2435,5 +2436,133 @@ describe("parseOptions (#1162)", () => {
     [["a.xlsx"]],
   ])("refuses %j", (args) => {
     expect(parseOptions(args)).toHaveProperty("problem");
+  });
+});
+
+describe("values not taken from the workbook (#1165)", () => {
+  const META = {
+    "Name of Pathway": "Scenario (S)",
+    "Description": "A short description.",
+    "Regions": "TH",
+    "Pathway Type": "Exploratory",
+    "Sectors": "Power",
+    "Technology coverage": "Power: [Solar, Gas]",
+    "Metric": "Capacity",
+  };
+  const EXISTING = {
+    id: "T",
+    pathwayType: "Normative",
+    geography: { country: { TH: ["TH"] } },
+    sectors: [{ name: "Power", technologies: ["Solar"] }],
+    metric: ["Capacity"],
+    keyFeatures: { emissionsPathway: [] },
+  };
+  const build = (
+    cells: Record<string, string>,
+    mode: "new" | "update" = "new",
+  ) => {
+    const report = new Report();
+    buildDoc(
+      { mode, id: "T" },
+      { ...META, ...cells },
+      EMPTY_SUB,
+      mode === "update" ? EXISTING : null,
+      PUBLICATION,
+      report,
+    );
+    return report;
+  };
+
+  it("names each value the import drops, skips or keeps from the site", () => {
+    const losses = (cells: Record<string, string>, mode?: "update") =>
+      build(cells, mode).losses.join("\n");
+    expect(
+      losses({ "Technology coverage": "Power: [Solar, Unobtanium]" }),
+    ).toContain(
+      'T/sectors.Power: technology "Unobtanium" not valid for sector',
+    );
+    expect(losses({ Sectors: "Power; Moonbase" })).toContain(
+      'T/sectors: "Moonbase" not a valid sector -- skipped',
+    );
+    expect(losses({ Metric: "Capacity; Vibes" })).toContain(
+      'T/metric: "Vibes" not in metric vocabulary -- dropped',
+    );
+    expect(losses({ Regions: "" }, "update")).toContain(
+      "T: Regions is blank -- kept existing geography",
+    );
+    expect(losses({ "Pathway Type": "Sideways" }, "update")).toContain(
+      '"Sideways" is not a valid Pathway Type -- kept existing pathwayType',
+    );
+    // EMPTY_SUB has no sub-sheet rows: a new pathway's lists are left empty,
+    // an update keeps the file's own.
+    expect(losses({})).toContain(
+      "T: no key_features rows -- keyFeatures left empty",
+    );
+    expect(losses({}, "update")).toContain(
+      "T: no key_features rows -- kept existing keyFeatures",
+    );
+
+    const geo = new Report();
+    buildGeography("TH; ZZ", geo, "T");
+    expect(geo.losses).toEqual(['T: geography dropped non-ISO country "ZZ"']);
+  });
+
+  it("keeps notes that lose nothing out of the list", () => {
+    const geo = new Report();
+    buildGeography("JP; JP: [JP]", geo, "T");
+    expect(geo.lines.join("\n")).toContain("kept once");
+    expect(geo.losses).toEqual([]);
+
+    const drivers = new Report();
+    pickCoreDriversRow(
+      [{ "Pathway ID": "T" }, { "Pathway ID": "T" }],
+      drivers,
+      "T",
+    );
+    expect(drivers.lines.join("\n")).toContain("read once");
+    expect(drivers.losses).toEqual([]);
+  });
+
+  it("lists every note that says a value was dropped, skipped or kept", () => {
+    const report = build(
+      {
+        "Regions": "",
+        "Sectors": "Power; Moonbase",
+        "Technology coverage": "Power: [Solar, Unobtanium]; Steel: [EAF]",
+        "Metric": "Capacity; Vibes",
+        "Pathway Type": "Sideways",
+      },
+      "update",
+    );
+    const lossy = report.lines
+      .filter((l) =>
+        /dropped|skipped|kept existing|left out|left empty/.test(l),
+      )
+      .map((l) => l.replace(/^ {2}- /, ""));
+    expect(lossy.length).toBeGreaterThan(4);
+    expect(report.losses).toEqual(expect.arrayContaining(lossy));
+  });
+
+  it("lists them again at the end of the report, or adds nothing", () => {
+    const clean = new Report();
+    clean.note("NEW  src/data/t/T.json");
+    reportLosses(clean);
+    expect(clean.lines).toEqual(["  - NEW  src/data/t/T.json"]);
+
+    const report = new Report();
+    report.loss("T: a");
+    report.note("T: b");
+    report.loss("T: c");
+    reportLosses(report);
+    expect(report.lines).toEqual([
+      "  - T: a",
+      "  - T: b",
+      "  - T: c",
+      "\n## Not taken from the workbook: 2",
+      "  Each value below was dropped or skipped, or the site's old value was kept. " +
+        "Fix it in the workbook, ask a developer to add it to the site, or accept the loss.",
+      "  - T: a",
+      "  - T: c",
+    ]);
   });
 });

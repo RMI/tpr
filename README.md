@@ -72,7 +72,7 @@ Neither part is edited by hand. Data people fill in a shared workbook or run a p
 
    A few metadata columns are not read: **Name of Publisher** and **Year of Publication** (the publisher and year come from the publication's row on the Publications tab), and **Data Source** and **Data License** (the licence comes from the Publications tab too). Keep them for reading if useful, but a change there does not reach the site.
 
-3. **Import.** Run a dry run first. It writes nothing and prints a report of everything it could not take over cleanly, such as a value that isn't allowed or a missing field. Some problems stop the import (for example a data-availability row that is only partly "Not covered"); others are skipped and listed in the report, so read it all:
+3. **Import.** Run a dry run first. It writes nothing and prints a report of everything it could not take over cleanly, such as a value that isn't allowed or a missing field. Some problems stop the import (for example a data-availability row that is only partly "Not covered"); others are skipped and listed in the report, and listed again at its end under "Not taken from the workbook", so read it all:
 
    ```bash
    npx ts-node --esm scripts/import-pathway-data.ts --xlsx <path/to/pathway_data_prepared.xlsx> --only <ID,ID,...> --dry-run
