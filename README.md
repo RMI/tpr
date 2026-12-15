@@ -47,6 +47,8 @@ Each pathway on the site has two parts:
 
 **The description always comes first.** Benchmark data may only use the region names its pathway's description lists, so a new pathway, or a new region, has to be in the description before its data can be added.
 
+**Content team:** step-by-step guides for every common task, with a glossary, are in [docs/content](docs/content/README.md).
+
 Neither part is edited by hand. Data people fill in a shared workbook or run a preparation script, and a developer brings the result into this repository with an import script that checks the data and prints a report of every problem it finds. Every change then goes through a pull request, which builds a preview of the site (the link appears in the pull request) so the new pathway can be checked before it goes live.
 
 ### Adding or updating a pathway description
