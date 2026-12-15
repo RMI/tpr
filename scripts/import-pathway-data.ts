@@ -2011,7 +2011,8 @@ export function buildPublication(row: Row, report: Report): Json {
   else if (!publisher)
     report.error(
       `${where}: Publisher "${publisherName}" is not on the site's list -- ` +
-        "pick it from the dropdown, or ask a developer to add it to src/schema/common/publisher.v1.json",
+        "pick it from the dropdown, or for a new publisher add it to the Lists tab and to " +
+        "src/schema/common/publisher.v1.json in the same pull request",
     );
   pub.publisher = publisher ? { ...publisher } : { full: publisherName };
 
@@ -2208,6 +2209,8 @@ export interface Plan {
   updated: number;
   unchanged: number;
   notYet: number;
+  /** Rows left out because `--only` doesn't list them. */
+  notSelected: number;
 }
 
 /**
@@ -2216,11 +2219,19 @@ export interface Plan {
  * with that ID, and No change and Not yet rows are left alone, with their
  * sub-sheet rows. New stops on an ID the site already has, and Update on one
  * it doesn't, so a mistyped ID is caught either way.
+ *
+ * `only` (the `--only` option, #1165) limits the import to the listed IDs, so
+ * one pull request can bring in one publication while other rows are on New
+ * or Update too. A listed ID must be on a New or Update row. Rows it doesn't
+ * list are left alone whatever their Import cell says. The checks that span
+ * the whole workbook -- repeated IDs and titles, rows without an ID, sub-sheet
+ * rows no metadata row matches -- still cover every row.
  */
 export function planPathways(
   sheets: Sheets,
   site: { byId: ReadonlyMap<string, SitePathway>; paths: ReadonlySet<string> },
   report: Report,
+  only?: ReadonlySet<string>,
 ): Plan {
   const plan: Plan = {
     pending: [],
@@ -2228,8 +2239,17 @@ export function planPathways(
     updated: 0,
     unchanged: 0,
     notYet: 0,
+    notSelected: 0,
   };
   for (const e of duplicateIds(sheets.metadata)) report.error(e);
+  if (only) {
+    const ids = new Set(sheets.metadata.map(idOf));
+    for (const id of only)
+      if (!ids.has(id))
+        report.error(
+          `--only: no metadata row has Pathway ID ${id} -- check the ID in the workbook`,
+        );
+  }
   const keyFeatures = groupById(sheets.keyFeatures);
   const coreDrivers = groupById(sheets.coreDrivers);
   const dependencies = groupById(sheets.dependencies);
@@ -2281,9 +2301,23 @@ export function planPathways(
     }
     const rawStatus = (meta["Import"] ?? "").trim();
     const status = parseImportStatus(rawStatus);
+    if (only && !only.has(id)) {
+      if (status === "New" || status === "Update")
+        report.note(
+          `SKIP ${id}: Import is ${status}, but --only leaves it out`,
+        );
+      plan.notSelected++;
+      continue;
+    }
     if (!status) {
       report.error(
         `${id}: Import ${rawStatus ? `"${rawStatus}"` : "is blank, and"} must be one of ${IMPORT_STATUSES.join(", ")}`,
+      );
+      continue;
+    }
+    if (only && (status === "No change" || status === "Not yet")) {
+      report.error(
+        `${id}: --only lists it, but its Import is "${status}" -- set it to New or Update in the workbook`,
       );
       continue;
     }
@@ -2314,10 +2348,8 @@ export function planPathways(
       );
       continue;
     }
-    const publication = publicationFor(
-      id,
-      (meta["Name of publication"] ?? "").trim(),
-    );
+    const title = (meta["Name of publication"] ?? "").trim();
+    const publication = publicationFor(id, title);
     if (!publication) continue;
     const file =
       live?.file ??
@@ -2353,7 +2385,11 @@ export function planPathways(
     plan.pending.push({ file, doc });
     if (mode === "new") plan.created++;
     else plan.updated++;
-    report.note(`${mode === "new" ? "NEW" : "UPD"}  ${file}`);
+    // The publication is named so a person can check that one pull request
+    // holds one publication (#1165).
+    report.note(
+      `${mode === "new" ? "NEW" : "UPD"}  ${file}  (publication: "${title}")`,
+    );
   }
 
   for (const e of orphanSubRows(sheets.metadata, {
@@ -2396,33 +2432,52 @@ export function validateBuiltDocs(
 }
 
 const USAGE =
-  "Usage: import-pathway-data.ts [--xlsx <workbook.xlsx>] [--dry-run]";
+  "Usage: import-pathway-data.ts [--xlsx <workbook.xlsx>] [--only <ID,ID,...>] [--dry-run]";
 
 /**
  * The command line, read by node's parseArgs: an unknown option, a stray
- * argument, `--xlsx` without a path (or followed by another option) and a
- * repeated `--xlsx` are problems, reported with the usage.
+ * argument, `--xlsx` or `--only` without a value (or followed by another
+ * option), an `--only` with no ID in it, and a repeated option are problems,
+ * reported with the usage. `--only` takes Pathway IDs separated by commas.
  */
 export function parseOptions(
   args: string[],
-): { xlsx: string; dryRun: boolean } | { problem: string } {
+):
+  | { xlsx: string; dryRun: boolean; only: Set<string> | null }
+  | { problem: string } {
   try {
     const { values, tokens } = parseArgs({
       args,
-      options: { "xlsx": { type: "string" }, "dry-run": { type: "boolean" } },
+      options: {
+        "xlsx": { type: "string" },
+        "only": { type: "string" },
+        "dry-run": { type: "boolean" },
+      },
       strict: true,
       allowPositionals: false,
       tokens: true,
     });
-    const repeated = ["xlsx", "dry-run"].filter(
+    const repeated = ["xlsx", "only", "dry-run"].filter(
       (name) =>
         tokens.filter((t) => t.kind === "option" && t.name === name).length > 1,
     );
     if (repeated.length > 0)
       return { problem: `--${repeated[0]} is given more than once` };
+    let only: Set<string> | null = null;
+    if (values.only !== undefined) {
+      only = new Set(
+        values.only
+          .split(",")
+          .map((id) => id.trim())
+          .filter(Boolean),
+      );
+      if (only.size === 0)
+        return { problem: "--only needs at least one Pathway ID" };
+    }
     return {
       xlsx: values.xlsx ?? "pathway_data_prepared.xlsx",
       dryRun: values["dry-run"] ?? false,
+      only,
     };
   } catch (e) {
     return { problem: e instanceof Error ? e.message : String(e) };
@@ -2435,7 +2490,7 @@ async function main() {
     console.error(`${options.problem}\n${USAGE}`);
     process.exit(2);
   }
-  const { xlsx, dryRun } = options;
+  const { xlsx, dryRun, only } = options;
 
   const report = new Report();
   const sheets = await readWorkbook(xlsx, report);
@@ -2445,13 +2500,19 @@ async function main() {
       `${sheets.dataAvailability.length} data-availability rows, ` +
       `${sheets.publications.length} publications.`,
   );
-  const plan = planPathways(sheets, await readSite(DATA_DIR, report), report);
+  const plan = planPathways(
+    sheets,
+    await readSite(DATA_DIR, report),
+    report,
+    only ?? undefined,
+  );
 
   report.section("Summary");
   report.note(
     `${dryRun ? "Would update" : "Updated"} ${plan.updated} file(s), ` +
       `${dryRun ? "would create" : "created"} ${plan.created} new file(s). ` +
-      `Left alone: ${plan.unchanged} "No change", ${plan.notYet} "Not yet".`,
+      `Left alone: ${plan.unchanged} "No change", ${plan.notYet} "Not yet"` +
+      (only ? `, ${plan.notSelected} not in --only.` : "."),
   );
   // Last, so it sees each file exactly as it would be written.
   validateBuiltDocs(plan.pending, report);

@@ -1961,10 +1961,14 @@ describe("matching rows by Pathway ID (#1162)", () => {
     paths: new Set(pathways.map((p) => p.file)),
   });
   const LIVE = live("IEA-STEPS-2024", "src/data/iea/IEA-STEPS-2024.json");
-  const run = (s: Sheets, st = site(LIVE)) => {
+  const run = (s: Sheets, st = site(LIVE), only?: string[]) => {
     const report = new Report();
-    const plan = planPathways(s, st, report);
-    return { ...plan, errors: report.errors.join("\n") };
+    const plan = planPathways(s, st, report, only && new Set(only));
+    return {
+      ...plan,
+      errors: report.errors.join("\n"),
+      notes: report.lines.join("\n"),
+    };
   };
 
   it("leaves No change and Not yet rows alone, with their sub-sheet rows", () => {
@@ -2140,6 +2144,79 @@ describe("matching rows by Pathway ID (#1162)", () => {
     ).toBe(
       'Publications: "World Energy Outlook 2025" is on 2 rows -- each publication has one row',
     );
+  });
+
+  describe("--only: one pull request per publication (#1165)", () => {
+    const four = sheets([
+      metaRow("IEA-STEPS-2025", "New"),
+      metaRow("IEA-APS-2025", "New", {
+        "Name of Pathway": "Announced Pledges Scenario (APS)",
+      }),
+      metaRow("IEA-STEPS-2024", "Update"),
+      metaRow("ESC-HD-2026", "Not yet"),
+    ]);
+
+    it("imports only the listed pathways and names the New and Update rows it skips", () => {
+      const got = run(four, site(LIVE), ["IEA-STEPS-2025"]);
+      expect(got.errors).toBe("");
+      expect(got.pending.map((p) => p.file)).toEqual([
+        "src/data/iea/IEA-STEPS-2025.json",
+      ]);
+      expect([got.created, got.updated, got.notSelected]).toEqual([1, 0, 3]);
+      expect(got.notes).toContain(
+        'NEW  src/data/iea/IEA-STEPS-2025.json  (publication: "World Energy Outlook 2025")',
+      );
+      expect(got.notes).toContain(
+        "SKIP IEA-APS-2025: Import is New, but --only leaves it out",
+      );
+      expect(got.notes).toContain(
+        "SKIP IEA-STEPS-2024: Import is Update, but --only leaves it out",
+      );
+      expect(got.notes).not.toContain("SKIP ESC-HD-2026");
+    });
+
+    it("lets a row it leaves out have problems of its own", () => {
+      const got = run(
+        sheets([
+          metaRow("IEA-STEPS-2025", "New"),
+          metaRow("IEA-APS-2025", "", { "Name of publication": "Unlisted" }),
+        ]),
+        site(LIVE),
+        ["IEA-STEPS-2025"],
+      );
+      expect(got.errors).toBe("");
+      expect(got.created).toBe(1);
+    });
+
+    it("stops on a listed ID that is not on a New or Update row, or not in the workbook", () => {
+      const errors = run(four, site(LIVE), [
+        "ESC-HD-2026",
+        "IEA-NZE-2025",
+      ]).errors.split("\n");
+      expect(errors).toEqual([
+        "--only: no metadata row has Pathway ID IEA-NZE-2025 -- check the ID in the workbook",
+        'ESC-HD-2026: --only lists it, but its Import is "Not yet" -- set it to New or Update in the workbook',
+      ]);
+    });
+
+    it("still checks the whole workbook for repeated IDs and unmatched rows", () => {
+      const errors = run(
+        sheets(
+          [
+            metaRow("IEA-STEPS-2025", "New"),
+            metaRow("IEA-APS-2025", "Not yet"),
+            metaRow("IEA-APS-2025", "Not yet"),
+          ],
+          { dependencies: [{ "Pathway ID": "IEA-NZE-2025" }] },
+        ),
+        site(LIVE),
+        ["IEA-STEPS-2025"],
+      ).errors;
+      expect(errors).toContain("Pathway ID IEA-APS-2025 is on 2 rows");
+      expect(errors).toContain(
+        "dependencies: Pathway ID IEA-NZE-2025 is on no metadata row",
+      );
+    });
   });
 
   it("puts a new publisher's first pathway in a folder named after it", () => {
@@ -2327,10 +2404,22 @@ describe("parseOptions (#1162)", () => {
     expect(parseOptions(["--xlsx", "a.xlsx", "--dry-run"])).toEqual({
       xlsx: "a.xlsx",
       dryRun: true,
+      only: null,
     });
     expect(parseOptions([])).toEqual({
       xlsx: "pathway_data_prepared.xlsx",
       dryRun: false,
+      only: null,
+    });
+  });
+
+  it("reads --only as Pathway IDs separated by commas (#1165)", () => {
+    expect(
+      parseOptions(["--only", " ESC-HD-2026, ESC-HR-2026,,", "--dry-run"]),
+    ).toEqual({
+      xlsx: "pathway_data_prepared.xlsx",
+      dryRun: true,
+      only: new Set(["ESC-HD-2026", "ESC-HR-2026"]),
     });
   });
 
@@ -2338,6 +2427,10 @@ describe("parseOptions (#1162)", () => {
     [["--xlsx"]],
     [["--xlsx", "--dry-run"]],
     [["--xlsx", "a.xlsx", "--xlsx", "b.xlsx"]],
+    [["--only"]],
+    [["--only", "--dry-run"]],
+    [["--only", " , "]],
+    [["--only", "A-1", "--only", "B-2"]],
     [["--allow-unmatched"]],
     [["a.xlsx"]],
   ])("refuses %j", (args) => {
