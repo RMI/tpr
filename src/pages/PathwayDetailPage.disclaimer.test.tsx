@@ -26,6 +26,10 @@ const fixtures = [
     metric: ["Capacity"],
     geography: { global: true, regions: { "South East Asia": ["TH", "VN"] } },
     keyFeatures: { emissionsTrajectory: "Significant decrease" },
+    // Required by the v2 schema. Every tab's content mounts on load, so the
+    // Assumptions & Dependencies table renders even though this test opens on
+    // the Scope tab.
+    dependencies: [],
   },
 ] as const;
 

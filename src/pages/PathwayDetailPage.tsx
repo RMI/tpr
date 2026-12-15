@@ -617,10 +617,7 @@ const PathwayDetailPage: React.FC = () => {
             activeId={activeTab}
             idBase="pathway"
           >
-            <div className="space-y-8">
-              {benchmarkPlots}
-              {supplementalInfo}
-            </div>
+            <div className="space-y-8">{benchmarkPlots}</div>
           </TabPanel>
 
           <TabPanel
@@ -657,6 +654,12 @@ const PathwayDetailPage: React.FC = () => {
               </section>
             </div>
           </TabPanel>
+
+          {/*
+            Outside the panels, so the citation and source links sit under
+            whichever tab is open and are in the page once, on first load.
+          */}
+          <div className="mt-8">{supplementalInfo}</div>
         </div>
       </div>
     </div>
