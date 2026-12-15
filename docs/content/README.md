@@ -6,16 +6,16 @@ These guides are for the content team: how to add and update what the Transition
 
 ## Which guide do I need?
 
-| I want to…                                                 | Guide                                                       | Developer needed?                   |
-| ---------------------------------------------------------- | ----------------------------------------------------------- | ----------------------------------- |
-| add a new pathway, or change the description of a live one | [Adding or updating a pathway description](add-pathway.md)  | No                                  |
-| add the new edition of a publication the site already has  | [A new edition of a publication](new-edition.md)            | No, unless its data layout changed  |
-| add a pathway from a publisher the site doesn't list yet   | [A new publisher](new-publisher.md)                         | No                                  |
-| add or refresh the numbers behind a pathway's charts       | [Adding or updating benchmark data](add-benchmark-data.md)  | Only for a source not read yet      |
-| cover a new country or region                              | [A new region or country](add-region.md)                    | Only for a new search-filter region |
-| cover a new sector                                         | [A new sector](add-sector.md)                               | Yes                                 |
-| change text on the website                                 | [Updating site text](update-site-text.md)                   | Only outside the coverage text      |
-| ask for something only a developer can do                  | [Requesting a change from a developer](request-a-change.md) | That's what it's for                |
+| I want to…                                                 | Guide                                                       | Developer needed?                                      |
+| ---------------------------------------------------------- | ----------------------------------------------------------- | ------------------------------------------------------ |
+| add a new pathway, or change the description of a live one | [Adding or updating a pathway description](add-pathway.md)  | No                                                     |
+| add the new edition of a publication the site already has  | [A new edition of a publication](new-edition.md)            | No for the description; usually yes for benchmark data |
+| add a pathway from a publisher the site doesn't list yet   | [A new publisher](new-publisher.md)                         | No                                                     |
+| add or refresh the numbers behind a pathway's charts       | [Adding or updating benchmark data](add-benchmark-data.md)  | Only for a source not read yet                         |
+| cover a new country or region                              | [A new region or country](add-region.md)                    | Only for a new search-filter region                    |
+| cover a new sector                                         | [A new sector](add-sector.md)                               | Yes                                                    |
+| change text on the website                                 | [Updating site text](update-site-text.md)                   | Only outside the coverage text                         |
+| ask for something only a developer can do                  | [Requesting a change from a developer](request-a-change.md) | That's what it's for                                   |
 
 ## How a change gets onto the site
 
@@ -40,7 +40,7 @@ A problem is always fixed at its source, the workbook or the preparation reposit
 - **Benchmark data:** the numbers behind a pathway's charts and its data download, e.g. installed solar capacity in Southeast Asia, year by year. Optional for a pathway. Also called timeseries.
 - **Branch:** a separate copy of the site's files where a change is made, so it doesn't affect the live site until it's merged. Claude creates one for each change.
 - **Checks:** tests that run automatically on every pull request. A pull request can't be merged while one fails. "Run JSON validator" is the one that checks the data.
-- **Code owners:** the people who may approve a change to a given part of the site. The content team owns the data files, the coverage text and these guides; developers own the code.
+- **Code owners:** the people who may approve a change to a given part of the site. The content team owns the data files, the publisher list, the coverage text and these guides; developers own the code.
 - **Cookbook:** the classification rules that say which values a pathway description may use and how to choose them.
 - **Dry run:** an import that only checks and reports, and writes nothing. Claude always runs one first.
 - **Import:** the step that turns the workbook, or the preparation's output, into the files the website reads.

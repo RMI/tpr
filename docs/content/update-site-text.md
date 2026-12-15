@@ -4,7 +4,7 @@ Most text on the site is part of its code and changed by a developer. One part i
 
 ## The coverage text
 
-The landing page and the FAQ say, for example, "the TPR has pathways built for Southeast Asia, the United Kingdom and Canada", and name the regions coming next. The coverage map colours the planned countries. All of this comes from one file, [`src/content/coverage.json`](../../src/content/coverage.json):
+The FAQ says, for example, "Pathways built for a specific region or country are available for Southeast Asia, the United Kingdom, and Canada". It and the landing page also name the regions coming next. The coverage map colours the planned countries. All of this comes from one file, [`src/content/coverage.json`](../../src/content/coverage.json):
 
 ```json
 {
@@ -22,12 +22,12 @@ The landing page and the FAQ say, for example, "the TPR has pathways built for S
 - **`currentRegions`:** where the site has pathways built for specific regions or countries.
 - **`comingNext`** and **`comingAfterThat`:** the planned ones, in two stages. Each entry has a `name` and either `countries` (two-letter codes) or `filterRegion` (a region from the search filter, spelled exactly as the filter shows it). The map colours those countries as planned.
 - **Write each name as it reads in a sentence,** e.g. "the United Kingdom", with "the" where it belongs.
-- **Lists are joined for you:** "Southeast Asia, the United Kingdom and Canada".
+- **Lists are joined for you:** "Southeast Asia, the United Kingdom, and Canada".
 
 **Updated without you:**
 
 - the **sectors** named in the text: every sector with benchmark data on the site;
-- the **map's covered countries**: a planned country is shown as covered as soon as a pathway for it is on the site. Move it from the planned lists to `currentRegions` when you want the text to say so.
+- the **map's covered countries**: a planned country is shown as covered as soon as a pathway for it is on the site. Move it from the planned lists to `currentRegions` when you want the text to say so. Pathways marked Global don't count here, even if they also list countries.
 
 ### Changing it in the browser
 

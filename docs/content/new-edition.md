@@ -18,7 +18,7 @@ Everything happens in the workbook, then follows [Adding or updating a pathway d
 
 Then type `/add-pathway-description` in Claude and give it the new Pathway IDs.
 
-**Pasting a classification from tpr-tpc** works the same as for any new pathway: see the README's section "Adding or updating a pathway description".
+**Pasting a classification from tpr-tpc** works the same as for any new pathway: see the README's section ["Adding or updating a pathway description"](../../README.md#adding-or-updating-a-pathway-description).
 
 ## The benchmark data
 
@@ -29,3 +29,5 @@ Each publication is read by its own code in the preparation repository, which ex
 ## Should the old edition stay?
 
 Yes, by default. Pathway pages are linked from elsewhere, and their address contains the Pathway ID. If a publisher withdraws an edition, or it's superseded so far that it misleads, ask a developer: taking a pathway off the site is a decision, not an import.
+
+The same goes for changing a live pathway's ID. Its address changes with it, so the old address stops working unless a developer adds a redirect. Keep IDs as they are once a pathway is live.

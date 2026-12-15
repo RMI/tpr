@@ -1,6 +1,6 @@
 # A new publisher
 
-Almost every new publication brings a publisher the site doesn't list yet. You can add it yourself, in the same pull request as its pathways. No developer is needed.
+A new publication often brings a publisher the site doesn't list yet. You can add it yourself, in the same pull request as its pathways. No developer is needed.
 
 A pathway's publisher must match an entry on the site's **publisher list** exactly, letter for letter. The list is in `src/schema/common/publisher.v1.json`. Each entry has a full name and, if the publisher has one, a short name:
 
@@ -24,7 +24,7 @@ Follow [Adding or updating a pathway description](add-pathway.md). When the chec
 
 - **Full name:** as the publication writes it, e.g. "Department for Energy Security and Net Zero".
 - **Short name:** the abbreviation the publication itself uses, e.g. "DESNZ". Leave it out if there's none.
-- **Joint publishers:** the full names separated by a comma, and the short names too, e.g. "Quantified Carbon, Clean Air Task Force" and "QC, CATF".
+- **Joint publishers:** the full names separated by a comma, and the short names too, e.g. "Quantified Carbon, Clean Air Task Force" and "QC, CATF". Two older entries join their names with "and" instead; leave them as they are, because their pathways use those names.
 - **Keep the list in alphabetical order** of the full name.
 
 ## Who approves it

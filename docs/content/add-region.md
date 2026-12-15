@@ -1,12 +1,12 @@
 # A new region or country
 
-"Region" means three different things on the site. Covering a new country or region can touch all three, in this order:
+"Region" means three different things on the site. Covering a new country or region can touch all three, plus the benchmark data, in the order of the sections below:
 
-| What                                                                                                                                  | Where it's changed            | Developer needed?                                                              |
-| ------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- | ------------------------------------------------------------------------------ |
-| **A pathway's regions and countries:** what each pathway covers                                                                       | The workbook's Regions column | No                                                                             |
-| **The search filter:** the regions readers can pick when searching                                                                    | The site's code               | Yes, for a new group of countries. Every single country is searchable already. |
-| **The coverage text:** "pathways for Southeast Asia, the United Kingdom and Canada" on the landing page and FAQ, and the coverage map | `src/content/coverage.json`   | No                                                                             |
+| What                                                                                                                                   | Where it's changed            | Developer needed?                                                              |
+| -------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- | ------------------------------------------------------------------------------ |
+| **A pathway's regions and countries:** what each pathway covers                                                                        | The workbook's Regions column | No                                                                             |
+| **The search filter:** the regions readers can pick when searching                                                                     | The site's code               | Yes, for a new group of countries. Every single country is searchable already. |
+| **The coverage text:** "pathways for Southeast Asia, the United Kingdom, and Canada" on the landing page and FAQ, and the coverage map | `src/content/coverage.json`   | No                                                                             |
 
 ## 1. The pathways: the Regions column
 
@@ -40,4 +40,4 @@ If the preparation repository doesn't yet read the data for that country or regi
 
 ## 4. The coverage text
 
-Once pathways for a new region are on the site, update the coverage text: see [Updating site text](update-site-text.md). The coverage map needs no change: it shows a country as covered as soon as a pathway names it as a country or in one of its regions. A pathway that only says Global doesn't count.
+Once pathways for a new region are on the site, update the coverage text: see [Updating site text](update-site-text.md). The coverage map needs no change: it shows a country as covered as soon as a pathway that isn't marked Global names it as a country or in one of its regions. A pathway marked Global doesn't count, even if it also lists regions or countries: in the example in section 1, neither CN nor JP would be coloured.
