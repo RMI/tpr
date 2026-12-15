@@ -1,0 +1,24 @@
+# Transition Pathways Repository
+
+> Find and compare transition pathways to support corporate transition assessments. The Transition Pathways Repository (TPR), built by RMI, describes climate and energy transition scenarios from publishers such as the IEA, the NGFS and national energy agencies in one common format.
+
+Each pathway has a page at `/pathway/<pathway-id>`, for example [IEA Net Zero Emissions by 2050, 2025 edition](https://pathways.rmi.org/pathway/IEA-NZE-2025). It summarises the scenario, its assumptions and dependencies, its scope and the data available, with benchmark charts where TPR holds data.
+
+Each pathway comes from its publisher's own report. Cite that report: its citation, licence and links are in the "Data Source" box on the pathway page and in the `source` column of every row of its data download. See also the [terms of use](https://pathways.rmi.org/legal).
+
+## Pages
+
+- [Find pathways](https://pathways.rmi.org/pathway): every pathway, with search and filters
+- [How to choose a pathway](https://pathways.rmi.org/resources/how-to-choose-a-pathway): five steps to find the pathways that fit an assessment question
+- [Methodology](https://pathways.rmi.org/resources/methodology): how pathways are classified and described
+- [FAQ](https://pathways.rmi.org/resources/faq): common questions about TPR
+- [Use cases](https://pathways.rmi.org/resources/use-cases): how financial institutions, companies and public institutions use pathways
+- [Case studies](https://pathways.rmi.org/case-studies): worked examples
+- [Updates](https://pathways.rmi.org/resources/updates): what has changed in TPR
+
+## Data
+
+The dataset index lists each pathway's benchmark data downloads as CSV. A JSON copy of each file sits at the same address, ending in `.json` instead of `.csv`.
+
+- [Dataset index](https://pathways.rmi.org/data/index.json): each pathway's datasets, with the download path and a summary of years, sectors, geographies and metrics
+- [Sitemap](https://pathways.rmi.org/sitemap.xml): the address of every page and pathway
