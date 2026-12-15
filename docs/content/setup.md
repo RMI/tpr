@@ -20,14 +20,21 @@ You do this once. Afterwards you can add pathway descriptions and benchmark data
 
 1. Install the tools above.
 2. Sign in to GitHub from a terminal: run `gh auth login` and follow the prompts (GitHub.com, HTTPS, log in with a web browser).
-3. Download the site's repository into a folder of your choice, e.g. `Documents/git`. For benchmark data, download the preparation repository into the same folder too:
+3. Tell git your name and email, so your changes show who made them. Use an email linked to your GitHub account, or your private GitHub address: `<number>+<login>@users.noreply.github.com`, which Claude can look up for you. In a terminal:
+
+   ```sh
+   git config --global user.name "Your Name"
+   git config --global user.email "you@example.org"
+   ```
+
+4. Download the site's repository into a folder of your choice, e.g. `Documents/git`. For benchmark data, download the preparation repository into the same folder too:
 
    ```sh
    git clone https://github.com/RMI/tpr.git
    git clone https://github.com/RMI/tpr_benchmark_data_preparation.git  # benchmark data only
    ```
 
-4. _Benchmark data only:_ tell R where things are. Open the file `.Renviron` in your home folder (in R: `file.edit("~/.Renviron")`), add these two lines, save, and restart the Claude app:
+5. _Benchmark data only:_ tell R where things are. Open the file `.Renviron` in your home folder (in R: `file.edit("~/.Renviron")`), add these two lines, save, and restart the Claude app:
 
    ```sh
    PBTA_SAS_TOKEN=<your token>
@@ -36,7 +43,7 @@ You do this once. Afterwards you can add pathway descriptions and benchmark data
 
    **Keep the token private.** Don't paste it into Claude or anywhere else. Claude is set up not to read this file.
 
-5. Open the `tpr` folder in the Claude app's Code tab and type `/content-setup`. Claude asks whether you'll work on pathway descriptions only or on benchmark data too, checks what that needs, and tells you how to fix anything missing.
+6. Open the `tpr` folder in the Claude app's Code tab and type `/content-setup`. Claude asks whether you'll work on pathway descriptions only or on benchmark data too, checks what that needs, and tells you how to fix anything missing.
 
 ## Good to know
 

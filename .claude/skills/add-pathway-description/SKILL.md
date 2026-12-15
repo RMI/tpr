@@ -24,7 +24,7 @@ Bringing the rows of one publication from the workbook `pathway_data_prepared.xl
 
 ## Steps
 
-1. **Check the setup.** `node_modules` must exist in this folder. If it doesn't, stop and suggest `/content-setup`.
+1. **Check the setup.** `node_modules` must exist in this folder, and `git config user.name` and `git config user.email` must both print something: step 9 saves the change under that name. If either check fails, stop and suggest `/content-setup`.
 
 2. **Ask what's being added or updated:**
    - the publication, e.g. "Energy Systems Catapult Innovating to Net Zero 2026". You'll use it for the branch name and the pull request;
