@@ -60,7 +60,9 @@ describe("App component", () => {
     );
   });
 
-  it("shows a not-found page that search engines won't index for unknown paths (#1203)", () => {
+  it("shows a not-found page that search engines won't index for unknown paths (#1203)", async () => {
+    const robotsMeta = () => document.head.querySelector('meta[name="robots"]');
+    const user = userEvent.setup();
     render(
       <MemoryRouter initialEntries={["/no-such-page"]}>
         <AppContent />
@@ -70,10 +72,15 @@ describe("App component", () => {
     expect(
       screen.getByRole("heading", { name: "Page Not Found" }),
     ).toBeInTheDocument();
-    expect(document.head.querySelector('meta[name="robots"]')).toHaveAttribute(
-      "content",
-      "noindex",
+    expect(robotsMeta()).toHaveAttribute("content", "noindex");
+
+    // Leaving the page in the app must take the tag with it, or the next real
+    // page would stay out of search too.
+    await user.click(
+      screen.getByRole("link", { name: "Back to the home page" }),
     );
+    expect(screen.getByTestId("mock-homepage")).toBeInTheDocument();
+    expect(robotsMeta()).toBeNull();
   });
 
   it("leaves known routes indexable", () => {
