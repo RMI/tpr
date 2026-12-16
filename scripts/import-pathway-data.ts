@@ -552,7 +552,8 @@ export class Report {
   readonly errors: string[] = [];
   /**
    * Notes about a workbook value the import did not use: dropped, skipped, or
-   * replaced by the value the site already has. The import still goes ahead,
+   * replaced by the value the site already has, or a metric data availability
+   * covers that `metric` leaves out of search. The import still goes ahead,
    * so these are easy to miss among the other notes; {@link reportLosses}
    * lists them again in a section of their own (#1165).
    */
@@ -583,7 +584,8 @@ export function reportLosses(report: Report) {
   if (losses.length === 0) return;
   report.section(`Not taken from the workbook: ${losses.length}`);
   report.lines.push(
-    "  Each value below was dropped or skipped, or the site's old value was kept. " +
+    "  Each value below was dropped or skipped, or the site's old value was kept, " +
+      "or a covered metric is missing from the Metric column. " +
       "Fix it in the workbook, ask a developer to add it to the site, or accept the loss.",
   );
   for (const text of losses) report.lines.push(`  - ${text}`);
@@ -1563,10 +1565,12 @@ function buildSectors(
 }
 
 /**
- * Note each metric that data availability marks as covered but `metric`
+ * Report each metric that data availability marks as covered but `metric`
  * leaves out: the site's metric search reads only `metric`, so the pathway
- * would not show up for it. Availability-only metrics (technology cost,
- * investment requirement, ...) are not search metrics and are skipped.
+ * would not show up for it. A loss, so it is listed under "Not taken from the
+ * workbook" and the run doesn't count as clean. Availability-only metrics
+ * (technology cost, investment requirement, ...) are not search metrics and
+ * are skipped.
  */
 function reportUnlistedMetrics(
   metric: string[],
@@ -1584,7 +1588,7 @@ function reportUnlistedMetrics(
     if (m && !metric.includes(m)) unlisted.add(m);
   }
   for (const m of unlisted)
-    report.note(
+    report.loss(
       `${id}/metric: data availability covers "${m}" but the Metric column doesn't list it`,
     );
 }

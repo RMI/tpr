@@ -1772,7 +1772,11 @@ describe("metric list", () => {
       PUBLICATION,
       report,
     );
-    return { metric: doc.metric, notes: report.lines.join("\n") };
+    return {
+      metric: doc.metric,
+      notes: report.lines.join("\n"),
+      losses: report.losses,
+    };
   };
 
   it("takes an update's metrics from the workbook, not the old file", () => {
@@ -1796,7 +1800,7 @@ describe("metric list", () => {
   });
 
   it("notes a metric data availability covers but the Metric column omits", () => {
-    const { notes } = update("Power: [Absolute emissions]", {
+    const { notes, losses } = update("Power: [Absolute emissions]", {
       dataAvailability: {
         overall: null,
         byMetric: [
@@ -1813,6 +1817,10 @@ describe("metric list", () => {
     // Not covered, and availability-only metrics, are not search metrics.
     expect(notes).not.toContain('"Capacity"');
     expect(notes).not.toContain("Technology cost");
+    // The pathway would be missing from that metric's search: a loss (#1232).
+    expect(losses).toContain(
+      'T/metric: data availability covers "Emissions Intensity" but the Metric column doesn\'t list it',
+    );
   });
 });
 
@@ -2577,7 +2585,8 @@ describe("values not taken from the workbook (#1165)", () => {
       "  - T: b",
       "  - T: c",
       "\n## Not taken from the workbook: 2",
-      "  Each value below was dropped or skipped, or the site's old value was kept. " +
+      "  Each value below was dropped or skipped, or the site's old value was kept, " +
+        "or a covered metric is missing from the Metric column. " +
         "Fix it in the workbook, ask a developer to add it to the site, or accept the loss.",
       "  - T: a",
       "  - T: c",
