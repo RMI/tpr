@@ -183,12 +183,12 @@
       {
         "metricName": "Emissions intensity",
         "sector": "Power",
-        "sectorSegment": ["Power generation"],
-        "geography": ["CA"],
-        "timeResolution": "2050 data point",
-        "dataFormat": "Text",
-        "granularity": ["Unspecified"],
-        "scopeLimitations": "Derived, not reported: 2050 net 0 Mt / ~1,167 TWh = 0 g/kWh. The CER limits (65 t/GWh 2035-49, 0 from 2050) are per GWh of CAPACITY x 8760 h, not per GWh generated, and net of offsets/credits - not comparable to a generation-based intensity. Generation derived from x2 of ~583 TWh (2024). No start-year value."
+        "sectorSegment": ["Not covered"],
+        "geography": ["Not covered"],
+        "timeResolution": "Not covered",
+        "dataFormat": "Not covered",
+        "granularity": ["Not covered"],
+        "scopeLimitations": "Not covered"
       },
       {
         "metricName": "Absolute Emissions",
@@ -198,7 +198,7 @@
         "timeResolution": "2050 data point",
         "dataFormat": "Text",
         "granularity": ["Unspecified"],
-        "scopeLimitations": "Forward value is a target: net zero in 2050 (§3.4, §5). Under the in-force CER this is a net CO2-only limit on fossil units >= 25 MW, after offsets (up to 42 t/GWh of capacity) and compliance credits, so gross 2050 emissions are unknown and the scope (CO2) differs from PCS's historical GHG figures (49 Mt, 2023, Fig. 1). No intermediate years."
+        "scopeLimitations": "Forward value should be understood as a target: net zero in 2050. The report provides only 2050 data."
       },
       {
         "metricName": "Capacity",
@@ -218,7 +218,7 @@
         "timeResolution": "2050 data point",
         "dataFormat": "Text",
         "granularity": ["Unspecified"],
-        "scopeLimitations": "Relative target: twice today's generation by 2050, also stated as demand doubling (footnote 1, CER EF2026). Absolute value derived: ~583 TWh in 2024 (~35 TWh exports = 6% of generation) to ~1,167 TWh. Third-party projection; exports included in base. No captive/rooftop distinction."
+        "scopeLimitations": "Third-party projection assuming twice today's generation by 2050. Exports are included in base. No captive/rooftop distinction and no technology breakdown."
       },
       {
         "metricName": "Technology mix",
@@ -238,7 +238,7 @@
         "timeResolution": "Other time resolution",
         "dataFormat": "Text",
         "granularity": ["Unspecified"],
-        "scopeLimitations": "Interprovincial transfer capacity only, as % growth (+27% by 2035, +70% by 2050) from CER projections; no absolute MW, no Canada-US or intra-provincial lines, no distribution. Current intertie capabilities in MW are given (Fig. 5) as a base."
+        "scopeLimitations": "Interprovincial transfer capacity only, as % growth based on CER projections. Absolute MW, Canada-US or intra-provincial lines, and distribution are out of scope. Current intertie capabilities in MW are given as a base."
       },
       {
         "metricName": "Technology cost",
@@ -258,7 +258,7 @@
         "timeResolution": "Other time resolution",
         "dataFormat": "Text",
         "granularity": ["By sector"],
-        "scopeLimitations": "Cumulative 'over $1 trillion' to 2050, estimated by NRCan from Infrastructure Economic Accounts (constant 2017$, adjusted to 2025$), assuming the stock doubles. CER EF2026 estimate (footnote 10) excludes distribution and most transmission. Provincial utility plans (§2.3) are separate and partial."
+        "scopeLimitations": "The scenario uses external sources:  umulative 'over $1 trillion' to 2050, estimated by NRCan from Infrastructure Economic Accounts (constant 2017$, adjusted to 2025$), assuming the stock doubles. CER EF2026 estimate excludes distribution and most transmission. Provincial utility plans (§2.3) are separate and partial."
       },
       {
         "metricName": "Asset lifetime",
