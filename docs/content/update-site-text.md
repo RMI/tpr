@@ -27,7 +27,7 @@ The FAQ says, for example, "Pathways built for a specific region or country are 
 **Updated without you:**
 
 - the **sectors** named in the text: every sector with benchmark data on the site;
-- the **map's covered countries**: a planned country is shown as covered as soon as a pathway for it is on the site. Move it from the planned lists to `currentRegions` when you want the text to say so. Pathways marked Global don't count here, even if they also list countries.
+- **what's covered:** a planned country is shown as covered on the map as soon as a pathway for it is on the site. Once every country of a planned entry is covered, the text lists that entry with the current regions and stops calling it coming next. If nothing is left coming next, the later stage moves up. Pathways marked Global don't count here, even if they also list countries. You can still move a covered entry to `currentRegions` yourself; that only changes the order the names are listed in.
 
 ### Changing it in the browser
 
