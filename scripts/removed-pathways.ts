@@ -35,9 +35,6 @@ export function shownPathwayIds(
       metadata,
       pathwayMetadataV2,
       commonSchemas,
-      {
-        includeInvalid: false,
-      },
     ).map((p) => p.id),
   );
 }
