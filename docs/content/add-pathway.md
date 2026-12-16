@@ -20,7 +20,7 @@ Open the `tpr` folder in the Claude app's Code tab and type `/add-pathway-descri
 1. **Say what you're adding:** the publication, its Pathway IDs, and where your copy of the workbook is. One pull request holds one publication. Other rows on "New" are left alone, so several people can work in the workbook at once.
 2. **Get the latest version** of the site and start a new branch for your change.
 3. **Check the workbook against the site** without changing anything. Claude explains each problem and which cell to fix. Fix it in the workbook on SharePoint, download a fresh copy, and Claude checks again. When it's clean, Claude lists which pathways are new and which are updated, and asks you to confirm.
-4. **A new publisher** is fine. If the publisher isn't on the site's list yet, Claude first checks it isn't another spelling of one that is. If it's really new, Claude suggests its full and short name for you to confirm, adds it to the site's list, and asks you to add the same name to the workbook's hidden **Lists** tab (right-click any tab → Unhide).
+4. **A new publisher** is fine ([details](new-publisher.md)). If the publisher isn't on the site's list yet, Claude first checks it isn't another spelling of one that is. If it's really new, Claude suggests its full and short name for you to confirm, adds it to the site's list, and asks you to add the same name to the workbook's hidden **Lists** tab (right-click any tab → Unhide).
 5. **Import**, then a review: Claude compares the new text with the rest of the site, e.g. a licence spelled differently from other pathways, or an unusual link label. These are suggestions; you decide.
 6. **Open a pull request.**
 
