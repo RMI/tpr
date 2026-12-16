@@ -2457,6 +2457,7 @@ describe("values not taken from the workbook (#1165)", () => {
     sectors: [{ name: "Power", technologies: ["Solar"] }],
     metric: ["Capacity"],
     keyFeatures: { emissionsPathway: [] },
+    pathwayDescription: "The old overview.",
   };
   const build = (
     cells: Record<string, string>,
@@ -2494,13 +2495,15 @@ describe("values not taken from the workbook (#1165)", () => {
     expect(losses({ "Pathway Type": "Sideways" }, "update")).toContain(
       '"Sideways" is not a valid Pathway Type -- kept existing pathwayType',
     );
-    // EMPTY_SUB has no sub-sheet rows: a new pathway's lists are left empty,
-    // an update keeps the file's own.
-    expect(losses({})).toContain(
-      "T: no key_features rows -- keyFeatures left empty",
-    );
+    // EMPTY_SUB has no sub-sheet rows: an update keeps the file's own.
     expect(losses({}, "update")).toContain(
       "T: no key_features rows -- kept existing keyFeatures",
+    );
+    expect(losses({ Metric: "" }, "update")).toContain(
+      "T: Metric is blank -- kept existing metric",
+    );
+    expect(losses({ "Pathway Overview": "n/a" }, "update")).toContain(
+      "T: Pathway Overview is blank -- kept existing pathwayDescription",
     );
 
     const geo = new Report();
@@ -2509,6 +2512,22 @@ describe("values not taken from the workbook (#1165)", () => {
   });
 
   it("keeps notes that lose nothing out of the list", () => {
+    // A new pathway has nothing to lose: no sub-sheet rows leave its lists
+    // empty, and blank Metric and Pathway Overview cells keep nothing.
+    const fresh = build({ "Metric": "", "Pathway Overview": "" });
+    expect(fresh.lines).toContain(
+      "  - T: no key_features rows -- keyFeatures left empty",
+    );
+    expect(fresh.losses.join("\n")).not.toMatch(
+      /left empty|Metric is blank|Pathway Overview/,
+    );
+    // An update with the cells filled in keeps nothing either.
+    expect(
+      build({ "Pathway Overview": "A new overview." }, "update").losses.join(
+        "\n",
+      ),
+    ).not.toMatch(/Metric is blank|Pathway Overview/);
+
     const geo = new Report();
     buildGeography("JP; JP: [JP]", geo, "T");
     expect(geo.lines.join("\n")).toContain("kept once");
@@ -2536,9 +2555,7 @@ describe("values not taken from the workbook (#1165)", () => {
       "update",
     );
     const lossy = report.lines
-      .filter((l) =>
-        /dropped|skipped|kept existing|left out|left empty/.test(l),
-      )
+      .filter((l) => /dropped|skipped|kept existing|left out/.test(l))
       .map((l) => l.replace(/^ {2}- /, ""));
     expect(lossy.length).toBeGreaterThan(4);
     expect(report.losses).toEqual(expect.arrayContaining(lossy));

@@ -55,6 +55,7 @@ Bringing the rows of one publication from the workbook `pathway_data_prepared.xl
      - ask for a value the site doesn't have yet (a technology, metric, sector or region) with `/request-developer-change`;
      - or accept the loss. They must say so; don't assume it. Note each accepted item for the pull request (step 9).
    - **Clean:** no errors, and every item under "Not taken from the workbook" is fixed or accepted. The report lists a `NEW` or `UPD` line for each pathway, ending with its publication. They must be exactly the IDs from step 2, and **all must name the same publication**. If they name more than one, stop: one pull request holds one publication, so ask which IDs belong to this one and run the dry run again with only those. Then say which pathways are new and which are updates, and **ask the person to confirm** before going on.
+   - A line like `no dependencies rows -- dependencies left empty` means that tab has no rows with this Pathway ID. A pathway may rightly have none, but more often the Pathway ID is spelled differently on that tab. Name each tab this applies to, and ask the person to confirm it really has no rows for the pathway. If it should have rows, they fix the Pathway IDs there and you run the dry run again.
    - `SKIP` lines are other rows on "New" or "Update" that this import leaves alone. Mention them in one sentence, in case one of them belongs to this publication too.
 
 5. **A new publisher.** Only when the dry run says a publisher "is not on the site's list":

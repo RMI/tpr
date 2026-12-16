@@ -1758,6 +1758,12 @@ export function buildDoc(
   const kept = partial
     ? existingMetric.filter((m) => !fromWorkbook.includes(m))
     : [];
+  if (
+    target.mode === "update" &&
+    isAbsent((meta["Metric"] ?? "").trim()) &&
+    existingMetric.length > 0
+  )
+    report.loss(`${id}: Metric is blank -- kept existing metric`);
   if (kept.length > 0)
     report.loss(
       `${id}/metric: kept ${kept.map((m) => `"${m}"`).join(", ")} although the Metric column omits it, because the column has item(s) outside the vocabulary`,
@@ -1795,7 +1801,11 @@ export function buildDoc(
       report.loss(`${id}: no ${sheet} rows -- kept existing ${field}`);
       return kept as T;
     }
-    report.loss(`${id}: no ${sheet} rows -- ${field} left empty`);
+    // Nothing of the site's is lost here: a new pathway, or an update whose
+    // file has no such field. Often the pathway rightly has no rows on that
+    // sheet, so this is a note, not a loss (#1165); the skill asks the person
+    // to confirm each one.
+    report.note(`${id}: no ${sheet} rows -- ${field} left empty`);
     return build();
   };
   const keyFeatures = keepExisting(
@@ -1861,6 +1871,10 @@ export function buildDoc(
   } else {
     pathwayDescription =
       (existing?.pathwayDescription as string | null | undefined) ?? null;
+    if (target.mode === "update" && pathwayDescription !== null)
+      report.loss(
+        `${id}: Pathway Overview is blank -- kept existing pathwayDescription`,
+      );
   }
 
   /*
