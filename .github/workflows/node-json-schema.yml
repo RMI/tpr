@@ -20,31 +20,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Set VITE_INCLUDE_INVALID
-        id: set-include
-        # Set VITE_INCLUDE_INVALID=true for:
-        # - All PRs EXCEPT those targeting main, production or next
-        # - Pushes to main
-        # - Pushes to any non-production, non-next branch
-        # PRs to main are strict on purpose (#1161): an invalid pathway file
-        # can't be merged into main. node-build_release.yml stays lenient for
-        # those PRs, so their preview still shows the invalid pathway (#1117).
-        # Otherwise the two conditions match; keep them that way.
-        if: |
-          (github.event_name == 'pull_request'
-            && github.base_ref != 'main'
-            && github.base_ref != 'production'
-            && github.base_ref != 'next')
-          || (github.event_name != 'pull_request'
-            && startsWith(github.ref, 'refs/heads/')
-            && github.ref != 'refs/heads/production'
-            && github.ref != 'refs/heads/next')
-        run: |
-          echo "vite-include-invalid=true" >> "$GITHUB_OUTPUT"
-
       - name: Run ajv JSON validator
-        env:
-          VITE_INCLUDE_INVALID: ${{ steps.set-include.outputs.vite-include-invalid }}
         run: npm run schema:check
 
   types-check:
@@ -82,3 +58,30 @@ jobs:
             echo "No changes found after generating."
             exit 0
           fi
+
+  pathway-ids:
+    # Fails when a pathway that is live on pathways.rmi.org (on the production
+    # branch) would lose its address without a redirect (#1205). This is what
+    # would have stopped the 2026-12-08 release from breaking 9 pathway URLs.
+    name: "Check live pathway addresses"
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Fetch the production branch
+        run: git fetch --no-tags --depth=1 origin production:refs/remotes/origin/production
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: "npm"
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check no live pathway is removed without a redirect
+        run: npm run check:pathway-ids

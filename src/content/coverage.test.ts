@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import countryCodeSchema from "../schema/common/countryCode.v1.json" with { type: "json" };
 import { FILTER_REGIONS } from "../utils/filterRegions";
+import type { GeographyCode, PathwayMetadataType } from "../types";
 import type { TimeseriesIndex } from "../utils/timeseriesIndex";
 import {
   benchmarkSectorNames,
@@ -8,11 +9,13 @@ import {
   COVERAGE,
   type Coverage,
   currentRegionsText,
+  dedicatedCountries,
   entryCountries,
   followedByText,
   PLANNED_COVERAGE,
   type PlannedEntry,
   sectorsText,
+  withPathways,
 } from "./coverage";
 
 const plan = (
@@ -94,6 +97,64 @@ describe("entryCountries", () => {
     expect(entryCountries({ name: "x", countries: ["GB", "CA"] })).toEqual([
       "GB",
       "CA",
+    ]);
+  });
+});
+
+describe("dedicatedCountries", () => {
+  const pathway = (geography: PathwayMetadataType["geography"]) =>
+    ({ geography }) as PathwayMetadataType;
+
+  it("collects the countries of pathways that aren't global", () => {
+    const covered = dedicatedCountries([
+      pathway({ regions: { ASEAN: ["TH", "VN"] }, country: { PH: ["PH"] } }),
+      pathway({ global: true, regions: { "East Asia": ["CN", "JP"] } }),
+    ]);
+    expect([...covered].sort()).toEqual(["PH", "TH", "VN"]);
+  });
+});
+
+// The text counts a planned region as current the way the map colours it, so
+// the two can't disagree (#1218).
+describe("withPathways", () => {
+  const eu: PlannedEntry = { name: "the EU", countries: ["DE", "FR"] };
+  const india: PlannedEntry = { name: "India", countries: ["IN"] };
+  const eastAsia: PlannedEntry = { name: "East Asia", countries: ["CN", "JP"] };
+  const coverage: Coverage = {
+    currentRegions: ["Southeast Asia"],
+    comingNext: [eu],
+    comingAfterThat: [india, eastAsia],
+  };
+  const covered = (...codes: GeographyCode[]) => new Set(codes);
+
+  it("moves a covered region from coming next to current, and the next stage up", () => {
+    expect(withPathways(coverage, covered("DE", "FR"))).toEqual({
+      currentRegions: ["Southeast Asia", "the EU"],
+      comingNext: [india, eastAsia],
+      comingAfterThat: [],
+    });
+  });
+
+  it("moves a covered region out of the later stage", () => {
+    expect(withPathways(coverage, covered("IN"))).toEqual({
+      currentRegions: ["Southeast Asia", "India"],
+      comingNext: [eu],
+      comingAfterThat: [eastAsia],
+    });
+  });
+
+  it("keeps a partly covered region planned", () => {
+    expect(withPathways(coverage, covered("DE", "JP"))).toEqual(coverage);
+  });
+
+  it("names a region only once if it is already listed as current", () => {
+    const listed = {
+      ...coverage,
+      currentRegions: ["Southeast Asia", "the EU"],
+    };
+    expect(withPathways(listed, covered("DE", "FR")).currentRegions).toEqual([
+      "Southeast Asia",
+      "the EU",
     ]);
   });
 });
