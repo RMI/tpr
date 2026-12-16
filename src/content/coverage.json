@@ -1,5 +1,5 @@
 {
-  "$comment": "Where the TPR has, and plans, pathways built for specific regions and countries. The landing page and FAQ text and the coverage map are made from this file (#1168). Each name is written as it should read in a sentence, e.g. \"the United Kingdom\". A planned entry lists its countries as two-letter ISO codes (\"countries\"), or names one of the site's search-filter regions (\"filterRegion\"). The map moves a planned country to \"has pathways\" on its own once a pathway for it is added.",
+  "$comment": "Where the TPR has, and plans, pathways built for specific regions and countries. The landing page and FAQ text and the coverage map are made from this file (#1168). Each name is written as it should read in a sentence, e.g. \"the United Kingdom\". A planned entry lists its countries as two-letter ISO codes (\"countries\"), or names one of the site's search-filter regions (\"filterRegion\"). Once pathways that aren't global cover every country of a planned entry, the map and the text show it as covered on their own (#1218); moving it to currentRegions is then optional and only changes the order of the names.",
   "currentRegions": ["Southeast Asia", "the United Kingdom", "Canada"],
   "comingNext": [
     { "name": "the European Union", "filterRegion": "European Union (EU)" }
