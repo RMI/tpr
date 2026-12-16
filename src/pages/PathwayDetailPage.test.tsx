@@ -35,6 +35,9 @@ const fixtures = [
       country: { US: ["US"] },
     },
     keyFeatures: { emissionsTrajectory: "Significant decrease" },
+    // Required by the v2 schema. Every tab's content mounts on load, so the
+    // Assumptions & Dependencies table renders whichever tab is open.
+    dependencies: [],
   },
 ] as const;
 
@@ -176,6 +179,40 @@ describe("PathwayDetailPage — region geography tooltips", () => {
           .getByText("United States of America")
           .closest("[tabindex]"),
       ).toBeNull();
+    },
+    TEST_TIMEOUT,
+  );
+});
+
+// The host answers every path with status 200, so an unknown pathway id must
+// tell search engines not to index the page (#1203).
+describe("PathwayDetailPage — unknown pathway", () => {
+  afterEach(() => {
+    vi.resetModules();
+    vi.restoreAllMocks();
+  });
+
+  const robotsMeta = (): Element | null =>
+    document.head.querySelector('meta[name="robots"]');
+
+  it(
+    "shows Pathway Not Found and asks search engines not to index it",
+    async () => {
+      await mountDetailPage("no-such-pathway");
+
+      await screen.findByRole("heading", { name: "Pathway Not Found" }, WAIT);
+      expect(robotsMeta()).toHaveAttribute("content", "noindex");
+    },
+    TEST_TIMEOUT,
+  );
+
+  it(
+    "leaves a real pathway indexable",
+    async () => {
+      await mountDetailPage("detail-a");
+
+      await geographiesPanel();
+      expect(robotsMeta()).toBeNull();
     },
     TEST_TIMEOUT,
   );

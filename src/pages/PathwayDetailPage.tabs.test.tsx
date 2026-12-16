@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, within } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router";
 
 // Integration coverage for the tabbed layout: that the detail page routes each
@@ -19,6 +19,7 @@ const fixtures = [
       publisher: { full: "Publisher X", short: "PubX" },
       title: { full: "Publication X", short: "PubTitleX" },
       year: 2024,
+      links: [{ url: "https://example.org/report.pdf", description: "Report" }],
     },
     sectors: [{ name: "Power", technologies: [] }],
     metric: ["Capacity"],
@@ -127,6 +128,9 @@ async function mountDetailPage(
 const clickTab = (name: string): void =>
   fireEvent.click(screen.getByRole("tab", { name }));
 
+// Role queries skip hidden elements, so this is the open tab's panel.
+const activePanel = (): HTMLElement => screen.getByRole("tabpanel");
+
 describe("PathwayDetailPage — tabbed layout wiring", () => {
   afterEach(() => {
     vi.resetModules();
@@ -134,7 +138,7 @@ describe("PathwayDetailPage — tabbed layout wiring", () => {
   });
 
   it(
-    "shows the At a glance tab by default and defers other tabs' content",
+    "shows the At a glance tab by default and keeps other tabs' content in the page, hidden",
     async () => {
       await mountDetailPage();
       // The Pathway Description prose is on the default tab.
@@ -148,19 +152,25 @@ describe("PathwayDetailPage — tabbed layout wiring", () => {
         screen.getAllByRole("heading", { level: 4 }).map((h) => h.textContent),
       ).toEqual(["Policies", "Emissions", "Technology"]);
       expect(
-        screen.getByText("Carbon pricing sustained across the region."),
-      ).toBeInTheDocument();
+        within(activePanel()).getByText(
+          "Carbon pricing sustained across the region.",
+        ),
+      ).toBeVisible();
 
-      // Overview- and Scope-only content is not mounted yet.
+      // Other tabs' content is in the page from the first load, so search
+      // engines and AI tools that render the page see it, but it is hidden.
       expect(
-        screen.queryByText("Assumes sustained carbon pricing."),
-      ).not.toBeInTheDocument();
+        screen.getByText("Assumes sustained carbon pricing."),
+      ).not.toBeVisible();
       expect(
-        screen.queryByRole("columnheader", { name: "Time resolution" }),
-      ).not.toBeInTheDocument();
+        screen.getByRole("columnheader", {
+          name: "Time resolution",
+          hidden: true,
+        }),
+      ).not.toBeVisible();
       expect(
-        screen.queryByRole("region", { name: "Geographies" }),
-      ).not.toBeInTheDocument();
+        screen.getByRole("region", { name: "Geographies", hidden: true }),
+      ).not.toBeVisible();
     },
     TEST_TIMEOUT,
   );
@@ -194,23 +204,27 @@ describe("PathwayDetailPage — tabbed layout wiring", () => {
         "Other",
       ]);
       expect(
-        screen.getByText("Carbon pricing sustained across the region."),
-      ).toBeInTheDocument();
+        within(activePanel()).getByText(
+          "Carbon pricing sustained across the region.",
+        ),
+      ).toBeVisible();
       // Six of the fixture's seven drivers are null.
       expect(
-        screen.getAllByText("Not a core driver for this pathway."),
+        within(activePanel()).getAllByText(
+          "Not a core driver for this pathway.",
+        ),
       ).toHaveLength(6);
 
       // The scoped keyFeature value reaches the pill as *selected*, so the
       // driver prose and its enumerated counterpart really do render together.
-      expect(screen.getByText("Carbon price").closest("span")).toHaveClass(
-        "bg-rmiblue-100",
-      );
+      expect(
+        within(activePanel()).getByText("Carbon price").closest("span"),
+      ).toHaveClass("bg-rmiblue-100");
 
       // The prose block belongs to At a glance, not here.
       expect(
-        screen.queryByText("The full pathway description prose."),
-      ).not.toBeInTheDocument();
+        screen.getByText("The full pathway description prose."),
+      ).not.toBeVisible();
 
       // Dependencies table row.
       expect(
@@ -264,7 +278,7 @@ describe("PathwayDetailPage — tabbed layout wiring", () => {
   );
 
   it(
-    "puts the benchmark plots above Supplemental Information on the Timeseries tab",
+    "puts Supplemental Information below the benchmark plots on the Timeseries tab",
     async () => {
       await mountDetailPage();
       await screen.findByText(
@@ -282,12 +296,12 @@ describe("PathwayDetailPage — tabbed layout wiring", () => {
       );
       // datasetsForPathway is stubbed empty, so there is nothing to plot.
       expect(
-        screen.getByText(
+        within(activePanel()).getByText(
           "No benchmark data can be displayed for this pathway.",
         ),
-      ).toBeInTheDocument();
+      ).toBeVisible();
 
-      // Supplemental Information was demoted from the left column to the bottom.
+      // Supplemental Information sits below the tab panels, so under the plots.
       const supplemental = screen.getByRole("heading", {
         name: "Supplemental Information",
       });
@@ -351,6 +365,52 @@ describe("PathwayDetailPage — tabbed layout wiring", () => {
       expect(intro("Coverage")).toHaveTextContent(
         /^Pathway level coverage of geographies, sectors, and metrics\.$/,
       );
+    },
+    TEST_TIMEOUT,
+  );
+
+  // The SEO release gate (#1197): every pathway page links to its source on
+  // first load, whichever tab it opens on.
+  it(
+    "shows the source citation and link once, under every tab (#1201)",
+    async () => {
+      await mountDetailPage();
+      await screen.findByText(
+        "The full pathway description prose.",
+        undefined,
+        WAIT,
+      );
+
+      for (const name of [
+        "At a glance",
+        "Assumptions & Dependencies",
+        "Timeseries",
+        "Scope & Granularity",
+      ]) {
+        clickTab(name);
+        const heading = screen.getByRole("heading", {
+          name: "Supplemental Information",
+        });
+        expect(heading).toBeVisible();
+        // Below the open tab's content, not inside it.
+        expect(activePanel()).not.toContainElement(heading);
+        expect(
+          activePanel().compareDocumentPosition(heading) &
+            Node.DOCUMENT_POSITION_FOLLOWING,
+        ).toBeTruthy();
+        expect(screen.getByRole("link", { name: /Report/ })).toHaveAttribute(
+          "href",
+          "https://example.org/report.pdf",
+        );
+      }
+
+      // In the page once, not once per tab.
+      expect(
+        screen.getAllByRole("heading", {
+          name: "Supplemental Information",
+          hidden: true,
+        }),
+      ).toHaveLength(1);
     },
     TEST_TIMEOUT,
   );

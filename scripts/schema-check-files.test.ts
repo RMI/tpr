@@ -39,92 +39,26 @@ const timeseries = (rows: unknown[]) => ({
 });
 
 describe("shouldFail", () => {
-  it("fails on schema errors only in strict mode (#449)", () => {
-    expect(
-      shouldFail({
-        strict: true,
-        invalid: 1,
-        unroutable: 0,
-        timeseries: 0,
-        unparseable: 0,
-      }),
-    ).toBe(true);
-    expect(
-      shouldFail({
-        strict: false,
-        invalid: 1,
-        unroutable: 0,
-        timeseries: 0,
-        unparseable: 0,
-      }),
-    ).toBe(false);
+  const clean = { invalid: 0, unroutable: 0, timeseries: 0, unparseable: 0 };
+
+  it("fails on a schema-invalid pathway file", () => {
+    expect(shouldFail({ ...clean, invalid: 1 })).toBe(true);
   });
 
-  it("fails on a file no schema accepts in every mode", () => {
-    expect(
-      shouldFail({
-        strict: false,
-        invalid: 1,
-        unroutable: 1,
-        timeseries: 0,
-        unparseable: 0,
-      }),
-    ).toBe(true);
-    expect(
-      shouldFail({
-        strict: true,
-        invalid: 1,
-        unroutable: 1,
-        timeseries: 0,
-        unparseable: 0,
-      }),
-    ).toBe(true);
+  it("fails on a file no schema accepts", () => {
+    expect(shouldFail({ ...clean, unroutable: 1 })).toBe(true);
   });
 
-  it("fails on an invalid timeseries file in every mode (#1118)", () => {
-    expect(
-      shouldFail({
-        strict: false,
-        invalid: 1,
-        unroutable: 0,
-        timeseries: 1,
-        unparseable: 0,
-      }),
-    ).toBe(true);
-    expect(
-      shouldFail({
-        strict: true,
-        invalid: 1,
-        unroutable: 0,
-        timeseries: 1,
-        unparseable: 0,
-      }),
-    ).toBe(true);
+  it("fails on an invalid timeseries file (#1118)", () => {
+    expect(shouldFail({ ...clean, timeseries: 1 })).toBe(true);
   });
 
-  it("fails on a file that is not valid JSON in every mode", () => {
-    for (const strict of [true, false])
-      expect(
-        shouldFail({
-          strict,
-          invalid: 1,
-          unroutable: 0,
-          timeseries: 0,
-          unparseable: 1,
-        }),
-      ).toBe(true);
+  it("fails on a file that is not valid JSON", () => {
+    expect(shouldFail({ ...clean, unparseable: 1 })).toBe(true);
   });
 
   it("passes a clean run", () => {
-    expect(
-      shouldFail({
-        strict: true,
-        invalid: 0,
-        unroutable: 0,
-        timeseries: 0,
-        unparseable: 0,
-      }),
-    ).toBe(false);
+    expect(shouldFail(clean)).toBe(false);
   });
 });
 
@@ -215,7 +149,6 @@ describe("run", () => {
     expect(result.timeseriesCount).toBe(1);
     expect(
       shouldFail({
-        strict: false,
         invalid: result.invalid.length,
         unroutable: result.unroutableCount,
         timeseries: result.timeseriesCount,
@@ -224,7 +157,7 @@ describe("run", () => {
     ).toBe(true);
   });
 
-  it("keeps an invalid metadata file lenient, and still checks its timeseries against it", async () => {
+  it("fails an invalid metadata file, and still checks its timeseries against it", async () => {
     const result = await inTempDir({
       "p.json": { ...powerPathway, pathwayType: "Nonsense" },
       "p_timeseries.json": timeseries([powerRow()]),
@@ -235,13 +168,12 @@ describe("run", () => {
     expect(result.timeseriesCount).toBe(0);
     expect(
       shouldFail({
-        strict: false,
         invalid: result.invalid.length,
         unroutable: result.unroutableCount,
         timeseries: result.timeseriesCount,
         unparseable: result.unparseableCount,
       }),
-    ).toBe(false);
+    ).toBe(true);
   });
 
   it("reports every file that is not valid JSON, instead of crashing", async () => {

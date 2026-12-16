@@ -1,10 +1,13 @@
 // The site's coverage wording, made from data so it doesn't need a code change
 // when coverage grows (#1168):
-// - regions and plans come from coverage.json, which the content team edits;
+// - regions and plans come from coverage.json, which the content team edits,
+//   and a planned region counts as current once pathways cover it;
 // - sectors come from the benchmark data, through the timeseries index.
 import coverage from "./coverage.json" with { type: "json" };
-import type { GeographyCode } from "../types";
+import { pathwayMetadata } from "../data/pathwayMetadata";
+import type { GeographyCode, PathwayMetadataType } from "../types";
 import { FILTER_REGIONS } from "../utils/filterRegions";
+import { pathwayISOCoverage } from "../utils/geographyUtils";
 import { getTimeseriesIndex } from "../utils/timeseriesIndex";
 import { SECTORS_BY_KEY } from "../utils/timeseriesTaxonomy";
 
@@ -44,8 +47,57 @@ export const PLANNED_COVERAGE: readonly GeographyCode[] = [
   ...COVERAGE.comingAfterThat,
 ].flatMap(entryCountries);
 
+/**
+ * The countries with pathways built for them: every country a pathway covers,
+ * unless the pathway is global. The coverage map and the text both use this,
+ * so they agree on what is covered.
+ */
+export function dedicatedCountries(
+  pathways: readonly PathwayMetadataType[],
+): Set<GeographyCode> {
+  const covered = new Set<GeographyCode>();
+  for (const pathway of pathways) {
+    if (pathway.geography?.global) continue;
+    for (const code of pathwayISOCoverage(pathway.geography)) covered.add(code);
+  }
+  return covered;
+}
+
+/**
+ * The coverage as the site states it. A planned entry counts as current once
+ * every one of its countries has pathways built for it, as the map shows it,
+ * so the text never says a covered region is still coming. A partly covered
+ * entry stays planned. If nothing is left coming next, the later stage moves
+ * up.
+ */
+export function withPathways(
+  c: Coverage,
+  dedicated: ReadonlySet<GeographyCode>,
+): Coverage {
+  const isCovered = (entry: PlannedEntry) => {
+    const codes = entryCountries(entry);
+    return codes.length > 0 && codes.every((code) => dedicated.has(code));
+  };
+  const nowCurrent = [...c.comingNext, ...c.comingAfterThat]
+    .filter(isCovered)
+    .map((entry) => entry.name);
+  const next = c.comingNext.filter((entry) => !isCovered(entry));
+  const after = c.comingAfterThat.filter((entry) => !isCovered(entry));
+  return {
+    currentRegions: [...new Set([...c.currentRegions, ...nowCurrent])],
+    comingNext: next.length > 0 ? next : after,
+    comingAfterThat: next.length > 0 ? after : [],
+  };
+}
+
+/** What the site says: coverage.json, updated by the pathways on the site. */
+export const SITE_COVERAGE: Coverage = withPathways(
+  COVERAGE,
+  dedicatedCountries(pathwayMetadata),
+);
+
 /** "Southeast Asia", or "Southeast Asia and the United Kingdom". */
-export function currentRegionsText(c: Coverage = COVERAGE): string {
+export function currentRegionsText(c: Coverage = SITE_COVERAGE): string {
   return conjoin(c.currentRegions);
 }
 
@@ -53,12 +105,12 @@ export function currentRegionsText(c: Coverage = COVERAGE): string {
  * "the European Union, the United Kingdom, and Canada"; empty when nothing is
  * planned, so a page can leave its sentence out.
  */
-export function comingNextText(c: Coverage = COVERAGE): string {
+export function comingNextText(c: Coverage = SITE_COVERAGE): string {
   return conjoin(c.comingNext.map((e) => e.name));
 }
 
 /** ", followed by India and China", or empty when nothing comes after that. */
-export function followedByText(c: Coverage = COVERAGE): string {
+export function followedByText(c: Coverage = SITE_COVERAGE): string {
   const after = conjoin(c.comingAfterThat.map((e) => e.name));
   return after ? `, followed by ${after}` : "";
 }

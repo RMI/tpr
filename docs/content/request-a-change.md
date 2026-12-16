@@ -8,7 +8,7 @@ Some changes need a developer, because they change what the site allows or how i
 - benchmark data from a source the preparation doesn't read yet;
 - text on the site's pages.
 
-Each has a form on GitHub that asks for exactly what the developers need. A new **publisher** doesn't need a developer: it's added in the pull request that adds the pathway ([Adding or updating a pathway description](add-pathway.md)).
+Each has a form on GitHub that asks for exactly what the developers need. A new **publisher** doesn't need a developer: it's added in the pull request that adds the pathway ([A new publisher](new-publisher.md)).
 
 ## With Claude
 

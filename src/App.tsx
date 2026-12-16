@@ -18,6 +18,7 @@ import LandingPage from "./pages/LandingPage";
 import ContactPage from "./pages/ContactPage";
 import CaseStudiesPage from "./pages/CaseStudiesPage";
 import GetUpdatesPage from "./pages/GetUpdatesPage";
+import NotFoundPage from "./pages/NotFoundPage";
 import EnvironmentBanner from "./components/EnvironmentBanner";
 import { FilterProvider } from "./context/FilterContext";
 import { ComparisonProvider } from "./context/ComparisonContext";
@@ -104,6 +105,10 @@ export const AppContent = () => {
             <Route
               path="/resources/updates"
               element={<ResourcesUpdatesPage />}
+            />
+            <Route
+              path="*"
+              element={<NotFoundPage />}
             />
           </Routes>
         </main>
