@@ -718,7 +718,9 @@ export function buildGeography(
       const all = m[2]
         .split(",")
         .map((s) => s.trim().toUpperCase())
-        .filter((s) => /^[A-Z]{2}$/.test(s));
+        // Keep every non-empty token, so a malformed one (`XYZ`) is reported
+        // as dropped below instead of vanishing.
+        .filter(Boolean);
       const members = [...new Set(all.filter((c) => VALID_COUNTRIES.has(c)))];
       const dropped = all.filter((c) => !VALID_COUNTRIES.has(c));
       if (dropped.length) {

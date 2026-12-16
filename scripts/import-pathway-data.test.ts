@@ -214,6 +214,14 @@ describe("buildGeography", () => {
     expect(geo?.country).toEqual({ PH: ["PH"] });
     expect(report.lines.some((l) => l.includes("XK"))).toBe(true);
   });
+  it("reports a malformed member token instead of dropping it silently", () => {
+    const report = new Report();
+    const geo = buildGeography("Africa: [KE, ZA, XYZ, ]", report, "T");
+    expect(geo?.regions?.Africa).toEqual(["KE", "ZA"]);
+    expect(report.losses).toEqual([
+      'T: geography region "Africa" dropped non-ISO code(s) {XYZ}',
+    ]);
+  });
   it("resolves geography tokens against declared coverage, ignoring punctuation", () => {
     const allowed = new Set(["Rest Sub-Saharan Africa", "TH", "Global"]);
     expect(resolveGeography("Rest Sub Saharan Africa", allowed)).toBe(
