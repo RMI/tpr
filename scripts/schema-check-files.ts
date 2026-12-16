@@ -7,7 +7,6 @@ import type {
   ValidationProblem,
 } from "../src/utils/validateData.ts";
 import { validateFilesBySchema } from "../src/utils/validateData.ts";
-import { decideIncludeInvalid } from "../src/utils/loadData.ts";
 import pathwayMetadataV2 from "../src/schema/pathwayMetadata.v2.json" with { type: "json" };
 import pathwayTimeseriesV2 from "../src/schema/pathwayTimeseries.v2.json" with { type: "json" };
 import { commonSchemas } from "../src/schema/common/index.ts";
@@ -82,9 +81,9 @@ export async function run(dir: string) {
 
   // Timeseries rows name a geography, sector and segments that must match the
   // pathway's metadata, which lives in other files -- see
-  // src/utils/validateTimeseries.ts. Schema-invalid metadata counts too: in
-  // lenient mode the app still shows that pathway, so its timeseries is judged
-  // on its own rows. (In strict mode the metadata file fails the check anyway.)
+  // src/utils/validateTimeseries.ts. Schema-invalid metadata counts too: the
+  // metadata file fails the check anyway, so this only means its timeseries is
+  // judged on its own rows rather than reported as unmatched.
   const metadataScopeById = new Map(
     [...valid, ...invalid]
       .map((r) => r.data)
@@ -155,24 +154,20 @@ function isTimeseriesProblem(
 /**
  * Whether the check fails.
  *
- * Schema errors fail only in strict mode. CI runs strict for PRs into `main`
- * (#1161) and for PRs and pushes to `production` and `next` (#449), and lenient
- * everywhere else. node-build_release.yml sets VITE_INCLUDE_INVALID for every
- * PR except those to `production` and `next`, so a PR to `main` that fails here
- * still gets a preview showing the invalid pathway (#1117). The kinds of file
- * below get nothing from leniency, so they fail in every mode:
+ * Any problem fails it:
  *
+ * - A schema-invalid pathway file. The app leaves it out, so it would
+ *   silently disappear from every deploy.
  * - A file no schema accepts. The app loads only documents on the current
  *   schemas, so it can never be shown, valid or not.
  * - An invalid timeseries file. Nothing filters timeseries by validity:
  *   scripts/build-timeseries-files.ts publishes every one, so an invalid file
  *   would either go out as it is -- to production too -- or stop the build
- *   with a stack trace (#1118). Leniency would only hide which.
+ *   with a stack trace (#1118).
  * - A file that is not valid JSON. Vite cannot import it, so it breaks the
  *   app build outright, and build:timeseries stops on it too (#1121).
  */
 export function shouldFail(opts: {
-  strict: boolean;
   invalid: number;
   unroutable: number;
   timeseries: number;
@@ -182,14 +177,13 @@ export function shouldFail(opts: {
     opts.unroutable > 0 ||
     opts.timeseries > 0 ||
     opts.unparseable > 0 ||
-    (opts.strict && opts.invalid > 0)
+    opts.invalid > 0
   );
 }
 
 async function main() {
   const args = process.argv.slice(2);
   const dirs = args.length ? args : ["src/data"]; // default if none provided
-  const strict = !decideIncludeInvalid();
   const inCI =
     String(process.env.GITHUB_ACTIONS || "").toLowerCase() === "true";
   const level = String(
@@ -265,9 +259,9 @@ async function main() {
       `| Directories checked | ${dirs.length} |`,
       `| Valid items | ${totalValid} |`,
       `| Files with issues | ${filesWithIssues} |`,
-      `| Files no schema accepts (always fatal) | ${totalUnroutable} |`,
-      `| Invalid timeseries files (always fatal) | ${totalTimeseries} |`,
-      `| Files that are not valid JSON (always fatal) | ${totalUnparseable} |`,
+      `| Files no schema accepts | ${totalUnroutable} |`,
+      `| Invalid timeseries files | ${totalTimeseries} |`,
+      `| Files that are not valid JSON | ${totalUnparseable} |`,
       `| Annotation level | ${annotate.toUpperCase()} |`,
       ``,
       filesWithIssues > 0
@@ -284,25 +278,24 @@ async function main() {
 
   if (totalUnroutable > 0) {
     console.error(
-      `✖ ${totalUnroutable} file(s) have a $schema no schema accepts. The app never loads these, so this fails the check even when invalid data is allowed.`,
+      `✖ ${totalUnroutable} file(s) have a $schema no schema accepts. The app never loads these.`,
     );
   }
 
   if (totalTimeseries > 0) {
     console.error(
-      `✖ ${totalTimeseries} timeseries file(s) are invalid. The build publishes every timeseries file, valid or not, so this fails the check even when invalid data is allowed.`,
+      `✖ ${totalTimeseries} timeseries file(s) are invalid. The build publishes every timeseries file, valid or not.`,
     );
   }
 
   if (totalUnparseable > 0) {
     console.error(
-      `✖ ${totalUnparseable} file(s) are not valid JSON. The app build cannot import them, so this fails the check even when invalid data is allowed.`,
+      `✖ ${totalUnparseable} file(s) are not valid JSON. The app build cannot import them.`,
     );
   }
 
   if (
     shouldFail({
-      strict,
       invalid: totalInvalid,
       unroutable: totalUnroutable,
       timeseries: totalTimeseries,
