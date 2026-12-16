@@ -35,6 +35,9 @@ const fixtures = [
       country: { US: ["US"] },
     },
     keyFeatures: { emissionsTrajectory: "Significant decrease" },
+    // Required by the v2 schema. Every tab's content mounts on load, so the
+    // Assumptions & Dependencies table renders whichever tab is open.
+    dependencies: [],
   },
 ] as const;
 
