@@ -1,0 +1,5 @@
+# pathways.rmi.org: Transition Pathways Repository
+User-agent: *
+Allow: /
+
+Sitemap: https://pathways.rmi.org/sitemap.xml

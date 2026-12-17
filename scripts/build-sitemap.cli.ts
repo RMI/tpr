@@ -1,16 +1,16 @@
 // `npm run build:sitemap`: write public/sitemap.xml, which Vite copies into
 // the build. Runs in `prebuild`.
 //
-// The pathways are the ones the built app shows: the same schema check and the
-// same rule for schema-invalid files (decideIncludeInvalid) as
-// src/data/pathwayMetadata.ts. Each pathway's lastmod is the last commit date
-// of its metadata file or any timeseries file that serves it. Without full git history (a shallow
-// clone) there is no true date, so lastmod is left out rather than guessed.
+// The pathways are the ones the built app shows: the same schema check as
+// src/data/pathwayMetadata.ts, which leaves schema-invalid files out. Each
+// pathway's lastmod is the last commit date of its metadata file or any
+// timeseries file that serves it. Without full git history (a shallow clone)
+// there is no true date, so lastmod is left out rather than guessed.
 import { execFileSync } from "node:child_process";
 import { promises as fs } from "node:fs";
 import * as path from "node:path";
 import { fileURLToPath } from "node:url";
-import { assembleData, decideIncludeInvalid } from "../src/utils/loadData.ts";
+import { assembleData } from "../src/utils/loadData.ts";
 import pathwayMetadataV2 from "../src/schema/pathwayMetadata.v2.json" with { type: "json" };
 import { commonSchemas } from "../src/schema/common/index.ts";
 import type { PathwayMetadataV2 } from "../src/types/pathwayMetadata.v2.d.ts";
@@ -64,7 +64,6 @@ try {
     files.filter((f) => !f.name.endsWith("_timeseries.json")),
     pathwayMetadataV2,
     commonSchemas,
-    { includeInvalid: decideIncludeInvalid() },
   );
 
   // Every file that holds a pathway's content, for its lastmod.
