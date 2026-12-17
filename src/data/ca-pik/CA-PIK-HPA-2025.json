@@ -2423,7 +2423,7 @@
         "timeResolution": "5-year steps",
         "dataFormat": "Tabular",
         "granularity": ["Scope 1"],
-        "scopeLimitations": "Direct emissions from power generation are available in the pathway, including BECCS removals. Gross CO2 without removals is also reported. Both figures covers CO2 only, without CH4/N2O for power."
+        "scopeLimitations": "Direct emissions from power generation are available in the pathway, including BECCS removals. Gross CO2 without removals is also reported. Both figures cover CO2 only, without CH4/N2O for power."
       },
       {
         "metricName": "Capacity",
@@ -2456,7 +2456,7 @@
           "Energy storage",
           "Other"
         ],
-        "scopeLimitations": "Installed capacity are available. Storage is expressed as one figure not split by technology. The report names battery storage but does not say whether pumped hydro is included. 'Other' is undescribed. No on-grid/captive/rooftop split."
+        "scopeLimitations": "Installed capacity is available. Storage is expressed as one figure not split by technology. The report names battery storage but does not say whether pumped hydro is included. 'Other' is undescribed. No on-grid/captive/rooftop split."
       },
       {
         "metricName": "Generation",
@@ -2571,7 +2571,7 @@
         "timeResolution": "5-year steps",
         "dataFormat": "Tabular",
         "granularity": ["By tech, part of value chain"],
-        "scopeLimitations": "Annual investment in billion US$2010/yr, global. Investment figures excludes upstream fuel supply, which are reported separately under energy supply."
+        "scopeLimitations": "Annual investment in billion US$2010/yr, global. Investment figures exclude upstream fuel supply, which are reported separately under energy supply."
       },
       {
         "metricName": "Asset lifetime",
