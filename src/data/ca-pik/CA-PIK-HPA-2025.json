@@ -2307,67 +2307,67 @@
   "dependencies": [
     {
       "dependency_name": "Policy strategy",
-      "dependency_description": "Critical: The pathway needs every country to put highest-possible-ambition targets into NDCs and long-term strategies, revisit net-zero dates, and coordinate internationally. The most concrete power-sector milestone is renewable capacity reaching ~12 TW by 2030, more than tripling from 2022 and above the COP28 tripling goal; this delivers nearly 40% of 2030 emissions cuts. The authors state the 2030s transformation is not possible without this policy commitment.",
+      "dependency_description": "The pathway needs every country to put highest-possible-ambition targets into NDCs and long-term strategies, revisit net-zero dates, and coordinate internationally. The most concrete power-sector milestone is renewable capacity reaching ~12 TW by 2030, more than tripling from 2022 and above the COP28 tripling goal; this delivers nearly 40% of 2030 emissions cuts. The authors state the 2030s transformation is not possible without this policy commitment.",
       "sector": "Power",
       "evidence_type": "Qualitative"
     },
     {
       "dependency_name": "Market and economics",
-      "dependency_description": "High: Carbon prices, highest in richer regions, make fossil plants uneconomic, forcing around 200 GW/yr of fossil capacity retirements in 2025-2035, about double the AR6 average, with greater asset stranding. Annual power investment rises from US$1.4 trillion (2025) to US$4.6 trillion (2035). The authors note equitable delivery would need international support including financial transfers to developing regions.",
+      "dependency_description": "Carbon prices, highest in richer regions, make fossil plants uneconomic, forcing around 200 GW/yr of fossil capacity retirements in 2025-2035, about double the AR6 average, with greater asset stranding. Annual power investment rises from US$1.4 trillion (2025) to US$4.6 trillion (2035). The authors note equitable delivery would need international support including financial transfers to developing regions.",
       "sector": "Power",
       "evidence_type": "Quantitative"
     },
     {
       "dependency_name": "Consumer and client behavior",
-      "dependency_description": "Low: Electricity demand roughly quadruples as end uses electrify, but this is modelled as cost-driven substitution, not consumer choice. The one demand-side assumption, a 25% cut in per-capita final energy in advanced economies (and +25% in low-income regions), is imposed exogenously and the authors do not say whether it comes from efficiency or changed consumption. It shifts electricity demand but is not described as a constraint.",
+      "dependency_description": "Electricity demand roughly quadruples as end uses electrify, but this is modelled as cost-driven substitution, not consumer choice. The one demand-side assumption, a 25% cut in per-capita final energy in advanced economies (and +25% in low-income regions), is imposed exogenously and the authors do not say whether it comes from efficiency or changed consumption. It shifts electricity demand but is not described as a constraint.",
       "sector": "Power",
       "evidence_type": "Qualitative"
     },
     {
       "dependency_name": "Infrastructure and logistics",
-      "dependency_description": "Critical: The authors call adequate grids and flexibility the cornerstone of keeping 1.5°C alive. Storage capacity grows from 112 GW (2025) to 17151 GW (2050), and grid investment from US$641bn to a peak of US$2140bn a year (2040). Curtailment reaches 12% of generation by 2050, a sign of integration stress. REMIND is annual and does not report hourly dispatch, so flexibility needs cannot be checked against a time-resolved profile.",
+      "dependency_description": "The authors call adequate grids and flexibility the cornerstone of keeping 1.5°C alive. Storage capacity grows from 112 GW (2025) to 17151 GW (2050), and grid investment from US$641bn to a peak of US$2140bn a year (2040). Curtailment reaches 12% of generation by 2050, a sign of integration stress. REMIND is annual and does not report hourly dispatch, so flexibility needs cannot be checked against a time-resolved profile.",
       "sector": "Power",
       "evidence_type": "Quantitative"
     },
     {
       "dependency_name": "Technology",
-      "dependency_description": "High: Battery storage must scale from near zero to ~17,000 GW by 2050 to firm variable renewables. BECCS in power reaches only ~15 GW, but it belongs to an engineered-removal sector the authors call unprecedented. Hydrogen-fired generation appears as a small firming source. Fossil CCS stays marginal (~6 GW) because limited CO2 storage is prioritised for removals and industry. No efficiency ceilings are discussed for power technologies.",
+      "dependency_description": "Battery storage must scale from near zero to ~17,000 GW by 2050 to firm variable renewables. BECCS in power reaches only ~15 GW, but it belongs to an engineered-removal sector the authors call unprecedented. Hydrogen-fired generation appears as a small firming source. Fossil CCS stays marginal (~6 GW) because limited CO2 storage is prioritised for removals and industry. No efficiency ceilings are discussed for power technologies.",
       "sector": "Power",
       "evidence_type": "Quantitative"
     },
     {
       "dependency_name": "Resource availability",
-      "dependency_description": "Moderate: Two caps bind the power mix. Biomass supply is limited to around 80 EJ/yr to avoid land, food and biodiversity conflicts, and geological CO2 storage to 8.6 GtCO2 per year. Together they keep BECCS power small and fossil CCS marginal, so power decarbonisation rests on wind, solar and storage. The authors note sustainable biomass could be as low as 30-50 EJ per year, which would tighten the constraint.",
+      "dependency_description": "Two caps bind the power mix. Biomass supply is limited to around 80 EJ/yr to avoid land, food and biodiversity conflicts, and geological CO2 storage to 8.6 GtCO2 per year. Together they keep BECCS power small and fossil CCS marginal, so power decarbonisation rests on wind, solar and storage. The authors note sustainable biomass could be as low as 30-50 EJ per year, which would tighten the constraint.",
       "sector": "Power",
       "evidence_type": "Quantitative"
     },
     {
       "dependency_name": "Policy strategy",
-      "dependency_description": "Low: No steel-specific policy is identified. Steel decarbonises under the economy-wide, regionally differentiated carbon price, and the report's policy recommendations (NDC ambition, renewables tripling, net-zero dates) are economy-wide. The shift from blast furnaces to EAF and hydrogen DRI is described as an outcome, not as following a sectoral roadmap.",
+      "dependency_description": "No steel-specific policy is identified. Steel decarbonises under the economy-wide, regionally differentiated carbon price, and the report's policy recommendations (NDC ambition, renewables tripling, net-zero dates) are economy-wide. The shift from blast furnaces to EAF and hydrogen DRI is described as an outcome, not as following a sectoral roadmap.",
       "sector": "Steel",
       "evidence_type": "Anecdotal"
     },
     {
       "dependency_name": "Market and economics",
-      "dependency_description": "Cannot assess: The economy-wide carbon price is the only economic condition reaching steel, and steel CO2 falls to zero by 2050. The report gives no steel-specific cost, profitability, green-premium or financing information, so whether economics constrain the EAF and hydrogen-DRI switch cannot be judged.",
+      "dependency_description": "The economy-wide carbon price is the only economic condition reaching steel, and steel CO2 falls to zero by 2050. The report gives no steel-specific cost, profitability, green-premium or financing information, so whether economics constrain the EAF and hydrogen-DRI switch cannot be judged.",
       "sector": "Steel",
       "evidence_type": "Anecdotal"
     },
     {
       "dependency_name": "Consumer and client behavior",
-      "dependency_description": "Low: The exogenous 25% per-capita final-energy cut in advanced economies may partly come from lower demand for consumer goods, which would cut industrial output, but the authors leave the mix open. Steel final energy falls 32% from 2025 to 2050. No green premium or buyer behaviour is discussed.",
+      "dependency_description": "The exogenous 25% per-capita final-energy cut in advanced economies may partly come from lower demand for consumer goods, which would cut industrial output, but the authors leave the mix open. Steel final energy falls 32% from 2025 to 2050. No green premium or buyer behaviour is discussed.",
       "sector": "Steel",
       "evidence_type": "Anecdotal"
     },
     {
       "dependency_name": "Infrastructure and logistics",
-      "dependency_description": "Moderate: Steel switches to hydrogen and electricity: hydrogen supplies 54% and electricity 46% of steel final energy by 2050, with coal eliminated. This needs hydrogen supply and clean-power connections at steel sites. Evidence-based inference: the report shows the fuel switch but does not discuss steel-site infrastructure or regional siting.",
+      "dependency_description": "Steel switches to hydrogen and electricity: hydrogen supplies 54% and electricity 46% of steel final energy by 2050, with coal eliminated. This needs hydrogen supply and clean-power connections at steel sites. Evidence-based inference: the report shows the fuel switch but does not discuss steel-site infrastructure or regional siting.",
       "sector": "Steel",
       "evidence_type": "Quantitative"
     },
     {
       "dependency_name": "Technology",
-      "dependency_description": "High: Steel decarbonisation depends on hydrogen direct reduction, not yet at commercial scale: hydrogen use in steel rises from 0.15 EJ (2025) to 12.9 EJ (2050) as blast furnaces are replaced by EAF and hydrogen DRI. Industrial CCS is not allocated to steel. The report gives no technology readiness or cost milestones for hydrogen DRI.",
+      "dependency_description": "Steel decarbonisation depends on hydrogen direct reduction, not yet at commercial scale: hydrogen use in steel rises from 0.15 EJ (2025) to 12.9 EJ (2050) as blast furnaces are replaced by EAF and hydrogen DRI. Industrial CCS is not allocated to steel. The report gives no technology readiness or cost milestones for hydrogen DRI.",
       "sector": "Steel",
       "evidence_type": "Quantitative"
     }
@@ -2398,7 +2398,7 @@
         "timeResolution": "5-year steps",
         "dataFormat": "Tabular",
         "granularity": ["Scope 1"],
-        "scopeLimitations": "Derived, not reported: row 210 Emissions|CO2|Energy|Supply|Electricity / row 523 Secondary Energy|Electricity (EJ -> TWh). Direct CO2 only, net of BECCS, so it turns negative by 2050 (-0.7 g/kWh). Global system; no on-grid/captive/rooftop split."
+        "scopeLimitations": "Emissions Intensity can be derived. Emissions scope would be scope 1, covering only CO2, net of BECCS, so it turns negative by 2050 (-0.7 g/kWh)."
       },
       {
         "metricName": "Absolute Emissions",
@@ -2423,7 +2423,7 @@
         "timeResolution": "5-year steps",
         "dataFormat": "Tabular",
         "granularity": ["Scope 1"],
-        "scopeLimitations": "Net direct CO2 from electricity supply, including BECCS removals (row 210); gross CO2 without removals also reported (row 429). CO2 only, no CH4/N2O for power. Global system; no on-grid/captive/rooftop split."
+        "scopeLimitations": "Direct emissions from power generation are available in the pathway, including BECCS removals. Gross CO2 without removals is also reported. Both figures covers CO2 only, without CH4/N2O for power."
       },
       {
         "metricName": "Capacity",
@@ -2456,7 +2456,7 @@
           "Energy storage",
           "Other"
         ],
-        "scopeLimitations": "Installed capacity in GW. Storage (row 41) is one GW figure not split by technology; the report names battery storage but does not say whether pumped hydro is included. Storage additions also in GWh/yr (row 18). 'Other' (row 37) is undescribed, likely hydrogen turbines. No on-grid/captive/rooftop split."
+        "scopeLimitations": "Installed capacity are available. Storage is expressed as one figure not split by technology. The report names battery storage but does not say whether pumped hydro is included. 'Other' is undescribed. No on-grid/captive/rooftop split."
       },
       {
         "metricName": "Generation",
@@ -2491,7 +2491,7 @@
           "Biomass",
           "Geothermal"
         ],
-        "scopeLimitations": "Secondary Energy|Electricity in EJ/yr (convert x 277.78 for TWh). Curtailment reported separately (row 530: 49.7 EJ in 2050); the dataset does not say whether totals are net of it. Hydrogen-fired generation not reported as its own row. No on-grid/captive/rooftop split."
+        "scopeLimitations": "Absolute generation is expressed in EJ/yr. Curtailment reported separately. Hydrogen-fired generation not reported as its own row. No on-grid/captive/rooftop split."
       },
       {
         "metricName": "Technology mix",
@@ -2526,7 +2526,7 @@
           "Biomass",
           "Geothermal"
         ],
-        "scopeLimitations": "Derived: generation by technology (rows 524-544) / total (row 523). Unallocated residual (~2% in 2050, likely hydrogen) not attributable. Report Fig. 7b gives shares as a chart only."
+        "scopeLimitations": "Technology mix can be derived based on generation by technology. Unallocated residual (~2% in 2050) is not attributable."
       },
       {
         "metricName": "Transmission lines",
@@ -2546,7 +2546,7 @@
         "timeResolution": "5-year steps",
         "dataFormat": "Tabular",
         "granularity": ["Total costs"],
-        "scopeLimitations": "Overnight capital cost per kW by technology (rows 60-72) in US$2010. No O&M, fuel cost, LCOE or storage cost."
+        "scopeLimitations": "Overnight capital cost per kW is provided per technology in US$2010. No O&M, fuel cost, LCOE or storage cost provided."
       },
       {
         "metricName": "Investment requirement",
@@ -2571,19 +2571,17 @@
         "timeResolution": "5-year steps",
         "dataFormat": "Tabular",
         "granularity": ["By tech, part of value chain"],
-        "scopeLimitations": "Annual investment in billion US$2010/yr, global. Excludes upstream fuel supply (reported separately under energy supply, rows 468-473)."
+        "scopeLimitations": "Annual investment in billion US$2010/yr, global. Investment figures excludes upstream fuel supply, which are reported separately under energy supply."
       },
       {
         "metricName": "Asset lifetime",
         "sector": "Power",
-        "sectorSegment": ["Power generation"],
-        "geography": ["Global"],
-        "timeResolution": "5-year steps",
-        "dataFormat": "Tabular",
-        "granularity": [
-          "High-carbon assets lifetime face early retirement policy"
-        ],
-        "scopeLimitations": "No plant-level lifetimes reported; retirement inferred from net capacity decline (coal 2,033 -> 698 GW, gas 1,970 -> 1,149 GW, 2025-2035) and Fig. 11 rates."
+        "sectorSegment": ["Not covered"],
+        "geography": ["Not covered"],
+        "timeResolution": "Not covered",
+        "dataFormat": "Not covered",
+        "granularity": ["Not covered"],
+        "scopeLimitations": "Not covered"
       },
       {
         "metricName": "Emissions intensity (total)",
@@ -2623,7 +2621,7 @@
         "timeResolution": "5-year steps",
         "dataFormat": "Tabular",
         "granularity": ["Scope 1"],
-        "scopeLimitations": "Energy-related direct CO2 from iron and steel (row 202); excludes process CO2 (not reported for steel) and indirect electricity emissions. Ironmaking and steelmaking modelled together; cannot be separated."
+        "scopeLimitations": "Energy-related direct CO2 emissions from iron and steel excludes process CO2 and indirect electricity emissions. Ironmaking and steelmaking modelled together and cannot be separated."
       },
       {
         "metricName": "Technology mix (production by route)",
