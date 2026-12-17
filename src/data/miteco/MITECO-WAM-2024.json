@@ -301,7 +301,7 @@
         "timeResolution": "Other time resolution",
         "dataFormat": "Tabular",
         "granularity": ["Scope 1"],
-        "scopeLimitations": "Emission intensity is reported as carbon intensity of electricity and steam production (t CO2e/MWh), with CHP steam inside the boundary. An electricity-only intensity can also be derived from direct emissions and total generation. Kyoto-gas CO2e, and cover only national generation."
+        "scopeLimitations": "Emission intensity is reported as carbon intensity of electricity and steam production (t CO2e/MWh), with CHP steam inside the boundary. An electricity-only intensity can also be derived from direct emissions and total generation. Emissions intensity covers only Kyoto gas emitted from national generation."
       },
       {
         "metricName": "Absolute Emissions",
