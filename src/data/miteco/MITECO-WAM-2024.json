@@ -311,7 +311,7 @@
         "timeResolution": "Other time resolution",
         "dataFormat": "Tabular",
         "granularity": ["Scope 1"],
-        "scopeLimitations": "Production of electricity' category, covering Energy Trading System or diffuse separately expressed in kt CO2e. Projections for 2025 and 2030 come from the inventory system applied to the energy scenario. Values from 2020 and before are inventory data. Refining and other energy industries are separate."
+        "scopeLimitations": "Absolute emissions is provided for production of electricity, with a breakdown between emissions covered by ETS or diffuse separately, and expressed in kt CO2e. Projections for 2025 and 2030 come from the inventory system applied to the energy scenario. Values from 2020 and before are inventory data. Refining and other energy industries are separate."
       },
       {
         "metricName": "Capacity",
