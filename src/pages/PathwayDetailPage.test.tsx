@@ -41,6 +41,26 @@ const fixtures = [
   },
 ] as const;
 
+const retiredFixtures = new Map([
+  [
+    "old-split",
+    {
+      heading: "This scenario is now published per model",
+      explanation: "Choose a model:",
+      // One replacement the build shows, one it doesn't.
+      replacements: ["detail-a", "not-in-this-build"],
+    },
+  ],
+  [
+    "old-orphan",
+    {
+      heading: "This pathway has been retired",
+      explanation: "Nothing replaces it here.",
+      replacements: ["not-in-this-build"],
+    },
+  ],
+]);
+
 async function mountDetailPage(id: string): Promise<void> {
   // Reset the module graph so the mocks below apply to the next import.
   vi.resetModules();
@@ -49,6 +69,10 @@ async function mountDetailPage(id: string): Promise<void> {
   vi.doMock("../data/pathwayMetadata", () => ({ pathwayMetadata: fixtures }), {
     virtual: true,
   });
+  // Fixture retired pathways (#1202), so the tests don't depend on real ids.
+  vi.doMock("../data/retiredPathways", () => ({
+    RETIRED_PATHWAYS: retiredFixtures,
+  }));
   // Keep the timeseries fetch out of the test: no network, no async plot loading.
   // With no datasets, every badge takes its "-pub" (outlined) variant, which does
   // not affect the tooltip wiring under test.
@@ -201,6 +225,42 @@ describe("PathwayDetailPage — unknown pathway", () => {
       await mountDetailPage("no-such-pathway");
 
       await screen.findByRole("heading", { name: "Pathway Not Found" }, WAIT);
+      expect(robotsMeta()).toHaveAttribute("content", "noindex");
+    },
+    TEST_TIMEOUT,
+  );
+
+  it(
+    "explains a retired pathway and links only to replacements this build shows (#1202)",
+    async () => {
+      await mountDetailPage("old-split");
+
+      await screen.findByRole(
+        "heading",
+        { name: "This scenario is now published per model" },
+        WAIT,
+      );
+      expect(screen.getByText("Choose a model:")).toBeInTheDocument();
+      const list = screen.getByRole("list");
+      const links = within(list).getAllByRole("link");
+      expect(links).toHaveLength(1);
+      expect(links[0]).toHaveTextContent("Detail Pathway A");
+      expect(links[0]).toHaveAttribute("href", "/pathway/detail-a");
+      expect(
+        screen.queryByRole("heading", { name: "Pathway Not Found" }),
+      ).toBeNull();
+      expect(robotsMeta()).toHaveAttribute("content", "noindex");
+    },
+    TEST_TIMEOUT,
+  );
+
+  it(
+    "falls back to Pathway Not Found when no replacement is in this build",
+    async () => {
+      await mountDetailPage("old-orphan");
+
+      await screen.findByRole("heading", { name: "Pathway Not Found" }, WAIT);
+      expect(screen.queryByText("Nothing replaces it here.")).toBeNull();
       expect(robotsMeta()).toHaveAttribute("content", "noindex");
     },
     TEST_TIMEOUT,
