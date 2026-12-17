@@ -20,11 +20,11 @@ You do this once. Afterwards you can add pathway descriptions and benchmark data
 
 1. Install the tools above.
 2. Sign in to GitHub from a terminal: run `gh auth login` and follow the prompts (GitHub.com, HTTPS, log in with a web browser).
-3. Tell git your name and email, so your changes show who made them. Use an email linked to your GitHub account, or your private GitHub address: `<number>+<login>@users.noreply.github.com`, which Claude can look up for you. In a terminal:
+3. Tell git your name and email, so your changes show who made them. We recommend your private GitHub address, `<number>+<login>@users.noreply.github.com`, which Claude can look up for you. Any other email linked to your GitHub account works too. In a terminal:
 
    ```sh
-   git config --global user.name "Your Name"
-   git config --global user.email "you@example.org"
+   git config --global user.name 'Your Name'
+   git config --global user.email '12345678+your-login@users.noreply.github.com'
    ```
 
 4. Download the site's repository into a folder of your choice, e.g. `Documents/git`. For benchmark data, download the preparation repository into the same folder too:

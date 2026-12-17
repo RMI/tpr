@@ -24,19 +24,19 @@ Run them in this order, then show a short table: check, result (OK / needs fixin
 2. **This project's packages:** check that `node_modules` exists. If not, offer to run `npm ci`. It takes a minute or two.
 3. **git** (saves and shares changes): `git --version`, and `git remote get-url origin` should point to `RMI/tpr`.
 4. **GitHub CLI** (opens pull requests): `gh --version` and `gh auth status`. Not signed in: the person runs `gh auth login` themselves and follows the prompts (GitHub.com, HTTPS, log in with a web browser).
-5. **Your name on commits** (says who made each change): `git config user.name` and `git config user.email` must both print something, and the email must be one GitHub links to the person. Otherwise git either refuses to save the change at the very end of `/add-pathway-description`, or saves it under an address GitHub can't link to the person, and such changes need an extra approval. Check the email this way:
+5. **Your name on commits** (says who made each change): `git config user.name` and `git config user.email` must both print something, and the email must be one GitHub links to the person. If either is missing, git refuses to save the change at the very end of `/add-pathway-description`. If the email isn't linked, the change is saved, but GitHub doesn't show it as the person's. Check the email this way:
    - Run `git config --show-origin user.email`. If it comes from this folder's `.git/config` rather than the global `~/.gitconfig`, that local value wins. Check that one, and if it is wrong the person removes it with `git config --unset user.email` (run in this folder).
-   - An address ending in `@users.noreply.github.com` must be exactly `<id>+<login>@users.noreply.github.com` for the values `gh api user --jq '.login, .id'` prints.
-   - Any other address must be on the person's GitHub account: `gh api user/emails --jq '.[] | select(.verified) | .email'` lists them. If that call is refused for a missing scope, the person can run `gh auth refresh -h github.com -s user:email` themselves and you try again. Or they can check https://github.com/settings/emails, or switch to their noreply address.
+   - A GitHub noreply address (ending in `@users.noreply.github.com`) must be `<id>+<login>@users.noreply.github.com`, or `<login>@users.noreply.github.com` for an older account, for the values `gh api user --jq '.login, .id'` prints.
+   - Any other address must be on the person's GitHub account: `gh api user/emails --jq '.[] | select(.verified) | .email'` lists them. `gh auth login` doesn't grant that permission, so the call is usually refused. Then suggest the noreply address instead. If they want to keep this address, they can check it at https://github.com/settings/emails, or run `gh auth refresh -h github.com -s user:email` themselves so you can try again.
 
    If the name or email is missing or wrong, fix it:
    - Ask for the name they want on their changes, usually their full name. `gh api user --jq '.name'` may already have it.
-   - For the email, they can use any address linked to their GitHub account. Or they can use their private GitHub address: get their login and number with `gh api user --jq '.login, .id'` and write `<id>+<login>@users.noreply.github.com`, e.g. `12345678+ana-example@users.noreply.github.com`.
-   - Give them the two lines to run themselves, filled in:
+   - For the email, recommend their private GitHub address: it always works, and keeps their own address private. Get their login and number with `gh api user --jq '.login, .id'` and write `<id>+<login>@users.noreply.github.com`, e.g. `12345678+ana-example@users.noreply.github.com`. Any other address on their GitHub account works too.
+   - Give them the two lines to run themselves, filled in. Put each value in single quotes, as below, so the shell takes it as plain text (a name can hold characters such as `$` or `"`). Write a single quote inside a value as `'\''`, e.g. `'Ana O'\''Brien'`.
 
      ```sh
-     git config --global user.name "Ana Example"
-     git config --global user.email "12345678+ana-example@users.noreply.github.com"
+     git config --global user.name 'Ana Example'
+     git config --global user.email '12345678+ana-example@users.noreply.github.com'
      ```
 
      Then run `git config user.name` and `git config user.email` again to check.

@@ -578,17 +578,39 @@ export class Report {
  * List the report's losses again in a section of their own, at the end of the
  * report, so a person can go through every value the import would leave out
  * and fix it, request it or accept it (#1165). Adds nothing if there are none.
+ *
+ * The same loss in several pathways is listed once, with their IDs: a
+ * publication's pathways often share one gap (an NGFS update repeats a region
+ * code in 21 pathways), and the person decides about it once.
  */
 export function reportLosses(report: Report) {
-  const losses = [...report.losses];
-  if (losses.length === 0) return;
-  report.section(`Not taken from the workbook: ${losses.length}`);
+  if (report.losses.length === 0) return;
+  // Every loss starts with its Pathway ID, then `:` or `/`.
+  const groups = new Map<string, { what: string; ids: Set<string> }>();
+  for (const text of report.losses) {
+    const m = /^([A-Z0-9][A-Z0-9-]*)([:/][\s\S]*)$/.exec(text);
+    const key = m ? m[2] : text;
+    const group = groups.get(key) ?? { what: text, ids: new Set<string>() };
+    if (m) group.ids.add(m[1]);
+    groups.set(key, group);
+  }
+  report.section(`Not taken from the workbook: ${groups.size}`);
   report.lines.push(
     "  Each value below was dropped or skipped, or the site's old value was kept, " +
       "or a covered metric is missing from the Metric column. " +
-      "Fix it in the workbook, ask a developer to add it to the site, or accept the loss.",
+      "Fix it in the workbook, ask a developer to add it to the site, or accept the loss. " +
+      "The same item in several pathways is listed once, with their IDs.",
   );
-  for (const text of losses) report.lines.push(`  - ${text}`);
+  for (const [key, { what, ids }] of groups) {
+    if (ids.size <= 1) {
+      report.lines.push(`  - ${what}`);
+      continue;
+    }
+    const rest = key.startsWith(":") ? key.slice(1).trim() : key.slice(1);
+    report.lines.push(
+      `  - ${rest} -- in ${ids.size} pathways: ${[...ids].join(", ")}`,
+    );
+  }
 }
 
 /**

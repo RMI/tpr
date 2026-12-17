@@ -2595,9 +2595,32 @@ describe("values not taken from the workbook (#1165)", () => {
       "\n## Not taken from the workbook: 2",
       "  Each value below was dropped or skipped, or the site's old value was kept, " +
         "or a covered metric is missing from the Metric column. " +
-        "Fix it in the workbook, ask a developer to add it to the site, or accept the loss.",
+        "Fix it in the workbook, ask a developer to add it to the site, or accept the loss. " +
+        "The same item in several pathways is listed once, with their IDs.",
       "  - T: a",
       "  - T: c",
+    ]);
+  });
+
+  it("lists a loss repeated across pathways once, with their IDs", () => {
+    const report = new Report();
+    const an =
+      'geography region "Central America" dropped non-ISO code(s) {AN}';
+    report.loss(`NGFS-A: ${an}`);
+    report.loss('NGFS-A/metric: "Vibes" not in metric vocabulary -- dropped');
+    report.loss(`NGFS-B: ${an}`);
+    report.loss(`NGFS-C-2: ${an}`);
+    report.loss('NGFS-C-2/metric: "Vibes" not in metric vocabulary -- dropped');
+    report.loss("NGFS-B: Regions is blank -- kept existing geography");
+    report.loss(`NGFS-B: ${an}`); // the same pathway twice counts once
+    reportLosses(report);
+    const section = report.lines.slice(
+      report.lines.indexOf("\n## Not taken from the workbook: 3") + 2,
+    );
+    expect(section).toEqual([
+      `  - ${an} -- in 3 pathways: NGFS-A, NGFS-B, NGFS-C-2`,
+      '  - metric: "Vibes" not in metric vocabulary -- dropped -- in 2 pathways: NGFS-A, NGFS-C-2',
+      "  - NGFS-B: Regions is blank -- kept existing geography",
     ]);
   });
 });
