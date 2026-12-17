@@ -218,7 +218,7 @@
         "timeResolution": "2050 data point",
         "dataFormat": "Text",
         "granularity": ["Unspecified"],
-        "scopeLimitations": "Third-party projection assuming twice today's generation by 2050. Exports are included in base. No captive/rooftop distinction and no technology breakdown."
+        "scopeLimitations": "Third-party projection assuming twice today's generation by 2050. Exports are included in base. No technology breakdown, only a total generation figure."
       },
       {
         "metricName": "Technology mix",
