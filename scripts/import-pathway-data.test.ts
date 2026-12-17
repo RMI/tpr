@@ -28,6 +28,8 @@ import {
   allowedGeographies,
   pickCoreDriversRow,
   validateBuiltDocs,
+  reportLosses,
+  summaryLine,
   parseImportStatus,
   parsePathwayName,
   buildPublication,
@@ -211,6 +213,14 @@ describe("buildGeography", () => {
     expect(geo?.regions?.Africa).toEqual(["DZ", "EG"]); // XK dropped
     expect(geo?.country).toEqual({ PH: ["PH"] });
     expect(report.lines.some((l) => l.includes("XK"))).toBe(true);
+  });
+  it("reports a malformed member token instead of dropping it silently", () => {
+    const report = new Report();
+    const geo = buildGeography("Africa: [KE, ZA, XYZ, ]", report, "T");
+    expect(geo?.regions?.Africa).toEqual(["KE", "ZA"]);
+    expect(report.losses).toEqual([
+      'T: geography region "Africa" dropped non-ISO code(s) {XYZ}',
+    ]);
   });
   it("resolves geography tokens against declared coverage, ignoring punctuation", () => {
     const allowed = new Set(["Rest Sub-Saharan Africa", "TH", "Global"]);
@@ -1770,7 +1780,11 @@ describe("metric list", () => {
       PUBLICATION,
       report,
     );
-    return { metric: doc.metric, notes: report.lines.join("\n") };
+    return {
+      metric: doc.metric,
+      notes: report.lines.join("\n"),
+      losses: report.losses,
+    };
   };
 
   it("takes an update's metrics from the workbook, not the old file", () => {
@@ -1794,7 +1808,7 @@ describe("metric list", () => {
   });
 
   it("notes a metric data availability covers but the Metric column omits", () => {
-    const { notes } = update("Power: [Absolute emissions]", {
+    const { notes, losses } = update("Power: [Absolute emissions]", {
       dataAvailability: {
         overall: null,
         byMetric: [
@@ -1811,6 +1825,10 @@ describe("metric list", () => {
     // Not covered, and availability-only metrics, are not search metrics.
     expect(notes).not.toContain('"Capacity"');
     expect(notes).not.toContain("Technology cost");
+    // The pathway would be missing from that metric's search: a loss (#1232).
+    expect(losses).toContain(
+      'T/metric: data availability covers "Emissions Intensity" but the Metric column doesn\'t list it',
+    );
   });
 });
 
@@ -2435,5 +2453,199 @@ describe("parseOptions (#1162)", () => {
     [["a.xlsx"]],
   ])("refuses %j", (args) => {
     expect(parseOptions(args)).toHaveProperty("problem");
+  });
+});
+
+describe("values not taken from the workbook (#1165)", () => {
+  const META = {
+    "Name of Pathway": "Scenario (S)",
+    "Description": "A short description.",
+    "Regions": "TH",
+    "Pathway Type": "Exploratory",
+    "Sectors": "Power",
+    "Technology coverage": "Power: [Solar, Gas]",
+    "Metric": "Capacity",
+  };
+  const EXISTING = {
+    id: "T",
+    pathwayType: "Normative",
+    geography: { country: { TH: ["TH"] } },
+    sectors: [{ name: "Power", technologies: ["Solar"] }],
+    metric: ["Capacity"],
+    keyFeatures: { emissionsPathway: [] },
+    pathwayDescription: "The old overview.",
+  };
+  const build = (
+    cells: Record<string, string>,
+    mode: "new" | "update" = "new",
+  ) => {
+    const report = new Report();
+    buildDoc(
+      { mode, id: "T" },
+      { ...META, ...cells },
+      EMPTY_SUB,
+      mode === "update" ? EXISTING : null,
+      PUBLICATION,
+      report,
+    );
+    return report;
+  };
+
+  it("names each value the import drops, skips or keeps from the site", () => {
+    const losses = (cells: Record<string, string>, mode?: "update") =>
+      build(cells, mode).losses.join("\n");
+    expect(
+      losses({ "Technology coverage": "Power: [Solar, Unobtanium]" }),
+    ).toContain(
+      'T/sectors.Power: technology "Unobtanium" not valid for sector',
+    );
+    expect(losses({ Sectors: "Power; Moonbase" })).toContain(
+      'T/sectors: "Moonbase" not a valid sector -- skipped',
+    );
+    expect(losses({ Metric: "Capacity; Vibes" })).toContain(
+      'T/metric: "Vibes" not in metric vocabulary -- dropped',
+    );
+    expect(losses({ Regions: "" }, "update")).toContain(
+      "T: Regions is blank -- kept existing geography",
+    );
+    expect(losses({ "Pathway Type": "Sideways" }, "update")).toContain(
+      '"Sideways" is not a valid Pathway Type -- kept existing pathwayType',
+    );
+    // EMPTY_SUB has no sub-sheet rows: an update keeps the file's own.
+    expect(losses({}, "update")).toContain(
+      "T: no key_features rows -- kept existing keyFeatures",
+    );
+    expect(losses({ Metric: "" }, "update")).toContain(
+      "T: Metric is blank -- kept existing metric",
+    );
+    expect(losses({ "Pathway Overview": "n/a" }, "update")).toContain(
+      "T: Pathway Overview is blank -- kept existing pathwayDescription",
+    );
+
+    const geo = new Report();
+    buildGeography("TH; ZZ", geo, "T");
+    expect(geo.losses).toEqual(['T: geography dropped non-ISO country "ZZ"']);
+  });
+
+  it("keeps notes that lose nothing out of the list", () => {
+    // A new pathway has nothing to lose: no sub-sheet rows leave its lists
+    // empty, and blank Metric and Pathway Overview cells keep nothing.
+    const fresh = build({ "Metric": "", "Pathway Overview": "" });
+    expect(fresh.lines).toContain(
+      "  - T: no key_features rows -- keyFeatures left empty",
+    );
+    expect(fresh.losses.join("\n")).not.toMatch(
+      /left empty|Metric is blank|Pathway Overview/,
+    );
+    // An update with the cells filled in keeps nothing either.
+    expect(
+      build({ "Pathway Overview": "A new overview." }, "update").losses.join(
+        "\n",
+      ),
+    ).not.toMatch(/Metric is blank|Pathway Overview/);
+
+    const geo = new Report();
+    buildGeography("JP; JP: [JP]", geo, "T");
+    expect(geo.lines.join("\n")).toContain("kept once");
+    expect(geo.losses).toEqual([]);
+
+    const drivers = new Report();
+    pickCoreDriversRow(
+      [{ "Pathway ID": "T" }, { "Pathway ID": "T" }],
+      drivers,
+      "T",
+    );
+    expect(drivers.lines.join("\n")).toContain("read once");
+    expect(drivers.losses).toEqual([]);
+  });
+
+  it("lists every note that says a value was dropped, skipped or kept", () => {
+    const report = build(
+      {
+        "Regions": "",
+        "Sectors": "Power; Moonbase",
+        "Technology coverage": "Power: [Solar, Unobtanium]; Steel: [EAF]",
+        "Metric": "Capacity; Vibes",
+        "Pathway Type": "Sideways",
+      },
+      "update",
+    );
+    const lossy = report.lines
+      .filter((l) => /dropped|skipped|kept existing|left out/.test(l))
+      .map((l) => l.replace(/^ {2}- /, ""));
+    expect(lossy.length).toBeGreaterThan(4);
+    expect(report.losses).toEqual(expect.arrayContaining(lossy));
+  });
+
+  it("lists them again at the end of the report, or adds nothing", () => {
+    const clean = new Report();
+    clean.note("NEW  src/data/t/T.json");
+    reportLosses(clean);
+    expect(clean.lines).toEqual(["  - NEW  src/data/t/T.json"]);
+
+    const report = new Report();
+    report.loss("T: a");
+    report.note("T: b");
+    report.loss("T: c");
+    reportLosses(report);
+    expect(report.lines).toEqual([
+      "  - T: a",
+      "  - T: b",
+      "  - T: c",
+      "\n## Not taken from the workbook: 2",
+      "  Each value below was dropped or skipped, or the site's old value was kept, " +
+        "or a covered metric is missing from the Metric column. " +
+        "Fix it in the workbook, ask a developer to add it to the site, or accept the loss. " +
+        "The same item in several pathways is listed once, with their IDs.",
+      "  - T: a",
+      "  - T: c",
+    ]);
+  });
+
+  it("lists a loss repeated across pathways once, with their IDs", () => {
+    const report = new Report();
+    const an =
+      'geography region "Central America" dropped non-ISO code(s) {AN}';
+    report.loss(`NGFS-A: ${an}`);
+    report.loss('NGFS-A/metric: "Vibes" not in metric vocabulary -- dropped');
+    report.loss(`NGFS-B: ${an}`);
+    report.loss(`NGFS-C-2: ${an}`);
+    report.loss('NGFS-C-2/metric: "Vibes" not in metric vocabulary -- dropped');
+    report.loss("NGFS-B: Regions is blank -- kept existing geography");
+    report.loss(`NGFS-B: ${an}`); // the same pathway twice counts once
+    reportLosses(report);
+    const section = report.lines.slice(
+      report.lines.indexOf("\n## Not taken from the workbook: 3") + 2,
+    );
+    expect(section).toEqual([
+      `  - ${an} -- in 3 pathways: NGFS-A, NGFS-B, NGFS-C-2`,
+      '  - metric: "Vibes" not in metric vocabulary -- dropped -- in 2 pathways: NGFS-A, NGFS-C-2',
+      "  - NGFS-B: Regions is blank -- kept existing geography",
+    ]);
+  });
+});
+
+describe("summaryLine (#1165)", () => {
+  const plan = {
+    created: 1,
+    updated: 2,
+    unchanged: 3,
+    notYet: 4,
+    notSelected: 5,
+  };
+
+  it("counts No change and Not yet rows without --only", () => {
+    expect(summaryLine(plan, true, false)).toBe(
+      'Would update 2 file(s), would create 1 new file(s). Left alone: 3 "No change", 4 "Not yet".',
+    );
+    expect(summaryLine(plan, false, false)).toBe(
+      'Updated 2 file(s), created 1 new file(s). Left alone: 3 "No change", 4 "Not yet".',
+    );
+  });
+
+  it("counts only the rows --only leaves out, with --only", () => {
+    expect(summaryLine(plan, true, true)).toBe(
+      "Would update 2 file(s), would create 1 new file(s). Left alone: 5 not in --only.",
+    );
   });
 });

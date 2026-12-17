@@ -301,7 +301,7 @@
           "Energy storage",
           "Other"
         ],
-        "scopeLimitations": "GB energy-island system; national ESME outputs only, no captive or rooftop split. Renewables are one aggregate (no wind, solar, hydro or biomass split). Storage is broken down by type: static batteries (GW), pumped hydro and compressed air (GW, split), hydrogen salt-cavern storage (TWh, shallow/medium/deep). Unabated gas, gas CCS, large nuclear, SMRs, hydrogen turbines and interconnectors shown separately."
+        "scopeLimitations": "This pathway models Great Britain as a standalone energy system. Results are national-level outputs from the ESME model (Energy System Modelling Environment) and do not separate captive or rooftop capacity. Renewables are one aggregate (no wind, solar, hydro or biomass split). Storage is broken down by type: static batteries, pumped hydro, compressed air and hydrogen salt-cavern storage. Unabated gas, gas CCS, large nuclear, SMRs, hydrogen turbines and interconnectors shown separately."
       },
       {
         "metricName": "Generation",
@@ -331,7 +331,7 @@
         "timeResolution": "5/10-year steps",
         "dataFormat": "Figure",
         "granularity": ["International connections only"],
-        "scopeLimitations": "Interconnector capacity in GW only. Interconnectors are modelled import-only and were not used to meet peak gaps (energy-island assumption). For FOW, domestic congestion is shown as modelled redispatch volumes by SSEP zone for 2040 before and after planned reinforcement (annex Fig. 7), not line capacity."
+        "scopeLimitations": "Figures provide interconnector capacity in GW only. Interconnectors are modelled import-only and were not used to meet peak gaps (energy-island assumption). For FOW, domestic congestion is shown as modelled redispatch volumes by SSEP zone for 2040 before and after planned reinforcement, not as line capacity."
       },
       {
         "metricName": "Technology cost",
