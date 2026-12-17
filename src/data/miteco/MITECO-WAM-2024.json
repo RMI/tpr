@@ -301,7 +301,7 @@
         "timeResolution": "Other time resolution",
         "dataFormat": "Tabular",
         "granularity": ["Scope 1"],
-        "scopeLimitations": "Reported as carbon intensity of electricity and steam production (t CO2e/MWh), CHP steam inside the boundary. An electricity-only intensity can also be derived from direct emissions and total generation. Kyoto-gas CO2e, and cover only national generation."
+        "scopeLimitations": "Emission intensity is reported as carbon intensity of electricity and steam production (t CO2e/MWh), with CHP steam inside the boundary. An electricity-only intensity can also be derived from direct emissions and total generation. Kyoto-gas CO2e, and cover only national generation."
       },
       {
         "metricName": "Absolute Emissions",
@@ -311,7 +311,7 @@
         "timeResolution": "Other time resolution",
         "dataFormat": "Tabular",
         "granularity": ["Scope 1"],
-        "scopeLimitations": "'Production of electricity' category, ETS and diffuse split in Tables A.9-A.10, kt CO2e. Projections for 2025 and 2030 come from the inventory system applied to the energy scenario; values to 2020 are inventory data. Refining and other energy industries are separate."
+        "scopeLimitations": "Production of electricity' category, covering Energy Trading System or diffuse separately expressed in kt CO2e. Projections for 2025 and 2030 come from the inventory system applied to the energy scenario. Values from 2020 and before are inventory data. Refining and other energy industries are separate."
       },
       {
         "metricName": "Capacity",
@@ -384,7 +384,7 @@
         "timeResolution": "Medium-term data point",
         "dataFormat": "Text",
         "granularity": ["International connections only"],
-        "scopeLimitations": "Text statements of planned interconnection capacity (France 5 GW via the Bay of Biscay by 2030, Portugal 4 GW); no year-by-year series. Network development plans 2021-2026 and 2025-2030 are named without line projections. Transmission and distribution losses projected in Table A.20."
+        "scopeLimitations": "Text statements of planned interconnection capacity but no year-by-year series. Network development plans 2021-2026 and 2025-2030 are named without line projections. Transmission and distribution losses are projected in the report."
       },
       {
         "metricName": "Technology cost",
@@ -416,7 +416,7 @@
         "granularity": [
           "High-carbon assets lifetime face early retirement policy"
         ],
-        "scopeLimitations": "Coal capacity phased out by 2025; nuclear capacity halves in 2030, then phase out by 2035. Fuel and gas non-peninsular also halves in 2030. Combined cycle held at 26.6 GW. Coal closure is subject to the system operator's security-of-supply check."
+        "scopeLimitations": "Coal capacity phased out by 2025 and nuclear capacity halves in 2030, then phase out by 2035. Fuel and gas non-peninsular also halves in 2030. Coal closure is subject to the system operator's security-of-supply check."
       }
     ]
   }
