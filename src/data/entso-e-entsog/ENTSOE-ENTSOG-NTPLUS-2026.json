@@ -3014,7 +3014,7 @@
         "timeResolution": "5/10-year steps",
         "dataFormat": "Tabular",
         "granularity": ["Scope 1"],
-        "scopeLimitations": "EU27 power generation, gCO2e/kWh. Direct combustion emissions from generation (IPCC factors via the Supply Tool); no upstream or lifecycle emissions. Synthetic fuels are treated as net zero at the point of use. CHP heat allocation follows country fuel splits. Covers market nodes and modelled prosumer nodes."
+        "scopeLimitations": "EU27 power generation, gCO2e/kWh. Direct combustion emissions from generation derived from IPCC emissions factors provided via the Supply Tool. No upstream or lifecycle emissions included. Synthetic fuels are treated as net zero at the point of use. CHP heat allocation follows country fuel splits. Covers market nodes and modelled prosumer nodes."
       },
       {
         "metricName": "Absolute Emissions",
@@ -3024,7 +3024,7 @@
         "timeResolution": "5/10-year steps",
         "dataFormat": "Tabular",
         "granularity": ["Scope 1"],
-        "scopeLimitations": "EU27 electricity generation emissions, Mt CO2 (labelled CO2, not CO2e). Direct combustion only; synthetic fuels counted as net zero; excludes hydrogen production emissions, which are reported separately (Fig 99). Boundary is the power sector, not national energy emissions."
+        "scopeLimitations": "EU27 electricity generation emissions, provided in Mt CO2. Absolute emissions covers direct combustion only. Synthetic fuels are counted as net zero and figure excludes hydrogen production emissions, which are reported separately. Boundary is the power sector, not national energy emissions."
       },
       {
         "metricName": "Capacity",
@@ -3045,7 +3045,7 @@
           "Energy storage",
           "Other"
         ],
-        "scopeLimitations": "EU27 installed net capacity, GW. Storage: battery capacity (utility plus prosumer) is reported separately as 'Batteries'; pumped storage is combined with hydro in 'Hydro and pumped storage' and not broken out. 'Other' includes hydrogen plants, shared RES for electrolysis, other RES, other non-RES and adequacy units. No separate captive series."
+        "scopeLimitations": "Figures show installed net generation capacity for the EU27, in GW. Battery storage is reported alone and covers both utility-scale and prosumer (behind-the-meter) systems. Pumped-storage hydro is not reported separately but is included in \"Hydro and pumped storage.\" The \"Other\" category groups hydrogen-fired plants, renewable capacity dedicated to electrolysis, other renewable and non-renewable sources, and adequacy units. Captive capacity is not reported as a separate series."
       },
       {
         "metricName": "Generation",
@@ -3065,7 +3065,7 @@
           "Biomass",
           "Other"
         ],
-        "scopeLimitations": "EU27 annual generation by technology, TWh, from hourly dispatch (PLEXOS) averaged over the selected weather years. Hydro includes pumped-storage output. 'Other' covers hydrogen, shared RES, other RES, other non-RES and adequacy units. Prosumer rooftop PV is modelled behind the meter for only a few nodes."
+        "scopeLimitations": "EU27 generation is provided annually by technology, expressed in TWh, from hourly dispatch (PLEXOS) averaged over the selected weather years. Hydro figure includes pumped-storage output. 'Other' covers hydrogen, shared RES, other RES, other non-RES and adequacy units. Prosumer rooftop PV is modelled behind the meter for only a few nodes."
       },
       {
         "metricName": "Technology mix",
@@ -3085,7 +3085,7 @@
           "Biomass",
           "Other"
         ],
-        "scopeLimitations": "Derived as generation by technology divided by total generation, EU27 (same source, years and boundary). The publication reports only aggregate shares itself: wind and solar, other RES, and low carbon (Fig 56). Pumped-storage output sits within hydro."
+        "scopeLimitations": "Derived as generation by technology divided by total generation, EU27 (same source, years and boundary). The publication reports only aggregate shares itself: wind and solar, other RES, and low carbon. Pumped-storage output sits within hydro."
       },
       {
         "metricName": "Transmission lines",
@@ -3095,7 +3095,7 @@
         "timeResolution": "5/10-year steps",
         "dataFormat": "Figure",
         "granularity": ["International connections only"],
-        "scopeLimitations": "Cross-border net transfer capacity per direction for the scenario grid, by horizon (maturity-based project selection; conceptual increases only in 2050). Zonal NTC representation; internal lines are not modelled explicitly. Maps cover the whole ENTSO perimeter, including non-EU countries. Distribution is represented only through loss shares (Table 39)."
+        "scopeLimitations": "Cross-border net transfer capacity per direction for the scenario grid, by horizon (maturity-based project selection; conceptual increases only in 2050). Figures use zonal Net Transfer Capacity representation. Internal lines are not modelled explicitly. Maps cover the whole ENTSO perimeter, including non-EU countries. Distribution is represented only through loss shares."
       },
       {
         "metricName": "Technology cost",

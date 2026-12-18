@@ -318,7 +318,11 @@ const findSectorControl = (name: string): Promise<HTMLElement> =>
 
 /** The key feature labelled `label`: its item in the group's list. */
 async function findFeature(label: string): Promise<HTMLElement> {
-  let item: HTMLElement = await screen.findByText(
+  // Every tab's content is in the page (hidden unless open), and both At a
+  // glance and Assumptions & Dependencies list key features, so look only in
+  // the open tab. Role queries skip hidden panels.
+  const panel = await screen.findByRole("tabpanel", undefined, WAIT);
+  let item: HTMLElement = await within(panel).findByText(
     label,
     { selector: "p" },
     WAIT,
@@ -540,10 +544,10 @@ describe("PathwayDetailPage — scope ribbon (#872)", () => {
       await selectScope("Steel");
 
       expect(
-        screen.getByText(
+        within(screen.getByRole("tabpanel")).getByText(
           "No benchmark data can be displayed for this pathway.",
         ),
-      ).toBeInTheDocument();
+      ).toBeVisible();
     },
     TEST_TIMEOUT,
   );
