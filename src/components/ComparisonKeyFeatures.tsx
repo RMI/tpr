@@ -113,7 +113,7 @@ const ComparisonKeyFeatures: React.FC<ComparisonKeyFeaturesProps> = ({
           showLabel={false}
           // Three columns on a phone leave a cell under 100px: the detail
           // page's padding would push a long option pill past the screen.
-          padding="p-1.5 sm:p-4"
+          padding="p-micro-2 sm:p-step-3"
         />
       ),
     })),
@@ -128,14 +128,14 @@ const ComparisonKeyFeatures: React.FC<ComparisonKeyFeaturesProps> = ({
 
   return (
     <div
-      className="grid gap-x-6"
+      className="grid gap-x-step-4"
       style={{ gridTemplateColumns: `repeat(${n}, 1fr)` }}
     >
       {groups.map((group, groupIdx) => (
         <React.Fragment key={group.label}>
           {/* Group header — spans all pathway columns, styled as a section heading */}
           <div
-            className={`${groupIdx > 0 ? "mt-6" : ""} mb-3 bg-bluespruce px-3 py-1`}
+            className={`${groupIdx > 0 ? "mt-step-4" : ""} mb-step-2 bg-bluespruce px-step-2 py-micro-2`}
             style={{ gridColumn: "1 / -1" }}
           >
             <h3 className="text-heading-01 text-white">{group.label}</h3>
@@ -145,7 +145,7 @@ const ComparisonKeyFeatures: React.FC<ComparisonKeyFeaturesProps> = ({
             <React.Fragment key={row.key}>
               {/* Single label above all pathway cells */}
               <div
-                className="pt-3 pb-1"
+                className="pt-step-2 pb-micro-2"
                 style={{ gridColumn: "1 / -1" }}
               >
                 <p className="text-eyebrow-01 text-rmigray-500">{row.label}</p>
@@ -159,7 +159,7 @@ const ComparisonKeyFeatures: React.FC<ComparisonKeyFeaturesProps> = ({
                 */
                 <div
                   key={pathway.id}
-                  className="flex min-w-0 flex-col pb-3"
+                  className="flex min-w-0 flex-col pb-step-2"
                 >
                   {row.cell(pathway, resolvers[idx])}
                 </div>

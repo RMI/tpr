@@ -169,13 +169,13 @@ export const ComparisonScopeHeader: React.FC<ComparisonScopeHeaderProps> = ({
           }`}
         >
           <div
-            className="h-8 bg-bluespruce text-white px-6 grid gap-x-6 items-center"
+            className="h-8 bg-bluespruce text-white px-step-4 grid gap-x-step-4 items-center"
             style={{ gridTemplateColumns: columns }}
           >
             {pathways.map((pathway) => (
               <span
                 key={pathway.id}
-                className="flex items-baseline justify-between gap-2 min-w-0 text-label-01"
+                className="flex items-baseline justify-between gap-step-1 min-w-0 text-label-01"
               >
                 <span className="font-medium truncate">
                   {columnLabel(pathway)}
@@ -189,7 +189,7 @@ export const ComparisonScopeHeader: React.FC<ComparisonScopeHeaderProps> = ({
         </div>
 
         <div className="bg-white/95 backdrop-blur border-b border-neutral-200">
-          <div className="px-6 pt-2 flex h-9 items-center gap-2 min-w-0">
+          <div className="px-step-4 pt-step-1 flex h-9 items-center gap-step-1 min-w-0">
             <span
               id={`${baseId}-sector`}
               className={LABEL_CLASS}
@@ -236,10 +236,10 @@ export const ComparisonScopeHeader: React.FC<ComparisonScopeHeaderProps> = ({
             label spans the row as a caption rather than taking a label cell,
             which is what keeps that alignment exact.
           */}
-          <div className="px-6 pt-1.5 pb-2">
+          <div className="px-step-4 pt-step-1 pb-step-1">
             <span
               id={`${baseId}-geography`}
-              className={`${LABEL_CLASS} block mb-1`}
+              className={`${LABEL_CLASS} block mb-micro-2`}
             >
               Geography
             </span>
@@ -248,7 +248,7 @@ export const ComparisonScopeHeader: React.FC<ComparisonScopeHeaderProps> = ({
               ref={gridRef}
               role="group"
               aria-labelledby={`${baseId}-geography`}
-              className="grid gap-x-6"
+              className="grid gap-x-step-4"
               style={{ gridTemplateColumns: columns }}
             >
               {pathways.map((pathway) => (

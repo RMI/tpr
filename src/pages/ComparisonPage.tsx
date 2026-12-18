@@ -65,7 +65,7 @@ const PathwaySummaryCard: React.FC<{
     <div className="bg-white rounded-lg border border-neutral-200 overflow-hidden flex flex-col h-full">
       {/* Type / temp / net-zero header bar */}
       <div className="flex items-stretch">
-        <div className="px-4 py-2 bg-neutral-100 flex-grow flex items-center min-w-0">
+        <div className="px-step-3 py-step-1 bg-neutral-100 flex-grow flex items-center min-w-0">
           <span className="text-eyebrow-01 text-rmigray-700 truncate">
             {pathway.pathwayType} Pathway
           </span>
@@ -73,7 +73,7 @@ const PathwaySummaryCard: React.FC<{
         <div className="flex items-stretch">
           {formattedTemp && (
             <div
-              className={`px-3 py-2 flex items-center justify-center ${getTemperatureColor(pathway.modelTempIncrease)}`}
+              className={`px-step-2 py-step-1 flex items-center justify-center ${getTemperatureColor(pathway.modelTempIncrease)}`}
             >
               <span className="text-label-01 text-rmigray-700">
                 {formattedTemp}
@@ -81,7 +81,7 @@ const PathwaySummaryCard: React.FC<{
             </div>
           )}
           {pathway.modelYearNetzero && (
-            <div className="px-3 py-2 flex items-center bg-rmiblue-100">
+            <div className="px-step-2 py-step-1 flex items-center bg-rmiblue-100">
               <div className="flex flex-col items-center">
                 <span className="text-micro-01 leading-none text-rmigray-600 whitespace-nowrap">
                   Net Zero By
@@ -96,20 +96,20 @@ const PathwaySummaryCard: React.FC<{
       </div>
 
       {/* Body */}
-      <div className="p-4 flex flex-col flex-grow">
-        <h3 className="text-heading-compact-01 text-bluespruce mb-1.5">
+      <div className="p-step-3 flex flex-col flex-grow">
+        <h3 className="text-heading-compact-01 text-bluespruce mb-step-1">
           {(pathway.publication.publisher.short ??
             pathway.publication.publisher.full) +
             ": " +
             pathway.name.full +
             editionLabelSuffix(pathway, shownWith)}
         </h3>
-        <p className="text-helper-text-01 text-rmigray-600 line-clamp-3 mb-3">
+        <p className="text-helper-text-01 text-rmigray-600 line-clamp-3 mb-step-2">
           {pathway.description}
         </p>
 
         <div className="mt-auto">
-          <div className="flex justify-between items-center mb-2 text-label-01 text-rmigray-500">
+          <div className="flex justify-between items-center mb-step-1 text-label-01 text-rmigray-500">
             {/* min-w-0 and wrap-anywhere: on a phone's three narrow columns a
                 long publication name breaks rather than pushing the year off
                 the screen. On wider cards nothing needs to break. */}
@@ -129,7 +129,7 @@ const PathwaySummaryCard: React.FC<{
             <span className="text-label-01 text-bluespruce">View Details</span>
             <ChevronRight
               size={14}
-              className="ml-1 text-bluespruce"
+              className="ml-micro-2 text-bluespruce"
             />
           </Link>
         </div>
@@ -201,7 +201,7 @@ const SectionHeading: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => (
   <div
-    className="mt-6 mb-3 bg-bluespruce px-3 py-1"
+    className="mt-step-4 mb-step-2 bg-bluespruce px-step-2 py-micro-2"
     style={{ gridColumn: "1 / -1" }}
   >
     <h2 className="text-heading-01 text-white">{children}</h2>
@@ -467,11 +467,11 @@ const ComparisonPage: React.FC = () => {
       )
       .join(", ");
     return (
-      <div className="container mx-auto px-4 py-8 text-center">
-        <h2 className="text-heading-03 text-rmigray-800 mb-2">
+      <div className="container mx-auto px-step-3 py-step-5 md:py-step-7 text-center">
+        <h2 className="text-heading-03 text-rmigray-800 mb-step-1">
           These pathways cannot be compared
         </h2>
-        <p className="text-rmigray-600 mb-4 max-w-xl mx-auto">
+        <p className="text-rmigray-600 mb-step-3 max-w-xl mx-auto">
           {`${names} shares no sector with the others, and a comparison needs one sector in common.`}
         </p>
         <Link
@@ -480,7 +480,7 @@ const ComparisonPage: React.FC = () => {
         >
           <ArrowLeft
             size={16}
-            className="mr-1"
+            className="mr-micro-2"
           />
           Back to pathways
         </Link>
@@ -491,8 +491,8 @@ const ComparisonPage: React.FC = () => {
   // Guard: need at least 2 valid pathways
   if (ids.length < 2) {
     return (
-      <div className="container mx-auto px-4 py-8 text-center">
-        <p className="text-rmigray-600 mb-4">
+      <div className="container mx-auto px-step-3 py-step-5 md:py-step-7 text-center">
+        <p className="text-rmigray-600 mb-step-3">
           Select at least 2 pathways to compare.
         </p>
         <Link
@@ -501,7 +501,7 @@ const ComparisonPage: React.FC = () => {
         >
           <ArrowLeft
             size={16}
-            className="mr-1"
+            className="mr-micro-2"
           />
           Back to pathways
         </Link>
@@ -523,7 +523,7 @@ const ComparisonPage: React.FC = () => {
           for the whole page.
         */}
         <ComparisonPlots
-          className="mt-8"
+          className="mt-step-5"
           entries={plotEntries}
           requestedGeographies={selectedGeographies}
           requestedSector={sector}
@@ -536,7 +536,7 @@ const ComparisonPage: React.FC = () => {
     keyFeatures: (
       <>
         {/* ── Key Features ── */}
-        <div className="mt-8">
+        <div className="mt-step-5">
           <ComparisonKeyFeatures
             pathways={pathways}
             sector={sector}
@@ -549,11 +549,11 @@ const ComparisonPage: React.FC = () => {
       <>
         {/* ── Dependencies ── */}
         <div
-          className="grid gap-x-6 mt-8"
+          className="grid gap-x-step-4 mt-step-5"
           style={{ gridTemplateColumns: `repeat(${n}, 1fr)` }}
         >
           <SectionHeading>
-            <span className="flex items-center gap-1.5">
+            <span className="flex items-center gap-step-1">
               Dependencies
               <TextWithTooltip
                 text={
@@ -581,11 +581,11 @@ const ComparisonPage: React.FC = () => {
       <>
         {/* ── Geographies ── */}
         <div
-          className="grid gap-x-6 mt-8"
+          className="grid gap-x-step-4 mt-step-5"
           style={{ gridTemplateColumns: `repeat(${n}, 1fr)` }}
         >
           <SectionHeading>
-            <span className="flex items-center gap-1.5">
+            <span className="flex items-center gap-step-1">
               Geographies
               <TextWithTooltip
                 text={
@@ -599,7 +599,7 @@ const ComparisonPage: React.FC = () => {
                     <span className="block">
                       {GEOGRAPHY_AVAILABILITY_TOOLTIP}
                     </span>
-                    <span className="mt-2 block italic">
+                    <span className="mt-step-1 block italic">
                       {REGION_MAPPING_DISCLAIMER}
                     </span>
                   </>
@@ -620,11 +620,11 @@ const ComparisonPage: React.FC = () => {
       <>
         {/* ── Sectors ── */}
         <div
-          className="grid gap-x-6 mt-8"
+          className="grid gap-x-step-4 mt-step-5"
           style={{ gridTemplateColumns: `repeat(${n}, 1fr)` }}
         >
           <SectionHeading>
-            <span className="flex items-center gap-1.5">
+            <span className="flex items-center gap-step-1">
               Sectors
               <TextWithTooltip
                 text={
@@ -669,11 +669,11 @@ const ComparisonPage: React.FC = () => {
       <>
         {/* ── Benchmark Metrics (badge arrays) ── */}
         <div
-          className="grid gap-x-6 mt-8"
+          className="grid gap-x-step-4 mt-step-5"
           style={{ gridTemplateColumns: `repeat(${n}, 1fr)` }}
         >
           <SectionHeading>
-            <span className="flex items-center gap-1.5">
+            <span className="flex items-center gap-step-1">
               Benchmark Metrics
               <TextWithTooltip
                 text={
@@ -730,18 +730,18 @@ const ComparisonPage: React.FC = () => {
   ];
 
   const colClass =
-    n === 2 ? "grid grid-cols-2 gap-6" : "grid grid-cols-3 gap-6";
+    n === 2 ? "grid grid-cols-2 gap-gutter" : "grid grid-cols-3 gap-gutter";
 
   return (
-    <div className="container mx-auto px-4 py-8">
+    <div className="container mx-auto px-step-3 py-step-5 md:py-step-7">
       {/* Back link */}
       <Link
         to="/pathway"
-        className="inline-flex items-center text-rmigray-600 hover:text-energy-700 mb-6 transition-colors"
+        className="inline-flex items-center text-rmigray-600 hover:text-energy-700 mb-step-4 transition-colors"
       >
         <ArrowLeft
           size={16}
-          className="mr-1"
+          className="mr-micro-2"
         />
         Back to pathways
       </Link>

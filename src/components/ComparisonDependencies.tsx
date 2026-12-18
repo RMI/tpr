@@ -32,7 +32,7 @@ interface ComparisonDependenciesProps {
 }
 
 const EmptyState: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <div className="rounded-lg border border-neutral-200 bg-neutral-50 p-6 text-rmigray-600">
+  <div className="rounded-lg border border-neutral-200 bg-neutral-50 p-step-4 text-rmigray-600">
     <p className="text-body-01">{children}</p>
   </div>
 );
@@ -78,14 +78,14 @@ const ComparisonDependencies: React.FC<ComparisonDependenciesProps> = ({
 
   return (
     <div
-      className="grid gap-x-6"
+      className="grid gap-x-step-4"
       style={{ gridTemplateColumns: `repeat(${n}, 1fr)` }}
     >
       {hasEmptyColumn &&
         pathways.map((pathway, idx) => (
           <div
             key={pathway.id}
-            className="pb-3 min-w-0"
+            className="pb-step-2 min-w-0"
           >
             {rowsByPathway[idx].length === 0 && (
               <p className="text-body-compact-01 italic text-rmigray-600">
@@ -99,7 +99,7 @@ const ComparisonDependencies: React.FC<ComparisonDependenciesProps> = ({
         <React.Fragment key={name}>
           {/* Single label above all pathway cells */}
           <div
-            className="pt-3 pb-1"
+            className="pt-step-2 pb-micro-2"
             style={{ gridColumn: "1 / -1" }}
           >
             <p className="text-eyebrow-01 text-rmigray-500">{name}</p>
@@ -111,7 +111,7 @@ const ComparisonDependencies: React.FC<ComparisonDependenciesProps> = ({
             return (
               <div
                 key={pathway.id}
-                className="pb-3 min-w-0"
+                className="pb-step-2 min-w-0"
               >
                 {/* Blank under the column note: the note already explains it. */}
                 {rows.length === 0 ? null : matches.length === 0 ? (
@@ -122,10 +122,10 @@ const ComparisonDependencies: React.FC<ComparisonDependenciesProps> = ({
                   matches.map((d, i) => (
                     <div
                       key={i}
-                      className={i > 0 ? "mt-3" : undefined}
+                      className={i > 0 ? "mt-step-2" : undefined}
                     >
                       <EvidenceBadge value={d.evidence_type} />
-                      <p className="mt-1.5 text-body-01 text-rmigray-700">
+                      <p className="mt-step-1 text-body-01 text-rmigray-700">
                         {d.dependency_description}
                       </p>
                     </div>
