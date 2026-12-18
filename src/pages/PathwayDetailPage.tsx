@@ -212,6 +212,8 @@ const PathwayDetailPage: React.FC = () => {
       <div className="container mx-auto px-4 py-8 flex justify-center items-center min-h-[60vh]">
         {/* Keeps a title in the tab while the pathway loads. */}
         <PageMeta />
+        {/* The page's heading while it loads; the pathway's own replaces it (#1209). */}
+        <h1 className="sr-only">Loading pathway</h1>
         <div className="animate-pulse">
           <div className="h-8 bg-neutral-100 rounded w-96 mb-4"></div>
           <div className="h-4 bg-neutral-100 rounded w-64 mb-8"></div>

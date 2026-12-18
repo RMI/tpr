@@ -291,6 +291,24 @@ describe("PathwayDetailPage — unknown pathway", () => {
   );
 
   it(
+    "has a page heading while the pathway loads (#1209)",
+    async () => {
+      await mountDetailPage("detail-a");
+
+      // The page waits 300 ms before showing the pathway.
+      expect(
+        screen.getByRole("heading", { level: 1, name: "Loading pathway" }),
+      ).toBeInTheDocument();
+      await geographiesPanel();
+      expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+      expect(
+        screen.queryByRole("heading", { name: "Loading pathway" }),
+      ).toBeNull();
+    },
+    TEST_TIMEOUT,
+  );
+
+  it(
     "leaves a real pathway indexable",
     async () => {
       await mountDetailPage("detail-a");
