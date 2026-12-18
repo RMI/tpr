@@ -39,6 +39,17 @@ const fixtures = [
     // Assumptions & Dependencies table renders whichever tab is open.
     dependencies: [],
   },
+  // Offered only as replacements for retired pathways (#1202); never mounted.
+  {
+    id: "detail-b",
+    name: { full: "Detail Pathway B", short: "B" },
+    sectors: [{ name: "Power" }],
+  },
+  {
+    id: "detail-steel",
+    name: { full: "Detail Pathway Steel", short: "S" },
+    sectors: [{ name: "Steel" }],
+  },
 ] as const;
 
 const retiredFixtures = new Map([
@@ -49,6 +60,22 @@ const retiredFixtures = new Map([
       explanation: "Choose a model:",
       // One replacement the build shows, one it doesn't.
       replacements: ["detail-a", "not-in-this-build"],
+    },
+  ],
+  [
+    "old-pair",
+    {
+      heading: "This scenario is now published per model",
+      explanation: "Choose a model:",
+      replacements: ["detail-a", "detail-b"],
+    },
+  ],
+  [
+    "old-no-common-sector",
+    {
+      heading: "This pathway has been retired",
+      explanation: "These share no sector.",
+      replacements: ["detail-a", "detail-steel"],
     },
   ],
   [
@@ -247,9 +274,40 @@ describe("PathwayDetailPage — unknown pathway", () => {
       expect(links[0]).toHaveTextContent("Detail Pathway A");
       expect(links[0]).toHaveAttribute("href", "/pathway/detail-a");
       expect(
+        screen.queryByRole("link", { name: "Compare them side by side" }),
+      ).toBeNull();
+      expect(
         screen.queryByRole("heading", { name: "Pathway Not Found" }),
       ).toBeNull();
       expect(robotsMeta()).toHaveAttribute("content", "noindex");
+    },
+    TEST_TIMEOUT,
+  );
+
+  it(
+    "links to a side-by-side comparison of the replacements",
+    async () => {
+      await mountDetailPage("old-pair");
+
+      const link = await screen.findByRole(
+        "link",
+        { name: "Compare them side by side" },
+        WAIT,
+      );
+      expect(link).toHaveAttribute("href", "/compare?ids=detail-a,detail-b");
+    },
+    TEST_TIMEOUT,
+  );
+
+  it(
+    "offers no comparison when the replacements share no sector",
+    async () => {
+      await mountDetailPage("old-no-common-sector");
+
+      await screen.findByText("These share no sector.", {}, WAIT);
+      expect(
+        screen.queryByRole("link", { name: "Compare them side by side" }),
+      ).toBeNull();
     },
     TEST_TIMEOUT,
   );

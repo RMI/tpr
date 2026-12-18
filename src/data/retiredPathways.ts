@@ -3,9 +3,14 @@
  * a short explanation and the pathways to offer instead (#1202).
  *
  * The detail page shows this on its not-found view, so that someone following
- * an old link or search result learns what happened and where to go. Once
- * #1198 decides where each old address should redirect, the redirects go in
- * staticwebapp.config.json and these entries can be removed.
+ * an old link or search result learns what happened and where to go.
+ *
+ * This is the permanent answer for these addresses, not a stopgap: #1198
+ * decided against redirects. A redirect to one NGFS model would quietly swap
+ * the numbers someone bookmarked, since the three models give different
+ * results; and nothing in the newer Malaysia report replaces MAP or MAP1.
+ * Keep these entries while the old addresses may still be linked from
+ * elsewhere. The page stays noindex, so search engines drop them meanwhile.
  */
 export interface RetiredPathway {
   /** Heading of the notice. */
@@ -19,7 +24,7 @@ export interface RetiredPathway {
 const NGFS_MODELS = ["GCAM", "MESSAGE", "REMIND"] as const;
 
 // The 2026-12-08 release replaced each NGFS Phase V scenario with one pathway
-// per model. `NGFS-B2DS-2024` became `NGFS-B2C-*` (to be confirmed in #1198).
+// per model. `NGFS-B2DS-2024` became `NGFS-B2C-*` (confirmed in #1198).
 function splitByModel(scenarioName: string, newCode: string): RetiredPathway {
   return {
     heading: "This scenario is now published per model",
