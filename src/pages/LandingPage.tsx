@@ -7,6 +7,7 @@ import {
   secondaryCtaOnDarkClass,
 } from "../components/buttonStyles";
 import { HeaderBrand } from "../components/Header";
+import PageMeta from "../components/PageMeta";
 import CoverageMap from "../components/CoverageMap";
 import {
   BENCHMARK_SECTORS_TEXT,
@@ -155,6 +156,7 @@ const LandingPage: React.FC = () => {
 
   return (
     <div className="bg-gray-50">
+      <PageMeta />
       {/* Hero */}
       <div className="relative overflow-x-hidden">
         <div className="absolute inset-0 bg-rmiblue-800/100" />

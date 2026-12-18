@@ -54,6 +54,14 @@ describe("PathwaySearch component", () => {
     expect(pathwayCards).toHaveLength(expectedCards);
   });
 
+  it("has one page heading, for screen readers and search engines (#1209)", () => {
+    renderPathwaySearch();
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Find pathways" }),
+    ).toBeInTheDocument();
+  });
+
   /*
     The agreed deviation on the result total ("Found N pathways" counts records,
     not cards) needed no code change: `pathwaysNumber` was already

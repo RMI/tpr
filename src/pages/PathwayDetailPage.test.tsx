@@ -224,7 +224,11 @@ describe("PathwayDetailPage — unknown pathway", () => {
     async () => {
       await mountDetailPage("no-such-pathway");
 
-      await screen.findByRole("heading", { name: "Pathway Not Found" }, WAIT);
+      await screen.findByRole(
+        "heading",
+        { level: 1, name: "Pathway Not Found" },
+        WAIT,
+      );
       expect(robotsMeta()).toHaveAttribute("content", "noindex");
     },
     TEST_TIMEOUT,
@@ -259,9 +263,47 @@ describe("PathwayDetailPage — unknown pathway", () => {
     async () => {
       await mountDetailPage("old-orphan");
 
-      await screen.findByRole("heading", { name: "Pathway Not Found" }, WAIT);
+      await screen.findByRole(
+        "heading",
+        { level: 1, name: "Pathway Not Found" },
+        WAIT,
+      );
       expect(screen.queryByText("Nothing replaces it here.")).toBeNull();
       expect(robotsMeta()).toHaveAttribute("content", "noindex");
+    },
+    TEST_TIMEOUT,
+  );
+
+  it(
+    "titles a pathway page with its name, publisher and year (#1206)",
+    async () => {
+      await mountDetailPage("detail-a");
+
+      await geographiesPanel();
+      expect(document.title).toBe(
+        "Detail Pathway A (PubA, 2024) | Transition Pathways Repository",
+      );
+      expect(
+        document.head.querySelector('link[rel="canonical"]'),
+      ).toHaveAttribute("href", "https://pathways.rmi.org/pathway/detail-a");
+    },
+    TEST_TIMEOUT,
+  );
+
+  it(
+    "has a page heading while the pathway loads (#1209)",
+    async () => {
+      await mountDetailPage("detail-a");
+
+      // The page waits 300 ms before showing the pathway.
+      expect(
+        screen.getByRole("heading", { level: 1, name: "Loading pathway" }),
+      ).toBeInTheDocument();
+      await geographiesPanel();
+      expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+      expect(
+        screen.queryByRole("heading", { name: "Loading pathway" }),
+      ).toBeNull();
     },
     TEST_TIMEOUT,
   );

@@ -1,4 +1,5 @@
 import React from "react";
+import PageMeta from "./PageMeta";
 
 type PageHeaderProps = {
   title: string;
@@ -6,6 +7,11 @@ type PageHeaderProps = {
   subtitle?: string;
   /** Intro prose for the page as a whole. Omitted on the Updates page. */
   children?: React.ReactNode;
+  /**
+   * Description for search results and link previews (#1206). Defaults to
+   * the subtitle; give one where there is no subtitle.
+   */
+  description?: string;
 };
 
 /**
@@ -33,13 +39,21 @@ type PageHeaderProps = {
  *
  * Note this `<header>` renders inside App's `<main>`, so it does not take
  * `role="banner"` and cannot collide with `Header`, which does.
+ *
+ * It also sets the page's title and search description (PageMeta) from the
+ * title and subtitle, so a page using it needs no PageMeta of its own.
  */
 const PageHeader: React.FC<PageHeaderProps> = ({
   title,
   subtitle,
   children,
+  description,
 }) => (
   <header className="border-b border-neutral-200 bg-white">
+    <PageMeta
+      title={title}
+      description={description ?? subtitle}
+    />
     <div className="container mx-auto px-4 py-10 md:py-14">
       <div className="max-w-3xl">
         <h1 className="text-3xl font-bold tracking-tight text-rmigray-800 md:text-4xl">

@@ -3,6 +3,7 @@ import PathwayCard from "../components/PathwayCard";
 import EditionsModal from "../components/EditionsModal";
 import SearchSection from "../components/SearchSection";
 import ComparisonRibbon from "../components/ComparisonRibbon";
+import PageMeta from "../components/PageMeta";
 import { pathwayMetadata } from "../data/pathwayMetadata";
 import { filterPathways } from "../utils/searchUtils";
 import { SearchFilters, PathwayMetadataType } from "../types";
@@ -139,6 +140,13 @@ const PathwaySearch: React.FC = () => {
 
   return (
     <div className="container mx-auto px-4 py-8 bg-gray-50">
+      {/* The page's heading, for screen readers and search engines (#1209):
+          the search bar below is the visible start of the page. */}
+      <h1 className="sr-only">Find pathways</h1>
+      <PageMeta
+        title="Find pathways"
+        description="Search and filter every transition pathway and scenario in the Transition Pathways Repository, and compare them side by side."
+      />
       <div
         ref={searchSectionRef}
         className={`sticky rounded-lg top-(--env-banner-height) z-10 bg-gray-50 inset-x-0 transition-shadow duration-200 ${isSticky ? "shadow-md" : ""}`}
