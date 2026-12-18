@@ -45,12 +45,18 @@ describe("seoMeta (#1206)", () => {
 
   it("describes a pathway as a scenario, ending its summary with one full stop", () => {
     expect(pathwayPageDescription(pathway)).toBe(
-      "Normative global 1.5°C pathway reaching net zero CO2 by 2050. Assumptions, scope and data for this PA scenario (2025).",
+      "Normative global 1.5°C pathway reaching net zero CO2 by 2050. Assumptions, scope and data for this scenario.",
     );
     const withStop = { ...pathway, description: "Ends with a stop." };
     expect(pathwayPageDescription(withStop)).toMatch(
       /^Ends with a stop\. Assumptions/,
     );
+  });
+
+  it("stays within what search results show for the longest summary the schema allows", () => {
+    // pathwayMetadata.v2.json: description maxLength 100, ending in "."
+    const longest = { ...pathway, description: "x".repeat(99) + "." };
+    expect(pathwayPageDescription(longest).length).toBeLessThanOrEqual(160);
   });
 
   it("always points the canonical address at the production site", () => {
