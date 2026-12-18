@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useParams, Link } from "react-router";
 import Markdown from "../components/Markdown";
 import { pathwayMetadata } from "../data/pathwayMetadata";
+import { RETIRED_PATHWAYS } from "../data/retiredPathways";
 import { PathwayMetadataType, PathwayScopeSelection } from "../types";
 import BadgeArray, { BadgeVariant } from "../components/BadgeArray";
 import { Tabs, TabPanel, useActiveTab, TabDef } from "../components/Tabs";
@@ -218,6 +219,17 @@ const PathwayDetailPage: React.FC = () => {
   }
 
   if (!pathway) {
+    // A removed pathway that people may still reach from old links (#1202):
+    // say what happened and offer the pathways that replace it. Only offer
+    // replacements this build shows; with none left, fall back to the plain
+    // not-found message.
+    const retired = id === undefined ? undefined : RETIRED_PATHWAYS.get(id);
+    const replacements = (retired?.replacements ?? []).flatMap((rid) => {
+      const p = pathwayMetadata.find((s) => s.id === rid);
+      return p ? [p] : [];
+    });
+    const notice = replacements.length > 0 ? retired : undefined;
+
     return (
       <div className="container mx-auto px-4 py-8 text-center">
         {/* The host answers with status 200, so keep this out of search
@@ -226,12 +238,37 @@ const PathwayDetailPage: React.FC = () => {
           name="robots"
           content="noindex"
         />
-        <h2 className="text-2xl font-bold text-rmigray-800 mb-4">
-          Pathway Not Found
-        </h2>
-        <p className="text-rmigray-600 mb-6">
-          The pathway you're looking for doesn't exist or has been removed.
-        </p>
+        {notice ? (
+          <>
+            <h2 className="text-2xl font-bold text-rmigray-800 mb-4">
+              {notice.heading}
+            </h2>
+            <p className="text-rmigray-600 mb-4 max-w-2xl mx-auto">
+              {notice.explanation}
+            </p>
+            <ul className="mb-6 space-y-2">
+              {replacements.map((p) => (
+                <li key={p.id}>
+                  <Link
+                    to={`/pathway/${encodeURIComponent(p.id)}`}
+                    className="text-energy-700 underline underline-offset-2 hover:text-energy-800"
+                  >
+                    {p.name.full}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : (
+          <>
+            <h2 className="text-2xl font-bold text-rmigray-800 mb-4">
+              Pathway Not Found
+            </h2>
+            <p className="text-rmigray-600 mb-6">
+              The pathway you're looking for doesn't exist or has been removed.
+            </p>
+          </>
+        )}
         <Link
           to="/pathway"
           className="inline-flex items-center px-4 py-2 bg-energy text-white rounded-md hover:bg-energy-700 transition-colors duration-200"
