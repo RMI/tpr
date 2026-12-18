@@ -13,7 +13,13 @@ import { SITE_ORIGIN, STATIC_PATHS } from "./sitemap.ts";
 /** Files the build writes, outside public/: sitemap.xml and the data index. */
 const GENERATED_FILES: readonly string[] = ["/sitemap.xml", "/data/index.json"];
 
-/** A pathway page, `/pathway/<id>`. Which ids exist is data, not checked here. */
+/**
+ * A pathway page, `/pathway/<id>`. Only the address's shape is checked here,
+ * not that the id exists: that would make this test read pathway data, and a
+ * content edit must never fail on llms.txt. A live pathway's address is
+ * guarded instead by `npm run check:pathway-ids`, which fails if one goes
+ * missing without a redirect, so a live example in llms.txt keeps working.
+ */
 const PATHWAY_PAGE = /^\/pathway\/[^/]+$/;
 
 function sitePaths(text: string): string[] {
