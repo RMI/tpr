@@ -2,9 +2,11 @@
 import { promises as fs } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import type { FileEntry } from "../src/utils/validateData.ts";
+import type {
+  FileEntry,
+  ValidationProblem,
+} from "../src/utils/validateData.ts";
 import { validateFilesBySchema } from "../src/utils/validateData.ts";
-import { decideIncludeInvalid } from "../src/utils/loadData.ts";
 import pathwayMetadataV2 from "../src/schema/pathwayMetadata.v2.json" with { type: "json" };
 import pathwayTimeseriesV2 from "../src/schema/pathwayTimeseries.v2.json" with { type: "json" };
 import { commonSchemas } from "../src/schema/common/index.ts";
@@ -37,10 +39,22 @@ export async function run(dir: string) {
   const jsonFiles = await getJsonFilesRecursive(dir);
   console.log(`Checking ${jsonFiles.length} JSON file(s) under ${dir}`);
 
+  // A file that does not parse is reported like any other problem, so one
+  // run lists every broken file instead of stopping at the first with a stack
+  // trace. It is fatal in every mode: see shouldFail.
   const entries: FileEntry[] = [];
+  const unparseable: CheckProblem[] = [];
   for (const file of jsonFiles) {
     const raw = await fs.readFile(file, "utf8");
-    entries.push({ name: file, data: JSON.parse(raw) });
+    try {
+      entries.push({ name: file, data: JSON.parse(raw) as unknown });
+    } catch (e) {
+      unparseable.push({
+        name: file,
+        errors: [`not valid JSON: ${(e as Error).message}`],
+        unparseable: true,
+      });
+    }
   }
 
   // Only the current document schemas route files. A file whose $schema names
@@ -65,16 +79,24 @@ export async function run(dir: string) {
     }))
     .filter((p) => p.errors.length > 0);
 
-  // Timeseries rows name a geography and segments that must match the
+  // Timeseries rows name a geography, sector and segments that must match the
   // pathway's metadata, which lives in other files -- see
-  // src/utils/validateTimeseries.ts.
-  const metadataGeographyById = new Map(
-    valid
-      .filter((r) => r.schemaId === PATHWAY_METADATA_V2_ID)
-      .map((r) => {
-        const doc = r.data as PathwayMetadataV2;
-        return [doc.id, doc.geography] as const;
-      }),
+  // src/utils/validateTimeseries.ts. Schema-invalid metadata counts too: the
+  // metadata file fails the check anyway, so this only means its timeseries is
+  // judged on its own rows rather than reported as unmatched.
+  const metadataScopeById = new Map(
+    [...valid, ...invalid]
+      .map((r) => r.data)
+      .filter(
+        (data): data is PathwayMetadataV2 =>
+          isRecord(data) &&
+          data.$schema === PATHWAY_METADATA_V2_ID &&
+          typeof data.id === "string",
+      )
+      .map((doc) => [
+        doc.id,
+        { geography: doc.geography, sectors: doc.sectors },
+      ]),
   );
   const timeseriesProblems = valid
     .filter((r) => r.schemaId === PATHWAY_TIMESERIES_V2_ID)
@@ -82,42 +104,86 @@ export async function run(dir: string) {
       name: r.name,
       errors: validateTimeseries(
         r.data as PathwayTimeseriesV2,
-        metadataGeographyById,
+        metadataScopeById,
       ),
     }))
     .filter((p) => p.errors.length > 0);
 
   const crossFileProblems = [...scopeProblems, ...timeseriesProblems];
   const badNames = new Set(crossFileProblems.map((p) => p.name));
+  const problems: CheckProblem[] = [
+    ...unparseable,
+    ...[...invalid, ...crossFileProblems].map((p) => ({
+      ...p,
+      timeseries: isTimeseriesProblem(p, timeseriesProblems),
+    })),
+  ];
   return {
     dir,
     validCount: valid.filter((r) => !badNames.has(r.name)).length,
-    invalid: [...invalid, ...crossFileProblems],
-    unroutableCount: invalid.filter((p) => p.unroutable).length,
+    invalid: problems,
+    unroutableCount: problems.filter((p) => p.unroutable).length,
+    timeseriesCount: problems.filter((p) => p.timeseries).length,
+    unparseableCount: unparseable.length,
   };
+}
+
+/**
+ * A problem with one file. `timeseries` marks an invalid timeseries file and
+ * `unparseable` a file that is not JSON at all; like an unroutable one, both
+ * fail the check in every mode: see shouldFail.
+ */
+export type CheckProblem = ValidationProblem & {
+  timeseries?: boolean;
+  unparseable?: boolean;
+};
+
+function isRecord(v: unknown): v is Record<string, unknown> {
+  return typeof v === "object" && v !== null && !Array.isArray(v);
+}
+
+function isTimeseriesProblem(
+  p: ValidationProblem,
+  timeseriesProblems: readonly { name: string }[],
+): boolean {
+  if (p.unroutable) return false;
+  if (timeseriesProblems.some((t) => t.name === p.name)) return true;
+  return isRecord(p.data) && p.data.$schema === PATHWAY_TIMESERIES_V2_ID;
 }
 
 /**
  * Whether the check fails.
  *
- * Schema errors fail only in strict mode: CI runs lenient everywhere but
- * `production` and `next` so an invalid pathway can still be previewed with
- * VITE_INCLUDE_INVALID (#449). A file no schema accepts gets nothing from that
- * leniency -- the app loads only documents on the current schemas, so it can
- * never be shown, valid or not -- so it fails in every mode.
+ * Any problem fails it:
+ *
+ * - A schema-invalid pathway file. The app leaves it out, so it would
+ *   silently disappear from every deploy.
+ * - A file no schema accepts. The app loads only documents on the current
+ *   schemas, so it can never be shown, valid or not.
+ * - An invalid timeseries file. Nothing filters timeseries by validity:
+ *   scripts/build-timeseries-files.ts publishes every one, so an invalid file
+ *   would either go out as it is -- to production too -- or stop the build
+ *   with a stack trace (#1118).
+ * - A file that is not valid JSON. Vite cannot import it, so it breaks the
+ *   app build outright, and build:timeseries stops on it too (#1121).
  */
 export function shouldFail(opts: {
-  strict: boolean;
   invalid: number;
   unroutable: number;
+  timeseries: number;
+  unparseable: number;
 }): boolean {
-  return opts.unroutable > 0 || (opts.strict && opts.invalid > 0);
+  return (
+    opts.unroutable > 0 ||
+    opts.timeseries > 0 ||
+    opts.unparseable > 0 ||
+    opts.invalid > 0
+  );
 }
 
 async function main() {
   const args = process.argv.slice(2);
   const dirs = args.length ? args : ["src/data"]; // default if none provided
-  const strict = !decideIncludeInvalid();
   const inCI =
     String(process.env.GITHUB_ACTIONS || "").toLowerCase() === "true";
   const level = String(
@@ -128,6 +194,8 @@ async function main() {
   let totalValid = 0;
   let totalInvalid = 0;
   let totalUnroutable = 0;
+  let totalTimeseries = 0;
+  let totalUnparseable = 0;
   let filesWithIssues = 0;
 
   const results = await Promise.all(dirs.map(run));
@@ -137,6 +205,8 @@ async function main() {
     totalValid += r.validCount;
     totalInvalid += r.invalid.length;
     totalUnroutable += r.unroutableCount;
+    totalTimeseries += r.timeseriesCount;
+    totalUnparseable += r.unparseableCount;
 
     if (r.invalid.length === 0) {
       console.log(`✔ ${r.dir}: OK (${r.validCount} items)`);
@@ -157,7 +227,8 @@ async function main() {
       const file = p.name;
       const errs = p.errors.slice(0, 50);
       // Always an error: see shouldFail.
-      const level = "unroutable" in p && p.unroutable ? "error" : annotate;
+      const level =
+        p.unroutable || p.timeseries || p.unparseable ? "error" : annotate;
       for (const e of errs) {
         console.log(`::${level} file=${file}::${e}`);
       }
@@ -188,7 +259,9 @@ async function main() {
       `| Directories checked | ${dirs.length} |`,
       `| Valid items | ${totalValid} |`,
       `| Files with issues | ${filesWithIssues} |`,
-      `| Files no schema accepts (always fatal) | ${totalUnroutable} |`,
+      `| Files no schema accepts | ${totalUnroutable} |`,
+      `| Invalid timeseries files | ${totalTimeseries} |`,
+      `| Files that are not valid JSON | ${totalUnparseable} |`,
       `| Annotation level | ${annotate.toUpperCase()} |`,
       ``,
       filesWithIssues > 0
@@ -205,12 +278,29 @@ async function main() {
 
   if (totalUnroutable > 0) {
     console.error(
-      `✖ ${totalUnroutable} file(s) have a $schema no schema accepts. The app never loads these, so this fails the check even when invalid data is allowed.`,
+      `✖ ${totalUnroutable} file(s) have a $schema no schema accepts. The app never loads these.`,
+    );
+  }
+
+  if (totalTimeseries > 0) {
+    console.error(
+      `✖ ${totalTimeseries} timeseries file(s) are invalid. The build publishes every timeseries file, valid or not.`,
+    );
+  }
+
+  if (totalUnparseable > 0) {
+    console.error(
+      `✖ ${totalUnparseable} file(s) are not valid JSON. The app build cannot import them.`,
     );
   }
 
   if (
-    shouldFail({ strict, invalid: totalInvalid, unroutable: totalUnroutable })
+    shouldFail({
+      invalid: totalInvalid,
+      unroutable: totalUnroutable,
+      timeseries: totalTimeseries,
+      unparseable: totalUnparseable,
+    })
   ) {
     process.exit(1);
   }

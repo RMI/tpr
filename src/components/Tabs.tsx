@@ -150,8 +150,9 @@ interface TabPanelProps {
 }
 
 /**
- * The panel for one tab. Hidden (and its children unmounted) unless active, so
- * inactive tabs cost nothing and only the active tab's content is in the DOM.
+ * The panel for one tab. Every panel's content stays in the DOM and inactive
+ * panels are only `hidden`, so search engines and AI tools that render the page
+ * see the text of every tab on first load, not just the active one.
  */
 export const TabPanel: React.FC<TabPanelProps> = ({
   id,
@@ -174,7 +175,7 @@ export const TabPanel: React.FC<TabPanelProps> = ({
       hidden={!selected}
       className={className}
     >
-      {selected ? children : null}
+      {children}
     </div>
   );
 };

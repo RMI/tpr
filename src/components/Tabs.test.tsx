@@ -66,8 +66,9 @@ describe("Tabs", () => {
       "true",
     );
     expect(screen.getByText("Panel One")).toBeVisible();
-    // Inactive panels unmount their children entirely.
-    expect(screen.queryByText("Panel Two")).not.toBeInTheDocument();
+    // Inactive panels keep their content in the DOM, hidden, so crawlers that
+    // render the page see every tab's text.
+    expect(screen.getByText("Panel Two")).not.toBeVisible();
   });
 
   it("switches the visible panel on click", () => {
@@ -78,7 +79,7 @@ describe("Tabs", () => {
       "true",
     );
     expect(screen.getByText("Panel Two")).toBeVisible();
-    expect(screen.queryByText("Panel One")).not.toBeInTheDocument();
+    expect(screen.getByText("Panel One")).not.toBeVisible();
   });
 
   it("wires aria-controls / aria-labelledby between tab and panel", () => {

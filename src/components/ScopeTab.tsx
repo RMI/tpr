@@ -239,7 +239,11 @@ export function featureSegments(
 ): ScopeSegment[] {
   const requested = resolution.requestedScope;
   if (resolution.status === "unavailable") {
-    const tooltip = "Nothing is recorded for this pathway at any scope.";
+    // A forbidden sector with nothing across sectors: the badge says "Not
+    // applicable", so the tab must not say nothing was recorded (#1108).
+    const tooltip = resolution.notApplicableSector
+      ? `${featureLabel} does not apply to the ${resolution.notApplicableSector} sector.`
+      : "Nothing is recorded for this pathway at any scope.";
     return [
       { label: sectorName(requested.sector), tone: "match", tooltip },
       { label: geographyName(requested.geography), tone: "match", tooltip },

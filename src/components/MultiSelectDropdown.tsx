@@ -1,6 +1,7 @@
 import React from "react";
 import type { FacetMode } from "../utils/searchUtils";
 import clsx from "clsx";
+import type { LucideIcon } from "lucide-react";
 import DropdownFacetShell from "./DropdownFacetShell";
 
 export type Option<T extends string | number = string> = {
@@ -11,6 +12,8 @@ export type Option<T extends string | number = string> = {
 
 type Props<T extends string | number = string> = {
   label?: string;
+  /** Optional small icon shown before the label */
+  icon?: LucideIcon;
   options: Option<T>[];
   value?: T | T[] | null | undefined; // Accept null/undefined; emit T[] via onChange
   onChange: (next: T[]) => void;
@@ -33,6 +36,7 @@ export default function MultiSelectDropdown<
   T extends string | number = string,
 >({
   label,
+  icon,
   options,
   value,
   onChange,
@@ -92,6 +96,7 @@ export default function MultiSelectDropdown<
   return (
     <DropdownFacetShell
       label={displayLabel}
+      icon={icon}
       active={isActive}
       summary={summary}
       onClear={clear}

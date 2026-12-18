@@ -1,3 +1,4 @@
+import type { LucideIcon } from "lucide-react";
 import DropdownFacetShell from "./DropdownFacetShell";
 import NumericRange from "./NumericRange";
 
@@ -9,6 +10,8 @@ type RangeValue = {
 
 type Props = {
   label: string;
+  /** Optional small icon shown before the label */
+  icon?: LucideIcon;
   minBound: number;
   maxBound: number;
   step: number;
@@ -29,6 +32,7 @@ function buildSummary(v: RangeValue): string {
 
 export default function NumericRangeDropdown({
   label,
+  icon,
   minBound,
   maxBound,
   step,
@@ -45,6 +49,7 @@ export default function NumericRangeDropdown({
   return (
     <DropdownFacetShell
       label={label}
+      icon={icon}
       active={active}
       summary={summary}
       onClear={() => onChange(null)}

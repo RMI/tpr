@@ -27,12 +27,28 @@
       "short": "CCC"
     },
     {
+      "full": "Department for Energy Security and Net Zero",
+      "short": "DESNZ"
+    },
+    {
       "full": "Electricity and Renewable Energy Authority in Viet Nam, Danish Energy Agency",
       "short": "VN EREA, DEA"
     },
     {
+      "full": "Energy Systems Catapult",
+      "short": "ESC"
+    },
+    {
       "full": "European Commission, Joint Research Centre",
       "short": "JRC"
+    },
+    {
+      "full": "European Network of Transmission System Operators for Electricity, European Network of Transmission System Operators for Gas",
+      "short": "ENTSO-E, ENTSOG"
+    },
+    {
+      "full": "Federal Ministry for Economic Affairs and Climate Action",
+      "short": "BMWK"
     },
     {
       "full": "Indonesia Just Energy Transition Partnership Secretariat",
@@ -51,8 +67,16 @@
       "short": "IEA"
     },
     {
+      "full": "Ministry for the Ecological Transition and the Demographic Challenge",
+      "short": "MITECO"
+    },
+    {
       "full": "National Energy System Operator",
       "short": "NESO"
+    },
+    {
+      "full": "Natural Resources Canada",
+      "short": "NRCan"
     },
     {
       "full": "Network of Central Banks and Supervisors for Greening the Financial System",
@@ -60,6 +84,10 @@
     },
     {
       "full": "Philippines Department of Energy"
+    },
+    {
+      "full": "Quantified Carbon, Clean Air Task Force",
+      "short": "QC, CATF"
     },
     {
       "full": "Sustainable Development Solutions Network and ClimateWorks Centre",

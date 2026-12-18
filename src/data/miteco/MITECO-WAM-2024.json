@@ -1,0 +1,423 @@
+{
+  "$schema": "http://pathways.rmi.org/schema/pathwayMetadata.v2.json",
+  "id": "MITECO-WAM-2024",
+  "publication": {
+    "title": {
+      "full": "Integrated National Energy and Climate Plan Update 2023-2030 (PNIEC 2023-2030)"
+    },
+    "publisher": {
+      "full": "Ministry for the Ecological Transition and the Demographic Challenge",
+      "short": "MITECO"
+    },
+    "year": 2024,
+    "city": "Madrid",
+    "links": [
+      {
+        "description": "Report",
+        "url": "https://commission.europa.eu/publications/spain-final-updated-necp-2021-2030-submitted-2024"
+      }
+    ]
+  },
+  "name": {
+    "full": "PNIEC With Additional Measures Scenario",
+    "short": "WAM"
+  },
+  "description": "Spain's updated plan cuts emissions 32% vs 1990: 48% renewables, 81% in power, 12 GW electrolysers.",
+  "geography": {
+    "country": {
+      "ES": ["ES"]
+    }
+  },
+  "pathwayType": "Normative",
+  "modelYearStart": 2019,
+  "modelYearEnd": 2030,
+  "sectors": [
+    {
+      "name": "Land Use",
+      "technologies": []
+    },
+    {
+      "name": "Agriculture",
+      "technologies": []
+    },
+    {
+      "name": "Buildings",
+      "technologies": []
+    },
+    {
+      "name": "Power",
+      "technologies": [
+        "Coal",
+        "Oil",
+        "Gas",
+        "Nuclear",
+        "Hydro",
+        "Wind",
+        "Solar",
+        "Biomass",
+        "Geothermal",
+        "Energy storage",
+        "Other"
+      ]
+    },
+    {
+      "name": "Automotive",
+      "technologies": []
+    },
+    {
+      "name": "Rail",
+      "technologies": []
+    },
+    {
+      "name": "Other",
+      "technologies": []
+    }
+  ],
+  "pathwayDescription": "Ministry for the Ecological Transition and the Demographic Challenge (MITECO) released Integrated National Energy and Climate Plan Update 2023-2030 (PNIEC 2023-2030) in 2024. The plan is Spain's update under the EU Governance Regulation. Its With Additional Measures (WAM) scenario runs from a 2019 base year to 2030 and is compared with a trend scenario. The model minimises costs within the plan's targets, so the split between technologies is indicative. With Existing Measures Scenario is not included in the repository as the report doesn't provide enough sector level information in the 2024 report.\n\nThe pathway meets the plan's targets for 2030: greenhouse gas emissions at least 32% below 1990, 48% renewables in final energy, 81% renewable electricity and 74% renewable hydrogen in industry. Climate neutrality by 2050 is the stated direction but is not modelled. Coal closes around 2025 and nuclear between 2027 and 2035. Renewables reach about 160 GW: solar PV rises from 8 to 76 GW and wind from 25 to 62 GW, including 3 GW offshore. Storage reaches 22.5 GW including solar thermal storage, and interconnection reaches 5 GW with France and 4 GW with Portugal. Its 12 GW of electrolysers add about 50 TWh of demand, so total electricity demand is 90 TWh above 2019. The EU carbon price reaches about €83/t, which makes coal unprofitable.\n\nDemand falls in transport. Car passenger-km drop from 502 to 397 billion, while rail rises from 37 to 67 billion and buses from 43 to 87 billion. Rail freight more than triples, 5.5 million electric vehicles are on the road and transport final energy falls from 37.8 to 27.4 Mtoe. Energy import dependency falls from 73% in 2019 to 50% in 2030.\n\nInvestment totals €308bn over 2021-2030, 28% more than in the 2020 plan: 37% for renewables including hydrogen, 28% for efficiency, 17% for electrification and 17% for networks. Private investors provide 82% and EU funds 13%. Energy-related investment rises from 1.7% of GDP in 2025 to 2.5% in 2030. GDP grows by about 27% over 2020-2030, and net employment is 560,000 jobs higher in 2030 than in the trend scenario.",
+  "metric": [
+    "Emissions Intensity",
+    "Absolute Emissions",
+    "Capacity",
+    "Generation",
+    "Technology Mix"
+  ],
+  "keyFeatures": {
+    "emissionsTrajectory": [
+      {
+        "sector": "across sectors",
+        "geography": "ES",
+        "value": "Moderate decrease"
+      },
+      {
+        "sector": "Power",
+        "geography": "ES",
+        "value": "Significant decrease"
+      }
+    ],
+    "energyEfficiency": [
+      {
+        "sector": "across sectors",
+        "geography": "ES",
+        "value": "Moderate improvement"
+      }
+    ],
+    "energyDemand": [
+      {
+        "sector": "across sectors",
+        "geography": "ES",
+        "value": "Significant decrease"
+      },
+      {
+        "sector": "Power",
+        "geography": "ES",
+        "value": "No information"
+      }
+    ],
+    "electrification": [
+      {
+        "sector": "across sectors",
+        "geography": "ES",
+        "value": "Significant increase"
+      }
+    ],
+    "policyTypes": [
+      {
+        "sector": "across sectors",
+        "geography": "ES",
+        "value": [
+          "Carbon price",
+          "Phaseout dates",
+          "Subsidies",
+          "Target technology shares",
+          "Feed-in tariffs",
+          "Performance standards",
+          "Other"
+        ]
+      },
+      {
+        "sector": "Power",
+        "geography": "ES",
+        "value": ["Not applicable at this scope level"]
+      }
+    ],
+    "technologyCostTrend": [
+      {
+        "sector": "across sectors",
+        "geography": "ES",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "ES",
+        "value": "Not applicable at this scope level"
+      }
+    ],
+    "emissionsScope": [
+      {
+        "sector": "across sectors",
+        "geography": "ES",
+        "value": "CO2e (Kyoto)"
+      },
+      {
+        "sector": "Power",
+        "geography": "ES",
+        "value": "Not applicable at this scope level"
+      }
+    ],
+    "policyAmbition": [
+      {
+        "sector": "across sectors",
+        "geography": "ES",
+        "value": "NDCs, unconditional only"
+      },
+      {
+        "sector": "Power",
+        "geography": "ES",
+        "value": "Not applicable at this scope level"
+      }
+    ],
+    "technologyCostsDetail": [
+      {
+        "sector": "across sectors",
+        "geography": "ES",
+        "value": "No information"
+      },
+      {
+        "sector": "Power",
+        "geography": "ES",
+        "value": "No information"
+      }
+    ],
+    "newTechnologiesIncluded": [
+      {
+        "sector": "across sectors",
+        "geography": "ES",
+        "value": [
+          "CCUS",
+          "Green H2/ammonia",
+          "SAF",
+          "Battery storage",
+          "Other new technologies"
+        ]
+      },
+      {
+        "sector": "Power",
+        "geography": "ES",
+        "value": ["Battery storage", "Other new technologies"]
+      }
+    ],
+    "investmentNeeds": [
+      {
+        "sector": "across sectors",
+        "geography": "ES",
+        "value": "Total investment"
+      },
+      {
+        "sector": "Power",
+        "geography": "ES",
+        "value": "No information"
+      }
+    ]
+  },
+  "coreDrivers": {
+    "policies": "Coal closes around 2025 and nuclear between 2027 and 2035. Targets: 48% renewables in final energy, 81% renewable electricity and 74% renewable hydrogen in industry. By 2030, 160 GW of renewables, 22.5 GW of storage and 12 GW of electrolysers are needed. Auctions have awarded 6.4 GW so far. Recovery Plan funds give subsidies, including for sustainable aviation fuel. Building codes, efficiency obligations, low-emission zones and capacity markets also apply. The EU carbon price reaches 82.8 €/t.",
+    "emissionsTargets": "Greenhouse gas emissions must fall by at least 32% below 1990 levels by 2030, about 55% below 2005, consistent with the EU's 55% reduction objective. Climate neutrality by 2050 is the stated long-term direction but is not modelled.",
+    "technologyCosts": "The model minimises costs within the plan's targets and limits, so unit costs set the technology mix. Solar PV rises from 8 GW to 76 GW and wind from 25 GW to 62 GW by 2030. The plan cites recent cost falls of 85% for solar, 55% for wind and 85% for lithium-ion batteries, and notes that the split between technologies is indicative and depends on costs.",
+    "investmentChange": "Energy-related investment rises from 1.7% of GDP in 2025 to 2.5% in 2030. Total investment of EUR 308 bn over 2021-2030, 28% more than in the 2020 plan, goes to renewables including hydrogen (37%), energy efficiency (28%), electrification (17%) and networks (17%). Low-carbon investment therefore grows as a share of GDP.",
+    "macroeconomicDrivers": "GDP grows by about 27% over 2020-2030 as the economy rebounds from the 2020 contraction, rising from EUR 1,061 bn in 2020 to EUR 1,345 bn in 2030 after falling from EUR 1,197 bn in 2019. Population grows by about 2%. These assumptions set the level of energy demand that the plan's measures act on.",
+    "behavioralShifts": "Passenger transport shifts away from private cars. Car passenger-km fall from 502 billion in 2019 to 397 billion in 2030, while rail rises from 37 to 67 billion and buses from 43 to 87 billion. Rail freight more than triples. Low-emission zones and sustainable urban mobility measures support this shift, and transport final energy use falls from 37.8 to 27.4 Mtoe.",
+    "otherDrivers": "The plan assumes large-scale renewable hydrogen production. Its 12 GW of electrolysers add about 50 TWh of electricity demand by 2030, helping raise total electricity demand by 90 TWh compared with 2019. This drives power capacity well beyond what end-use demand alone would require."
+  },
+  "dependencies": [
+    {
+      "dependency_name": "Policy strategy",
+      "dependency_description": "Reaching 81% renewable electricity and 160 GW of renewables by 2030 depends on the plan's measures. These include renewable auctions, coal closure around 2025, nuclear closures from 2027, 22.5 GW of storage, 12 GW of electrolysers for renewable hydrogen, and capacity markets. Renewable hydrogen adds a second policy lever that raises power demand.",
+      "sector": "Power",
+      "evidence_type": "Qualitative"
+    },
+    {
+      "dependency_name": "Regulatory framework",
+      "dependency_description": "The pace of deployment depends on faster permitting, clear criteria for grid access and connection permits, and electricity market reform with capacity mechanisms. The plan gives grid access priority to projects with the highest benefits. A Decree-law has then been passed to create a basic state regime for acceleration areas, setting minimum environmental criteria to accelerate permitting duration.",
+      "sector": "Power",
+      "evidence_type": "Qualitative"
+    },
+    {
+      "dependency_name": "Market and economics",
+      "dependency_description": "The plan must mobilise EUR 308 bn of investment, 82% of it private and 13% from EU funds. A carbon price of about EUR 83 per tonne makes coal unprofitable and drives its exit around 2025. Capacity markets are intended to secure investment in firm and storage capacity as renewables push down wholesale prices.",
+      "sector": "Power",
+      "evidence_type": "Quantitative"
+    },
+    {
+      "dependency_name": "Public acceptance",
+      "dependency_description": "With renewable capacity growing by about 105 GW, the plan relies on energy communities and citizen participation to build social acceptance. It does not quantify the risk of opposition, but the scale of land-based solar and wind expansion makes acceptance increasingly important.",
+      "sector": "Power",
+      "evidence_type": "Qualitative"
+    },
+    {
+      "dependency_name": "Consumer and client behavior",
+      "dependency_description": "The pathway expects 5.5 million electric vehicles by 2030, along with growing self-consumption and demand-side flexibility to absorb variable output. Final electricity demand rises 16% by 2030, and demand response forms part of the flexibility toolkit alongside storage.",
+      "sector": "Power",
+      "evidence_type": "Qualitative"
+    },
+    {
+      "dependency_name": "Infrastructure and logistics",
+      "dependency_description": "Total electricity demand rises by 90 TWh and renewables reach 81% of generation. This requires storage to triple to 18.9 GW (22.5 GW including solar thermal storage), new transmission lines under the 2021-2026 and 2025-2030 network plans, and interconnection capacity of 5 GW with France and 4 GW with Portugal. The grid operator's hourly dispatch analysis checks supply adequacy.",
+      "sector": "Power",
+      "evidence_type": "Quantitative"
+    },
+    {
+      "dependency_name": "Technology",
+      "dependency_description": "Batteries, floating offshore wind (part of 3 GW of offshore wind) and marine energy are not yet deployed at scale. Electrolysers, at 12 GW, are the largest new source of electricity demand. The plan funds research on batteries and offshore wind, and treats the split between technologies as indicative and dependent on costs.",
+      "sector": "Power",
+      "evidence_type": "Qualitative"
+    },
+    {
+      "dependency_name": "Resource availability",
+      "dependency_description": "Energy import dependency falls from 73% in 2019 to 50% in 2030. However, the plan stresses the need to reduce exposure to supply disruptions of critical materials and equipment for the transition. It also expects lower water availability to reduce hydro output.",
+      "sector": "Power",
+      "evidence_type": "Quantitative"
+    },
+    {
+      "dependency_name": "Environmental impacts and ecosystem services",
+      "dependency_description": "Rising temperatures and declining water resources are projected to reduce hydropower production. The plan proposes demand management as an adaptation response and links the energy plan to the National Adaptation Plan.",
+      "sector": "Power",
+      "evidence_type": "Qualitative"
+    },
+    {
+      "dependency_name": "Labor availability",
+      "dependency_description": "The plan identifies a need for skilled workers to install, operate and maintain new energy infrastructure, and plans training to increase the number of qualified professionals. Coal closures are managed through Just Transition agreements. Net employment rises by 560,000 jobs in 2030 compared with a trend scenario.",
+      "sector": "Power",
+      "evidence_type": "Qualitative"
+    }
+  ],
+  "dataAvailability": {
+    "overall": null,
+    "byMetric": [
+      {
+        "metricName": "Emissions intensity",
+        "sector": "Power",
+        "sectorSegment": ["Power generation"],
+        "geography": ["ES"],
+        "timeResolution": "Other time resolution",
+        "dataFormat": "Tabular",
+        "granularity": ["Scope 1"],
+        "scopeLimitations": "Emission intensity is reported as carbon intensity of electricity and steam production (t CO2e/MWh), with CHP steam inside the boundary. An electricity-only intensity can also be derived from direct emissions and total generation. Emissions intensity covers only Kyoto gas emitted from national generation."
+      },
+      {
+        "metricName": "Absolute Emissions",
+        "sector": "Power",
+        "sectorSegment": ["Power generation"],
+        "geography": ["ES"],
+        "timeResolution": "Other time resolution",
+        "dataFormat": "Tabular",
+        "granularity": ["Scope 1"],
+        "scopeLimitations": "Absolute emissions is provided for production of electricity, with a breakdown between emissions covered by ETS or diffuse separately, and expressed in kt CO2e. Projections for 2025 and 2030 come from the inventory system applied to the energy scenario. Values from 2020 and before are inventory data. Refining and other energy industries are separate."
+      },
+      {
+        "metricName": "Capacity",
+        "sector": "Power",
+        "sectorSegment": ["Power generation", "Energy storage"],
+        "geography": ["ES"],
+        "timeResolution": "Other time resolution",
+        "dataFormat": "Tabular",
+        "granularity": [
+          "Coal",
+          "Oil",
+          "Gas",
+          "Nuclear",
+          "Hydro",
+          "Wind",
+          "Solar",
+          "Biomass",
+          "Energy storage",
+          "Other"
+        ],
+        "scopeLimitations": "Storage combines pumped hydro and batteries with no breakdown, with one additional category solar-thermal storage. Capacity includes self-consumption and electrolyser-dedicated renewables."
+      },
+      {
+        "metricName": "Generation",
+        "sector": "Power",
+        "sectorSegment": ["Power generation", "Energy storage"],
+        "geography": ["ES"],
+        "timeResolution": "Other time resolution",
+        "dataFormat": "Tabular",
+        "granularity": [
+          "Coal",
+          "Oil",
+          "Gas",
+          "Nuclear",
+          "Hydro",
+          "Wind",
+          "Solar",
+          "Biomass",
+          "Geothermal",
+          "Other"
+        ],
+        "scopeLimitations": "Gross generation in GWh, national, including storage output. Generation includes electricity for about 50 TWh of electrolyser and transformation demand. No captive or rooftop split."
+      },
+      {
+        "metricName": "Technology mix",
+        "sector": "Power",
+        "sectorSegment": ["Power generation"],
+        "geography": ["ES"],
+        "timeResolution": "Other time resolution",
+        "dataFormat": "Tabular",
+        "granularity": [
+          "Coal",
+          "Oil",
+          "Gas",
+          "Nuclear",
+          "Hydro",
+          "Wind",
+          "Solar",
+          "Biomass",
+          "Geothermal",
+          "Other"
+        ],
+        "scopeLimitations": "Derived from gross generation including storage output in the total."
+      },
+      {
+        "metricName": "Transmission lines",
+        "sector": "Power",
+        "sectorSegment": ["Transmission and distribution"],
+        "geography": ["ES"],
+        "timeResolution": "Medium-term data point",
+        "dataFormat": "Text",
+        "granularity": ["International connections only"],
+        "scopeLimitations": "Text statements of planned interconnection capacity but no year-by-year series. Network development plans 2021-2026 and 2025-2030 are named without line projections. Transmission and distribution losses are projected in the report."
+      },
+      {
+        "metricName": "Technology cost",
+        "sector": "Power",
+        "sectorSegment": ["Not covered"],
+        "geography": ["Not covered"],
+        "timeResolution": "Not covered",
+        "dataFormat": "Not covered",
+        "granularity": ["Not covered"],
+        "scopeLimitations": "Not covered"
+      },
+      {
+        "metricName": "Investment requirement",
+        "sector": "Power",
+        "sectorSegment": ["Not covered"],
+        "geography": ["Not covered"],
+        "timeResolution": "Not covered",
+        "dataFormat": "Not covered",
+        "granularity": ["Not covered"],
+        "scopeLimitations": "Not covered"
+      },
+      {
+        "metricName": "Asset lifetime",
+        "sector": "Power",
+        "sectorSegment": ["Power generation"],
+        "geography": ["ES"],
+        "timeResolution": "Other time resolution",
+        "dataFormat": "Tabular",
+        "granularity": [
+          "High-carbon assets lifetime face early retirement policy"
+        ],
+        "scopeLimitations": "Coal capacity phased out by 2025 and nuclear capacity halves in 2030, then phase out by 2035. Fuel and gas non-peninsular also halves in 2030. Coal closure is subject to the system operator's security-of-supply check."
+      }
+    ]
+  }
+}

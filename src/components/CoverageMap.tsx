@@ -5,29 +5,23 @@ import type { GeometryCollection, Topology } from "topojson-specification";
 import type { Feature, Geometry } from "geojson";
 import countries from "i18n-iso-countries";
 import type { GeographyCode, PathwayMetadataType } from "../types";
-import { pathwayISOCoverage } from "../utils/geographyUtils";
-import { PLANNED_COVERAGE } from "../content/coverage";
+import { dedicatedCountries, PLANNED_COVERAGE } from "../content/coverage";
 
 export type CoverageTier = "dedicated" | "planned";
 
 // Every country a non-global pathway covers is "dedicated"; the planned
 // countries (src/content/coverage.json, #1036, #1168) fill in the rest. A
 // planned country moves to "dedicated" on its own as soon as a non-global
-// pathway covers it, so that list only needs pruning, not syncing. Countries
-// absent from the map are covered only by global pathways, which publish
-// results for the regions inside their models.
+// pathway covers it; the coverage text follows the same rule
+// (dedicatedCountries). Countries absent from the map are covered only by
+// global pathways, which publish results for the regions inside their models.
 export function coverageTiers(
   pathways: readonly PathwayMetadataType[],
   planned: readonly GeographyCode[] = PLANNED_COVERAGE,
 ): Map<GeographyCode, CoverageTier> {
   const tiers = new Map<GeographyCode, CoverageTier>();
   for (const code of planned) tiers.set(code, "planned");
-  for (const pathway of pathways) {
-    if (pathway.geography?.global) continue;
-    for (const code of pathwayISOCoverage(pathway.geography)) {
-      tiers.set(code, "dedicated");
-    }
-  }
+  for (const code of dedicatedCountries(pathways)) tiers.set(code, "dedicated");
   return tiers;
 }
 

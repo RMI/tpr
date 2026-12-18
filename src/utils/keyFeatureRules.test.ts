@@ -171,6 +171,37 @@ describe("widestSector", () => {
     ).toBe("Power");
   });
 
+  it("ignores Energy efficiency, which is across sectors because it must be (#1108)", () => {
+    // A single-sector pathway must still open on its sector, or the
+    // across-sectors chain never reaches its other fields.
+    expect(
+      widestSector(
+        pathway({
+          sectors: sectors("Power"),
+          keyFeatures: {
+            emissionsTrajectory: [e("Power", "SG", "Minor decrease")],
+            energyEfficiency: [e(ACROSS_SECTORS, "SG", "Moderate improvement")],
+          },
+        }),
+      ),
+    ).toBe("Power");
+  });
+
+  it("is still across sectors when another field records there", () => {
+    // The SDSN Philippines shape.
+    expect(
+      widestSector(
+        pathway({
+          sectors: sectors("Power"),
+          keyFeatures: {
+            emissionsTrajectory: [e(ACROSS_SECTORS, "PH", "Minor decrease")],
+            energyEfficiency: [e(ACROSS_SECTORS, "PH", "No information")],
+          },
+        }),
+      ),
+    ).toBe(ACROSS_SECTORS);
+  });
+
   it("is null for several sectors and no across sectors row (PHDOE-CES1)", () => {
     expect(
       widestSector(
@@ -309,6 +340,22 @@ describe("isForbiddenKeyFeatureSector", () => {
     expect(isForbiddenKeyFeatureSector("emissionsTrajectory", "Power")).toBe(
       false,
     );
+  });
+
+  // Energy use per USD of GDP, and GDP is not split out by sector (#1108).
+  it.each(["Power", "Steel", "Aviation", "Buildings", "A sector added later"])(
+    "forbids Energy efficiency of %s",
+    (sector) => {
+      expect(isForbiddenKeyFeatureSector("energyEfficiency", sector)).toBe(
+        true,
+      );
+    },
+  );
+
+  it("allows Energy efficiency across sectors only", () => {
+    expect(
+      isForbiddenKeyFeatureSector("energyEfficiency", ACROSS_SECTORS),
+    ).toBe(false);
   });
 });
 

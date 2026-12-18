@@ -1,10 +1,6 @@
 import { PathwayMetadataType } from "../types";
 import { FileEntry, unroutableEntries } from "../utils/validateData";
-import {
-  assembleData,
-  decideIncludeInvalid,
-  isViteDev,
-} from "../utils/loadData";
+import { assembleData, isViteDev } from "../utils/loadData";
 import { PATHWAY_TIMESERIES_V2_ID } from "../utils/validateTimeseries";
 import pathwayMetadataSchema from "../schema/pathwayMetadata.v2.json" with { type: "json" };
 import { commonSchemas } from "../schema/common";
@@ -34,8 +30,7 @@ const entries: FileEntry[] = Object.entries(modules)
 //    looks at entries whose `$schema` is exactly the v2 metadata `$id` (see
 //    validateDataCollect): timeseries files are meant to be skipped that way,
 //    but so is a file with a retired v1, mistyped or missing `$schema` -- it is
-//    neither valid nor invalid, so `includeInvalid` does not bring it back.
-//    `npm run schema:check` fails on such a file in every mode; this makes the
+//    neither valid nor invalid. `npm run schema:check` fails on such a file in every mode; this makes the
 //    dev server say why a pathway is missing too. Dev only, like the rest of
 //    isViteDev's diagnostics: silent in production and under test.
 const DOCUMENT_SCHEMA_IDS: ReadonlySet<string> = new Set([
@@ -52,12 +47,15 @@ if (unroutable.length > 0 && isViteDev()) {
   );
 }
 
-// 3) Validate against the v2 metadata schema.
+// 3) Validate against the v2 metadata schema, and leave out any pathway that
+//    fails it. On the dev server, name those pathways, since they would
+//    otherwise silently disappear from the app. `npm run schema:check` fails
+//    on them, so none should reach a deploy.
 export const pathwayMetadata: PathwayMetadataType[] = assembleData(
   entries,
   pathwayMetadataSchema,
   commonSchemas,
   {
-    includeInvalid: decideIncludeInvalid(),
+    warn: isViteDev() ? console.warn : undefined,
   },
 );
