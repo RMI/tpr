@@ -67,12 +67,12 @@ export const StepPageDiscrete: React.FC<StepRendererProps> = ({
 
   return (
     <>
-      <div className="space-y-2">
+      <div className="flex flex-col gap-step-1">
         <h3 className="text-heading-03 text-rmigray-800">{title}</h3>
         {description ? <p className="text-rmigray-600">{description}</p> : null}
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 mt-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-gutter mt-step-2">
         {options.map((option) => {
           const state = computeState(option.value);
           const selected = state === "on";
@@ -81,7 +81,7 @@ export const StepPageDiscrete: React.FC<StepRendererProps> = ({
             <button
               key={option.id}
               onClick={() => handleClick(option.value)}
-              className={`group relative w-full text-left pl-10 pr-4 py-3 min-h-[76px] rounded-lg flex flex-col justify-center gap-2 transition-colors
+              className={`group relative w-full text-left pl-step-6 pr-step-3 py-step-2 min-h-[76px] rounded-lg flex flex-col justify-center gap-step-1 transition-colors
                 focus:outline-none focus-visible:ring-2 focus-visible:ring-energy-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white
                 border-2 ${
                   selected
@@ -103,7 +103,7 @@ export const StepPageDiscrete: React.FC<StepRendererProps> = ({
                 {option.title}
               </div>
               {option.description && (
-                <div className="text-label-01 text-rmigray-600 mt-1">
+                <div className="text-label-01 text-rmigray-600 mt-micro-2">
                   {option.description}
                 </div>
               )}

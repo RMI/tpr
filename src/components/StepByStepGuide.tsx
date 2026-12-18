@@ -225,10 +225,10 @@ const StepByStepGuide: React.FC<StepByStepGuideProps> = ({
   ];
 
   return (
-    <div className="bg-gray-50 p-4 md:p-6">
+    <div className="bg-gray-50 p-step-3 md:p-step-4">
       <div className="max-w-6xl mx-auto">
-        <div className="rounded-lg bg-white border border-neutral-200/70 p-4 md:p-6 shadow-sm">
-          <div className="flex justify-between items-center mb-6">
+        <div className="rounded-lg bg-white border border-neutral-200/70 p-step-3 md:p-step-4 shadow-sm">
+          <div className="flex justify-between items-center mb-step-4">
             <div className="w-12" />
 
             <h2 className="text-heading-04 text-bluespruce text-center mx-auto max-w-prose">
@@ -239,7 +239,7 @@ const StepByStepGuide: React.FC<StepByStepGuideProps> = ({
               {isCollapsed ? (
                 <button
                   onClick={() => setIsCollapsed(false)}
-                  className="flex items-center gap-2 text-energy hover:text-energy-700 whitespace-nowrap flex-shrink-0"
+                  className="flex items-center gap-step-1 text-energy hover:text-energy-700 whitespace-nowrap flex-shrink-0"
                 >
                   <ChevronDown className="h-5 w-5" />
                   <span>Show guide</span>
@@ -261,12 +261,12 @@ const StepByStepGuide: React.FC<StepByStepGuideProps> = ({
               {currentView === "home" ? (
                 <div className="space-y-6">
                   <div className="max-w-5xl mx-auto">
-                    <p className="text-body-01 text-rmigray-600 mb-2">
+                    <p className="text-body-01 text-rmigray-600 mb-step-1">
                       Different pathways are suited to different applications.
                       All users should be mindful of the model types and
                       geographic coverage of the pathways they select.
                     </p>
-                    <p className="text-body-01 text-rmigray-600 mb-2">
+                    <p className="text-body-01 text-rmigray-600 mb-step-1">
                       Users interested in assessing the ambition of transition
                       strategies may wish to select pathways with suitable
                       temperature rise or emissions changes, while those
@@ -274,15 +274,15 @@ const StepByStepGuide: React.FC<StepByStepGuideProps> = ({
                       technical feasibility may prioritize models with the
                       relevant policy assumption set.
                     </p>
-                    <p className="text-body-01 text-rmigray-600 mb-2">
+                    <p className="text-body-01 text-rmigray-600 mb-step-1">
                       The following four categories guide users through key
                       pathway features, while filters below offer additional
                       options.
                     </p>
                   </div>
 
-                  <div className="mt-4">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+                  <div className="mt-step-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-gutter">
                       {steps.map((step, index) => {
                         return (
                           <button
@@ -291,9 +291,9 @@ const StepByStepGuide: React.FC<StepByStepGuideProps> = ({
                             onClick={() => setCurrentView(index)}
                             aria-label={step.title}
                             title={step.title}
-                            className="group relative cursor-pointer w-full pl-10 pr-4 py-3 rounded-lg bg-white text-rmigray-600 shadow-sm
+                            className="group relative cursor-pointer w-full pl-step-6 pr-step-3 py-step-2 rounded-lg bg-white text-rmigray-600 shadow-sm
                               focus:outline-none focus-visible:ring-2 focus-visible:ring-rmiblue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white
-                              flex flex-col items-center justify-center gap-2 min-h-[76px]
+                              flex flex-col items-center justify-center gap-step-1 min-h-[76px]
                               border-2 border-transparent hover:border-neutral-300
                               transition-colors duration-150 ease-in-out hover:shadow-sm"
                           >
@@ -310,7 +310,7 @@ const StepByStepGuide: React.FC<StepByStepGuideProps> = ({
                             </div>
 
                             {/* Button label: match home view typography */}
-                            <div className="mt-1 text-heading-compact-01 text-rmigray-800 text-center">
+                            <div className="mt-micro-2 text-heading-compact-01 text-rmigray-800 text-center">
                               {step.title}
                             </div>
                           </button>
@@ -379,29 +379,29 @@ const StepByStepGuide: React.FC<StepByStepGuideProps> = ({
                     );
                   })()}
 
-                  <div className="grid grid-cols-3 items-center mt-6">
-                    <div className="flex space-x-2 justify-start">
+                  <div className="grid grid-cols-3 items-center mt-step-4">
+                    <div className="flex gap-x-step-1 justify-start">
                       {steps.map((_, index) => (
                         <button
                           key={index}
                           onClick={() => setCurrentView(index)}
-                          className={`w-4 h-4 rounded-full ${currentView === index ? "bg-energy" : "bg-gray-300"} p-1`}
+                          className={`w-4 h-4 rounded-full ${currentView === index ? "bg-energy" : "bg-gray-300"} p-micro-2`}
                         />
                       ))}
                     </div>
-                    <div className="flex items-center space-x-4 justify-center">
+                    <div className="flex items-center gap-x-step-3 justify-center">
                       <button
                         onClick={() =>
                           setCurrentView(Math.max(0, currentView - 1))
                         }
                         disabled={currentView === 0}
-                        className="p-2 hover:text-energy disabled:opacity-50"
+                        className="p-step-1 hover:text-energy disabled:opacity-50"
                       >
                         <ChevronLeft className="h-5 w-5" />
                       </button>
                       <button
                         onClick={() => setCurrentView("home")}
-                        className="p-2 hover:text-energy"
+                        className="p-step-1 hover:text-energy"
                       >
                         <Home className="h-5 w-5" />
                       </button>
@@ -412,7 +412,7 @@ const StepByStepGuide: React.FC<StepByStepGuideProps> = ({
                           )
                         }
                         disabled={currentView === steps.length - 1}
-                        className="p-2 hover:text-energy disabled:opacity-50"
+                        className="p-step-1 hover:text-energy disabled:opacity-50"
                       >
                         <ChevronRight className="h-5 w-5" />
                       </button>

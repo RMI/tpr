@@ -70,7 +70,7 @@ export default function DropdownFacetShell({
         ref={triggerRef}
         type="button"
         className={clsx(
-          "inline-flex w-full items-center justify-between rounded-md px-3 py-2 text-left text-label-01 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500",
+          "inline-flex w-full items-center justify-between rounded-md px-step-2 py-step-1 text-left text-label-01 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500",
           active
             ? "text-energy-800 bg-energy-100 border border-energy-100"
             : "text-rmigray-800 bg-white border border-gray-300 hover:bg-gray-50",
@@ -101,7 +101,7 @@ export default function DropdownFacetShell({
         </span>
 
         {/* Right icon: X when active, ChevronDown when inactive */}
-        <span className="ml-2 inline-flex h-5 w-5 items-center justify-center flex-shrink-0">
+        <span className="ml-step-1 inline-flex h-5 w-5 items-center justify-center flex-shrink-0">
           {active ? (
             <span
               role="button"
@@ -136,7 +136,7 @@ export default function DropdownFacetShell({
             role="dialog"
             aria-label={label}
             className={clsx(
-              "absolute z-20 mt-2 origin-top-right rounded-md border border-gray-200 bg-white shadow-lg focus:outline-none",
+              "absolute z-20 mt-step-1 origin-top-right rounded-md border border-gray-200 bg-white shadow-lg focus:outline-none",
               menuWidthClassName ?? null,
             )}
             style={
@@ -150,12 +150,12 @@ export default function DropdownFacetShell({
             }
           >
             {/* Header row: left/right zones */}
-            <div className="flex items-start justify-between px-2 pb-2 text-label-01 gap-2">
+            <div className="flex items-start justify-between px-step-1 pb-step-1 text-label-01 gap-step-1">
               {header ?? <div />}
             </div>
 
             {/* Body */}
-            <div className="p-2">
+            <div className="p-step-1">
               {typeof children === "function"
                 ? (children as (api: { close: () => void }) => React.ReactNode)(
                     {
@@ -167,7 +167,7 @@ export default function DropdownFacetShell({
 
             {/* Optional footnote. Guarded so facets without one render exactly as before. */}
             {footer && (
-              <div className="border-t border-gray-200 px-2 py-2 text-label-01 italic text-rmigray-500">
+              <div className="border-t border-gray-200 px-step-1 py-step-1 text-label-01 italic text-rmigray-500">
                 {footer}
               </div>
             )}

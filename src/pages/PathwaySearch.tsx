@@ -139,7 +139,7 @@ const PathwaySearch: React.FC = () => {
   const handleClear = resetFilters;
 
   return (
-    <div className="container mx-auto px-4 py-8 bg-gray-50">
+    <div className="container mx-auto px-step-3 py-step-5 md:py-step-7 bg-gray-50">
       <StepByStepGuide
         filters={filters}
         onFilterChange={handleFilterChange}
@@ -150,7 +150,7 @@ const PathwaySearch: React.FC = () => {
         className={`sticky rounded-lg top-(--env-banner-height) z-10 bg-gray-50 inset-x-0 transition-shadow duration-200 ${isSticky ? "shadow-md" : ""}`}
         style={{ margin: "0 calc(-50vw + 50%)" }}
       >
-        <div className="container mx-auto px-4">
+        <div className="container mx-auto px-step-3">
           <SearchSection
             filters={filters}
             pathwaysNumber={filteredPathways.length}
@@ -163,7 +163,7 @@ const PathwaySearch: React.FC = () => {
       </div>
 
       <div
-        className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 transition-opacity duration-300 bg-gray-50 ${
+        className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter transition-opacity duration-300 bg-gray-50 ${
           isFiltering ? "opacity-50" : "opacity-100"
         }`}
       >
@@ -194,17 +194,17 @@ const PathwaySearch: React.FC = () => {
         ))}
 
       {filteredPathways.length === 0 && (
-        <div className="text-center py-12">
-          <h3 className="text-heading-03 text-rmigray-700 mb-2">
+        <div className="text-center py-step-7">
+          <h3 className="text-heading-03 text-rmigray-700 mb-step-1">
             No pathways found for your filter selection
           </h3>
-          <p className="text-rmigray-500 mb-4">
+          <p className="text-rmigray-500 mb-step-3">
             You can try other combinations of filters in the pathway guide or
             add more options in the drop down filters to find more pathways.
           </p>
           <button
             onClick={handleClear}
-            className="px-4 py-2 bg-energy text-white rounded-md hover:bg-energy-700 transition-colors duration-200"
+            className="px-step-3 py-step-1 bg-energy text-white rounded-md hover:bg-energy-700 transition-colors duration-200"
           >
             Clear all filters
           </button>

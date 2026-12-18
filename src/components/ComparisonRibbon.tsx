@@ -92,10 +92,10 @@ const ComparisonRibbon: React.FC = () => {
 
   if (!expanded) {
     return (
-      <div className="flex items-center justify-between py-2 border-t border-neutral-200">
+      <div className="flex items-center justify-between py-step-1 border-t border-neutral-200">
         <button
           onClick={() => setExpanded(true)}
-          className="flex items-center gap-2 text-body-compact-01 text-bluespruce hover:text-energy transition-colors"
+          className="flex items-center gap-step-1 text-body-compact-01 text-bluespruce hover:text-energy transition-colors"
         >
           <GitCompareArrows size={16} />
           Compare Pathways
@@ -111,13 +111,13 @@ const ComparisonRibbon: React.FC = () => {
   }
 
   return (
-    <div className="border-t border-neutral-300 py-4 px-3 bg-neutral-100">
+    <div className="border-t border-neutral-300 py-step-3 px-step-2 bg-neutral-100">
       {/* Below sm the actions go under the slots and wrap: in one row they
           are wider than a phone, and in the editions modal, which does not
           scroll sideways, the last of them would be cut off. */}
-      <div className="flex flex-col sm:flex-row sm:items-start gap-3">
+      <div className="flex flex-col sm:flex-row sm:items-start gap-step-2">
         {/* Pathway slots */}
-        <div className="flex gap-3 flex-1 min-w-0">
+        <div className="flex gap-step-2 flex-1 min-w-0">
           {SLOTS.map((slotIdx) => {
             const pathwayId = comparedPathwayIds[slotIdx];
             const pathway = pathwayId
@@ -137,7 +137,7 @@ const ComparisonRibbon: React.FC = () => {
               return (
                 <div
                   key={slotIdx}
-                  className="flex items-center gap-1.5 bg-rmiblue-50 border border-rmiblue-200 rounded-md px-2.5 py-1.5 min-w-0 flex-1"
+                  className="flex items-center gap-step-1 bg-rmiblue-50 border border-rmiblue-200 rounded-md px-step-2 py-step-1 min-w-0 flex-1"
                 >
                   <span className="text-label-01 text-bluespruce truncate flex-1">
                     {label}
@@ -156,7 +156,7 @@ const ComparisonRibbon: React.FC = () => {
             return (
               <div
                 key={slotIdx}
-                className="flex items-center justify-center border border-dashed border-neutral-300 rounded-md px-2.5 py-1.5 flex-1 min-h-[34px]"
+                className="flex items-center justify-center border border-dashed border-neutral-300 rounded-md px-step-2 py-step-1 flex-1 min-h-[34px]"
               >
                 <span className="text-label-01 text-rmigray-400">
                   {slotIdx < MAX_COMPARED - 1 ? "Select a pathway" : "Optional"}
@@ -167,11 +167,11 @@ const ComparisonRibbon: React.FC = () => {
         </div>
 
         {/* Actions */}
-        <div className="flex flex-wrap items-center gap-2 flex-shrink-0">
+        <div className="flex flex-wrap items-center gap-step-1 flex-shrink-0">
           <button
             onClick={handleCompare}
             disabled={!canCompare}
-            className={`px-3 py-1.5 rounded-md text-body-compact-01 transition-colors ${
+            className={`px-step-2 py-step-1 rounded-md text-body-compact-01 transition-colors ${
               canCompare
                 ? "bg-bluespruce text-white hover:bg-energy"
                 : "bg-neutral-200 text-neutral-400 cursor-not-allowed"
@@ -181,7 +181,7 @@ const ComparisonRibbon: React.FC = () => {
           </button>
           <button
             onClick={clearComparison}
-            className="flex items-center gap-1 px-2.5 py-1.5 text-label-01 text-rmigray-500 hover:text-rmired-500 border border-neutral-200 rounded-md transition-colors"
+            className="flex items-center gap-micro-2 px-step-2 py-step-1 text-label-01 text-rmigray-500 hover:text-rmired-500 border border-neutral-200 rounded-md transition-colors"
             aria-label="Clear all"
           >
             <Trash2 size={13} />
@@ -189,7 +189,7 @@ const ComparisonRibbon: React.FC = () => {
           </button>
           <button
             onClick={() => setExpanded(false)}
-            className="px-2.5 py-1.5 text-label-01 text-rmigray-500 hover:text-rmigray-700 border border-neutral-200 rounded-md transition-colors"
+            className="px-step-2 py-step-1 text-label-01 text-rmigray-500 hover:text-rmigray-700 border border-neutral-200 rounded-md transition-colors"
           >
             Hide
           </button>

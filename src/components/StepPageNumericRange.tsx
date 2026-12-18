@@ -47,12 +47,12 @@ const StepPageNumericRange: React.FC<Props> = ({
 
   return (
     <>
-      <div className="space-y-2">
+      <div className="flex flex-col gap-step-1">
         <h3 className="text-heading-03 text-rmigray-800">{title}</h3>
         {description ? <p className="text-rmigray-600">{description}</p> : null}
       </div>
 
-      <div className="mt-3">
+      <div className="mt-step-2">
         <NumericRangeSlider
           label={title}
           minBound={minBound}

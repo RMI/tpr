@@ -77,8 +77,8 @@ const SearchSection: React.FC<SearchSectionProps> = ({
       : filters.dataAvailability != null);
 
   return (
-    <div className="bg-gray-50 pb-4">
-      <div className="flex items-center pt-8 mb-4">
+    <div className="bg-gray-50 pb-step-3">
+      <div className="flex items-center pt-step-5 mb-step-3">
         <div className="flex-1">
           <SearchBox
             value={filters.searchTerm}
@@ -99,7 +99,7 @@ const SearchSection: React.FC<SearchSectionProps> = ({
             <span className="text-body-compact-01">Found 888 pathways</span>
             <button
               type="button"
-              className="ml-2 text-label-01 px-2 py-1 rounded border border-gray-200 bg-white text-energy-700"
+              className="ml-step-1 text-label-01 px-step-1 py-micro-2 rounded border border-gray-200 bg-white text-energy-700"
             >
               Reset filters
             </button>
@@ -126,7 +126,7 @@ const SearchSection: React.FC<SearchSectionProps> = ({
                 type="button"
                 aria-label="Clear all filters"
                 className="
-                  ml-2 text-label-01 px-2 py-1 rounded border border-gray-200 
+                  ml-step-1 text-label-01 px-step-1 py-micro-2 rounded border border-gray-200 
                   bg-white text-energy-700 hover:bg-gray-50 hover:underline 
                   focus:outline-none focus:ring-2 focus:ring-indigo-500 
                   transition
@@ -140,7 +140,7 @@ const SearchSection: React.FC<SearchSectionProps> = ({
           )}
         </div>
       </div>
-      <div className="grid gap-2 grid-cols-[repeat(auto-fit,minmax(12rem,1fr))]">
+      <div className="grid gap-step-1 grid-cols-[repeat(auto-fit,minmax(12rem,1fr))]">
         <div>
           <MultiSelectDropdown<string>
             label="Geography"

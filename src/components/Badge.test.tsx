@@ -300,8 +300,8 @@ describe("Badge component", () => {
     expect(badge).not.toHaveClass("text-xs");
     expect(badge).not.toHaveClass("font-medium");
     expect(badge).toHaveClass("border");
-    expect(badge).toHaveClass("mr-2");
-    expect(badge).toHaveClass("mb-1");
+    expect(badge).toHaveClass("mr-step-1");
+    expect(badge).toHaveClass("mb-micro-2");
   });
 
   it("renders as a span element", () => {

@@ -52,7 +52,7 @@ export default function NumericRangeDropdown({
       header={
         <>
           {/* Left: Clear button to mirror MultiSelect */}
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <div className="flex flex-wrap items-center gap-x-step-2 gap-y-micro-2">
             <button
               type="button"
               className="underline disabled:opacity-50"
