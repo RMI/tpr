@@ -3,8 +3,6 @@ import { useParams, Link } from "react-router";
 import Markdown from "../components/Markdown";
 import { pathwayMetadata } from "../data/pathwayMetadata";
 import { RETIRED_PATHWAYS } from "../data/retiredPathways";
-import { MAX_COMPARED } from "../context/ComparisonContext";
-import { comparisonBlock } from "../utils/comparisonScope";
 import { PathwayMetadataType, PathwayScopeSelection } from "../types";
 import BadgeArray, { BadgeVariant } from "../components/BadgeArray";
 import { Tabs, TabPanel, useActiveTab, TabDef } from "../components/Tabs";
@@ -231,14 +229,6 @@ const PathwayDetailPage: React.FC = () => {
       return p ? [p] : [];
     });
     const notice = replacements.length > 0 ? retired : undefined;
-    // Offer a side-by-side view when the comparison page can show the set:
-    // 2 to MAX_COMPARED pathways with a sector in common.
-    const compareLink =
-      replacements.length >= 2 &&
-      replacements.length <= MAX_COMPARED &&
-      comparisonBlock(replacements) === null
-        ? `/compare?ids=${replacements.map((p) => encodeURIComponent(p.id)).join(",")}`
-        : null;
 
     return (
       <div className="container mx-auto px-4 py-8 text-center">
@@ -268,16 +258,6 @@ const PathwayDetailPage: React.FC = () => {
                 </li>
               ))}
             </ul>
-            {compareLink && (
-              <p className="mb-6">
-                <Link
-                  to={compareLink}
-                  className="text-energy-700 underline underline-offset-2 hover:text-energy-800"
-                >
-                  Compare them side by side
-                </Link>
-              </p>
-            )}
           </>
         ) : (
           <>
