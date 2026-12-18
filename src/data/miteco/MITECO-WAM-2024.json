@@ -237,7 +237,7 @@
     },
     {
       "dependency_name": "Regulatory framework",
-      "dependency_description": "The pace of deployment depends on faster permitting, clear criteria for grid access and connection permits, and electricity market reform with capacity mechanisms. The plan gives grid access priority to projects with the highest benefits. A Decree-law has then been passed to create a basic state regim for acceleration areas, setting minimum environmental criteria to iaccelerate permitting duration.",
+      "dependency_description": "The pace of deployment depends on faster permitting, clear criteria for grid access and connection permits, and electricity market reform with capacity mechanisms. The plan gives grid access priority to projects with the highest benefits. A Decree-law has then been passed to create a basic state regime for acceleration areas, setting minimum environmental criteria to accelerate permitting duration.",
       "sector": "Power",
       "evidence_type": "Qualitative"
     },
@@ -332,7 +332,7 @@
           "Energy storage",
           "Other"
         ],
-        "scopeLimitations": "Storage combines pumped hydro and batteries with no breakdown, with one addiitonal categroy solar-thermal storage. Capacity includes self-consumption and electrolyser-dedicated renewables; the technology split is indicative."
+        "scopeLimitations": "Storage combines pumped hydro and batteries with no breakdown, with one additional category solar-thermal storage. Capacity includes self-consumption and electrolyser-dedicated renewables."
       },
       {
         "metricName": "Generation",
