@@ -2091,6 +2091,40 @@
         color: var(--text-muted);
         font-size: 14px;
       }
+      .sp-bar {
+        display: inline-block;
+        max-width: 100%;
+        height: 14px;
+        border-radius: 2px;
+        background: var(--color-energy-400, #7be8e6);
+        vertical-align: middle;
+      }
+      .ts-row.sp {
+        grid-template-columns: 170px minmax(0, 1fr) 70px minmax(0, 1.4fr);
+      }
+      .sp-matrix {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+        color: var(--text-muted);
+      }
+      .sp-matrix th,
+      .sp-matrix td {
+        text-align: left;
+        padding: 8px 10px;
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
+      }
+      .sp-matrix th {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--text-faint);
+      }
+      .sp-matrix tr:last-child td {
+        border-bottom: 0;
+      }
       .ts-rules li {
         margin: 4px 0;
       }
@@ -2115,6 +2149,7 @@
           <h6>Reference</h6>
           <a href="#overview">Overview</a>
           <a href="#type-set">Type set<span class="new-dot"></span></a>
+          <a href="#spacing-set">Spacing set<span class="new-dot"></span></a>
           <a href="#colors">Color tokens</a>
           <a href="#typography">Typography</a>
           <a href="#spacing">Spacing &amp; elevation</a>
@@ -2560,6 +2595,357 @@
           >
             Sizes in px. There&rsquo;s no heading-02: the 16px step is skipped
             on purpose. Faded rows are defined but not used yet.
+          </p>
+        </section>
+
+        <!-- ============ SPACING SET ============ -->
+        <section
+          class="block"
+          id="spacing-set"
+        >
+          <h2>Spacing set <span class="new-pill">new</span></h2>
+          <p class="lede">
+            A small set of named spacing values that replaces Tailwind&rsquo;s
+            numeric padding, margin and gap classes. You pick a step for what
+            the space does, not by eye: <span class="tag">p-step-3</span>,
+            <span class="tag">gap-gutter</span>,
+            <span class="tag">py-section-small</span>. Structure from Lumos,
+            values from IBM Carbon, defined in <code>src/index.css</code> as
+            <code>--space-*</code> tokens with their own classes.
+          </p>
+
+          <div
+            class="callout"
+            style="margin-bottom: 24px"
+          >
+            <strong>In progress.</strong> Applied across every page on
+            <code>feat/type-tokens</code> (not merged yet). Still open:
+            <ul
+              class="ts-rules"
+              style="margin: 8px 0 0"
+            >
+              <li>
+                <strong
+                  >Section sizes, page margin and data page padding</strong
+                >
+                use the lab&rsquo;s defaults and may still change. Each lives in
+                one place in the code.
+              </li>
+              <li>
+                Some stacks keep <span class="tag">space-y-*</span>, where
+                switching to a gap would move things: rich text, lists with
+                markers, children with their own margins.
+              </li>
+              <li>
+                Sibling margins (<span class="tag">mb-step-3</span> on each
+                child) were renamed, not yet moved to gaps.
+              </li>
+            </ul>
+          </div>
+
+          <h3 class="sub">How to use it</h3>
+          <ul class="ts-rules">
+            <li>
+              <strong>Gap first.</strong> A parent spaces its children with
+              <span class="tag">gap-*</span>, not with margins on the children.
+              The set has no <span class="tag">space-y</span>.
+            </li>
+            <li>
+              <strong>One name in three places:</strong> token
+              <span class="tag">step-4</span>, variable
+              <code>--space-step-4</code>, class
+              <span class="tag">gap-step-4</span>.
+            </li>
+            <li>
+              <strong>The family decides what exists.</strong> Margins never
+              take section tokens (<span class="tag">mt-section-small</span>
+              doesn&rsquo;t exist). <span class="tag">page-margin</span> is left
+              and right padding only.
+            </li>
+            <li>
+              <strong>Tailwind&rsquo;s numbers are unchanged.</strong>
+              <span class="tag">p-4</span> is still 16px, but new work uses the
+              set. Variants work as usual:
+              <span class="tag">md:py-section-small</span>.
+            </li>
+            <li>
+              <strong>Charts (d3)</strong> use the variables:
+              <code>var(--space-step-4)</code>. Chart margins are geometry and
+              stay as they are.
+            </li>
+          </ul>
+
+          <h3 class="sub">The tokens</h3>
+          <div class="comp-card">
+            <div style="padding: 18px 24px">
+              <div class="ts-row sp head">
+                <span>Token</span><span>Size</span><span>px</span
+                ><span>Use for</span>
+              </div>
+              <div class="ts-row sp">
+                <span><span class="tag">micro-1</span></span>
+                <span class="ts-spec"
+                  ><span
+                    class="sp-bar"
+                    style="width: 2px"
+                  ></span
+                ></span>
+                <span class="ts-val">2</span>
+                <span class="ts-use"
+                  >Optical nudges in dense controls: scope tab segments, pill
+                  padding.</span
+                >
+              </div>
+              <div class="ts-row sp">
+                <span><span class="tag">micro-2</span></span>
+                <span class="ts-spec"
+                  ><span
+                    class="sp-bar"
+                    style="width: 4px"
+                  ></span
+                ></span>
+                <span class="ts-val">4</span>
+                <span class="ts-use"
+                  >An icon next to its label, a label above its value.</span
+                >
+              </div>
+              <div class="ts-row sp">
+                <span><span class="tag">step-1</span></span>
+                <span class="ts-spec"
+                  ><span
+                    class="sp-bar"
+                    style="width: 8px"
+                  ></span
+                ></span>
+                <span class="ts-val">8</span>
+                <span class="ts-use"
+                  >Buttons and badges in a row, small control padding.</span
+                >
+              </div>
+              <div class="ts-row sp">
+                <span><span class="tag">step-2</span></span>
+                <span class="ts-spec"
+                  ><span
+                    class="sp-bar"
+                    style="width: 12px"
+                  ></span
+                ></span>
+                <span class="ts-val">12</span>
+                <span class="ts-use"
+                  >Button and input padding, rows in a list.</span
+                >
+              </div>
+              <div class="ts-row sp">
+                <span><span class="tag">step-3</span></span>
+                <span class="ts-spec"
+                  ><span
+                    class="sp-bar"
+                    style="width: 16px"
+                  ></span
+                ></span>
+                <span class="ts-val">16</span>
+                <span class="ts-use"
+                  >Small card padding (the pathway card), panel padding on
+                  phones, the page edge.</span
+                >
+              </div>
+              <div class="ts-row sp">
+                <span><span class="tag">step-4</span></span>
+                <span class="ts-spec"
+                  ><span
+                    class="sp-bar"
+                    style="width: 24px"
+                  ></span
+                ></span>
+                <span class="ts-val">24</span>
+                <span class="ts-use"
+                  >Panel and modal padding, between paragraphs.</span
+                >
+              </div>
+              <div class="ts-row sp">
+                <span><span class="tag">step-5</span></span>
+                <span class="ts-spec"
+                  ><span
+                    class="sp-bar"
+                    style="width: 32px"
+                  ></span
+                ></span>
+                <span class="ts-val">32</span>
+                <span class="ts-use"
+                  >Text to its button, between the parts of a panel.</span
+                >
+              </div>
+              <div class="ts-row sp">
+                <span><span class="tag">step-6</span></span>
+                <span class="ts-spec"
+                  ><span
+                    class="sp-bar"
+                    style="width: 40px"
+                  ></span
+                ></span>
+                <span class="ts-val">40</span>
+                <span class="ts-use">A heading group to its content.</span>
+              </div>
+              <div class="ts-row sp">
+                <span><span class="tag">step-7</span></span>
+                <span class="ts-spec"
+                  ><span
+                    class="sp-bar"
+                    style="width: 48px"
+                  ></span
+                ></span>
+                <span class="ts-val">48</span>
+                <span class="ts-use"
+                  >Related sub-blocks inside a section; sections on
+                  phones.</span
+                >
+              </div>
+              <div class="ts-row sp">
+                <span><span class="tag">step-8</span></span>
+                <span class="ts-spec"
+                  ><span
+                    class="sp-bar"
+                    style="width: 64px"
+                  ></span
+                ></span>
+                <span class="ts-val">64</span>
+                <span class="ts-use"
+                  >Between the main blocks inside a section; the hero on
+                  phones.</span
+                >
+              </div>
+              <div class="ts-row sp">
+                <span><span class="tag">gutter</span></span>
+                <span class="ts-spec"
+                  ><span
+                    class="sp-bar"
+                    style="width: 32px"
+                  ></span
+                ></span>
+                <span class="ts-val">32</span>
+                <span class="ts-use"
+                  >Between boxes in a grid: the card grid, comparison
+                  columns.</span
+                >
+              </div>
+              <div class="ts-row sp">
+                <span><span class="tag">section-small</span></span>
+                <span class="ts-spec"
+                  ><span
+                    class="sp-bar"
+                    style="width: 80px"
+                  ></span
+                ></span>
+                <span class="ts-val">80</span>
+                <span class="ts-use">Section padding, top and bottom.</span>
+              </div>
+              <div class="ts-row sp">
+                <span><span class="tag">section-medium</span></span>
+                <span class="ts-spec"
+                  ><span
+                    class="sp-bar"
+                    style="width: 112px"
+                  ></span
+                ></span>
+                <span class="ts-val">112</span>
+                <span class="ts-use">The landing hero.</span>
+              </div>
+              <div class="ts-row sp later">
+                <span><span class="tag">page-margin</span></span>
+                <span class="ts-spec"
+                  ><span
+                    class="sp-bar"
+                    style="width: 48px"
+                  ></span
+                ></span>
+                <span class="ts-val">48</span>
+                <span class="ts-use"
+                  >Page edge, left and right only. Not used yet: the edge stays
+                  16px.</span
+                >
+              </div>
+              <div class="ts-row sp later">
+                <span><span class="tag">section-large</span></span>
+                <span class="ts-spec"
+                  ><span
+                    class="sp-bar"
+                    style="width: 160px"
+                  ></span
+                ></span>
+                <span class="ts-val">160</span>
+                <span class="ts-use">Roomy section padding. Not used yet.</span>
+              </div>
+              <div class="ts-row sp later">
+                <span><span class="tag">section-nav-overlap</span></span>
+                <span class="ts-spec"
+                  ><span
+                    class="sp-bar"
+                    style="width: 160px"
+                  ></span
+                ></span>
+                <span class="ts-val">224</span>
+                <span class="ts-use"
+                  >Not needed: TPR&rsquo;s header doesn&rsquo;t cover the
+                  page.</span
+                >
+              </div>
+            </div>
+          </div>
+          <p
+            class="ts-use"
+            style="margin-top: 10px; margin-bottom: 24px"
+          >
+            Faded rows are defined but not used yet. Off-scale sizes from before
+            (6, 10, 20, 28px) round up to the next step, except the pathway
+            card&rsquo;s 20px, which rounds down so a card never grows.
+          </p>
+
+          <h3 class="sub">Where each token can go</h3>
+          <div class="comp-card">
+            <div style="padding: 10px 14px">
+              <table class="sp-matrix">
+                <tr>
+                  <th>Tokens</th>
+                  <th>Padding</th>
+                  <th>Margin</th>
+                  <th>Gap</th>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="tag">micro-*</span>
+                    <span class="tag">step-*</span>
+                  </td>
+                  <td>all: p, px, py, pt, pb, pl, pr</td>
+                  <td>all: m, mx, my, mt, mb, ml, mr</td>
+                  <td>gap, gap-x, gap-y</td>
+                </tr>
+                <tr>
+                  <td><span class="tag">gutter</span></td>
+                  <td>p, px, py</td>
+                  <td>mt, mb</td>
+                  <td>gap, gap-x, gap-y</td>
+                </tr>
+                <tr>
+                  <td><span class="tag">page-margin</span></td>
+                  <td>px, pl, pr</td>
+                  <td>&mdash;</td>
+                  <td>&mdash;</td>
+                </tr>
+                <tr>
+                  <td><span class="tag">section-*</span></td>
+                  <td>py, pt, pb</td>
+                  <td>&mdash;</td>
+                  <td>gap, gap-y</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+          <p
+            class="ts-use"
+            style="margin-top: 10px"
+          >
+            197 classes in all. <code>npm run spacing:check</code> proves the
+            rules against Tailwind.
           </p>
         </section>
 
