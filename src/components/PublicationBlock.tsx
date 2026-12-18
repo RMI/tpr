@@ -72,18 +72,18 @@ export default function PublicationBlock({
       title="Data Source"
       actions={
         links.length > 0 ? (
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-step-1">
             {links.map((l, i) => (
               <a
                 key={`${l.url}-${i}`}
                 href={l.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center px-4 py-2 bg-energy text-white rounded-md hover:bg-energy-700 transition-colors duration-200"
+                className="inline-flex items-center px-step-3 py-step-1 bg-energy text-white rounded-md hover:bg-energy-700 transition-colors duration-200"
               >
                 <ExternalLink
                   size={16}
-                  className="mr-2"
+                  className="mr-step-1"
                 />
                 {linkLabel(l.url, l.description)}
               </a>
@@ -92,32 +92,32 @@ export default function PublicationBlock({
         ) : undefined
       }
     >
-      <div className="text-body-01 text-rmigray-700 mb-3">
+      <div className="text-body-01 text-rmigray-700 mb-step-2">
         <p>{formatCitation(publication)}</p>
 
-        <div className="mt-2 flex flex-wrap gap-2 text-body-compact-01 text-rmigray-700">
+        <div className="mt-step-1 flex flex-wrap gap-step-1 text-body-compact-01 text-rmigray-700">
           {authors && (
-            <span className="inline-block rounded bg-neutral-100 px-2 py-1 border border-neutral-200">
+            <span className="inline-block rounded bg-neutral-100 px-step-1 py-micro-2 border border-neutral-200">
               {authors}
             </span>
           )}
           {publication.doi && (
-            <span className="inline-block rounded bg-neutral-100 px-2 py-1 border border-neutral-200">
+            <span className="inline-block rounded bg-neutral-100 px-step-1 py-micro-2 border border-neutral-200">
               DOI: {publication.doi}
             </span>
           )}
           {publication.isbn && (
-            <span className="inline-block rounded bg-neutral-100 px-2 py-1 border border-neutral-200">
+            <span className="inline-block rounded bg-neutral-100 px-step-1 py-micro-2 border border-neutral-200">
               ISBN: {publication.isbn}
             </span>
           )}
           {publication.issn && (
-            <span className="inline-block rounded bg-neutral-100 px-2 py-1 border border-neutral-200">
+            <span className="inline-block rounded bg-neutral-100 px-step-1 py-micro-2 border border-neutral-200">
               ISSN: {publication.issn}
             </span>
           )}
           {publication.license && (
-            <span className="inline-block rounded bg-neutral-100 px-2 py-1 border border-neutral-200">
+            <span className="inline-block rounded bg-neutral-100 px-step-1 py-micro-2 border border-neutral-200">
               License: {publication.license}
             </span>
           )}

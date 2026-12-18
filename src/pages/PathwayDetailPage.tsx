@@ -206,11 +206,11 @@ const PathwayDetailPage: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="container mx-auto px-4 py-8 flex justify-center items-center min-h-[60vh]">
+      <div className="container mx-auto px-step-3 py-step-5 md:py-step-7 flex justify-center items-center min-h-[60vh]">
         <div className="animate-pulse">
-          <div className="h-8 bg-neutral-100 rounded w-96 mb-4"></div>
-          <div className="h-4 bg-neutral-100 rounded w-64 mb-8"></div>
-          <div className="h-32 bg-neutral-100 rounded w-full mb-4"></div>
+          <div className="h-8 bg-neutral-100 rounded w-96 mb-step-3"></div>
+          <div className="h-4 bg-neutral-100 rounded w-64 mb-step-5"></div>
+          <div className="h-32 bg-neutral-100 rounded w-full mb-step-3"></div>
           <div className="h-32 bg-neutral-100 rounded w-full"></div>
         </div>
       </div>
@@ -219,20 +219,20 @@ const PathwayDetailPage: React.FC = () => {
 
   if (!pathway) {
     return (
-      <div className="container mx-auto px-4 py-8 text-center">
-        <h2 className="text-heading-04 text-rmigray-800 mb-4">
+      <div className="container mx-auto px-step-3 py-step-5 md:py-step-7 text-center">
+        <h2 className="text-heading-04 text-rmigray-800 mb-step-3">
           Pathway Not Found
         </h2>
-        <p className="text-rmigray-600 mb-6">
+        <p className="text-rmigray-600 mb-step-4">
           The pathway you're looking for doesn't exist or has been removed.
         </p>
         <Link
           to="/pathway"
-          className="inline-flex items-center px-4 py-2 bg-energy text-white rounded-md hover:bg-energy-700 transition-colors duration-200"
+          className="inline-flex items-center px-step-3 py-step-1 bg-energy text-white rounded-md hover:bg-energy-700 transition-colors duration-200"
         >
           <ArrowLeft
             size={16}
-            className="mr-2"
+            className="mr-step-1"
           />
           Back to Pathways
         </Link>
@@ -249,9 +249,9 @@ const PathwayDetailPage: React.FC = () => {
     <>
       <section
         aria-label="Geographies"
-        className="bg-neutral-50 border border-neutral-200 rounded-lg p-4 h-full"
+        className="bg-neutral-50 border border-neutral-200 rounded-lg p-step-3 h-full"
       >
-        <h3 className="text-heading-03 text-rmigray-800 mb-3 flex items-center gap-1.5">
+        <h3 className="text-heading-03 text-rmigray-800 mb-step-2 flex items-center gap-step-1">
           Geographies
           <TextWithTooltip
             text={
@@ -263,7 +263,7 @@ const PathwayDetailPage: React.FC = () => {
             tooltip={
               <>
                 <span className="block">{GEOGRAPHY_AVAILABILITY_TOOLTIP}</span>
-                <span className="mt-2 block italic">
+                <span className="mt-step-1 block italic">
                   {REGION_MAPPING_DISCLAIMER}
                 </span>
               </>
@@ -294,9 +294,9 @@ const PathwayDetailPage: React.FC = () => {
 
       <section
         aria-label="Sectors"
-        className="bg-neutral-50 border border-neutral-200 rounded-lg p-4 h-full"
+        className="bg-neutral-50 border border-neutral-200 rounded-lg p-step-3 h-full"
       >
-        <h3 className="text-heading-03 text-rmigray-800 mb-3 flex items-center gap-1.5">
+        <h3 className="text-heading-03 text-rmigray-800 mb-step-2 flex items-center gap-step-1">
           Sectors
           <TextWithTooltip
             text={
@@ -323,9 +323,9 @@ const PathwayDetailPage: React.FC = () => {
 
       <section
         aria-label="Benchmark Metrics"
-        className="bg-neutral-50 border border-neutral-200 rounded-lg p-4 h-full"
+        className="bg-neutral-50 border border-neutral-200 rounded-lg p-step-3 h-full"
       >
-        <h3 className="text-heading-03 text-rmigray-800 mb-3 flex items-center gap-1.5">
+        <h3 className="text-heading-03 text-rmigray-800 mb-step-2 flex items-center gap-step-1">
           Benchmark Metrics
           <TextWithTooltip
             text={
@@ -362,7 +362,7 @@ const PathwayDetailPage: React.FC = () => {
   */
   const pathwayDescription = (
     <section>
-      <h2 className="text-heading-03 text-rmigray-800 mb-3">
+      <h2 className="text-heading-03 text-rmigray-800 mb-step-2">
         Pathway Description
       </h2>
       {/*
@@ -440,7 +440,7 @@ const PathwayDetailPage: React.FC = () => {
         headings. It was an unstyled h4 inside the prose, which skipped two
         levels below the page's h1 and took its size from prose's defaults.
       */}
-      <h2 className="text-heading-03 text-rmigray-800 mb-1">
+      <h2 className="text-heading-03 text-rmigray-800 mb-micro-2">
         Supplemental Information
       </h2>
       <SectionIntro>
@@ -475,26 +475,26 @@ const PathwayDetailPage: React.FC = () => {
   );
 
   return (
-    <div className="container mx-auto px-4 py-8">
+    <div className="container mx-auto px-step-3 py-step-5 md:py-step-7">
       <Link
         to="/pathway"
-        className="inline-flex items-center text-rmigray-600 hover:text-energy-700 mb-6 transition-colors duration-200"
+        className="inline-flex items-center text-rmigray-600 hover:text-energy-700 mb-step-4 transition-colors duration-200"
       >
         <ArrowLeft
           size={16}
-          className="mr-1"
+          className="mr-micro-2"
         />
         Back to pathways
       </Link>
 
       <div className="bg-white rounded-lg shadow-md">
-        <div className="bg-bluespruce p-6 text-white rounded-t-lg">
-          <h1 className="text-heading-05 mb-2">
+        <div className="bg-bluespruce p-step-4 text-white rounded-t-lg">
+          <h1 className="text-heading-05 mb-step-1">
             {pathway.name.full +
               (pathway.name.short ? ` (${pathway.name.short})` : "")}
           </h1>
 
-          <div className="mt-2 space-y-4">
+          <div className="mt-step-1 space-y-4">
             <p className="text-white">{pathway.description}</p>
 
             <div className="space-y-1 inline-block">
@@ -512,14 +512,14 @@ const PathwayDetailPage: React.FC = () => {
 
               <div className="flex overflow-hidden rounded-full bg-neutral-100/90 text-body-compact-01 text-rmigray-800 shadow-sm">
                 <span
-                  className="w-30 px-3 py-1 text-center"
+                  className="w-30 px-step-2 py-micro-2 text-center"
                   title={getPathwayTypeTooltip(pathway.pathwayType)}
                 >
                   {pathway.pathwayType}
                 </span>
 
                 {pathway.modelYearNetzero && (
-                  <span className="w-30 px-3 py-1 border-l bg-rmiblue-100 border-white/60 text-center">
+                  <span className="w-30 px-step-2 py-micro-2 border-l bg-rmiblue-100 border-white/60 text-center">
                     {pathway.modelYearNetzero}
                   </span>
                 )}
@@ -527,7 +527,7 @@ const PathwayDetailPage: React.FC = () => {
                 {typeof pathway.modelTempIncrease === "number" && (
                   <span
                     className={
-                      "w-30 px-3 py-1 border-l border-white/60 text-center " +
+                      "w-30 px-step-2 py-micro-2 border-l border-white/60 text-center " +
                       getTemperatureColor(pathway.modelTempIncrease)
                     }
                   >
@@ -537,7 +537,7 @@ const PathwayDetailPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between text-label-01 text-white gap-1">
+            <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between text-label-01 text-white gap-micro-2">
               <p className="sm:max-w-[60%]">
                 <span className="font-medium">Publisher:</span>{" "}
                 {pathway.publication.publisher.full}
@@ -568,11 +568,11 @@ const PathwayDetailPage: React.FC = () => {
             onChange={setActiveTab}
             label="Pathway detail sections"
             idBase="pathway"
-            className="px-6 pt-2"
+            className="px-step-4 pt-step-1"
           />
         </PathwayContextRibbon>
 
-        <div className="p-6">
+        <div className="p-step-4">
           <TabPanel
             id="at-a-glance"
             activeId={activeTab}
@@ -593,7 +593,7 @@ const PathwayDetailPage: React.FC = () => {
             <div className="space-y-6">
               {assumptionsPanel}
               <section>
-                <h2 className="text-heading-03 text-rmigray-800 mb-1">
+                <h2 className="text-heading-03 text-rmigray-800 mb-micro-2">
                   Dependencies
                 </h2>
                 <SectionIntro>
@@ -630,7 +630,7 @@ const PathwayDetailPage: React.FC = () => {
           >
             <div className="space-y-8">
               <section>
-                <h2 className="text-heading-03 text-rmigray-800 mb-1">
+                <h2 className="text-heading-03 text-rmigray-800 mb-micro-2">
                   Data Availability
                 </h2>
                 <SectionIntro>
@@ -645,13 +645,13 @@ const PathwayDetailPage: React.FC = () => {
                 />
               </section>
               <section>
-                <h2 className="text-heading-03 text-rmigray-800 mb-1">
+                <h2 className="text-heading-03 text-rmigray-800 mb-micro-2">
                   Coverage
                 </h2>
                 <SectionIntro>
                   Pathway level coverage of geographies, sectors, and metrics.
                 </SectionIntro>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter">
                   {coveragePanels}
                 </div>
               </section>

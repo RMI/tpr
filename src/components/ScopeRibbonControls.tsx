@@ -23,7 +23,7 @@ export type RibbonLevel = GeographyLevel | "sector";
 
 /** Every ribbon control: one height, one shape. */
 export const CONTROL_CLASS =
-  "inline-flex items-center gap-1.5 h-8 px-2.5 rounded-md border text-body-compact-01";
+  "inline-flex items-center gap-step-1 h-8 px-step-2 rounded-md border text-body-compact-01";
 
 /**
  * The comparison page's header carries up to three geography groups side by
@@ -32,7 +32,7 @@ export const CONTROL_CLASS =
  * label truncates rather than overflowing.
  */
 export const COMPACT_CONTROL_CLASS =
-  "inline-flex items-center gap-1 h-7 px-2 rounded-md border text-label-01 max-w-full min-w-0";
+  "inline-flex items-center gap-micro-2 h-7 px-step-1 rounded-md border text-label-01 max-w-full min-w-0";
 
 /**
  * The size and look of a ribbon control:
@@ -50,12 +50,12 @@ export const COMPACT_CONTROL_CLASS =
 export type ControlSize = "default" | "compact" | "segment" | "value";
 
 const SEGMENT_CONTROL_CLASS =
-  "inline-flex items-center gap-1 h-6 px-1.5 rounded border text-label-01 max-w-full min-w-0";
+  "inline-flex items-center gap-micro-2 h-6 px-step-1 rounded border text-label-01 max-w-full min-w-0";
 // `flex!`: TextWithTooltip's trigger carries `inline-block`, which otherwise
 // wins (Tailwind orders the two by its stylesheet, not by the class string)
 // and centres the label with the chevron pushed out of line. Measured.
 const VALUE_CONTROL_CLASS =
-  "flex! w-full items-center gap-1 h-6 px-2 rounded-md border text-label-01 min-w-0";
+  "flex! w-full items-center gap-micro-2 h-6 px-step-1 rounded-md border text-label-01 min-w-0";
 
 export const controlClass = (size: ControlSize): string =>
   ({
@@ -223,7 +223,9 @@ export const InfoTooltipBody: React.FC<{
   children: React.ReactNode;
 }> = ({ name, children }) => (
   <>
-    <span className="block font-medium text-rmigray-800 mb-0.5">{name}</span>
+    <span className="block font-medium text-rmigray-800 mb-micro-1">
+      {name}
+    </span>
     {children}
   </>
 );
@@ -388,7 +390,7 @@ export const ReadOnlySector: React.FC<{
           geography={undefined}
           capped
         />
-        <span className="block mt-1 text-rmigray-300">
+        <span className="block mt-micro-2 text-rmigray-300">
           {onlySectorText(option.label)}
         </span>
       </>
@@ -449,7 +451,7 @@ export const ReadOnlyValue: React.FC<{
 
 /** The word between geography slots: the three are one choice (spec §4.6). */
 export const OrSeparator: React.FC = () => (
-  <span className="text-helper-text-01 italic text-rmigray-300 px-0.5 select-none">
+  <span className="text-helper-text-01 italic text-rmigray-300 px-micro-1 select-none">
     or
   </span>
 );

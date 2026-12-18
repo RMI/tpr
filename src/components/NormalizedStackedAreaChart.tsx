@@ -487,7 +487,7 @@ export default function NormalizedStackedAreaChart({
 
   return (
     <div className="flex flex-col items-center">
-      <p className="text-heading-compact-01 text-center w-full px-2 break-words mb-1">
+      <p className="text-heading-compact-01 text-center w-full px-step-1 break-words mb-micro-2">
         {chartTitle}
       </p>
       <svg

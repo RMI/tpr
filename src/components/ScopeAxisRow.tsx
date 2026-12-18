@@ -12,4 +12,4 @@ export const LABEL_CLASS = "text-micro-01 uppercase text-rmigray-500";
  * be selected, sized to sit where a control would.
  */
 export const EMPTY_AXIS_CLASS =
-  "py-0.5 text-helper-text-01 italic text-rmigray-500";
+  "py-micro-1 text-helper-text-01 italic text-rmigray-500";

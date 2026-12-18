@@ -301,7 +301,7 @@ describe("KeyFeatures", () => {
         .parentElement as HTMLElement
     ).parentElement as HTMLElement;
 
-    expect(grid).toHaveClass("gap-4");
+    expect(grid).toHaveClass("gap-step-3");
     expect(grid).toHaveClass("md:grid-cols-2");
     expect(grid).toHaveClass("lg:grid-cols-3");
   });

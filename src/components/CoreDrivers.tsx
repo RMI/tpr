@@ -54,7 +54,7 @@ export const CoreDriverItem: React.FC<CoreDriverItemProps> = ({
   return (
     <div>
       {showLabel && (
-        <p className={`${labelClassName} mb-1.5`}>
+        <p className={`${labelClassName} mb-step-1`}>
           {coreDriverLabel(driverKey)}
         </p>
       )}

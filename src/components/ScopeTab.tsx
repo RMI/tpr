@@ -51,7 +51,7 @@ export interface ScopeSegment {
   has no value of its own there by definition, not as a gap (P4).
 */
 const SEGMENT_CLASS =
-  "block max-w-full truncate whitespace-nowrap px-2 py-[3px] text-micro-01 text-rmigray-500";
+  "block max-w-full truncate whitespace-nowrap px-step-1 py-micro-1 text-micro-01 text-rmigray-500";
 
 export const SEGMENT_TONE_CLASS: Record<SegmentTone, string> = {
   match: "bg-neutral-100",
@@ -203,10 +203,10 @@ interface ScopedContainerProps {
 export const ScopedContainer: React.FC<ScopedContainerProps> = ({
   segments,
   children,
-  padding = "p-4",
+  padding = "p-step-3",
 }) => (
   <div className="flex min-w-0 flex-1 flex-col rounded-lg border border-neutral-200 bg-white">
-    <div className={`min-w-0 flex-1 ${padding} pb-3`}>{children}</div>
+    <div className={`min-w-0 flex-1 ${padding} pb-step-2`}>{children}</div>
     <ScopeTab segments={segments} />
   </div>
 );
@@ -320,7 +320,7 @@ export function chartSegments(
       tone: resolution.fellBack ? "missing" : "match",
       tooltip: hasMemberList(pathwayGeography, used) ? (
         <span className="block">
-          <span className="mb-1 block">{reason}</span>
+          <span className="mb-micro-2 block">{reason}</span>
           <RegionMembersTooltip
             geography={pathwayGeography}
             label={used}

@@ -298,11 +298,11 @@ const ScopeDropdown: React.FC<ScopeDropdownProps> = ({
         onClick={() => {
           if (available) pick(option.token);
         }}
-        className={`flex items-start gap-2 px-3 py-1.5 text-body-compact-01 text-rmigray-800 ${
+        className={`flex items-start gap-step-1 px-step-2 py-step-1 text-body-compact-01 text-rmigray-800 ${
           available ? "cursor-pointer" : "cursor-not-allowed opacity-50"
         } ${isLit ? "bg-neutral-100" : ""}`}
       >
-        <span className="w-3.5 flex-shrink-0 pt-0.5">
+        <span className="w-3.5 flex-shrink-0 pt-micro-1">
           {isSelected && (
             <Check
               size={14}
@@ -372,12 +372,12 @@ const ScopeDropdown: React.FC<ScopeDropdownProps> = ({
           // untransformed spot as page width, so a nudged panel still let a
           // phone scroll sideways (540px on a 375px screen, measured).
           style={shift ? { left: `${shift}px` } : undefined}
-          className={`absolute left-0 top-full mt-1 z-40 max-w-[calc(100vw-32px)] rounded-md border border-neutral-200 bg-white shadow-lg ${
+          className={`absolute left-0 top-full mt-micro-2 z-40 max-w-[calc(100vw-32px)] rounded-md border border-neutral-200 bg-white shadow-lg ${
             hasPane ? "w-72 sm:w-[34rem]" : anyInfo ? "w-72 sm:w-60" : "w-72"
           }`}
         >
           {searchable && (
-            <div className="flex items-center gap-2 px-3 h-9 border-b border-neutral-200 text-rmigray-500">
+            <div className="flex items-center gap-step-1 px-step-2 h-9 border-b border-neutral-200 text-rmigray-500">
               <Search
                 size={14}
                 aria-hidden="true"
@@ -410,14 +410,14 @@ const ScopeDropdown: React.FC<ScopeDropdownProps> = ({
               // reader can move into the pane and scroll a long member list
               // (design decision, 2026-11-12). Clearing on leave reverted the pane to
               // the selection the moment the pointer crossed into it.
-              className={`max-h-72 overflow-y-auto py-1 focus:outline-none ${
+              className={`max-h-72 overflow-y-auto py-micro-2 focus:outline-none ${
                 anyInfo ? "sm:w-60 sm:shrink-0" : ""
               }`}
             >
               {visibleData.length === 0 && visibleNoData.length === 0 && (
                 <li
                   role="presentation"
-                  className="px-3 py-2 text-body-compact-01 text-rmigray-500"
+                  className="px-step-2 py-step-1 text-body-compact-01 text-rmigray-500"
                 >
                   No matches
                 </li>
@@ -427,7 +427,7 @@ const ScopeDropdown: React.FC<ScopeDropdownProps> = ({
                 <li role="presentation">
                   <div
                     id={noDataHeaderId}
-                    className={`${LABEL_CLASS} px-3 pt-2 pb-1`}
+                    className={`${LABEL_CLASS} px-step-2 pt-step-1 pb-micro-2`}
                   >
                     {/*
                       The label wraps in the 15rem list. Kept whole after the
@@ -451,13 +451,15 @@ const ScopeDropdown: React.FC<ScopeDropdownProps> = ({
               <div
                 id={paneId}
                 aria-live="polite"
-                className="border-t sm:border-t-0 sm:border-l border-neutral-200 p-3 text-helper-text-01 text-rmigray-500 sm:w-[17rem] max-h-72 overflow-y-auto"
+                className="border-t sm:border-t-0 sm:border-l border-neutral-200 p-step-2 text-helper-text-01 text-rmigray-500 sm:w-[17rem] max-h-72 overflow-y-auto"
               >
-                <p className="text-heading-compact-01 text-rmigray-800 mb-1">
+                <p className="text-heading-compact-01 text-rmigray-800 mb-micro-2">
                   {look.label}
                 </p>
                 {!look.hasData && (
-                  <p className="mb-1 text-rmigray-300">{NO_DATA_GROUP_LABEL}</p>
+                  <p className="mb-micro-2 text-rmigray-300">
+                    {NO_DATA_GROUP_LABEL}
+                  </p>
                 )}
                 <OptionInfo
                   level={level}

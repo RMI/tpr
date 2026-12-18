@@ -96,7 +96,7 @@ export const Tabs: React.FC<TabsProps> = ({
       role="tablist"
       aria-label={label}
       onKeyDown={onKeyDown}
-      className={clsx("flex flex-wrap gap-x-1 -mb-px", className)}
+      className={clsx("flex flex-wrap gap-x-micro-2 -mb-px", className)}
     >
       {tabs.map((t) => {
         const selected = t.id === activeId;
@@ -114,7 +114,7 @@ export const Tabs: React.FC<TabsProps> = ({
             tabIndex={selected ? 0 : -1}
             onClick={() => onChange(t.id)}
             className={clsx(
-              "px-4 py-2.5 text-body-compact-01 border-b-2 rounded-t-md cursor-pointer transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-energy focus-visible:ring-offset-1",
+              "px-step-3 py-step-2 text-body-compact-01 border-b-2 rounded-t-md cursor-pointer transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-energy focus-visible:ring-offset-1",
               selected
                 ? "font-medium border-bluespruce text-bluespruce"
                 : "border-transparent text-rmigray-600 hover:text-bluespruce hover:border-neutral-300 hover:bg-neutral-50",

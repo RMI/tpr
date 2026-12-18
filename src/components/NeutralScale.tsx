@@ -28,7 +28,7 @@ const NeutralScale: React.FC<NeutralScaleProps> = ({
 
   return (
     <div>
-      <div className="flex gap-0.5 items-center">
+      <div className="flex gap-micro-1 items-center">
         {values.map((value, i) => {
           const isSelected = !isNoInfo && i === selectedIndex;
           const bar = (
@@ -57,7 +57,7 @@ const NeutralScale: React.FC<NeutralScaleProps> = ({
         })}
       </div>
       {showLabel && (
-        <div className="mt-1.5">
+        <div className="mt-step-1">
           {isNoInfo ? (
             <Badge>No information</Badge>
           ) : selectedValue && selectedIndex >= 0 ? (

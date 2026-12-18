@@ -36,7 +36,7 @@ export const EvidenceBadge: React.FC<{
   value: DependencyRow["evidence_type"];
 }> = ({ value }) => (
   <span
-    className={`inline-flex items-center whitespace-nowrap rounded-full border px-2.5 py-0.5 text-label-01 ${EVIDENCE_STYLES[value]}`}
+    className={`inline-flex items-center whitespace-nowrap rounded-full border px-step-2 py-micro-1 text-label-01 ${EVIDENCE_STYLES[value]}`}
   >
     {value}
   </span>
@@ -66,7 +66,7 @@ const DependenciesTable: React.FC<DependenciesTableProps> = ({
 
   if (dependencies.length === 0) {
     return (
-      <div className="rounded-lg border border-neutral-200 bg-neutral-50 p-6 text-rmigray-600">
+      <div className="rounded-lg border border-neutral-200 bg-neutral-50 p-step-4 text-rmigray-600">
         <p className="text-body-01">
           No dependencies have been recorded for this pathway yet.
         </p>
@@ -77,11 +77,11 @@ const DependenciesTable: React.FC<DependenciesTableProps> = ({
   // Distinct from the above: rows exist, this sector just has none of them.
   if (rows.length === 0) {
     return (
-      <div className="rounded-lg border border-neutral-200 bg-neutral-50 p-6 text-rmigray-600">
+      <div className="rounded-lg border border-neutral-200 bg-neutral-50 p-step-4 text-rmigray-600">
         <p className="text-body-01">
           {`No dependencies are recorded for ${sector}.`}
         </p>
-        <p className="mt-2 text-body-01">
+        <p className="mt-step-1 text-body-01">
           {dependencies.length === 1
             ? "This pathway records one dependency in another sector — clear the sector selection above to see it."
             : `This pathway records ${dependencies.length} dependencies in other sectors — clear the sector selection above to see them.`}
@@ -114,27 +114,27 @@ const DependenciesTable: React.FC<DependenciesTableProps> = ({
             <tr className="bg-bluespruce text-left text-white">
               <th
                 scope="col"
-                className="whitespace-nowrap px-3 py-2 text-heading-compact-01"
+                className="whitespace-nowrap px-step-2 py-step-1 text-heading-compact-01"
               >
                 Dependency
               </th>
               {showSector ? (
                 <th
                   scope="col"
-                  className="whitespace-nowrap px-3 py-2 text-heading-compact-01"
+                  className="whitespace-nowrap px-step-2 py-step-1 text-heading-compact-01"
                 >
                   Sector
                 </th>
               ) : null}
               <th
                 scope="col"
-                className="whitespace-nowrap px-3 py-2 text-heading-compact-01"
+                className="whitespace-nowrap px-step-2 py-step-1 text-heading-compact-01"
               >
                 Evidence type
               </th>
               <th
                 scope="col"
-                className="px-3 py-2 text-heading-compact-01"
+                className="px-step-2 py-step-1 text-heading-compact-01"
               >
                 Constraint
               </th>
@@ -152,19 +152,19 @@ const DependenciesTable: React.FC<DependenciesTableProps> = ({
               >
                 <th
                   scope="row"
-                  className="whitespace-nowrap px-3 py-2 text-left text-body-compact-01 text-rmigray-800"
+                  className="whitespace-nowrap px-step-2 py-step-1 text-left text-body-compact-01 text-rmigray-800"
                 >
                   {row.dependency_name}
                 </th>
                 {showSector ? (
-                  <td className="whitespace-nowrap px-3 py-2 text-rmigray-700">
+                  <td className="whitespace-nowrap px-step-2 py-step-1 text-rmigray-700">
                     {row.sector}
                   </td>
                 ) : null}
-                <td className="px-3 py-2">
+                <td className="px-step-2 py-step-1">
                   <EvidenceBadge value={row.evidence_type} />
                 </td>
-                <td className="px-3 py-2 text-body-01 text-rmigray-700">
+                <td className="px-step-2 py-step-1 text-body-01 text-rmigray-700">
                   {row.dependency_description}
                 </td>
               </tr>

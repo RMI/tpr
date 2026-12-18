@@ -219,13 +219,13 @@ const DataAvailabilityTable: React.FC<DataAvailabilityTableProps> = ({
 
   if (allRows.length === 0) {
     return (
-      <div className="rounded-lg border border-neutral-200 bg-neutral-50 p-6 text-rmigray-600">
+      <div className="rounded-lg border border-neutral-200 bg-neutral-50 p-step-4 text-rmigray-600">
         <p className="text-body-01">
           No data availability information has been recorded for this pathway
           yet.
         </p>
         {overall ? (
-          <p className="mt-2 text-body-01 text-rmigray-700">{overall}</p>
+          <p className="mt-step-1 text-body-01 text-rmigray-700">{overall}</p>
         ) : null}
       </div>
     );
@@ -243,17 +243,17 @@ const DataAvailabilityTable: React.FC<DataAvailabilityTableProps> = ({
 
   if (rows.length === 0 && scopeLabel !== null) {
     return (
-      <div className="rounded-lg border border-neutral-200 bg-neutral-50 p-6 text-rmigray-600">
+      <div className="rounded-lg border border-neutral-200 bg-neutral-50 p-step-4 text-rmigray-600">
         <p className="text-body-01">
           {`No data availability is recorded for ${scopeLabel}.`}
         </p>
-        <p className="mt-2 text-body-01">
+        <p className="mt-step-1 text-body-01">
           {allRows.length === 1
             ? "The one recorded row is at another scope — clear the sector or geography selection above to see it."
             : `The ${allRows.length} recorded rows are at other scopes — clear the sector or geography selection above to see them.`}
         </p>
         {overall ? (
-          <p className="mt-2 text-body-01 text-rmigray-700">{overall}</p>
+          <p className="mt-step-1 text-body-01 text-rmigray-700">{overall}</p>
         ) : null}
       </div>
     );
@@ -262,7 +262,7 @@ const DataAvailabilityTable: React.FC<DataAvailabilityTableProps> = ({
   return (
     <section>
       {overall ? (
-        <p className="mb-4 text-body-01 text-rmigray-700">{overall}</p>
+        <p className="mb-step-3 text-body-01 text-rmigray-700">{overall}</p>
       ) : null}
       {scopeActive && scopeLabel !== null && rows.length < allRows.length ? (
         <ScopeFilterNotice
@@ -280,7 +280,7 @@ const DataAvailabilityTable: React.FC<DataAvailabilityTableProps> = ({
                 <th
                   key={col}
                   scope="col"
-                  className="whitespace-nowrap px-3 py-2 text-heading-compact-01"
+                  className="whitespace-nowrap px-step-2 py-step-1 text-heading-compact-01"
                 >
                   {col}
                 </th>
@@ -307,36 +307,38 @@ const DataAvailabilityTable: React.FC<DataAvailabilityTableProps> = ({
                 >
                   <th
                     scope="row"
-                    className="px-3 py-2 text-left text-body-compact-01 text-rmigray-800"
+                    className="px-step-2 py-step-1 text-left text-body-compact-01 text-rmigray-800"
                   >
                     {row.metricName}
                   </th>
                   {showSector ? (
-                    <td className="px-3 py-2 text-rmigray-700">{row.sector}</td>
+                    <td className="px-step-2 py-step-1 text-rmigray-700">
+                      {row.sector}
+                    </td>
                   ) : null}
-                  <td className="px-3 py-2 text-rmigray-700">
+                  <td className="px-step-2 py-step-1 text-rmigray-700">
                     <SegmentCell
                       row={row}
                       plain={plain}
                     />
                   </td>
-                  <td className="px-3 py-2 text-rmigray-700">
+                  <td className="px-step-2 py-step-1 text-rmigray-700">
                     {row.granularity.join(", ")}
                   </td>
-                  <td className="px-3 py-2 text-rmigray-700">
+                  <td className="px-step-2 py-step-1 text-rmigray-700">
                     {row.scopeLimitations}
                   </td>
-                  <td className="px-3 py-2 text-rmigray-700">
+                  <td className="px-step-2 py-step-1 text-rmigray-700">
                     <GeographyCell
                       geography={row.geography}
                       pathwayGeography={pathwayGeography}
                       plain={plain}
                     />
                   </td>
-                  <td className="px-3 py-2 text-rmigray-700">
+                  <td className="px-step-2 py-step-1 text-rmigray-700">
                     {row.timeResolution}
                   </td>
-                  <td className="px-3 py-2 text-rmigray-700">
+                  <td className="px-step-2 py-step-1 text-rmigray-700">
                     {row.dataFormat}
                   </td>
                 </tr>

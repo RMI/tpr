@@ -169,25 +169,25 @@ export const PathwayContextRibbon: React.FC<PathwayContextRibbonProps> = ({
             condensed ? "h-10" : "h-0"
           }`}
         >
-          <div className="h-10 bg-bluespruce text-white px-6 flex items-center gap-4">
+          <div className="h-10 bg-bluespruce text-white px-step-4 flex items-center gap-step-3">
             <span className="text-heading-compact-01 truncate min-w-0 flex-1">
               {pathway.name.short || pathway.name.full}
             </span>
             <span className="flex shrink-0 overflow-hidden rounded-full bg-neutral-100/90 text-label-01 text-rmigray-800 shadow-sm">
               <span
-                className="px-2.5 py-0.5 whitespace-nowrap"
+                className="px-step-2 py-micro-1 whitespace-nowrap"
                 title={getPathwayTypeTooltip(pathway.pathwayType)}
               >
                 {pathway.pathwayType}
               </span>
               {hasNetzero && (
-                <span className="px-2.5 py-0.5 border-l border-white/60 bg-rmiblue-100 whitespace-nowrap">
+                <span className="px-step-2 py-micro-1 border-l border-white/60 bg-rmiblue-100 whitespace-nowrap">
                   {pathway.modelYearNetzero}
                 </span>
               )}
               {hasTemp && (
                 <span
-                  className={`px-2.5 py-0.5 border-l border-white/60 whitespace-nowrap ${getTemperatureColor(
+                  className={`px-step-2 py-micro-1 border-l border-white/60 whitespace-nowrap ${getTemperatureColor(
                     pathway.modelTempIncrease as number,
                   )}`}
                 >
@@ -199,11 +199,11 @@ export const PathwayContextRibbon: React.FC<PathwayContextRibbonProps> = ({
         </div>
 
         <div className="bg-white/95 backdrop-blur border-b border-neutral-200">
-          <div className="px-6 pt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
+          <div className="px-step-4 pt-step-2 flex flex-wrap items-center gap-x-step-4 gap-y-step-1">
             <div
               role="group"
               aria-labelledby={`${baseId}-sector`}
-              className="flex items-center gap-2 min-w-0"
+              className="flex items-center gap-step-1 min-w-0"
             >
               <span
                 id={`${baseId}-sector`}
@@ -234,11 +234,11 @@ export const PathwayContextRibbon: React.FC<PathwayContextRibbonProps> = ({
             <div
               role="group"
               aria-labelledby={`${baseId}-geography`}
-              className="flex flex-wrap items-center gap-x-1.5 gap-y-2 min-w-0"
+              className="flex flex-wrap items-center gap-x-step-1 gap-y-step-1 min-w-0"
             >
               <span
                 id={`${baseId}-geography`}
-                className={`${LABEL_CLASS} mr-0.5`}
+                className={`${LABEL_CLASS} mr-micro-1`}
               >
                 Geography
               </span>
