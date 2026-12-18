@@ -1,0 +1,1242 @@
+{
+  "$schema": "http://pathways.rmi.org/schema/pathwayTimeseries.v2.json",
+  "id": "ENTSO-NTPLUS-2026_timeseries",
+  "pathwayId": ["ENTSO-NTPLUS-2026"],
+  "name": "National Trends+ (NT+) Timeseries Data",
+  "description": "Normative EU27 central scenario: national plans gap-filled to EU 2030 targets and 2050 net zero.",
+  "publication": {
+    "title": {
+      "full": "TYNDP 2026 Draft Scenarios Report"
+    },
+    "publisher": {
+      "full": "European Network of Transmission System Operators for Electricity, European Network of Transmission System Operators for Gas",
+      "short": "ENTSO-E, ENTSOG"
+    },
+    "year": 2026,
+    "month": 6,
+    "city": "Brussels",
+    "license": "CC BY 4.0",
+    "links": [
+      {
+        "description": "Report",
+        "url": "https://www.entsog.eu/sites/default/files/2026-06/ENTSOs_TYNDP2026_Scenarios_Main_Report_260616.pdf"
+      },
+      {
+        "description": "Technical Annex",
+        "url": "https://www.entsog.eu/sites/default/files/2026-06/ENTSOs_TYNDP2026_Scenarios_Main_Report_Annexes_260616.pdf"
+      },
+      {
+        "description": "Methodology",
+        "url": "https://www.entsog.eu/sites/default/files/2026-06/ENTSOs_TYNDP2026_Scenarios_Methodology_Report_260611.pdf"
+      },
+      {
+        "description": "Dataset",
+        "url": "https://2026.entsos-tyndp-scenarios.eu/download/"
+      }
+    ]
+  },
+  "pathwayName": "National Trends+ (NT+)",
+  "emissionsScope": "CO2",
+  "data": [
+    {
+      "year": 2030,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "absoluteEmissions",
+      "value": 143.8,
+      "unit": "MtCO2e"
+    },
+    {
+      "year": 2035,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "absoluteEmissions",
+      "value": 56.3,
+      "unit": "MtCO2e"
+    },
+    {
+      "year": 2040,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "absoluteEmissions",
+      "value": 29.6,
+      "unit": "MtCO2e"
+    },
+    {
+      "year": 2050,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "absoluteEmissions",
+      "value": 9.1,
+      "unit": "MtCO2e"
+    },
+    {
+      "year": 2030,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "biomass",
+      "metric": "capacity",
+      "value": 10.1,
+      "unit": "GW"
+    },
+    {
+      "year": 2035,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "biomass",
+      "metric": "capacity",
+      "value": 6.8,
+      "unit": "GW"
+    },
+    {
+      "year": 2040,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "biomass",
+      "metric": "capacity",
+      "value": 5.2,
+      "unit": "GW"
+    },
+    {
+      "year": 2050,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "biomass",
+      "metric": "capacity",
+      "value": 4.3,
+      "unit": "GW"
+    },
+    {
+      "year": 2030,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "capacity",
+      "value": 31.8,
+      "unit": "GW"
+    },
+    {
+      "year": 2035,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "capacity",
+      "value": 15.9,
+      "unit": "GW"
+    },
+    {
+      "year": 2040,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "capacity",
+      "value": 5.2,
+      "unit": "GW"
+    },
+    {
+      "year": 2050,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "capacity",
+      "value": 0.4,
+      "unit": "GW"
+    },
+    {
+      "year": 2030,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Energy storage"],
+      "technology": "energyStorage",
+      "metric": "capacity",
+      "value": 85.9,
+      "unit": "GW"
+    },
+    {
+      "year": 2035,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Energy storage"],
+      "technology": "energyStorage",
+      "metric": "capacity",
+      "value": 145,
+      "unit": "GW"
+    },
+    {
+      "year": 2040,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Energy storage"],
+      "technology": "energyStorage",
+      "metric": "capacity",
+      "value": 208.3,
+      "unit": "GW"
+    },
+    {
+      "year": 2050,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Energy storage"],
+      "technology": "energyStorage",
+      "metric": "capacity",
+      "value": 314.7,
+      "unit": "GW"
+    },
+    {
+      "year": 2030,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "capacity",
+      "value": 189.1,
+      "unit": "GW"
+    },
+    {
+      "year": 2035,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "capacity",
+      "value": 176.6,
+      "unit": "GW"
+    },
+    {
+      "year": 2040,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "capacity",
+      "value": 125.4,
+      "unit": "GW"
+    },
+    {
+      "year": 2050,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "capacity",
+      "value": 89.4,
+      "unit": "GW"
+    },
+    {
+      "year": 2030,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "hydro",
+      "metric": "capacity",
+      "value": 208,
+      "unit": "GW"
+    },
+    {
+      "year": 2035,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "hydro",
+      "metric": "capacity",
+      "value": 222.4,
+      "unit": "GW"
+    },
+    {
+      "year": 2040,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "hydro",
+      "metric": "capacity",
+      "value": 243.1,
+      "unit": "GW"
+    },
+    {
+      "year": 2050,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "hydro",
+      "metric": "capacity",
+      "value": 263.3,
+      "unit": "GW"
+    },
+    {
+      "year": 2030,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "capacity",
+      "value": 95,
+      "unit": "GW"
+    },
+    {
+      "year": 2035,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "capacity",
+      "value": 97.3,
+      "unit": "GW"
+    },
+    {
+      "year": 2040,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "capacity",
+      "value": 120.1,
+      "unit": "GW"
+    },
+    {
+      "year": 2050,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "capacity",
+      "value": 114.9,
+      "unit": "GW"
+    },
+    {
+      "year": 2030,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "capacity",
+      "value": 5.1,
+      "unit": "GW"
+    },
+    {
+      "year": 2035,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "capacity",
+      "value": 3.8,
+      "unit": "GW"
+    },
+    {
+      "year": 2040,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "capacity",
+      "value": 1.8,
+      "unit": "GW"
+    },
+    {
+      "year": 2050,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "capacity",
+      "value": 1.1,
+      "unit": "GW"
+    },
+    {
+      "year": 2030,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "capacity",
+      "value": 114.6,
+      "unit": "GW"
+    },
+    {
+      "year": 2035,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "capacity",
+      "value": 164.1,
+      "unit": "GW"
+    },
+    {
+      "year": 2040,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "capacity",
+      "value": 276.9,
+      "unit": "GW"
+    },
+    {
+      "year": 2050,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "capacity",
+      "value": 309,
+      "unit": "GW"
+    },
+    {
+      "year": 2030,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "solar",
+      "metric": "capacity",
+      "value": 652.1,
+      "unit": "GW"
+    },
+    {
+      "year": 2035,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "solar",
+      "metric": "capacity",
+      "value": 902.1,
+      "unit": "GW"
+    },
+    {
+      "year": 2040,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "solar",
+      "metric": "capacity",
+      "value": 1149.4,
+      "unit": "GW"
+    },
+    {
+      "year": 2050,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "solar",
+      "metric": "capacity",
+      "value": 1474.2,
+      "unit": "GW"
+    },
+    {
+      "year": 2030,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "wind",
+      "metric": "capacity",
+      "value": 396.3,
+      "unit": "GW"
+    },
+    {
+      "year": 2035,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "wind",
+      "metric": "capacity",
+      "value": 614.7,
+      "unit": "GW"
+    },
+    {
+      "year": 2040,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "wind",
+      "metric": "capacity",
+      "value": 788.4,
+      "unit": "GW"
+    },
+    {
+      "year": 2050,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "wind",
+      "metric": "capacity",
+      "value": 975.6,
+      "unit": "GW"
+    },
+    {
+      "year": 2030,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "emissionsIntensity",
+      "value": 0.043,
+      "unit": "tCO2e/MWh"
+    },
+    {
+      "year": 2035,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "emissionsIntensity",
+      "value": 0.014,
+      "unit": "tCO2e/MWh"
+    },
+    {
+      "year": 2040,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "emissionsIntensity",
+      "value": 0.006,
+      "unit": "tCO2e/MWh"
+    },
+    {
+      "year": 2050,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "emissionsIntensity",
+      "value": 0.001,
+      "unit": "tCO2e/MWh"
+    },
+    {
+      "year": 2030,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "biomass",
+      "metric": "generation",
+      "value": 32.1,
+      "unit": "TWh"
+    },
+    {
+      "year": 2035,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "biomass",
+      "metric": "generation",
+      "value": 26.2,
+      "unit": "TWh"
+    },
+    {
+      "year": 2040,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "biomass",
+      "metric": "generation",
+      "value": 26.8,
+      "unit": "TWh"
+    },
+    {
+      "year": 2050,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "biomass",
+      "metric": "generation",
+      "value": 22.4,
+      "unit": "TWh"
+    },
+    {
+      "year": 2030,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "generation",
+      "value": 14.1,
+      "unit": "TWh"
+    },
+    {
+      "year": 2035,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "generation",
+      "value": 2,
+      "unit": "TWh"
+    },
+    {
+      "year": 2040,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "generation",
+      "value": 0.3,
+      "unit": "TWh"
+    },
+    {
+      "year": 2050,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2030,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "generation",
+      "value": 253.4,
+      "unit": "TWh"
+    },
+    {
+      "year": 2035,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "generation",
+      "value": 129.8,
+      "unit": "TWh"
+    },
+    {
+      "year": 2040,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "generation",
+      "value": 80.7,
+      "unit": "TWh"
+    },
+    {
+      "year": 2050,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "generation",
+      "value": 54.9,
+      "unit": "TWh"
+    },
+    {
+      "year": 2030,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "hydro",
+      "metric": "generation",
+      "value": 415.4,
+      "unit": "TWh"
+    },
+    {
+      "year": 2035,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "hydro",
+      "metric": "generation",
+      "value": 446.1,
+      "unit": "TWh"
+    },
+    {
+      "year": 2040,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "hydro",
+      "metric": "generation",
+      "value": 473.1,
+      "unit": "TWh"
+    },
+    {
+      "year": 2050,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "hydro",
+      "metric": "generation",
+      "value": 467.4,
+      "unit": "TWh"
+    },
+    {
+      "year": 2030,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "generation",
+      "value": 579.5,
+      "unit": "TWh"
+    },
+    {
+      "year": 2035,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "generation",
+      "value": 549.9,
+      "unit": "TWh"
+    },
+    {
+      "year": 2040,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "generation",
+      "value": 686.5,
+      "unit": "TWh"
+    },
+    {
+      "year": 2050,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "generation",
+      "value": 724.1,
+      "unit": "TWh"
+    },
+    {
+      "year": 2030,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2035,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2040,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "generation",
+      "value": 0.1,
+      "unit": "TWh"
+    },
+    {
+      "year": 2050,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2030,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "generation",
+      "value": 290.6,
+      "unit": "TWh"
+    },
+    {
+      "year": 2035,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "generation",
+      "value": 228.2,
+      "unit": "TWh"
+    },
+    {
+      "year": 2040,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "generation",
+      "value": 233,
+      "unit": "TWh"
+    },
+    {
+      "year": 2050,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "generation",
+      "value": 255.7,
+      "unit": "TWh"
+    },
+    {
+      "year": 2030,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "solar",
+      "metric": "generation",
+      "value": 693.3,
+      "unit": "TWh"
+    },
+    {
+      "year": 2035,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "solar",
+      "metric": "generation",
+      "value": 952.7,
+      "unit": "TWh"
+    },
+    {
+      "year": 2040,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "solar",
+      "metric": "generation",
+      "value": 1198.8,
+      "unit": "TWh"
+    },
+    {
+      "year": 2050,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "solar",
+      "metric": "generation",
+      "value": 1646.7,
+      "unit": "TWh"
+    },
+    {
+      "year": 2030,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "wind",
+      "metric": "generation",
+      "value": 1104,
+      "unit": "TWh"
+    },
+    {
+      "year": 2035,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "wind",
+      "metric": "generation",
+      "value": 1819.2,
+      "unit": "TWh"
+    },
+    {
+      "year": 2040,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "wind",
+      "metric": "generation",
+      "value": 2243.3,
+      "unit": "TWh"
+    },
+    {
+      "year": 2050,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "wind",
+      "metric": "generation",
+      "value": 2942.3,
+      "unit": "TWh"
+    },
+    {
+      "year": 2030,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "biomass",
+      "metric": "technologyMix",
+      "value": 0.95,
+      "unit": "%"
+    },
+    {
+      "year": 2035,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "biomass",
+      "metric": "technologyMix",
+      "value": 0.63,
+      "unit": "%"
+    },
+    {
+      "year": 2040,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "biomass",
+      "metric": "technologyMix",
+      "value": 0.54,
+      "unit": "%"
+    },
+    {
+      "year": 2050,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "biomass",
+      "metric": "technologyMix",
+      "value": 0.37,
+      "unit": "%"
+    },
+    {
+      "year": 2030,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "technologyMix",
+      "value": 0.42,
+      "unit": "%"
+    },
+    {
+      "year": 2035,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "technologyMix",
+      "value": 0.05,
+      "unit": "%"
+    },
+    {
+      "year": 2040,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "technologyMix",
+      "value": 0.01,
+      "unit": "%"
+    },
+    {
+      "year": 2050,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2030,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "technologyMix",
+      "value": 7.49,
+      "unit": "%"
+    },
+    {
+      "year": 2035,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "technologyMix",
+      "value": 3.12,
+      "unit": "%"
+    },
+    {
+      "year": 2040,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "technologyMix",
+      "value": 1.63,
+      "unit": "%"
+    },
+    {
+      "year": 2050,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "technologyMix",
+      "value": 0.9,
+      "unit": "%"
+    },
+    {
+      "year": 2030,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "hydro",
+      "metric": "technologyMix",
+      "value": 12.28,
+      "unit": "%"
+    },
+    {
+      "year": 2035,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "hydro",
+      "metric": "technologyMix",
+      "value": 10.74,
+      "unit": "%"
+    },
+    {
+      "year": 2040,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "hydro",
+      "metric": "technologyMix",
+      "value": 9.57,
+      "unit": "%"
+    },
+    {
+      "year": 2050,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "hydro",
+      "metric": "technologyMix",
+      "value": 7.65,
+      "unit": "%"
+    },
+    {
+      "year": 2030,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "technologyMix",
+      "value": 17.13,
+      "unit": "%"
+    },
+    {
+      "year": 2035,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "technologyMix",
+      "value": 13.24,
+      "unit": "%"
+    },
+    {
+      "year": 2040,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "technologyMix",
+      "value": 13.89,
+      "unit": "%"
+    },
+    {
+      "year": 2050,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "technologyMix",
+      "value": 11.84,
+      "unit": "%"
+    },
+    {
+      "year": 2030,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2035,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2040,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2050,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2030,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "technologyMix",
+      "value": 8.59,
+      "unit": "%"
+    },
+    {
+      "year": 2035,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "technologyMix",
+      "value": 5.49,
+      "unit": "%"
+    },
+    {
+      "year": 2040,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "technologyMix",
+      "value": 4.71,
+      "unit": "%"
+    },
+    {
+      "year": 2050,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "technologyMix",
+      "value": 4.18,
+      "unit": "%"
+    },
+    {
+      "year": 2030,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "solar",
+      "metric": "technologyMix",
+      "value": 20.5,
+      "unit": "%"
+    },
+    {
+      "year": 2035,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "solar",
+      "metric": "technologyMix",
+      "value": 22.93,
+      "unit": "%"
+    },
+    {
+      "year": 2040,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "solar",
+      "metric": "technologyMix",
+      "value": 24.25,
+      "unit": "%"
+    },
+    {
+      "year": 2050,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "solar",
+      "metric": "technologyMix",
+      "value": 26.94,
+      "unit": "%"
+    },
+    {
+      "year": 2030,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "wind",
+      "metric": "technologyMix",
+      "value": 32.64,
+      "unit": "%"
+    },
+    {
+      "year": 2035,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "wind",
+      "metric": "technologyMix",
+      "value": 43.79,
+      "unit": "%"
+    },
+    {
+      "year": 2040,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "wind",
+      "metric": "technologyMix",
+      "value": 45.39,
+      "unit": "%"
+    },
+    {
+      "year": 2050,
+      "geography": "EU27",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "wind",
+      "metric": "technologyMix",
+      "value": 48.13,
+      "unit": "%"
+    }
+  ]
+}
