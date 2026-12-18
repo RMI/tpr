@@ -37,7 +37,7 @@ const ResourcesDropdown: React.FC = () => {
     >
       <button
         type="button"
-        className="inline-flex items-center gap-2 rounded-md px-3 py-2 text-body-compact-01 text-white/90 transition-colors hover:bg-white/10 hover:text-white"
+        className="inline-flex items-center gap-step-1 rounded-md px-step-2 py-step-1 text-body-compact-01 text-white/90 transition-colors hover:bg-white/10 hover:text-white"
         aria-expanded={resourcesOpen}
         onClick={() => setResourcesOpen((value) => !value)}
       >
@@ -48,13 +48,13 @@ const ResourcesDropdown: React.FC = () => {
       {resourcesOpen && (
         <nav
           aria-label="Resources"
-          className="absolute right-0 z-[60] mt-2 w-72 overflow-hidden rounded-md bg-white text-rmigray-800 shadow-lg ring-1 ring-black/5"
+          className="absolute right-0 z-[60] mt-step-1 w-72 overflow-hidden rounded-md bg-white text-rmigray-800 shadow-lg ring-1 ring-black/5"
         >
           {resourceMenuItems.map((item) => (
             <Link
               key={item.to}
               to={item.to}
-              className="block px-4 py-3 text-body-compact-01 hover:bg-neutral-100"
+              className="block px-step-3 py-step-2 text-body-compact-01 hover:bg-neutral-100"
               onClick={() => setResourcesOpen(false)}
             >
               {item.label}

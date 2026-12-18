@@ -7,7 +7,7 @@ export const primaryCtaClass =
   "inline-block rounded-md bg-energy-700 font-semibold text-neutral-300 transition-colors duration-200 hover:bg-energy-800";
 
 /** The large size used on the landing page. */
-export const primaryCtaLargeClass = "px-8 py-4 text-lg";
+export const primaryCtaLargeClass = "px-step-5 py-step-3 text-lg";
 
 /**
  * A secondary call to action on a dark background, such as the landing page

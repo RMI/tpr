@@ -111,13 +111,13 @@ const Colophon: React.FC<ColophonProps> = ({
   return (
     <details className={className}>
       <summary className="cursor-pointer">{trigger}</summary>
-      <div className="mt-2">
+      <div className="mt-step-1">
         <button
           onClick={(e) => {
             e.preventDefault();
             handleCopy();
           }}
-          className="mb-4 px-3 py-1.5 text-body-compact-01 rounded border border-rmigray-300 hover:bg-rmigray-100 transition-colors inline-flex items-center gap-1.5"
+          className="mb-step-3 px-step-2 py-step-1 text-body-compact-01 rounded border border-rmigray-300 hover:bg-rmigray-100 transition-colors inline-flex items-center gap-step-1"
           title="Copy all information"
         >
           {copied ? (
@@ -140,8 +140,8 @@ const Colophon: React.FC<ColophonProps> = ({
           )}
         </button>
 
-        <div className="mb-3">
-          <h4 className="font-medium mb-1">Build Info</h4>
+        <div className="mb-step-2">
+          <h4 className="font-medium mb-micro-2">Build Info</h4>
           <ul className="list-none text-legal-01">
             <li>App Version: {import.meta.env["VITE_APP_VERSION"] ?? "N/A"}</li>
             <li>Build ID: {import.meta.env["VITE_BUILD_ID"] ?? "N/A"}</li>
@@ -155,8 +155,8 @@ const Colophon: React.FC<ColophonProps> = ({
           </ul>
         </div>
 
-        <div className="mb-3">
-          <h4 className="font-medium mb-1">Runtime Info</h4>
+        <div className="mb-step-2">
+          <h4 className="font-medium mb-micro-2">Runtime Info</h4>
           <ul className="list-none text-legal-01">
             <li>User Agent: {systemInfo.userAgent}</li>
             <li>Screen Resolution: {systemInfo.screenResolution}</li>

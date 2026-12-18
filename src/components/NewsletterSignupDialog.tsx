@@ -80,7 +80,7 @@ const NewsletterSignupDialog: React.FC<NewsletterSignupDialogProps> = ({
       {/* The header stays put and only the body scrolls, so the title and
           Close are always in reach however tall the form gets. */}
       <div className="flex flex-col max-h-[calc(100vh-50px)]">
-        <div className="flex items-start justify-between gap-4 px-5 md:px-6 pt-5 pb-3 bg-white border-b border-neutral-200">
+        <div className="flex items-start justify-between gap-step-3 px-step-4 md:px-step-4 pt-step-4 pb-step-2 bg-white border-b border-neutral-200">
           <h2
             id={headingId}
             className="text-heading-03 text-bluespruce"
@@ -91,7 +91,7 @@ const NewsletterSignupDialog: React.FC<NewsletterSignupDialogProps> = ({
             type="button"
             onClick={() => dialogRef.current?.close()}
             aria-label="Close"
-            className="p-1.5 rounded-md text-rmigray-500 hover:bg-neutral-100 hover:text-rmigray-800 flex-shrink-0"
+            className="p-step-1 rounded-md text-rmigray-500 hover:bg-neutral-100 hover:text-rmigray-800 flex-shrink-0"
           >
             <X
               size={20}
@@ -103,7 +103,7 @@ const NewsletterSignupDialog: React.FC<NewsletterSignupDialogProps> = ({
         {open && (
           <div
             ref={bodyRef}
-            className="px-5 md:px-6 py-5 overflow-y-auto overscroll-contain"
+            className="px-step-4 md:px-step-4 py-step-4 overflow-y-auto overscroll-contain"
           >
             <NewsletterSignupForm
               // After submit, scroll the body back to its top so the
