@@ -25,26 +25,26 @@ const ContactPage: React.FC = () => {
         </p>
       </PageHeader>
 
-      <div className="container mx-auto px-4 pt-6 pb-12">
-        <div className="grid gap-8 xl:grid-cols-[16rem_1fr]">
+      <div className="container mx-auto px-step-3 pt-step-4 pb-step-7">
+        <div className="grid gap-step-5 xl:grid-cols-[16rem_1fr]">
           <OnPageIndex containerRef={contentRef} />
 
           <div
             ref={contentRef}
             className="min-w-0 max-w-5xl"
           >
-            <section className="max-w-3xl border-b border-neutral-300 py-10">
+            <section className="max-w-3xl border-b border-neutral-300 py-step-7 md:py-section-small">
               <h2
                 id="how-to-reach-us"
                 className="scroll-mt-8 text-2xl font-semibold text-rmigray-800"
               >
                 How to reach us
               </h2>
-              <p className="mt-4 text-rmigray-700 leading-7">
+              <p className="mt-step-3 text-rmigray-700 leading-7">
                 We welcome feedback, questions, and opportunities for
                 collaboration.
               </p>
-              <p className="mt-4 text-rmigray-700 leading-7">
+              <p className="mt-step-3 text-rmigray-700 leading-7">
                 To get in touch, reach out to{" "}
                 <a
                   href="mailto:tomwhite+tpr@rmi.org"
@@ -70,22 +70,22 @@ const ContactPage: React.FC = () => {
               </p>
             </section>
 
-            <section className="max-w-3xl py-10">
+            <section className="max-w-3xl py-step-7 md:py-section-small">
               <h2
                 id="feedback-and-suggestions"
                 className="scroll-mt-8 text-2xl font-semibold text-rmigray-800"
               >
                 Feedback and suggestions
               </h2>
-              <p className="mt-4 text-rmigray-700 leading-7">
+              <p className="mt-step-3 text-rmigray-700 leading-7">
                 We welcome feedback of all kinds and encourage you to share your
                 experience, questions, and ideas for improvement.
               </p>
-              <p className="mt-4 text-rmigray-700 leading-7">
+              <p className="mt-step-3 text-rmigray-700 leading-7">
                 We are especially interested in hearing about:
               </p>
 
-              <ul className="mt-5 list-disc space-y-3 pl-6 text-rmigray-700 marker:text-lg">
+              <ul className="mt-step-4 list-disc space-y-3 pl-step-4 text-rmigray-700 marker:text-lg">
                 <li className="font-semibold leading-7">
                   Missing pathways or benchmarks
                 </li>

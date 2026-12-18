@@ -24,8 +24,8 @@ const GetUpdatesPage: React.FC = () => (
       </p>
     </PageHeader>
 
-    <div className="container mx-auto px-4 pt-6 pb-12">
-      <div className="max-w-2xl rounded-lg border border-neutral-200 bg-white p-5 md:p-6">
+    <div className="container mx-auto px-step-3 pt-step-4 pb-step-7">
+      <div className="max-w-2xl rounded-lg border border-neutral-200 bg-white p-step-4 md:p-step-4">
         <NewsletterSignupForm />
       </div>
     </div>

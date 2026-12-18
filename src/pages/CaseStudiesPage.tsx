@@ -481,8 +481,8 @@ const CaseStudiesPage: React.FC = () => {
         </p>
       </PageHeader>
 
-      <div className="container mx-auto px-4 pt-6 pb-12">
-        <div className="grid gap-8 xl:grid-cols-[16rem_1fr]">
+      <div className="container mx-auto px-step-3 pt-step-4 pb-step-7">
+        <div className="grid gap-step-5 xl:grid-cols-[16rem_1fr]">
           <OnPageIndex containerRef={contentRef} />
 
           <div
@@ -492,7 +492,7 @@ const CaseStudiesPage: React.FC = () => {
             {caseStudies.map((study) => (
               <article
                 key={study.id}
-                className="border-b border-neutral-300 py-10 last:border-b-0"
+                className="border-b border-neutral-300 py-step-7 md:py-section-small last:border-b-0"
               >
                 <h2
                   id={study.id}
@@ -501,7 +501,7 @@ const CaseStudiesPage: React.FC = () => {
                   {study.title}
                 </h2>
 
-                <div className="mt-6 max-w-3xl space-y-4 text-rmigray-700 leading-7">
+                <div className="mt-step-4 max-w-3xl space-y-4 text-rmigray-700 leading-7">
                   {caseStudyBody(study.id, study.content)}
                 </div>
               </article>

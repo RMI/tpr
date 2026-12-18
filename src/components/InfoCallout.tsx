@@ -30,15 +30,15 @@ type InfoCalloutProps = {
 const InfoCallout: React.FC<InfoCalloutProps> = ({ children, className }) => (
   <div
     className={clsx(
-      "rounded-lg border border-rmiblue-200 bg-rmiblue-100/30 p-5",
+      "rounded-lg border border-rmiblue-200 bg-rmiblue-100/30 p-step-4",
       className,
     )}
   >
-    <div className="flex gap-3">
+    <div className="flex gap-step-2">
       <Info
         size={18}
         aria-hidden="true"
-        className="mt-1 flex-none text-rmiblue-800"
+        className="mt-micro-2 flex-none text-rmiblue-800"
       />
       <div className="min-w-0 flex-1 text-rmiblue-800 leading-7">
         {children}

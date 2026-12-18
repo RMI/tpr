@@ -20,14 +20,14 @@ type FaqItem = {
 /** Each question is a top-level section of the page: always expanded, and
  * listed in the on-page index. */
 const FaqItemBlock: React.FC<FaqItem> = ({ id, question, answer }) => (
-  <section className="border-b border-neutral-300 py-8 last:border-b-0">
+  <section className="border-b border-neutral-300 py-step-5 last:border-b-0">
     <h2
       id={id}
       className="scroll-mt-8 text-2xl font-semibold text-rmigray-800"
     >
       {question}
     </h2>
-    <div className="mt-4 max-w-3xl space-y-3 leading-7 text-rmigray-700 [&>ul]:list-disc [&>ul]:space-y-1 [&>ul]:pl-5">
+    <div className="mt-step-3 max-w-3xl space-y-3 leading-7 text-rmigray-700 [&>ul]:list-disc [&>ul]:space-y-1 [&>ul]:pl-step-4">
       {answer}
     </div>
   </section>
@@ -56,7 +56,7 @@ const ResourcesFaqPage: React.FC = () => {
               .
             </p>
             <p>Users may need pathways to:</p>
-            <ul className="list-disc pl-5 space-y-1">
+            <ul className="list-disc pl-step-4 space-y-1">
               <li>
                 Assess the level of ambition of emissions or other
                 sustainability targets
@@ -86,7 +86,7 @@ const ResourcesFaqPage: React.FC = () => {
               decision-making.
             </p>
             <p>It is especially relevant for:</p>
-            <ul className="list-disc pl-5 space-y-1">
+            <ul className="list-disc pl-step-4 space-y-1">
               <li>
                 Sustainability teams — to evaluate ambition and feasibility of
                 corporate transition plans.
@@ -232,7 +232,7 @@ const ResourcesFaqPage: React.FC = () => {
               understanding suitable pathways and benchmarks.
             </p>
             <p>For example, users can utilize pathways to:</p>
-            <ul className="list-disc pl-5 space-y-1">
+            <ul className="list-disc pl-step-4 space-y-1">
               <li>
                 Benchmark the ambition of company targets given local
                 constraints
@@ -299,8 +299,8 @@ const ResourcesFaqPage: React.FC = () => {
         </p>
       </PageHeader>
 
-      <div className="container mx-auto px-4 pt-6 pb-12">
-        <div className="grid gap-8 xl:grid-cols-[16rem_1fr]">
+      <div className="container mx-auto px-step-3 pt-step-4 pb-step-7">
+        <div className="grid gap-step-5 xl:grid-cols-[16rem_1fr]">
           <OnPageIndex containerRef={contentRef} />
 
           <div
