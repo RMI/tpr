@@ -70,7 +70,7 @@ describe("App component", () => {
     );
 
     expect(
-      screen.getByRole("heading", { name: "Page Not Found" }),
+      screen.getByRole("heading", { level: 1, name: "Page Not Found" }),
     ).toBeInTheDocument();
     expect(robotsMeta()).toHaveAttribute("content", "noindex");
 

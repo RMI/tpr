@@ -208,6 +208,8 @@ const PathwayDetailPage: React.FC = () => {
   if (loading) {
     return (
       <div className="container mx-auto px-4 py-8 flex justify-center items-center min-h-[60vh]">
+        {/* The page's heading while it loads; the pathway's own replaces it (#1209). */}
+        <h1 className="sr-only">Loading pathway</h1>
         <div className="animate-pulse">
           <div className="h-8 bg-neutral-100 rounded w-96 mb-4"></div>
           <div className="h-4 bg-neutral-100 rounded w-64 mb-8"></div>
@@ -240,9 +242,9 @@ const PathwayDetailPage: React.FC = () => {
         />
         {notice ? (
           <>
-            <h2 className="text-2xl font-bold text-rmigray-800 mb-4">
+            <h1 className="text-2xl font-bold text-rmigray-800 mb-4">
               {notice.heading}
-            </h2>
+            </h1>
             <p className="text-rmigray-600 mb-4 max-w-2xl mx-auto">
               {notice.explanation}
             </p>
@@ -261,9 +263,9 @@ const PathwayDetailPage: React.FC = () => {
           </>
         ) : (
           <>
-            <h2 className="text-2xl font-bold text-rmigray-800 mb-4">
+            <h1 className="text-2xl font-bold text-rmigray-800 mb-4">
               Pathway Not Found
-            </h2>
+            </h1>
             <p className="text-rmigray-600 mb-6">
               The pathway you're looking for doesn't exist or has been removed.
             </p>

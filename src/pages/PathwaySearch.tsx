@@ -139,6 +139,9 @@ const PathwaySearch: React.FC = () => {
 
   return (
     <div className="container mx-auto px-4 py-8 bg-gray-50">
+      {/* The page's heading, for screen readers and search engines (#1209):
+          the search bar below is the visible start of the page. */}
+      <h1 className="sr-only">Find pathways</h1>
       <div
         ref={searchSectionRef}
         className={`sticky rounded-lg top-(--env-banner-height) z-10 bg-gray-50 inset-x-0 transition-shadow duration-200 ${isSticky ? "shadow-md" : ""}`}
