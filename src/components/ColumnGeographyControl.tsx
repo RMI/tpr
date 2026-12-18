@@ -26,15 +26,15 @@ import type { Geography } from "../types";
 
 /** The switch's track. */
 export const SWITCH_TRACK_CLASS =
-  "inline-flex h-7 shrink-0 items-center rounded-md border border-neutral-300 bg-neutral-50 p-0.5";
+  "inline-flex h-7 shrink-0 items-center rounded-md border border-neutral-300 bg-neutral-50 p-micro-1";
 
 /** One segment, before its state. */
 export const SEGMENT_CLASS =
-  "inline-flex h-6 items-center gap-1 rounded px-1.5 text-xs whitespace-nowrap transition-colors";
+  "inline-flex h-6 items-center gap-micro-2 rounded px-step-1 text-label-01 whitespace-nowrap transition-colors";
 
 /** The selected segment. */
 export const SEGMENT_SELECTED_CLASS =
-  "bg-white text-bluespruce font-semibold shadow-sm ring-1 ring-bluespruce";
+  "bg-white text-bluespruce font-medium shadow-sm ring-1 ring-bluespruce";
 
 const SEGMENT_IDLE_CLASS =
   "text-rmigray-600 hover:text-bluespruce cursor-pointer";
@@ -182,7 +182,7 @@ export const ColumnGeographyControl: React.FC<ColumnGeographyControlProps> = ({
     <div
       role="group"
       aria-label={`Geography for ${name}`}
-      className="flex min-w-0 flex-col items-start gap-1"
+      className="flex min-w-0 flex-col items-start gap-micro-2"
     >
       <div
         role="radiogroup"

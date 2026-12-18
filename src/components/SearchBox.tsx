@@ -30,7 +30,7 @@ const SearchBox: React.FC<SearchBoxProps> = ({
           : "border-neutral-300"
       }`}
     >
-      <div className="pl-3 text-gray-400">
+      <div className="pl-step-2 text-gray-400">
         <Search size={20} />
       </div>
       <input
@@ -41,13 +41,13 @@ const SearchBox: React.FC<SearchBoxProps> = ({
         onFocus={() => setIsFocused(true)}
         onBlur={() => setIsFocused(false)}
         placeholder="Search pathways..."
-        className="w-full py-3 px-3 text-rmigray-700 focus:outline-none text-sm md:text-base"
+        className="w-full py-step-2 px-step-2 text-rmigray-700 focus:outline-none text-body-compact-01"
         maxLength={250}
       />
       {value && (
         <button
           onClick={onClear}
-          className="pr-3 text-rmigray-400 hover:text-rmigray-600 transition-colors duration-150"
+          className="pr-step-2 text-rmigray-400 hover:text-rmigray-600 transition-colors duration-150"
         >
           <X size={20} />
         </button>

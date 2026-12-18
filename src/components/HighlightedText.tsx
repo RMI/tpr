@@ -33,7 +33,7 @@ const HighlightedText: React.FC<HighlightedTextProps> = ({
         part.toLowerCase() === normalizedTerm.toLowerCase() ? (
           <mark
             key={i}
-            className="bg-energy-100 text-energy-800 px-0.5 rounded-sm font-medium"
+            className="bg-energy-100 text-energy-800 px-micro-1 rounded-sm font-medium"
           >
             {part}
           </mark>

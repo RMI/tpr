@@ -31,7 +31,7 @@ const WIDTH_STEP = 20;
 
 /**
  * Column width minus the chart's width: the scope container's 1px borders and
- * `p-2` padding (18px), plus half a WIDTH_STEP, because the measured width is
+ * `p-step-1` padding (18px), plus half a WIDTH_STEP, because the measured width is
  * rounded to the nearest step and may be up to that much over.
  */
 const CHART_INSET = 2 + 16 + WIDTH_STEP / 2;
@@ -263,7 +263,7 @@ const ComparisonPlots: React.FC<ComparisonPlotsProps> = ({
   */
   if (requestedSector !== null && requestedSector !== PLOT_SECTOR.displayName) {
     return (
-      <p className={`text-sm text-rmigray-600 ${className ?? ""}`}>
+      <p className={`text-body-01 text-rmigray-600 ${className ?? ""}`}>
         {`The benchmark plots cover the ${PLOT_SECTOR.displayName} sector only, so there is nothing to show for ${requestedSector}. Select ${PLOT_SECTOR.displayName} above to see them.`}
       </p>
     );
@@ -284,10 +284,10 @@ const ComparisonPlots: React.FC<ComparisonPlotsProps> = ({
   return (
     <div
       className={[
-        "grid gap-x-6",
+        "grid gap-x-step-4",
         className,
         isPinned
-          ? "sticky z-10 bg-white border-b border-neutral-200 pt-3 pb-2"
+          ? "sticky z-10 bg-white border-b border-neutral-200 pt-step-2 pb-step-1"
           : "",
       ]
         .filter(Boolean)
@@ -302,18 +302,18 @@ const ComparisonPlots: React.FC<ComparisonPlotsProps> = ({
     >
       {/* Shared plot-type selector — spans all pathway columns */}
       <div
-        className="mb-4"
+        className="mb-step-3"
         style={{ gridColumn: "1 / -1" }}
       >
         {hasAnyData ? (
-          <div className="flex items-center gap-3">
-            <label className="text-sm font-medium text-rmigray-700 whitespace-nowrap">
+          <div className="flex items-center gap-step-2">
+            <label className="text-body-compact-01 text-rmigray-700 whitespace-nowrap">
               Plot type
             </label>
             <select
               value={selectedPlot}
               onChange={handlePlotChange}
-              className="rounded-md border-rmigray-300 shadow-sm focus:border-energy focus:ring-energy sm:text-sm"
+              className="rounded-md border-rmigray-300 shadow-sm focus:border-energy focus:ring-energy text-body-compact-01"
             >
               {availablePlotOptions.map((opt) => (
                 <option
@@ -325,7 +325,7 @@ const ComparisonPlots: React.FC<ComparisonPlotsProps> = ({
               ))}
             </select>
             {onFrozenChange ? (
-              <label className="ml-2 flex items-center gap-2 text-sm text-rmigray-700 whitespace-nowrap">
+              <label className="ml-step-1 flex items-center gap-step-1 text-body-compact-01 text-rmigray-700 whitespace-nowrap">
                 <input
                   type="checkbox"
                   checked={frozen}
@@ -336,7 +336,7 @@ const ComparisonPlots: React.FC<ComparisonPlotsProps> = ({
             ) : null}
           </div>
         ) : (
-          <p className="text-sm text-rmigray-400 italic">
+          <p className="text-body-compact-01 text-rmigray-400 italic">
             No timeseries data available for these pathways.
           </p>
         )}
@@ -386,7 +386,7 @@ const ComparisonPlots: React.FC<ComparisonPlotsProps> = ({
                   PLOT_SECTOR.displayName,
                   entry.pathwayGeography,
                 )}
-                padding="p-2"
+                padding="p-step-1"
               >
                 <PlotPanel
                   timeseriesdata={entry.timeseriesdata}
@@ -400,7 +400,7 @@ const ComparisonPlots: React.FC<ComparisonPlotsProps> = ({
                   onHoverPoint={handleHoverPoint}
                 />
                 {segments.length > 0 ? (
-                  <div className="mt-1 flex flex-wrap items-center">
+                  <div className="mt-micro-2 flex flex-wrap items-center">
                     {segments.map((segment) => (
                       <Badge
                         key={segment}

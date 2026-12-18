@@ -20,7 +20,7 @@ const AccordionItem: React.FC<{
   const contentId = useId();
 
   return (
-    <div className="px-6 py-5 md:px-7">
+    <div className="px-step-4 py-step-4 md:px-step-5">
       <h3>
         <button
           type="button"
@@ -29,11 +29,11 @@ const AccordionItem: React.FC<{
           aria-controls={contentId}
           onClick={() => setIsOpen((value) => !value)}
         >
-          <div className="flex items-start justify-between gap-4">
+          <div className="flex items-start justify-between gap-step-3">
             {header}
             <span
               className={
-                "mt-1 text-rmigray-500 transition-transform " +
+                "mt-micro-2 text-rmigray-500 transition-transform " +
                 (isOpen ? "rotate-180" : "rotate-0")
               }
               aria-hidden="true"

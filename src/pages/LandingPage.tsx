@@ -142,8 +142,8 @@ const InfoCard: React.FC<{
   title: string;
   children: React.ReactNode;
 }> = ({ title, children }) => (
-  <div className="rounded-lg bg-white shadow p-6">
-    <h3 className="text-sm font-semibold text-rmiblue-800 mb-3 text-center">
+  <div className="rounded-lg bg-white shadow p-step-4">
+    <h3 className="text-sm font-semibold text-rmiblue-800 mb-step-2 text-center">
       {title}
     </h3>
     <div className="text-sm text-rmigray-700 text-center">{children}</div>
@@ -162,24 +162,24 @@ const LandingPage: React.FC = () => {
         <div className="absolute inset-0 bg-gradient-to-br from-transparent via-energy/5 to-transparent" />
 
         <div className="relative text-white">
-          <div className="container mx-auto px-4 pt-6">
-            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div className="container mx-auto px-step-3 pt-step-4">
+            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-step-3">
               <HeaderBrand to="/" />
               <HeaderNav />
             </div>
           </div>
 
-          <div className="container mx-auto px-4 py-16">
+          <div className="container mx-auto px-step-3 py-step-8 md:py-section-medium">
             <div className="max-w-4xl mx-auto text-center">
               <h1 className="text-4xl md:text-5xl font-bold tracking-tight">
                 Transition Pathways Repository
               </h1>
-              <p className="mt-4 text-lg md:text-xl text-white/90">
+              <p className="mt-step-3 text-lg md:text-xl text-white/90">
                 Find and compare transition pathways to support corporate
                 transition assessments.
               </p>
 
-              <p className="mt-8 text-sm md:text-base text-white/85 max-w-3xl mx-auto">
+              <p className="mt-step-5 text-sm md:text-base text-white/85 max-w-3xl mx-auto">
                 The Transition Pathways Repository helps financial institutions
                 identify and compare pathways based on their specific analytical
                 needs. Use it to identify key transition levers, benchmark
@@ -187,14 +187,14 @@ const LandingPage: React.FC = () => {
                 exposure.
               </p>
 
-              <p className="mt-8 text-sm md:text-base text-white/85 max-w-3xl mx-auto">
+              <p className="mt-step-5 text-sm md:text-base text-white/85 max-w-3xl mx-auto">
                 The TPR currently focuses on {BENCHMARK_SECTORS_TEXT}. Global
                 pathways cover every region they model, and pathways built for
                 specific regions and countries are being added step by step,
                 starting with {currentRegionsText()}.
               </p>
 
-              <div className="mt-10 flex flex-wrap justify-center gap-4">
+              <div className="mt-step-6 flex flex-wrap justify-center gap-step-3">
                 <Link
                   to="/pathway"
                   className={`${primaryCtaClass} ${primaryCtaLargeClass}`}
@@ -210,7 +210,7 @@ const LandingPage: React.FC = () => {
                 </button>
               </div>
 
-              <p className="mt-6 text-sm italic text-white/80">
+              <p className="mt-step-4 text-sm italic text-white/80">
                 See what pathways are available for {BENCHMARK_SECTORS_TEXT}.
               </p>
             </div>
@@ -219,28 +219,28 @@ const LandingPage: React.FC = () => {
       </div>
 
       {/* Main content */}
-      <div className="container mx-auto px-4 py-12">
+      <div className="container mx-auto px-step-3 py-step-7">
         <div className="max-w-5xl mx-auto">
-          <section className="pb-10 border-b border-neutral-200">
-            <h2 className="text-xl font-semibold text-rmiblue-800 mb-3">
+          <section className="pb-step-7 md:pb-section-small border-b border-neutral-200">
+            <h2 className="text-xl font-semibold text-rmiblue-800 mb-step-2">
               Case studies
             </h2>
-            <p className="text-rmigray-700 mb-6">
+            <p className="text-rmigray-700 mb-step-4">
               See how the TPR can be used in practice, with worked examples for
               common transition-assessment questions.
             </p>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter">
               {caseStudies.map(({ id, title, teaser, icon: Icon }) => (
                 <Link
                   key={id}
                   to={`/case-studies#${id}`}
-                  className="group rounded-lg bg-white shadow p-6 text-center transition-shadow hover:shadow-md"
+                  className="group rounded-lg bg-white shadow p-step-4 text-center transition-shadow hover:shadow-md"
                 >
                   <Icon
                     aria-hidden="true"
-                    className="mx-auto mb-3 h-10 w-10 text-energy-700"
+                    className="mx-auto mb-step-2 h-10 w-10 text-energy-700"
                   />
-                  <h3 className="text-sm font-semibold text-rmiblue-800 mb-3 group-hover:underline underline-offset-2">
+                  <h3 className="text-sm font-semibold text-rmiblue-800 mb-step-2 group-hover:underline underline-offset-2">
                     {title}
                   </h3>
                   <p className="text-sm text-rmigray-700">{teaser}</p>
@@ -249,8 +249,8 @@ const LandingPage: React.FC = () => {
             </div>
           </section>
 
-          <section className="py-10 border-b border-neutral-200">
-            <h2 className="text-xl font-semibold text-rmiblue-800 mb-3">
+          <section className="py-step-7 md:py-section-small border-b border-neutral-200">
+            <h2 className="text-xl font-semibold text-rmiblue-800 mb-step-2">
               What is the Transition Pathways Repository?
             </h2>
             <p className="text-rmigray-700">
@@ -259,7 +259,7 @@ const LandingPage: React.FC = () => {
               compare the transition pathways available across sectors and
               regions.
             </p>
-            <p className="text-rmigray-700 mt-4">
+            <p className="text-rmigray-700 mt-step-3">
               The goal is to support financial institutions to better
               incorporate the opportunities and risks created by the transition
               into their decision-making by integrating region-specific pathways
@@ -268,8 +268,8 @@ const LandingPage: React.FC = () => {
             </p>
           </section>
 
-          <section className="py-10 border-b border-neutral-200">
-            <h2 className="text-xl font-semibold text-rmiblue-800 mb-3">
+          <section className="py-step-7 md:py-section-small border-b border-neutral-200">
+            <h2 className="text-xl font-semibold text-rmiblue-800 mb-step-2">
               Which regions does the TPR cover?
             </h2>
             <p className="text-rmigray-700">
@@ -277,26 +277,26 @@ const LandingPage: React.FC = () => {
               {BENCHMARK_SECTORS_TEXT}. We are currently expanding this coverage
               to new regions, and will expand to new sectors after that.
             </p>
-            <p className="text-rmigray-700 mt-4">
+            <p className="text-rmigray-700 mt-step-3">
               Global pathways, such as the IEA World Energy Outlook, model the
               energy system for the whole world. Many of them also publish a
               regional or country-level breakdown of their results, and those
               regional breakdowns are provided in the TPR where available.
             </p>
-            <p className="text-rmigray-700 mt-4">
+            <p className="text-rmigray-700 mt-step-3">
               Pathways built for a specific region or country add local detail
               that global models can miss. We are adding them one region at a
               time, starting with {currentRegionsText()}.
               {comingNextText() &&
                 ` Next we will be adding ${comingNextText()}${followedByText()}.`}
             </p>
-            <div className="mt-6">
+            <div className="mt-step-4">
               <CoverageMap pathways={pathwayMetadata} />
             </div>
           </section>
 
-          <section className="py-10 border-b border-neutral-200">
-            <h2 className="text-xl font-semibold text-rmiblue-800 mb-3">
+          <section className="py-step-7 md:py-section-small border-b border-neutral-200">
+            <h2 className="text-xl font-semibold text-rmiblue-800 mb-step-2">
               Why are transition pathways important?
             </h2>
             <p className="text-rmigray-700">
@@ -305,20 +305,20 @@ const LandingPage: React.FC = () => {
               corporations navigate uncertainty, transition pathways can reveal
               how different factors could impact their business.
             </p>
-            <p className="text-rmigray-700 mt-4">
+            <p className="text-rmigray-700 mt-step-3">
               Different pathways answer different questions. A pathway that is
               useful for assessing target ambition may not be appropriate for
               understanding regional policy or market risk.
             </p>
-            <p className="text-rmigray-700 mt-4">
+            <p className="text-rmigray-700 mt-step-3">
               The TPR helps users understand those differences to ensure that
               selected pathways are aligned with specific assessment objectives
               and decision-making needs.
             </p>
           </section>
 
-          <section className="py-10 border-b border-neutral-200">
-            <h2 className="text-xl font-semibold text-rmiblue-800 mb-3">
+          <section className="py-step-7 md:py-section-small border-b border-neutral-200">
+            <h2 className="text-xl font-semibold text-rmiblue-800 mb-step-2">
               Who is the TPR designed for?
             </h2>
             <p className="text-rmigray-700">
@@ -333,18 +333,18 @@ const LandingPage: React.FC = () => {
               </Link>{" "}
               for more details.
             </p>
-            <p className="text-rmigray-700 mt-4">
+            <p className="text-rmigray-700 mt-step-3">
               This tool could also be applied by corporations developing their
               own transition strategies, and by policymakers and regulators to
               inform policy design and regulatory frameworks.
             </p>
           </section>
 
-          <section className="py-10 border-b border-neutral-200">
-            <h2 className="text-xl font-semibold text-rmiblue-800 mb-6">
+          <section className="py-step-7 md:py-section-small border-b border-neutral-200">
+            <h2 className="text-xl font-semibold text-rmiblue-800 mb-step-4">
               What can you do with the Transition Pathways Repository?
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter">
               <InfoCard title="Find new pathways">
                 Trying to understand your clients’ exposure to transition risk?
                 Want to understand how different policies might impact your
@@ -367,12 +367,12 @@ const LandingPage: React.FC = () => {
             </div>
           </section>
 
-          <section className="py-10">
-            <h2 className="text-xl font-semibold text-rmiblue-800 mb-3">
+          <section className="py-step-7 md:py-section-small">
+            <h2 className="text-xl font-semibold text-rmiblue-800 mb-step-2">
               Learn more with these resources
             </h2>
-            <div className="rounded-lg bg-white shadow p-6">
-              <ul className="list-disc pl-5 space-y-2 text-rmigray-700">
+            <div className="rounded-lg bg-white shadow p-step-4">
+              <ul className="list-disc pl-step-4 space-y-2 text-rmigray-700">
                 <li>
                   <Link
                     to="/resources/how-to-choose-a-pathway"
@@ -424,14 +424,14 @@ const LandingPage: React.FC = () => {
               </ul>
             </div>
 
-            <div className="mt-12 pt-10 border-t border-neutral-200 text-center">
+            <div className="mt-step-7 pt-step-6 border-t border-neutral-200 text-center">
               <h2 className="text-2xl font-semibold text-rmigray-800">
                 Ready to explore?
               </h2>
-              <p className="mt-3 text-rmigray-700 max-w-2xl mx-auto">
+              <p className="mt-step-2 text-rmigray-700 max-w-2xl mx-auto">
                 See what pathways are available for {BENCHMARK_SECTORS_TEXT}.
               </p>
-              <div className="mt-8">
+              <div className="mt-step-5">
                 <Link
                   to="/pathway"
                   className={`${primaryCtaClass} ${primaryCtaLargeClass}`}

@@ -8,6 +8,12 @@ import React, {
 import Badge, { BadgeMaybeAbsent } from "./Badge";
 import TextWithTooltip from "./TextWithTooltip";
 
+/**
+ * Safety margin for the "+N more" chip: it only counts as fitting on the last
+ * row when it fits with at least this many pixels to spare.
+ */
+const FIT_MARGIN_PX = 1;
+
 /** The badge variants, exported so callers can annotate a computed variant list. */
 export type BadgeVariant = React.ComponentProps<typeof Badge>["variant"];
 type Variant = BadgeVariant;
@@ -218,7 +224,11 @@ export default function BadgeArray<T extends Scalar = Scalar>({
     const measureMore = (n: number) => {
       if (!moreMeasureRef.current) return 0;
       moreMeasureRef.current.textContent = `+${n} more`;
-      return moreMeasureRef.current.offsetWidth || 0;
+      // The fractional width, not offsetWidth: offsetWidth rounds to whole
+      // pixels, and label-01's letter spacing gives the chip fractional
+      // widths, so a rounded-down width could pass a chip that then wraps
+      // onto an extra row and makes the card taller.
+      return moreMeasureRef.current.getBoundingClientRect().width || 0;
     };
 
     while (keep > keptBeforeLast) {
@@ -228,8 +238,10 @@ export default function BadgeArray<T extends Scalar = Scalar>({
       // measure against container's left to stay in same coord space
       const rightEdge = r.right - cRect.left;
       const tokenWidth = measureMore(overflow);
-      // keep token on same row; no extra margins; prevent wrapping
-      if (rightEdge + tokenWidth <= containerWidth) break;
+      // keep token on same row; no extra margins; prevent wrapping. The chip
+      // only counts as fitting with at least FIT_MARGIN_PX to spare, so
+      // sub-pixel rounding in layout can't wrap it.
+      if (rightEdge + tokenWidth + FIT_MARGIN_PX <= containerWidth) break;
       keep -= 1;
       overflow += 1;
     }
@@ -295,7 +307,7 @@ export default function BadgeArray<T extends Scalar = Scalar>({
       <span
         ref={moreMeasureRef}
         aria-hidden="true"
-        className="invisible absolute whitespace-nowrap text-xs"
+        className="invisible absolute whitespace-nowrap text-label-01"
       >
         +0 more
       </span>
@@ -311,7 +323,7 @@ export default function BadgeArray<T extends Scalar = Scalar>({
         const itemClassName = [
           className,
           isSelected
-            ? "ring-2 ring-bluespruce ring-offset-1 ring-offset-white font-semibold"
+            ? "ring-2 ring-bluespruce ring-offset-1 ring-offset-white font-medium"
             : "",
         ]
           .filter(Boolean)
@@ -354,7 +366,7 @@ export default function BadgeArray<T extends Scalar = Scalar>({
       {showMore && (
         <TextWithTooltip
           text={
-            <span className="text-xs text-rmigray-500 self-center whitespace-nowrap">
+            <span className="text-label-01 text-rmigray-500 self-center whitespace-nowrap">
               +{arr.length - finalVisible} more
             </span>
           }

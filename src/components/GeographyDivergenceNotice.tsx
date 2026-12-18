@@ -39,7 +39,7 @@ export const GeographyDivergenceNotice: React.FC<
         `only ${column} includes ${conjoin(countries.map(geographyLabel))}`,
     );
     return (
-      <p className="mt-2 text-xs text-rmigray-700">
+      <p className="mt-step-1 text-helper-text-01 text-rmigray-700">
         {`Publishers do not agree on what ${geographyLabel(
           divergence.token,
         )} covers: ${conjoin(
@@ -53,7 +53,7 @@ export const GeographyDivergenceNotice: React.FC<
     ({ column, label }) => `${column} shows ${label}`,
   );
   return (
-    <p className="mt-2 text-xs text-rmigray-700">
+    <p className="mt-step-1 text-helper-text-01 text-rmigray-700">
       {`These columns are not showing the same geography: ${conjoin(
         shown,
       )}. Figures below are not like-for-like.`}

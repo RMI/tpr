@@ -222,14 +222,14 @@ export const PlotSelector: React.FC<PlotSelectorProps> = ({
 
   return (
     <div
-      className={`bg-neutral-50 border border-neutral-200 rounded-lg p-4 ${className}`}
+      className={`bg-neutral-50 border border-neutral-200 rounded-lg p-step-3 ${className}`}
     >
-      <div className="mb-4">
-        <div className="flex flex-col sm:flex-row sm:items-end sm:gap-4">
+      <div className="mb-step-3">
+        <div className="flex flex-col sm:flex-row sm:items-end sm:gap-step-3">
           <div className="flex-1">
             <label
               htmlFor="plot-select"
-              className="text-sm font-medium text-rmigray-700 mb-2 block"
+              className="text-body-compact-01 text-rmigray-700 mb-step-1 block"
             >
               Select Plot
             </label>
@@ -237,7 +237,7 @@ export const PlotSelector: React.FC<PlotSelectorProps> = ({
               id="plot-select"
               value={selectedPlot}
               onChange={(e) => setSelectedPlot(e.target.value as PlotType)}
-              className="block w-full rounded-md border-rmigray-300 shadow-sm focus:border-energy focus:ring-energy sm:text-sm"
+              className="block w-full rounded-md border-rmigray-300 shadow-sm focus:border-energy focus:ring-energy text-body-compact-01"
             >
               {availablePlotOptions.map((option) => (
                 <option
@@ -250,10 +250,10 @@ export const PlotSelector: React.FC<PlotSelectorProps> = ({
             </select>
           </div>
 
-          <div className="flex-1 mt-3 sm:mt-0">
+          <div className="flex-1 mt-step-2 sm:mt-0">
             <label
               htmlFor="geography-select"
-              className="text-sm font-medium text-rmigray-700 mb-2 block"
+              className="text-body-compact-01 text-rmigray-700 mb-step-1 block"
             >
               Select Geography
             </label>
@@ -261,7 +261,7 @@ export const PlotSelector: React.FC<PlotSelectorProps> = ({
               id="geography-select"
               value={selectedGeography}
               onChange={(e) => setSelectedGeography(e.target.value)}
-              className="block w-full rounded-md border-rmigray-300 shadow-sm focus:border-energy focus:ring-energy sm:text-sm"
+              className="block w-full rounded-md border-rmigray-300 shadow-sm focus:border-energy focus:ring-energy text-body-compact-01"
             >
               {availableGeographies.map((geo) => (
                 <option
@@ -276,7 +276,7 @@ export const PlotSelector: React.FC<PlotSelectorProps> = ({
         </div>
       </div>
 
-      <div className="mb-4">{renderPlot()}</div>
+      <div className="mb-step-3">{renderPlot()}</div>
     </div>
   );
 };

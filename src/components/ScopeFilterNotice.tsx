@@ -25,7 +25,7 @@ export const ScopeFilterNotice: React.FC<ScopeFilterNoticeProps> = ({
   label,
   noun,
 }) => (
-  <p className="mb-4 text-sm text-rmigray-700">
+  <p className="mb-step-3 text-body-01 text-rmigray-700">
     {`Showing ${shown} of ${total} ${noun} for ${label}.`}
   </p>
 );

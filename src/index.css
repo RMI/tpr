@@ -85,6 +85,752 @@
   --color-rmigray-800: #231f20;
 }
 
+/* Type tokens, productive set: the type for data screens (search, detail,
+   comparison) and the shared header, footer and modals. Modelled on IBM
+   Carbon's productive type set. One `text-<name>` class sets the size, line
+   height, letter spacing and weight together; a colour class stays separate.
+   A separate `font-*`, `leading-*` or `tracking-*` class still overrides one
+   value, which is how emphasis (weight 500) is applied.
+
+   `static`: Tailwind normally writes a theme variable into the page only when
+   a class uses it. The charts (d3) cannot use classes and read these values
+   as CSS variables instead, so every type variable is always written.
+
+   heading-06, heading-07 and code-01 have no use on these pages yet.
+
+   FIRST VERSION: these values are untested with real users and still need
+   calibrating against the pages they are used on. Expect sizes, line
+   heights and weights to change; change them here, not per element. */
+@theme static {
+  --text-label-01: 0.75rem;
+  --text-label-01--line-height: 1rem;
+  --text-label-01--letter-spacing: 0.32px;
+  --text-label-01--font-weight: 400;
+  --text-helper-text-01: 0.75rem;
+  --text-helper-text-01--line-height: 1rem;
+  --text-helper-text-01--letter-spacing: 0.32px;
+  --text-helper-text-01--font-weight: 400;
+  --text-legal-01: 0.75rem;
+  --text-legal-01--line-height: 1rem;
+  --text-legal-01--letter-spacing: 0.32px;
+  --text-legal-01--font-weight: 400;
+  --text-code-01: 0.75rem;
+  --text-code-01--line-height: 1rem;
+  --text-code-01--letter-spacing: 0.32px;
+  --text-code-01--font-weight: 400;
+  --text-body-compact-01: 0.875rem;
+  --text-body-compact-01--line-height: 1.125rem;
+  --text-body-compact-01--letter-spacing: 0.16px;
+  --text-body-compact-01--font-weight: 400;
+  --text-body-01: 0.875rem;
+  --text-body-01--line-height: 1.25rem;
+  --text-body-01--letter-spacing: 0.16px;
+  --text-body-01--font-weight: 400;
+  --text-heading-compact-01: 0.875rem;
+  --text-heading-compact-01--line-height: 1.125rem;
+  --text-heading-compact-01--letter-spacing: 0.16px;
+  --text-heading-compact-01--font-weight: 600;
+  --text-heading-01: 0.875rem;
+  --text-heading-01--line-height: 1.25rem;
+  --text-heading-01--letter-spacing: 0.16px;
+  --text-heading-01--font-weight: 600;
+  --text-heading-03: 1.25rem;
+  --text-heading-03--line-height: 1.5rem;
+  --text-heading-03--letter-spacing: 0px;
+  --text-heading-03--font-weight: 500;
+  --text-heading-04: 2rem;
+  --text-heading-04--line-height: 2.25rem;
+  --text-heading-04--letter-spacing: 0px;
+  --text-heading-04--font-weight: 300;
+  --text-heading-05: 2.625rem;
+  --text-heading-05--line-height: 3.125rem;
+  --text-heading-05--letter-spacing: 0px;
+  --text-heading-05--font-weight: 400;
+  --text-heading-06: 2.625rem;
+  --text-heading-06--line-height: 3.125rem;
+  --text-heading-06--letter-spacing: 0px;
+  --text-heading-06--font-weight: 300;
+  --text-heading-07: 3.375rem;
+  --text-heading-07--line-height: 4rem;
+  --text-heading-07--letter-spacing: 0px;
+  --text-heading-07--font-weight: 300;
+  --text-micro-01: 0.625rem;
+  --text-micro-01--line-height: 1rem;
+  --text-micro-01--letter-spacing: 0.32px;
+  --text-micro-01--font-weight: 500;
+}
+
+/* The eyebrow: a small uppercase label above a group or section. Uppercase
+   can't live in a --text-* theme token, so it is a utility with the same name
+   pattern and the same values. */
+@utility text-eyebrow-01 {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0.32px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+/* Spacing set: 16 named spacing tokens in four groups (micro 2-4px, component
+   steps 8-64px, layout gutter and page margin, section 80-160px). Structure
+   from Lumos, values from IBM Carbon, each a fixed value.
+
+   The tokens are --space-*, never --spacing-*: Tailwind turns every
+   --spacing-<name> into p-, m-, gap-, w-, h-, inset- and translate- classes,
+   while --space-* creates nothing. The classes come only from the @utility
+   rules below, one per family and token the rules allow (margins never take
+   section tokens, page-margin is left and right padding only). Tailwind's
+   numeric scale is unchanged: p-4 is still 16px. scripts/spacing-names.test.ts
+   checks these rules against Tailwind itself.
+
+   FIRST VERSION: these values are untested with real users and still need
+   calibrating. Section sizes, the page margin and the data page padding in
+   particular are starting points. Change a value here, not per element:
+   every class follows its token. */
+@theme static {
+  --space-micro-1: 0.125rem; /* 2px */
+  --space-micro-2: 0.25rem; /* 4px */
+  --space-step-1: 0.5rem; /* 8px */
+  --space-step-2: 0.75rem; /* 12px */
+  --space-step-3: 1rem; /* 16px */
+  --space-step-4: 1.5rem; /* 24px */
+  --space-step-5: 2rem; /* 32px */
+  --space-step-6: 2.5rem; /* 40px */
+  --space-step-7: 3rem; /* 48px */
+  --space-step-8: 4rem; /* 64px */
+  --space-gutter: 2rem; /* 32px */
+  --space-page-margin: 3rem; /* 48px */
+  --space-section-small: 5rem; /* 80px */
+  --space-section-medium: 7rem; /* 112px */
+  --space-section-large: 10rem; /* 160px */
+  --space-section-nav-overlap: 14rem; /* 224px */
+}
+
+/* p-* (padding) */
+@utility p-micro-1 {
+  padding: var(--space-micro-1);
+}
+@utility p-micro-2 {
+  padding: var(--space-micro-2);
+}
+@utility p-step-1 {
+  padding: var(--space-step-1);
+}
+@utility p-step-2 {
+  padding: var(--space-step-2);
+}
+@utility p-step-3 {
+  padding: var(--space-step-3);
+}
+@utility p-step-4 {
+  padding: var(--space-step-4);
+}
+@utility p-step-5 {
+  padding: var(--space-step-5);
+}
+@utility p-step-6 {
+  padding: var(--space-step-6);
+}
+@utility p-step-7 {
+  padding: var(--space-step-7);
+}
+@utility p-step-8 {
+  padding: var(--space-step-8);
+}
+@utility p-gutter {
+  padding: var(--space-gutter);
+}
+
+/* px-* (padding-inline) */
+@utility px-micro-1 {
+  padding-inline: var(--space-micro-1);
+}
+@utility px-micro-2 {
+  padding-inline: var(--space-micro-2);
+}
+@utility px-step-1 {
+  padding-inline: var(--space-step-1);
+}
+@utility px-step-2 {
+  padding-inline: var(--space-step-2);
+}
+@utility px-step-3 {
+  padding-inline: var(--space-step-3);
+}
+@utility px-step-4 {
+  padding-inline: var(--space-step-4);
+}
+@utility px-step-5 {
+  padding-inline: var(--space-step-5);
+}
+@utility px-step-6 {
+  padding-inline: var(--space-step-6);
+}
+@utility px-step-7 {
+  padding-inline: var(--space-step-7);
+}
+@utility px-step-8 {
+  padding-inline: var(--space-step-8);
+}
+@utility px-gutter {
+  padding-inline: var(--space-gutter);
+}
+@utility px-page-margin {
+  padding-inline: var(--space-page-margin);
+}
+
+/* py-* (padding-block) */
+@utility py-micro-1 {
+  padding-block: var(--space-micro-1);
+}
+@utility py-micro-2 {
+  padding-block: var(--space-micro-2);
+}
+@utility py-step-1 {
+  padding-block: var(--space-step-1);
+}
+@utility py-step-2 {
+  padding-block: var(--space-step-2);
+}
+@utility py-step-3 {
+  padding-block: var(--space-step-3);
+}
+@utility py-step-4 {
+  padding-block: var(--space-step-4);
+}
+@utility py-step-5 {
+  padding-block: var(--space-step-5);
+}
+@utility py-step-6 {
+  padding-block: var(--space-step-6);
+}
+@utility py-step-7 {
+  padding-block: var(--space-step-7);
+}
+@utility py-step-8 {
+  padding-block: var(--space-step-8);
+}
+@utility py-gutter {
+  padding-block: var(--space-gutter);
+}
+@utility py-section-small {
+  padding-block: var(--space-section-small);
+}
+@utility py-section-medium {
+  padding-block: var(--space-section-medium);
+}
+@utility py-section-large {
+  padding-block: var(--space-section-large);
+}
+
+/* pt-* (padding-top) */
+@utility pt-micro-1 {
+  padding-top: var(--space-micro-1);
+}
+@utility pt-micro-2 {
+  padding-top: var(--space-micro-2);
+}
+@utility pt-step-1 {
+  padding-top: var(--space-step-1);
+}
+@utility pt-step-2 {
+  padding-top: var(--space-step-2);
+}
+@utility pt-step-3 {
+  padding-top: var(--space-step-3);
+}
+@utility pt-step-4 {
+  padding-top: var(--space-step-4);
+}
+@utility pt-step-5 {
+  padding-top: var(--space-step-5);
+}
+@utility pt-step-6 {
+  padding-top: var(--space-step-6);
+}
+@utility pt-step-7 {
+  padding-top: var(--space-step-7);
+}
+@utility pt-step-8 {
+  padding-top: var(--space-step-8);
+}
+@utility pt-section-small {
+  padding-top: var(--space-section-small);
+}
+@utility pt-section-medium {
+  padding-top: var(--space-section-medium);
+}
+@utility pt-section-large {
+  padding-top: var(--space-section-large);
+}
+@utility pt-section-nav-overlap {
+  padding-top: var(--space-section-nav-overlap);
+}
+
+/* pb-* (padding-bottom) */
+@utility pb-micro-1 {
+  padding-bottom: var(--space-micro-1);
+}
+@utility pb-micro-2 {
+  padding-bottom: var(--space-micro-2);
+}
+@utility pb-step-1 {
+  padding-bottom: var(--space-step-1);
+}
+@utility pb-step-2 {
+  padding-bottom: var(--space-step-2);
+}
+@utility pb-step-3 {
+  padding-bottom: var(--space-step-3);
+}
+@utility pb-step-4 {
+  padding-bottom: var(--space-step-4);
+}
+@utility pb-step-5 {
+  padding-bottom: var(--space-step-5);
+}
+@utility pb-step-6 {
+  padding-bottom: var(--space-step-6);
+}
+@utility pb-step-7 {
+  padding-bottom: var(--space-step-7);
+}
+@utility pb-step-8 {
+  padding-bottom: var(--space-step-8);
+}
+@utility pb-section-small {
+  padding-bottom: var(--space-section-small);
+}
+@utility pb-section-medium {
+  padding-bottom: var(--space-section-medium);
+}
+@utility pb-section-large {
+  padding-bottom: var(--space-section-large);
+}
+
+/* pl-* (padding-left) */
+@utility pl-micro-1 {
+  padding-left: var(--space-micro-1);
+}
+@utility pl-micro-2 {
+  padding-left: var(--space-micro-2);
+}
+@utility pl-step-1 {
+  padding-left: var(--space-step-1);
+}
+@utility pl-step-2 {
+  padding-left: var(--space-step-2);
+}
+@utility pl-step-3 {
+  padding-left: var(--space-step-3);
+}
+@utility pl-step-4 {
+  padding-left: var(--space-step-4);
+}
+@utility pl-step-5 {
+  padding-left: var(--space-step-5);
+}
+@utility pl-step-6 {
+  padding-left: var(--space-step-6);
+}
+@utility pl-step-7 {
+  padding-left: var(--space-step-7);
+}
+@utility pl-step-8 {
+  padding-left: var(--space-step-8);
+}
+@utility pl-page-margin {
+  padding-left: var(--space-page-margin);
+}
+
+/* pr-* (padding-right) */
+@utility pr-micro-1 {
+  padding-right: var(--space-micro-1);
+}
+@utility pr-micro-2 {
+  padding-right: var(--space-micro-2);
+}
+@utility pr-step-1 {
+  padding-right: var(--space-step-1);
+}
+@utility pr-step-2 {
+  padding-right: var(--space-step-2);
+}
+@utility pr-step-3 {
+  padding-right: var(--space-step-3);
+}
+@utility pr-step-4 {
+  padding-right: var(--space-step-4);
+}
+@utility pr-step-5 {
+  padding-right: var(--space-step-5);
+}
+@utility pr-step-6 {
+  padding-right: var(--space-step-6);
+}
+@utility pr-step-7 {
+  padding-right: var(--space-step-7);
+}
+@utility pr-step-8 {
+  padding-right: var(--space-step-8);
+}
+@utility pr-page-margin {
+  padding-right: var(--space-page-margin);
+}
+
+/* m-* (margin) */
+@utility m-micro-1 {
+  margin: var(--space-micro-1);
+}
+@utility m-micro-2 {
+  margin: var(--space-micro-2);
+}
+@utility m-step-1 {
+  margin: var(--space-step-1);
+}
+@utility m-step-2 {
+  margin: var(--space-step-2);
+}
+@utility m-step-3 {
+  margin: var(--space-step-3);
+}
+@utility m-step-4 {
+  margin: var(--space-step-4);
+}
+@utility m-step-5 {
+  margin: var(--space-step-5);
+}
+@utility m-step-6 {
+  margin: var(--space-step-6);
+}
+@utility m-step-7 {
+  margin: var(--space-step-7);
+}
+@utility m-step-8 {
+  margin: var(--space-step-8);
+}
+
+/* mx-* (margin-inline) */
+@utility mx-micro-1 {
+  margin-inline: var(--space-micro-1);
+}
+@utility mx-micro-2 {
+  margin-inline: var(--space-micro-2);
+}
+@utility mx-step-1 {
+  margin-inline: var(--space-step-1);
+}
+@utility mx-step-2 {
+  margin-inline: var(--space-step-2);
+}
+@utility mx-step-3 {
+  margin-inline: var(--space-step-3);
+}
+@utility mx-step-4 {
+  margin-inline: var(--space-step-4);
+}
+@utility mx-step-5 {
+  margin-inline: var(--space-step-5);
+}
+@utility mx-step-6 {
+  margin-inline: var(--space-step-6);
+}
+@utility mx-step-7 {
+  margin-inline: var(--space-step-7);
+}
+@utility mx-step-8 {
+  margin-inline: var(--space-step-8);
+}
+
+/* my-* (margin-block) */
+@utility my-micro-1 {
+  margin-block: var(--space-micro-1);
+}
+@utility my-micro-2 {
+  margin-block: var(--space-micro-2);
+}
+@utility my-step-1 {
+  margin-block: var(--space-step-1);
+}
+@utility my-step-2 {
+  margin-block: var(--space-step-2);
+}
+@utility my-step-3 {
+  margin-block: var(--space-step-3);
+}
+@utility my-step-4 {
+  margin-block: var(--space-step-4);
+}
+@utility my-step-5 {
+  margin-block: var(--space-step-5);
+}
+@utility my-step-6 {
+  margin-block: var(--space-step-6);
+}
+@utility my-step-7 {
+  margin-block: var(--space-step-7);
+}
+@utility my-step-8 {
+  margin-block: var(--space-step-8);
+}
+
+/* mt-* (margin-top) */
+@utility mt-micro-1 {
+  margin-top: var(--space-micro-1);
+}
+@utility mt-micro-2 {
+  margin-top: var(--space-micro-2);
+}
+@utility mt-step-1 {
+  margin-top: var(--space-step-1);
+}
+@utility mt-step-2 {
+  margin-top: var(--space-step-2);
+}
+@utility mt-step-3 {
+  margin-top: var(--space-step-3);
+}
+@utility mt-step-4 {
+  margin-top: var(--space-step-4);
+}
+@utility mt-step-5 {
+  margin-top: var(--space-step-5);
+}
+@utility mt-step-6 {
+  margin-top: var(--space-step-6);
+}
+@utility mt-step-7 {
+  margin-top: var(--space-step-7);
+}
+@utility mt-step-8 {
+  margin-top: var(--space-step-8);
+}
+@utility mt-gutter {
+  margin-top: var(--space-gutter);
+}
+
+/* mb-* (margin-bottom) */
+@utility mb-micro-1 {
+  margin-bottom: var(--space-micro-1);
+}
+@utility mb-micro-2 {
+  margin-bottom: var(--space-micro-2);
+}
+@utility mb-step-1 {
+  margin-bottom: var(--space-step-1);
+}
+@utility mb-step-2 {
+  margin-bottom: var(--space-step-2);
+}
+@utility mb-step-3 {
+  margin-bottom: var(--space-step-3);
+}
+@utility mb-step-4 {
+  margin-bottom: var(--space-step-4);
+}
+@utility mb-step-5 {
+  margin-bottom: var(--space-step-5);
+}
+@utility mb-step-6 {
+  margin-bottom: var(--space-step-6);
+}
+@utility mb-step-7 {
+  margin-bottom: var(--space-step-7);
+}
+@utility mb-step-8 {
+  margin-bottom: var(--space-step-8);
+}
+@utility mb-gutter {
+  margin-bottom: var(--space-gutter);
+}
+
+/* ml-* (margin-left) */
+@utility ml-micro-1 {
+  margin-left: var(--space-micro-1);
+}
+@utility ml-micro-2 {
+  margin-left: var(--space-micro-2);
+}
+@utility ml-step-1 {
+  margin-left: var(--space-step-1);
+}
+@utility ml-step-2 {
+  margin-left: var(--space-step-2);
+}
+@utility ml-step-3 {
+  margin-left: var(--space-step-3);
+}
+@utility ml-step-4 {
+  margin-left: var(--space-step-4);
+}
+@utility ml-step-5 {
+  margin-left: var(--space-step-5);
+}
+@utility ml-step-6 {
+  margin-left: var(--space-step-6);
+}
+@utility ml-step-7 {
+  margin-left: var(--space-step-7);
+}
+@utility ml-step-8 {
+  margin-left: var(--space-step-8);
+}
+
+/* mr-* (margin-right) */
+@utility mr-micro-1 {
+  margin-right: var(--space-micro-1);
+}
+@utility mr-micro-2 {
+  margin-right: var(--space-micro-2);
+}
+@utility mr-step-1 {
+  margin-right: var(--space-step-1);
+}
+@utility mr-step-2 {
+  margin-right: var(--space-step-2);
+}
+@utility mr-step-3 {
+  margin-right: var(--space-step-3);
+}
+@utility mr-step-4 {
+  margin-right: var(--space-step-4);
+}
+@utility mr-step-5 {
+  margin-right: var(--space-step-5);
+}
+@utility mr-step-6 {
+  margin-right: var(--space-step-6);
+}
+@utility mr-step-7 {
+  margin-right: var(--space-step-7);
+}
+@utility mr-step-8 {
+  margin-right: var(--space-step-8);
+}
+
+/* gap-* (gap) */
+@utility gap-micro-1 {
+  gap: var(--space-micro-1);
+}
+@utility gap-micro-2 {
+  gap: var(--space-micro-2);
+}
+@utility gap-step-1 {
+  gap: var(--space-step-1);
+}
+@utility gap-step-2 {
+  gap: var(--space-step-2);
+}
+@utility gap-step-3 {
+  gap: var(--space-step-3);
+}
+@utility gap-step-4 {
+  gap: var(--space-step-4);
+}
+@utility gap-step-5 {
+  gap: var(--space-step-5);
+}
+@utility gap-step-6 {
+  gap: var(--space-step-6);
+}
+@utility gap-step-7 {
+  gap: var(--space-step-7);
+}
+@utility gap-step-8 {
+  gap: var(--space-step-8);
+}
+@utility gap-gutter {
+  gap: var(--space-gutter);
+}
+@utility gap-section-small {
+  gap: var(--space-section-small);
+}
+@utility gap-section-medium {
+  gap: var(--space-section-medium);
+}
+@utility gap-section-large {
+  gap: var(--space-section-large);
+}
+
+/* gap-x-* (column-gap) */
+@utility gap-x-micro-1 {
+  column-gap: var(--space-micro-1);
+}
+@utility gap-x-micro-2 {
+  column-gap: var(--space-micro-2);
+}
+@utility gap-x-step-1 {
+  column-gap: var(--space-step-1);
+}
+@utility gap-x-step-2 {
+  column-gap: var(--space-step-2);
+}
+@utility gap-x-step-3 {
+  column-gap: var(--space-step-3);
+}
+@utility gap-x-step-4 {
+  column-gap: var(--space-step-4);
+}
+@utility gap-x-step-5 {
+  column-gap: var(--space-step-5);
+}
+@utility gap-x-step-6 {
+  column-gap: var(--space-step-6);
+}
+@utility gap-x-step-7 {
+  column-gap: var(--space-step-7);
+}
+@utility gap-x-step-8 {
+  column-gap: var(--space-step-8);
+}
+@utility gap-x-gutter {
+  column-gap: var(--space-gutter);
+}
+
+/* gap-y-* (row-gap) */
+@utility gap-y-micro-1 {
+  row-gap: var(--space-micro-1);
+}
+@utility gap-y-micro-2 {
+  row-gap: var(--space-micro-2);
+}
+@utility gap-y-step-1 {
+  row-gap: var(--space-step-1);
+}
+@utility gap-y-step-2 {
+  row-gap: var(--space-step-2);
+}
+@utility gap-y-step-3 {
+  row-gap: var(--space-step-3);
+}
+@utility gap-y-step-4 {
+  row-gap: var(--space-step-4);
+}
+@utility gap-y-step-5 {
+  row-gap: var(--space-step-5);
+}
+@utility gap-y-step-6 {
+  row-gap: var(--space-step-6);
+}
+@utility gap-y-step-7 {
+  row-gap: var(--space-step-7);
+}
+@utility gap-y-step-8 {
+  row-gap: var(--space-step-8);
+}
+@utility gap-y-gutter {
+  row-gap: var(--space-gutter);
+}
+@utility gap-y-section-small {
+  row-gap: var(--space-section-small);
+}
+@utility gap-y-section-medium {
+  row-gap: var(--space-section-medium);
+}
+@utility gap-y-section-large {
+  row-gap: var(--space-section-large);
+}
+
 /* Height of EnvironmentBanner, which only non-production builds show. Things
    that stick to the top of the screen sit below it. */
 :root {

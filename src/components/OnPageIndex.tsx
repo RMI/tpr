@@ -241,8 +241,8 @@ const OnPageIndex: React.FC<OnPageIndexProps> = ({ containerRef }) => {
       <p className="text-xs font-semibold uppercase tracking-[0.18em] text-rmiblue-800">
         On this page
       </p>
-      <ul className="mt-3 space-y-2 border-l border-neutral-200 pl-5">
-        <li className="list-none border-b border-neutral-200 pb-2">
+      <ul className="mt-step-2 flex flex-col gap-step-1 border-l border-neutral-200 pl-step-4">
+        <li className="list-none border-b border-neutral-200 pb-step-1">
           <a
             href="#top"
             onClick={handleBackToTop}
@@ -277,7 +277,7 @@ const OnPageIndex: React.FC<OnPageIndexProps> = ({ containerRef }) => {
               </a>
 
               {isExpanded && children.length > 0 ? (
-                <ul className="mt-2 space-y-1 list-none border-l border-neutral-200 pl-4">
+                <ul className="mt-step-1 flex flex-col gap-micro-2 list-none border-l border-neutral-200 pl-step-3">
                   {children.map((child) => {
                     const isChildActive = child.id === activeId;
                     return (

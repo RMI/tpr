@@ -40,16 +40,18 @@ const PageHeader: React.FC<PageHeaderProps> = ({
   children,
 }) => (
   <header className="border-b border-neutral-200 bg-white">
-    <div className="container mx-auto px-4 py-10 md:py-14">
+    <div className="container mx-auto px-step-3 py-step-7 md:py-section-small ">
       <div className="max-w-3xl">
         <h1 className="text-3xl font-bold tracking-tight text-rmigray-800 md:text-4xl">
           {title}
         </h1>
         {subtitle ? (
-          <p className="mt-3 text-lg leading-8 text-rmigray-600">{subtitle}</p>
+          <p className="mt-step-2 text-lg leading-8 text-rmigray-600">
+            {subtitle}
+          </p>
         ) : null}
         {children ? (
-          <div className="mt-6 space-y-4 text-rmigray-700 leading-7">
+          <div className="mt-step-4 space-y-4 text-rmigray-700 leading-7">
             {children}
           </div>
         ) : null}

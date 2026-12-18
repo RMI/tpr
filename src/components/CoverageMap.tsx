@@ -200,11 +200,11 @@ const CoverageMap: React.FC<CoverageMapProps> = ({ pathways }) => {
         )}
       </div>
       <figcaption>
-        <ul className="mt-4 flex flex-col sm:flex-row sm:flex-wrap gap-x-6 gap-y-2 text-sm text-rmigray-700">
+        <ul className="mt-step-3 flex flex-col sm:flex-row sm:flex-wrap gap-x-step-4 gap-y-step-1 text-sm text-rmigray-700">
           {LEGEND.map(({ tier, label }) => (
             <li
               key={tier}
-              className="flex items-center gap-2"
+              className="flex items-center gap-step-1"
             >
               <span
                 className="inline-block h-3 w-3 rounded-sm"

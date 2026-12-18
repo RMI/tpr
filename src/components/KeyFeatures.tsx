@@ -19,9 +19,9 @@ import { CoreDriverItem } from "./CoreDrivers";
 import type { CoreDriverKey, CoreDrivers } from "./CoreDrivers";
 
 const PILL_SELECTED =
-  "inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border bg-rmiblue-100 text-rmiblue-800 border-rmiblue-200 mr-2 mb-1";
+  "inline-flex items-center px-step-1 sm:px-step-2 py-micro-1 rounded-full text-label-01 border bg-rmiblue-100 text-rmiblue-800 border-rmiblue-200 mr-step-1 mb-micro-2";
 const PILL_UNSELECTED =
-  "inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border bg-neutral-50 text-neutral-400 border-neutral-200 mr-2 mb-1";
+  "inline-flex items-center px-step-1 sm:px-step-2 py-micro-1 rounded-full text-label-01 border bg-neutral-50 text-neutral-400 border-neutral-200 mr-step-1 mb-micro-2";
 
 interface SingleSelectFeatureConfig {
   key: KeyFeatureKey;
@@ -325,7 +325,7 @@ export const FeatureItem: React.FC<FeatureItemProps> = ({
   feature,
   resolution,
   selectedOnly = false,
-  labelClassName = "text-xs font-medium text-rmigray-500",
+  labelClassName = "text-label-01 text-rmigray-500",
   showLabel = true,
 }) => {
   // v2 stores each feature as scoped {sector, geography, value} entries (#858);
@@ -386,7 +386,7 @@ export const FeatureItem: React.FC<FeatureItemProps> = ({
         : NO_INFORMATION;
     return (
       <div>
-        {header("mb-1.5")}
+        {header("mb-step-1")}
         <div className="flex flex-wrap">
           {selectedOnly
             ? selected === NO_INFORMATION
@@ -407,7 +407,7 @@ export const FeatureItem: React.FC<FeatureItemProps> = ({
     );
     return (
       <div>
-        {header("mb-1.5")}
+        {header("mb-step-1")}
         <div className="flex flex-wrap">
           {selectedOnly
             ? validSelected.length === 0
@@ -452,14 +452,14 @@ export const FeatureItem: React.FC<FeatureItemProps> = ({
     return (
       <div>
         {showLabel ? (
-          <div className="mb-1.5">
+          <div className="mb-step-1">
             {header()}
             <div className={alignClass}>{valueDisplay}</div>
           </div>
         ) : (
           <>
             {header()}
-            <div className={`mb-1.5 ${alignClass}`}>{valueDisplay}</div>
+            <div className={`mb-step-1 ${alignClass}`}>{valueDisplay}</div>
           </>
         )}
         <SentimentScale
@@ -502,14 +502,14 @@ export const FeatureItem: React.FC<FeatureItemProps> = ({
     return (
       <div>
         {showLabel ? (
-          <div className="mb-1.5">
+          <div className="mb-step-1">
             {header()}
             <div className={alignClass}>{valueDisplay}</div>
           </div>
         ) : (
           <>
             {header()}
-            <div className={`mb-1.5 ${alignClass}`}>{valueDisplay}</div>
+            <div className={`mb-step-1 ${alignClass}`}>{valueDisplay}</div>
           </>
         )}
         <NeutralScale
@@ -598,16 +598,16 @@ export const ScopedFeature: React.FC<ScopedFeatureProps> = ({
       {absence ? (
         <div className="flex h-full min-h-14 flex-col">
           {showLabel ? (
-            <p className="text-xs font-medium text-rmigray-500">
-              {feature.label}
-            </p>
+            <p className="text-label-01 text-rmigray-500">{feature.label}</p>
           ) : null}
-          <div className="flex flex-1 items-center justify-center py-2">
+          <div className="flex flex-1 items-center justify-center py-step-1">
             <TextWithTooltip
               position="top"
               tooltip={absence.tooltip}
               text={
-                <span className="text-sm text-rmigray-400">{absence.text}</span>
+                <span className="text-body-compact-01 text-rmigray-400">
+                  {absence.text}
+                </span>
               }
             />
           </div>
@@ -666,10 +666,10 @@ const KeyFeatures: React.FC<KeyFeaturesProps> = ({
   const resolve = createKeyFeatureResolver(pathway, scope);
 
   return (
-    <div className="bg-neutral-50 border border-neutral-200 rounded-lg p-4 mb-6">
+    <div className="bg-neutral-50 border border-neutral-200 rounded-lg p-step-3 mb-step-4">
       {title ? (
         <h3
-          className={`text-lg font-medium text-rmigray-800 ${description ? "mb-1" : "mb-3"}`}
+          className={`text-heading-03 text-rmigray-800 ${description ? "mb-micro-2" : "mb-step-2"}`}
         >
           {title}
         </h3>
@@ -681,19 +681,19 @@ const KeyFeatures: React.FC<KeyFeaturesProps> = ({
         two different column counts anyway.
       */}
       <div
-        className={`grid grid-cols-1 gap-4 ${
+        className={`grid grid-cols-1 gap-step-3 ${
           visible.length > 1 ? "md:grid-cols-2 lg:grid-cols-3" : ""
         }`}
       >
         {visible.map((group) => (
           <div
             key={group.label}
-            className="rounded-lg border border-neutral-200 bg-white p-4"
+            className="rounded-lg border border-neutral-200 bg-white p-step-3"
           >
-            <h4 className="text-xs font-semibold text-rmigray-500 uppercase tracking-wide mb-3">
+            <h4 className="text-eyebrow-01 text-rmigray-500 mb-step-2">
               {group.label}
             </h4>
-            <div className="space-y-4">
+            <div className="flex flex-col gap-step-3">
               {coreDrivers
                 ? (group.drivers ?? []).map((driverKey) => (
                     <CoreDriverItem

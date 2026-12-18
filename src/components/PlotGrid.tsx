@@ -116,10 +116,10 @@ export const PlotGrid: React.FC<PlotGridProps> = ({
   const panel = (content: React.ReactNode) =>
     title ? (
       <div
-        className={`bg-neutral-50 border border-neutral-200 rounded-lg p-4 ${className}`}
+        className={`bg-neutral-50 border border-neutral-200 rounded-lg p-step-3 ${className}`}
       >
         <h3
-          className={`text-lg font-medium text-rmigray-800 ${description ? "mb-1" : "mb-3"}`}
+          className={`text-heading-03 text-rmigray-800 ${description ? "mb-micro-2" : "mb-step-2"}`}
         >
           {title}
         </h3>
@@ -132,7 +132,7 @@ export const PlotGrid: React.FC<PlotGridProps> = ({
 
   if (!panels.some((opt) => opt.hasData) || !resolution.used) {
     return panel(
-      <p className="text-sm text-rmigray-400 italic">
+      <p className="text-body-01 text-rmigray-400 italic">
         No benchmark data can be displayed for this pathway.
       </p>,
     );
@@ -149,7 +149,7 @@ export const PlotGrid: React.FC<PlotGridProps> = ({
   */
   if (requestedSector !== null && requestedSector !== PLOT_SECTOR.displayName) {
     return panel(
-      <p className="text-sm text-rmigray-600">
+      <p className="text-body-01 text-rmigray-600">
         {`The benchmark plots cover the ${PLOT_SECTOR.displayName} sector only, so there is nothing to show for ${requestedSector}. Clear the sector selection above to see them.`}
       </p>,
     );
@@ -170,18 +170,18 @@ export const PlotGrid: React.FC<PlotGridProps> = ({
 
   return panel(
     <>
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-step-3">
         {panels.map((opt) => {
           if (!opt.hasData) {
             return (
               <figure
                 key={opt.value}
-                className="min-w-0 m-0 rounded-lg border border-neutral-200 bg-white p-4"
+                className="min-w-0 m-0 rounded-lg border border-neutral-200 bg-white p-step-3"
               >
-                <figcaption className="text-xs font-semibold text-rmigray-500 uppercase tracking-wide mb-3">
+                <figcaption className="text-eyebrow-01 text-rmigray-500 mb-step-2">
                   {opt.label}
                 </figcaption>
-                <p className="flex items-center justify-center h-32 text-xs text-rmigray-400 italic text-center px-4">
+                <p className="flex items-center justify-center h-32 text-helper-text-01 text-rmigray-400 italic text-center px-step-3">
                   This pathway has no data for this metric.
                 </p>
               </figure>
@@ -211,7 +211,7 @@ export const PlotGrid: React.FC<PlotGridProps> = ({
               className="min-w-0 m-0 flex"
             >
               <ScopedContainer segments={scope}>
-                <figcaption className="text-xs font-semibold text-rmigray-500 uppercase tracking-wide mb-3">
+                <figcaption className="text-eyebrow-01 text-rmigray-500 mb-step-2">
                   {opt.label}
                 </figcaption>
 
@@ -226,7 +226,7 @@ export const PlotGrid: React.FC<PlotGridProps> = ({
                 {/* Which sector segments this panel's series cover; the
               geography is in the scope tab. */}
                 {segments.length > 0 ? (
-                  <div className="mt-1 flex flex-wrap items-center">
+                  <div className="mt-micro-2 flex flex-wrap items-center">
                     {segments.map((segment) => (
                       <Badge
                         key={segment}

@@ -63,23 +63,23 @@ const QuickStartCard: React.FC<{
 }> = ({ title, priorities }) => {
   return (
     <article className="overflow-hidden rounded-lg border border-rmiblue-200 bg-white shadow-sm">
-      <div className="border-b border-rmiblue-200 p-6">
+      <div className="border-b border-rmiblue-200 p-step-4">
         <h3 className="text-lg font-semibold leading-8 text-rmigray-800">
           {title}
         </h3>
       </div>
 
-      <div className="p-6">
+      <div className="p-step-4">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-rmiblue-800">
           Prioritize
         </p>
-        <ul className="mt-4 space-y-3 text-rmigray-700">
+        <ul className="mt-step-3 flex flex-col gap-step-2 text-rmigray-700">
           {priorities.map((priority) => (
             <li
               key={priority}
-              className="flex gap-3"
+              className="flex gap-step-2"
             >
-              <span className="mt-2.5 h-2 w-2 flex-none rounded-full bg-energy-700" />
+              <span className="mt-step-2 h-2 w-2 flex-none rounded-full bg-energy-700" />
               <span className="leading-7">{priority}</span>
             </li>
           ))}
@@ -101,17 +101,17 @@ const Step: React.FC<{
   title: string;
   children: React.ReactNode;
 }> = ({ id, label, title, children }) => (
-  <div className="mt-10">
+  <div className="mt-step-6">
     <p className="text-xs font-semibold uppercase tracking-[0.18em] text-rmiblue-800">
       {label}
     </p>
     <h3
       id={id}
-      className="mt-2 scroll-mt-8 text-lg font-semibold text-rmigray-800"
+      className="mt-step-1 scroll-mt-8 text-lg font-semibold text-rmigray-800"
     >
       {title}
     </h3>
-    <div className="mt-4 max-w-3xl text-rmigray-700 leading-7 [&>ul]:list-disc [&>ul]:pl-5 [&>ul]:space-y-1 [&>p+ul]:mt-3">
+    <div className="mt-step-3 max-w-3xl text-rmigray-700 leading-7 [&>ul]:list-disc [&>ul]:pl-step-4 [&>ul]:space-y-1 [&>p+ul]:mt-step-2">
       {children}
     </div>
   </div>
@@ -146,12 +146,12 @@ const guides: Guide[] = [
           Repository allows you to see the benchmarks, assumptions, and scopes
           of different pathways side-by-side.
         </p>
-        <ol className="list-decimal space-y-4 pl-5">
+        <ol className="list-decimal space-y-4 pl-step-4">
           <li>
             To select pathways for comparison, click the{" "}
             <b>"Compare Pathways"</b> button below the drop-down filter section
             on the main pathway view.
-            <div className="mt-3">
+            <div className="mt-step-2">
               <GuideScreenshot
                 src="/guides/how-to-compare-pathways-1.png"
                 alt="Pathway list filters with the collapsed 'Compare Pathways' link."
@@ -164,7 +164,7 @@ const guides: Guide[] = [
             button next to the <b>"View Details"</b> button. Two to three
             pathways can be added to the comparison tray, and you can remove a
             pathway from the tray at any time.
-            <div className="mt-3">
+            <div className="mt-step-2">
               <GuideScreenshot
                 src="/guides/how-to-compare-pathways-2.png"
                 alt="Expanded comparison tray with empty pathway slots and a disabled 'Compare' button."
@@ -177,7 +177,7 @@ const guides: Guide[] = [
             the pathway card and you will see it in the comparison tray.
             Clicking on the <b>"Checkmark"</b> button will remove the pathway
             from the comparison tray.
-            <div className="mt-3">
+            <div className="mt-step-2">
               <GuideScreenshot
                 src="/guides/how-to-compare-pathways-3.png"
                 alt="Pathway cards with one already added to the comparison tray, and an 'Add to comparison' button shown on another."
@@ -188,7 +188,7 @@ const guides: Guide[] = [
             Once you have selected the pathways you want to compare, you can
             access the comparison view by clicking on the <b>"Compare"</b>{" "}
             button on the right side of the comparison ribbon.
-            <div className="mt-3">
+            <div className="mt-step-2">
               <GuideScreenshot
                 src="/guides/how-to-compare-pathways-4.png"
                 alt="Comparison tray filled with three selected pathways and the 'Compare' button enabled."
@@ -198,7 +198,7 @@ const guides: Guide[] = [
           <li>
             This will open the side-by-side comparison of your selected
             pathways. Scroll down to compare benchmarks for each pathway.
-            <div className="mt-3">
+            <div className="mt-step-2">
               <GuideScreenshot
                 src="/guides/how-to-compare-pathways-5.png"
                 alt="Comparison view showing pathway summary cards and benchmark capacity plots side by side."
@@ -208,7 +208,7 @@ const guides: Guide[] = [
           <li>
             Scroll further to compare model assumptions such as modelled policy
             types and technology cost assumptions.
-            <div className="mt-3">
+            <div className="mt-step-2">
               <GuideScreenshot
                 src="/guides/how-to-compare-pathways-6.png"
                 alt="Comparison view showing policy environment and technology and feasibility assumptions side by side."
@@ -218,7 +218,7 @@ const guides: Guide[] = [
           <li>
             Further down, you can compare pathway coverage side by side (for
             example, which geographies and sectors each pathway covers).
-            <div className="mt-3">
+            <div className="mt-step-2">
               <GuideScreenshot
                 src="/guides/how-to-compare-pathways-7.png"
                 alt="Comparison view showing the geographies and sectors covered by each pathway side by side."
@@ -246,14 +246,14 @@ const guides: Guide[] = [
 ];
 
 const GuideItemBlock: React.FC<Guide> = ({ id, title, content }) => (
-  <div className="mt-8">
+  <div className="mt-step-5">
     <h3
       id={id}
       className="scroll-mt-8 text-lg font-semibold text-rmigray-800"
     >
       {title}
     </h3>
-    <div className="mt-4 max-w-3xl space-y-4 leading-7 text-rmigray-700">
+    <div className="mt-step-3 max-w-3xl space-y-4 leading-7 text-rmigray-700">
       {content}
     </div>
   </div>
@@ -281,15 +281,15 @@ const ResourcesHowToChooseAPathwayPage: React.FC = () => {
         </p>
       </PageHeader>
 
-      <div className="container mx-auto px-4 pt-6 pb-12">
-        <div className="grid gap-8 xl:grid-cols-[16rem_1fr]">
+      <div className="container mx-auto px-step-3 pt-step-4 pb-step-7">
+        <div className="grid gap-step-5 xl:grid-cols-[16rem_1fr]">
           <OnPageIndex containerRef={contentRef} />
 
           <div
             ref={contentRef}
             className="min-w-0 max-w-5xl"
           >
-            <section className="border-b border-neutral-300 py-10">
+            <section className="border-b border-neutral-300 py-step-7 md:py-section-small">
               <div className="max-w-3xl">
                 <h2
                   id="five-steps"
@@ -297,7 +297,7 @@ const ResourcesHowToChooseAPathwayPage: React.FC = () => {
                 >
                   Five steps to finding the right pathway
                 </h2>
-                <p className="mt-4 max-w-3xl text-rmigray-700 leading-7">
+                <p className="mt-step-3 max-w-3xl text-rmigray-700 leading-7">
                   Selecting appropriate pathways for a transition-related
                   question follows a straightforward process, as laid out in
                   RMI’s{" "}
@@ -325,8 +325,8 @@ const ResourcesHowToChooseAPathwayPage: React.FC = () => {
                   following steps. The more specific you can be, the easier it
                   will be to narrow down your options.
                 </p>
-                <p className="mt-3">Example questions could include:</p>
-                <ul className="mt-3">
+                <p className="mt-step-2">Example questions could include:</p>
+                <ul className="mt-step-2">
                   <li>
                     Are a company’s emissions targets still ambitious given
                     local policy constraints?
@@ -355,8 +355,8 @@ const ResourcesHowToChooseAPathwayPage: React.FC = () => {
                   Review who produced the pathway and whether it was developed
                   through a robust process.
                 </p>
-                <p className="mt-3">Useful questions include:</p>
-                <ul className="mt-3">
+                <p className="mt-step-2">Useful questions include:</p>
+                <ul className="mt-step-2">
                   <li>
                     Was it developed by an organization with strong technical
                     expertise?
@@ -364,7 +364,7 @@ const ResourcesHowToChooseAPathwayPage: React.FC = () => {
                   <li>Was it reviewed by relevant experts or stakeholders?</li>
                   <li>Does the methodology appear technically sound?</li>
                 </ul>
-                <p className="mt-3">
+                <p className="mt-step-2">
                   Pathways hosted on the TPR are all considered credible
                   according to these criteria. Note that this does not mean that
                   experts agree with the outcomes of each pathway, but that for
@@ -372,7 +372,7 @@ const ResourcesHowToChooseAPathwayPage: React.FC = () => {
                   appropriately modeled.
                 </p>
 
-                <InfoCallout className="mt-6">
+                <InfoCallout className="mt-step-4">
                   <p>
                     <b>Credible does not mean suitable.</b> Pathway credibility
                     is necessary, but not sufficient. A pathway can be robust
@@ -391,8 +391,8 @@ const ResourcesHowToChooseAPathwayPage: React.FC = () => {
                   Look at the main characteristics of the pathway and evaluate
                   whether they are appropriate for the question being asked.
                 </p>
-                <p className="mt-3">These include:</p>
-                <ul className="mt-3">
+                <p className="mt-step-2">These include:</p>
+                <ul className="mt-step-2">
                   <li>Pathway type,</li>
                   <li>Temperature outcome,</li>
                   <li>Sector and geographic scope,</li>
@@ -404,7 +404,7 @@ const ResourcesHowToChooseAPathwayPage: React.FC = () => {
                     emissions trends).
                   </li>
                 </ul>
-                <p className="mt-3">
+                <p className="mt-step-2">
                   These features will help you interpret the results. See the{" "}
                   <Link
                     to="/resources/methodology"
@@ -414,7 +414,7 @@ const ResourcesHowToChooseAPathwayPage: React.FC = () => {
                   </Link>{" "}
                   for more details.
                 </p>
-                <p className="mt-3">
+                <p className="mt-step-2">
                   You can find these features in the{" "}
                   <MethodologyLink section="pathway-description">
                     Pathway Description
@@ -436,19 +436,19 @@ const ResourcesHowToChooseAPathwayPage: React.FC = () => {
                   Check whether the pathway is granular enough for your
                   application across:
                 </p>
-                <ul className="mt-3">
+                <ul className="mt-step-2">
                   <li>Geography</li>
                   <li>Technology</li>
                   <li>Time</li>
                 </ul>
-                <p className="mt-3">
+                <p className="mt-step-2">
                   For example, a pathway that groups all renewables together may
                   not be detailed enough to assess the feasibility of the rate
                   of geothermal deployment. And a pathway that provides outputs
                   for Southeast Asia as a whole may not be granular enough to
                   assess policy risk in Indonesia.
                 </p>
-                <p className="mt-3">
+                <p className="mt-step-2">
                   This information is available in the{" "}
                   <MethodologyLink section="data-availability">
                     Data Availability
@@ -471,7 +471,7 @@ const ResourcesHowToChooseAPathwayPage: React.FC = () => {
                   still not publish the specific benchmark metrics needed for
                   comparison with company data.
                 </p>
-                <p className="mt-3">
+                <p className="mt-step-2">
                   You can see what data is available in the{" "}
                   <MethodologyLink section="data-availability">
                     Data Availability
@@ -482,7 +482,7 @@ const ResourcesHowToChooseAPathwayPage: React.FC = () => {
               </Step>
             </section>
 
-            <section className="border-b border-neutral-300 py-10">
+            <section className="border-b border-neutral-300 py-step-7 md:py-section-small">
               <div className="max-w-3xl">
                 <h2
                   id="pathway-characteristics"
@@ -492,7 +492,7 @@ const ResourcesHowToChooseAPathwayPage: React.FC = () => {
                 </h2>
               </div>
 
-              <div className="mt-8 grid grid-cols-1 gap-6 xl:grid-cols-2">
+              <div className="mt-step-5 grid grid-cols-1 gap-gutter xl:grid-cols-2">
                 {quickStartCards.map((card) => (
                   <QuickStartCard
                     key={card.title}
@@ -503,7 +503,7 @@ const ResourcesHowToChooseAPathwayPage: React.FC = () => {
               </div>
             </section>
 
-            <section className="border-b border-neutral-300 py-10">
+            <section className="border-b border-neutral-300 py-step-7 md:py-section-small">
               <div className="max-w-3xl">
                 <h2
                   id="how-to-guides"
@@ -511,7 +511,7 @@ const ResourcesHowToChooseAPathwayPage: React.FC = () => {
                 >
                   How-to guides
                 </h2>
-                <p className="mt-4 max-w-3xl text-rmigray-700 leading-7">
+                <p className="mt-step-3 max-w-3xl text-rmigray-700 leading-7">
                   Short click-through guides for specific TPR features.
                 </p>
               </div>
@@ -526,7 +526,7 @@ const ResourcesHowToChooseAPathwayPage: React.FC = () => {
               ))}
             </section>
 
-            <section className="py-10">
+            <section className="py-step-7 md:py-section-small">
               <div className="max-w-3xl">
                 <h2
                   id="what-to-do-next"
@@ -534,7 +534,7 @@ const ResourcesHowToChooseAPathwayPage: React.FC = () => {
                 >
                   What to do next
                 </h2>
-                <ul className="mt-5 max-w-3xl list-disc space-y-3 pl-6 text-rmigray-700 marker:text-lg">
+                <ul className="mt-step-4 max-w-3xl list-disc space-y-3 pl-step-4 text-rmigray-700 marker:text-lg">
                   <li className="font-semibold leading-7">
                     <Link
                       to="/pathway"

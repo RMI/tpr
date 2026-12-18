@@ -123,9 +123,9 @@ const EditionsModal: React.FC<EditionsModalProps> = ({
         // its min-height makes the column overflow, and the column scrolls
         // too, so the cards are never cut off with no way to reach them.
         <div className="flex flex-col max-h-[calc(100vh-50px)] overflow-y-auto">
-          <div className="flex items-start justify-between gap-4 px-5 md:px-6 pt-5 pb-3 bg-white border-b border-neutral-200">
+          <div className="flex items-start justify-between gap-step-3 px-step-4 md:px-step-4 pt-step-4 pb-step-2 bg-white border-b border-neutral-200">
             <div className="min-w-0">
-              <p className="text-xs font-medium text-rmigray-500 flex items-center gap-1.5">
+              <p className="text-label-01 text-rmigray-500 flex items-center gap-step-1">
                 <Layers
                   size={13}
                   aria-hidden="true"
@@ -134,7 +134,7 @@ const EditionsModal: React.FC<EditionsModalProps> = ({
               </p>
               <h2
                 id={titleId}
-                className="text-xl font-semibold text-bluespruce mt-1"
+                className="text-heading-03 text-bluespruce mt-micro-2"
               >
                 {publisher}: {first.name.full}
               </h2>
@@ -143,7 +143,7 @@ const EditionsModal: React.FC<EditionsModalProps> = ({
               type="button"
               onClick={() => dialogRef.current?.close()}
               aria-label="Close"
-              className="p-1.5 rounded-md text-rmigray-500 hover:bg-neutral-100 hover:text-rmigray-800 flex-shrink-0"
+              className="p-step-1 rounded-md text-rmigray-500 hover:bg-neutral-100 hover:text-rmigray-800 flex-shrink-0"
             >
               <X
                 size={20}
@@ -152,22 +152,22 @@ const EditionsModal: React.FC<EditionsModalProps> = ({
             </button>
           </div>
 
-          <div className="px-5 md:px-6 bg-white">
+          <div className="px-step-4 md:px-step-4 bg-white">
             <ComparisonRibbon />
           </div>
 
-          <div className="px-5 md:px-6 py-5 overflow-y-auto min-h-32">
+          <div className="px-step-4 md:px-step-4 py-step-4 overflow-y-auto min-h-32">
             {hasExcluded && (
               <p
                 id={noteId}
-                className="text-sm text-rmigray-600 mb-4"
+                className="text-body-01 text-rmigray-600 mb-step-3"
               >
                 Editions that do not match your current filters are shown for
                 reference and cannot be opened or compared.
               </p>
             )}
             <div
-              className={`grid gap-6 grid-cols-1 md:grid-cols-2 ${
+              className={`grid gap-gutter grid-cols-1 md:grid-cols-2 ${
                 newestFirst.length > 2 ? "lg:grid-cols-3" : ""
               }`}
             >

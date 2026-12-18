@@ -295,11 +295,13 @@ describe("Badge component", () => {
     expect(badge).toHaveClass("inline-flex");
     expect(badge).toHaveClass("items-center");
     expect(badge).toHaveClass("rounded-full");
-    expect(badge).toHaveClass("text-xs");
-    expect(badge).toHaveClass("font-medium");
+    expect(badge).toHaveClass("text-label-01");
+    // One token, nothing on top: no separate size or weight class.
+    expect(badge).not.toHaveClass("text-xs");
+    expect(badge).not.toHaveClass("font-medium");
     expect(badge).toHaveClass("border");
-    expect(badge).toHaveClass("mr-2");
-    expect(badge).toHaveClass("mb-1");
+    expect(badge).toHaveClass("mr-step-1");
+    expect(badge).toHaveClass("mb-micro-2");
   });
 
   it("renders as a span element", () => {

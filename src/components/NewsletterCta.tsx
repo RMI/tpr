@@ -19,15 +19,15 @@ const NewsletterCta: React.FC = () => {
       aria-labelledby={headingId}
       className="bg-rmiblue-100"
     >
-      <div className="container mx-auto px-4 py-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+      <div className="container mx-auto px-step-3 py-step-5 flex flex-col gap-step-3 md:flex-row md:items-center md:justify-between">
         <div>
           <h2
             id={headingId}
-            className="text-xl font-semibold text-rmigray-800"
+            className="text-heading-03 text-rmigray-800"
           >
             Stay up to date with the TPR
           </h2>
-          <p className="mt-2 text-rmigray-700">
+          <p className="mt-step-1 text-rmigray-700">
             Sign up for news on new pathways, sectors and features in the
             Transition Pathways Repository.
           </p>
@@ -37,7 +37,7 @@ const NewsletterCta: React.FC = () => {
           <button
             type="button"
             onClick={openSignup}
-            className={`${primaryCtaClass} shrink-0 px-6 py-3`}
+            className={`${primaryCtaClass} shrink-0 px-step-4 py-step-2`}
           >
             Sign up for updates
           </button>

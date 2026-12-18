@@ -20,7 +20,7 @@ const NewsletterSignupForm: React.FC<NewsletterSignupFormProps> = ({
     {/* Above the form, not below it: when the form is blocked (ad blockers,
         an http page) the iframe is an empty box at its initial height, and a
         link under it would be out of sight. */}
-    <p className="mb-3 text-sm text-rmigray-600">
+    <p className="mb-step-2 text-body-01 text-rmigray-600">
       Form not loading?{" "}
       <a
         href={NEWSLETTER_FORM_URL}

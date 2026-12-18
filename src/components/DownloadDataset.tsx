@@ -30,7 +30,7 @@ export default function DownloadDataset({
           href={href}
           download
           rel="noopener noreferrer"
-          className="inline-flex items-center px-4 py-2 bg-energy text-white rounded-md hover:bg-energy-700 transition-colors duration-200"
+          className="inline-flex items-center px-step-3 py-step-1 bg-energy text-white rounded-md hover:bg-energy-700 transition-colors duration-200"
         >
           Download
         </a>
@@ -38,15 +38,17 @@ export default function DownloadDataset({
     >
       <p className="text-rmigray-700">{label}</p>
       {summary && (
-        <p className="text-xs text-neutral-500 mt-1 truncate">{summary}</p>
+        <p className="text-label-01 text-neutral-500 mt-micro-2 truncate">
+          {summary}
+        </p>
       )}
       {extendsPastPlots && (
-        <p className="text-xs text-rmigray-700 mt-1">
+        <p className="text-helper-text-01 text-rmigray-700 mt-micro-2">
           The plots on this page show years up to {MAX_PLOT_YEAR}. This download
           contains every year.
         </p>
       )}
-      <p className="text-xs text-rmigray-700 mt-1">
+      <p className="text-helper-text-01 text-rmigray-700 mt-micro-2">
         Note: Minor deviations from the source data may occur due to light
         processing required for standardizing pathways to a common format.
       </p>

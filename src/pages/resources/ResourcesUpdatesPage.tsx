@@ -67,7 +67,7 @@ const posts: UpdatePost[] = [
           demonstrates the value of this new feature. The pathways being
           compared are:
         </p>
-        <ul className="list-disc space-y-1 pl-5">
+        <ul className="list-disc space-y-1 pl-step-4">
           <li>
             International Energy Agency’s Net Zero Emissions by 2050 Scenario
             (IEA NZE)
@@ -185,7 +185,7 @@ const posts: UpdatePost[] = [
           treating one pathway result as definitive, users can consider which
           pathway assumptions are most relevant to their use case.
         </p>
-        <div className="mt-6 border-t border-neutral-200 pt-4">
+        <div className="mt-step-4 border-t border-neutral-200 pt-step-3">
           <p className="text-sm text-rmigray-500">
             <sup>1</sup> Country and regional representations follow the
             conventions used in the underlying data sources and do not reflect
@@ -210,7 +210,7 @@ const posts: UpdatePost[] = [
           these pathways can be effectively used in transition assessments.
         </p>
         <p>Four key lessons learned from this process were:</p>
-        <ol className="list-decimal space-y-4 pl-5">
+        <ol className="list-decimal space-y-4 pl-step-4">
           <li>
             <p>
               <b>
@@ -345,11 +345,11 @@ const ResourcesUpdatesPage: React.FC = () => {
         subtitle="Check out the latest from our team on the Transition Pathways Repository (TPR) and its use cases."
       />
 
-      <div className="container mx-auto px-4 pt-6 pb-12">
+      <div className="container mx-auto px-step-3 pt-step-4 pb-step-7">
         {/* Each post is its own top-level heading, so the index doubles as a
             list of updates. Supersedes the note from #802, which applied
             when the whole feed sat under a single "Latest updates" h2. */}
-        <div className="grid gap-8 xl:grid-cols-[16rem_1fr]">
+        <div className="grid gap-step-5 xl:grid-cols-[16rem_1fr]">
           <OnPageIndex containerRef={contentRef} />
 
           <div
@@ -360,7 +360,7 @@ const ResourcesUpdatesPage: React.FC = () => {
               posts.map((post) => (
                 <article
                   key={post.id}
-                  className="border-b border-neutral-300 py-10 last:border-b-0"
+                  className="border-b border-neutral-300 py-step-7 md:py-section-small last:border-b-0"
                 >
                   <h2
                     id={post.id}
@@ -368,11 +368,11 @@ const ResourcesUpdatesPage: React.FC = () => {
                   >
                     {post.title}
                   </h2>
-                  <p className="mt-2 text-sm font-medium text-rmigray-500">
+                  <p className="mt-step-1 text-sm font-medium text-rmigray-500">
                     {post.date}
                   </p>
 
-                  <div className="mt-6 max-w-3xl space-y-4 text-rmigray-700 leading-7">
+                  <div className="mt-step-4 max-w-3xl space-y-4 text-rmigray-700 leading-7">
                     {post.body}
                   </div>
                 </article>

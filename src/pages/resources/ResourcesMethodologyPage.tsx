@@ -274,7 +274,7 @@ const Definition: React.FC<{
   return (
     <div>
       <h3 className="text-lg font-semibold">{title}</h3>
-      <div className="mt-2">{children}</div>
+      <div className="mt-step-1">{children}</div>
     </div>
   );
 };
@@ -284,10 +284,10 @@ const DetailWithValues: React.FC<{
   values: React.ReactNode;
 }> = ({ description, values }) => {
   return (
-    <div className="grid gap-6 xl:grid-cols-[1.2fr_0.8fr]">
+    <div className="grid gap-gutter xl:grid-cols-[1.2fr_0.8fr]">
       <div className="space-y-3 text-rmigray-700 leading-7">{description}</div>
-      <div className="rounded-lg border border-rmiblue-200 bg-white p-5 text-rmigray-700">
-        <div className="[&>p]:leading-7 [&>ul]:mt-3 [&>ul]:list-disc [&>ul]:space-y-1 [&>ul]:pl-5 [&>ul+p]:mt-5">
+      <div className="rounded-lg border border-rmiblue-200 bg-white p-step-4 text-rmigray-700">
+        <div className="[&>p]:leading-7 [&>ul]:mt-step-2 [&>ul]:list-disc [&>ul]:space-y-1 [&>ul]:pl-step-4 [&>ul+p]:mt-step-4">
           {values}
         </div>
       </div>
@@ -338,7 +338,9 @@ const Section: React.FC<{
   children?: React.ReactNode;
 }> = ({ id, title, intro, last = false, children }) => {
   return (
-    <section className={`${last ? "" : "border-b border-neutral-300"} py-10`}>
+    <section
+      className={`${last ? "" : "border-b border-neutral-300"} py-step-7 md:py-section-small`}
+    >
       <div className="max-w-3xl">
         <h2
           id={id}
@@ -347,12 +349,12 @@ const Section: React.FC<{
           {title}
         </h2>
         {intro ? (
-          <div className="mt-3 space-y-3 text-rmigray-700 leading-7">
+          <div className="mt-step-2 space-y-3 text-rmigray-700 leading-7">
             {intro}
           </div>
         ) : null}
       </div>
-      {children ? <div className="mt-6">{children}</div> : null}
+      {children ? <div className="mt-step-4">{children}</div> : null}
     </section>
   );
 };
@@ -376,7 +378,7 @@ const Subsection: React.FC<{
   children: React.ReactNode;
 }> = ({ id, title, subtitle, children }) => {
   return (
-    <div className="mt-10 border-t border-neutral-200 pt-10 first:mt-0 first:border-t-0 first:pt-0">
+    <div className="mt-step-6 border-t border-neutral-200 pt-step-6 first:mt-0 first:border-t-0 first:pt-0">
       <h3
         id={id}
         className="scroll-mt-8 text-xl font-semibold text-rmigray-800"
@@ -384,12 +386,12 @@ const Subsection: React.FC<{
         {title}
       </h3>
       {subtitle ? (
-        <p className="mt-2 max-w-3xl text-sm leading-6 text-rmigray-600">
+        <p className="mt-step-1 max-w-3xl text-sm leading-6 text-rmigray-600">
           {subtitle}
         </p>
       ) : null}
 
-      <div className="mt-4">{children}</div>
+      <div className="mt-step-3">{children}</div>
     </div>
   );
 };
@@ -404,14 +406,14 @@ const Item: React.FC<{
   title: string;
   children: React.ReactNode;
 }> = ({ id, title, children }) => (
-  <div className="mt-8 first:mt-0">
+  <div className="mt-step-5 first:mt-0">
     <h4
       id={id}
       className="scroll-mt-8 text-base font-semibold text-rmigray-800"
     >
       {title}
     </h4>
-    <div className="mt-3">{children}</div>
+    <div className="mt-step-2">{children}</div>
   </div>
 );
 
@@ -439,8 +441,8 @@ const ResourcesMethodologyPage: React.FC = () => {
         </p>
       </PageHeader>
 
-      <div className="container mx-auto px-4 pt-6 pb-12">
-        <div className="grid gap-8 xl:grid-cols-[16rem_1fr]">
+      <div className="container mx-auto px-step-3 pt-step-4 pb-step-7">
+        <div className="grid gap-step-5 xl:grid-cols-[16rem_1fr]">
           <OnPageIndex containerRef={contentRef} />
 
           <div
@@ -459,13 +461,13 @@ const ResourcesMethodologyPage: React.FC = () => {
               }
             >
               <InfoCallout>
-                <div className="grid gap-6 md:grid-cols-3 md:gap-8">
+                <div className="grid gap-gutter md:grid-cols-3 md:gap-step-5">
                   <Definition title="Transition pathway">
                     <p>
                       A forward-looking view of how a sector, region, or economy
                       could change over time.
                     </p>
-                    <p className="mt-3">
+                    <p className="mt-step-2">
                       This covers anything from detailed models to simple policy
                       objectives.
                     </p>
@@ -508,7 +510,7 @@ const ResourcesMethodologyPage: React.FC = () => {
                   <p>
                     For the features under <b>Assumptions &amp; trends</b>:
                   </p>
-                  <ul className="list-disc space-y-2 pl-5">
+                  <ul className="list-disc space-y-2 pl-step-4">
                     <li>
                       Where the pathway reports no value for the selected sector
                       and geography, the TPR shows the value for the closest
@@ -555,51 +557,51 @@ const ResourcesMethodologyPage: React.FC = () => {
                 title="Pathway type"
                 subtitle="Is the pathway predictive, exploratory, or normative? Shown as “Type” in the pathway’s header."
               >
-                <div className="grid grid-cols-1 gap-6 text-rmigray-700 lg:grid-cols-3">
-                  <div className="rounded-lg border border-rmiblue-200 bg-white p-5">
+                <div className="grid grid-cols-1 gap-gutter text-rmigray-700 lg:grid-cols-3">
+                  <div className="rounded-lg border border-rmiblue-200 bg-white p-step-4">
                     <h4 className="text-base font-semibold text-rmigray-800">
                       Predictive
                     </h4>
-                    <p className="mt-3 leading-7">
+                    <p className="mt-step-2 leading-7">
                       All outcomes are modeled based on existing trends without
                       any additional assumptions. No new policies are introduced
                       or changed. No major technological breakthroughs are
                       achieved.
                     </p>
-                    <p className="mt-3 leading-7">
+                    <p className="mt-step-2 leading-7">
                       These pathways often describe business-as-usual
                       trajectories and can be useful as baseline benchmarks,
                       especially in risk applications.
                     </p>
                   </div>
-                  <div className="rounded-lg border border-rmiblue-200 bg-white p-5">
+                  <div className="rounded-lg border border-rmiblue-200 bg-white p-step-4">
                     <h4 className="text-base font-semibold text-rmigray-800">
                       Exploratory
                     </h4>
-                    <p className="mt-3 leading-7">
+                    <p className="mt-step-2 leading-7">
                       Exploratory pathways test the impact of different
                       assumptions that are plausible but not necessarily
                       predicted. They will differ from a mere continuation of
                       existing trends in policies, technology costs, or demand.
                     </p>
-                    <p className="mt-3 leading-7">
+                    <p className="mt-step-2 leading-7">
                       These are often useful for assessing risks and
                       opportunities under alternative policy, market, or
                       technology conditions. Typical cases are pathways that
                       consider announced policies, such as NDCs.
                     </p>
                   </div>
-                  <div className="rounded-lg border border-rmiblue-200 bg-white p-5">
+                  <div className="rounded-lg border border-rmiblue-200 bg-white p-step-4">
                     <h4 className="text-base font-semibold text-rmigray-800">
                       Normative
                     </h4>
-                    <p className="mt-3 leading-7">
+                    <p className="mt-step-2 leading-7">
                       Normative pathways begin with a target end state, often a
                       climate outcome such as 1.5°C, and work backward to
                       produce a pathway consistent with that goal. They often
                       use optimization models.
                     </p>
-                    <p className="mt-3 leading-7">
+                    <p className="mt-step-2 leading-7">
                       These pathways are often useful for questions of ambition.
                     </p>
                   </div>
@@ -611,7 +613,7 @@ const ResourcesMethodologyPage: React.FC = () => {
                 title="Warming by 2100"
                 subtitle="What is the temperature rise by the end of the century?"
               >
-                <div className="space-y-3 text-rmigray-700 leading-7">
+                <div className="flex flex-col gap-step-2 text-rmigray-700 leading-7">
                   <p>
                     Where available, the temperature outcome of a pathway can be
                     used as a proxy for pathway ambition. It refers to the
@@ -633,7 +635,7 @@ const ResourcesMethodologyPage: React.FC = () => {
                 title="Net zero by"
                 subtitle="When does the pathway reach net-zero emissions?"
               >
-                <div className="space-y-3 text-rmigray-700 leading-7">
+                <div className="flex flex-col gap-step-2 text-rmigray-700 leading-7">
                   <p>
                     This is the year in which the pathway reaches net-zero
                     emissions. Not all pathways reach net-zero emissions, so
@@ -651,7 +653,7 @@ const ResourcesMethodologyPage: React.FC = () => {
                 title="Start year of model"
                 subtitle="What is the first year modeled?"
               >
-                <div className="space-y-3 text-rmigray-700 leading-7">
+                <div className="flex flex-col gap-step-2 text-rmigray-700 leading-7">
                   <p>
                     The start year is the last year before any forward-looking
                     modeling, that is, the final year of the historical baseline
@@ -669,7 +671,7 @@ const ResourcesMethodologyPage: React.FC = () => {
                 title="End year of model"
                 subtitle="What is the last year modeled?"
               >
-                <div className="space-y-3 text-rmigray-700 leading-7">
+                <div className="flex flex-col gap-step-2 text-rmigray-700 leading-7">
                   <p>
                     The end year is the final year of the forward-looking output
                     generated by the model, with the available pathway metrics
@@ -690,7 +692,7 @@ const ResourcesMethodologyPage: React.FC = () => {
                 title="Pathway description"
                 subtitle="What is the pathway about?"
               >
-                <div className="space-y-3 text-rmigray-700 leading-7">
+                <div className="flex flex-col gap-step-2 text-rmigray-700 leading-7">
                   <p>
                     This is a short narrative of the pathway. It describes who
                     developed the pathway, its main storyline and assumptions,
@@ -705,7 +707,7 @@ const ResourcesMethodologyPage: React.FC = () => {
                 title="Edition"
                 subtitle="Is this the latest release of the pathway?"
               >
-                <div className="space-y-3 text-rmigray-700 leading-7">
+                <div className="flex flex-col gap-step-2 text-rmigray-700 leading-7">
                   <p>
                     Some pathways are re-published with updated data, for
                     example in a yearly outlook. Each release is an edition of
@@ -783,7 +785,7 @@ const ResourcesMethodologyPage: React.FC = () => {
                               <b>Core driver:</b> Free text description for each
                               individual pathway.
                             </p>
-                            <p className="mt-3">
+                            <p className="mt-step-2">
                               Where the driver does not apply, it reads “
                               {NOT_A_CORE_DRIVER_TEXT}”
                             </p>
@@ -852,7 +854,7 @@ const ResourcesMethodologyPage: React.FC = () => {
                 title="Categories"
                 subtitle="What kind of condition is it?"
               >
-                <dl className="max-w-3xl space-y-4 text-rmigray-700 leading-7">
+                <dl className="max-w-3xl flex flex-col gap-step-3 text-rmigray-700 leading-7">
                   {DEPENDENCY_NAMES.map((name) => (
                     <div key={name}>
                       <dt className="font-semibold text-rmigray-800">{name}</dt>
@@ -867,13 +869,15 @@ const ResourcesMethodologyPage: React.FC = () => {
                 title="Evidence types"
                 subtitle="How strongly does the pathway support the dependency?"
               >
-                <dl className="max-w-3xl space-y-4 text-rmigray-700 leading-7">
+                <dl className="max-w-3xl flex flex-col gap-step-3 text-rmigray-700 leading-7">
                   {EVIDENCE_TYPES.map((type) => (
                     <div key={type}>
                       <dt>
                         <EvidenceBadge value={type} />
                       </dt>
-                      <dd className="mt-1">{EVIDENCE_DESCRIPTIONS[type]}</dd>
+                      <dd className="mt-micro-2">
+                        {EVIDENCE_DESCRIPTIONS[type]}
+                      </dd>
                     </div>
                   ))}
                 </dl>
@@ -902,7 +906,7 @@ const ResourcesMethodologyPage: React.FC = () => {
                     describes the standardized dataset the TPR offers for
                     download, or caveats that apply to more than one row.
                   </p>
-                  <ul className="list-disc space-y-2 pl-5">
+                  <ul className="list-disc space-y-2 pl-step-4">
                     <li>
                       “Not covered” means the pathway gives no quantitative
                       information on the metric for that sector. All of the
@@ -1074,7 +1078,7 @@ const ResourcesMethodologyPage: React.FC = () => {
                   <p>
                     Lists the regions and countries that the pathway covers.
                   </p>
-                  <ul className="list-disc space-y-2 pl-5">
+                  <ul className="list-disc space-y-2 pl-step-4">
                     <li>
                       <b>Countries:</b> a geography is a country when the
                       publication names a single country. It is shown with its

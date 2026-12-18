@@ -106,26 +106,26 @@ const UseCaseCard: React.FC<UseCaseCardProps> = ({
 }) => {
   return (
     <article className="overflow-hidden rounded-lg border border-rmiblue-200 bg-white shadow-sm">
-      <div className="border-b border-rmiblue-200 p-6">
-        <div className="flex items-start gap-4">
-          <span className="mt-1 h-12 w-1.5 flex-none rounded-full bg-energy-700" />
+      <div className="border-b border-rmiblue-200 p-step-4">
+        <div className="flex items-start gap-step-3">
+          <span className="mt-micro-2 h-12 w-1.5 flex-none rounded-full bg-energy-700" />
           <div>
             <h3 className="text-lg font-semibold text-rmigray-800">{title}</h3>
-            <p className="mt-3 max-w-2xl text-sm leading-7 text-rmigray-600">
+            <p className="mt-step-2 max-w-2xl text-sm leading-7 text-rmigray-600">
               {subtitle}
             </p>
           </div>
         </div>
       </div>
 
-      <div className="p-6">
-        <ul className="space-y-3 text-rmigray-700">
+      <div className="p-step-4">
+        <ul className="flex flex-col gap-step-2 text-rmigray-700">
           {bullets.map((bullet) => (
             <li
               key={bullet}
-              className="flex gap-3"
+              className="flex gap-step-2"
             >
-              <span className="mt-2.5 h-2 w-2 flex-none rounded-full bg-energy-700" />
+              <span className="mt-step-2 h-2 w-2 flex-none rounded-full bg-energy-700" />
               <span className="leading-7">{bullet}</span>
             </li>
           ))}
@@ -133,7 +133,7 @@ const UseCaseCard: React.FC<UseCaseCardProps> = ({
         {caseStudy ? (
           <Link
             to={`/case-studies#${caseStudy.id}`}
-            className="mt-4 inline-block text-sm font-semibold text-energy-700 underline underline-offset-2 hover:text-energy-800"
+            className="mt-step-3 inline-block text-sm font-semibold text-energy-700 underline underline-offset-2 hover:text-energy-800"
           >
             See a worked example: {caseStudy.title}
             <span aria-hidden="true"> →</span>
@@ -149,9 +149,9 @@ const AudienceCard: React.FC<{
   children: React.ReactNode;
 }> = ({ title, children }) => {
   return (
-    <article className="rounded-lg border border-rmiblue-200 bg-white p-6 shadow-sm">
+    <article className="rounded-lg border border-rmiblue-200 bg-white p-step-4 shadow-sm">
       <h3 className="text-lg font-semibold text-rmiblue-800">{title}</h3>
-      <div className="mt-4 text-rmigray-700 leading-7">{children}</div>
+      <div className="mt-step-3 text-rmigray-700 leading-7">{children}</div>
     </article>
   );
 };
@@ -177,15 +177,15 @@ const ResourcesUseCasesPage: React.FC = () => {
         </p>
       </PageHeader>
 
-      <div className="container mx-auto px-4 pt-6 pb-12">
-        <div className="grid gap-8 xl:grid-cols-[16rem_1fr]">
+      <div className="container mx-auto px-step-3 pt-step-4 pb-step-7">
+        <div className="grid gap-step-5 xl:grid-cols-[16rem_1fr]">
           <OnPageIndex containerRef={contentRef} />
 
           <div
             ref={contentRef}
             className="min-w-0 max-w-5xl"
           >
-            <section className="border-b border-neutral-300 py-10">
+            <section className="border-b border-neutral-300 py-step-7 md:py-section-small">
               <div className="max-w-3xl">
                 <h2
                   id="how-pathways-inform-users"
@@ -193,7 +193,7 @@ const ResourcesUseCasesPage: React.FC = () => {
                 >
                   How pathways inform different users
                 </h2>
-                <p className="mt-3 text-rmigray-700 leading-7">
+                <p className="mt-step-2 text-rmigray-700 leading-7">
                   The Transition Pathways Repository (TPR) enables financial
                   institutions, public institutions, and other stakeholders to
                   identify, compare, and apply transition pathways for corporate
@@ -202,7 +202,7 @@ const ResourcesUseCasesPage: React.FC = () => {
                   transparency, and supports the decision-usefulness of
                   analyses.
                 </p>
-                <p className="mt-3 text-rmigray-700 leading-7">
+                <p className="mt-step-2 text-rmigray-700 leading-7">
                   The TPR was built primarily to support teams across financial
                   institutions shaping and implementing transition strategies.
                   It is also a valuable resource for corporations and public
@@ -210,18 +210,18 @@ const ResourcesUseCasesPage: React.FC = () => {
                 </p>
               </div>
 
-              <div className="mt-8 grid gap-6 xl:grid-cols-[1.35fr_0.95fr]">
+              <div className="mt-step-5 grid gap-gutter xl:grid-cols-[1.35fr_0.95fr]">
                 <AudienceCard title="Financial Institutions">
-                  <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="grid gap-step-3 sm:grid-cols-2">
                     {financialInstitutionRoles.map((role) => (
                       <div
                         key={role.title}
-                        className="rounded-lg border border-neutral-200 bg-neutral-50 p-4"
+                        className="rounded-lg border border-neutral-200 bg-neutral-50 p-step-3"
                       >
                         <h4 className="text-sm font-semibold uppercase tracking-[0.12em] text-rmiblue-800">
                           {role.title}
                         </h4>
-                        <p className="mt-3 text-sm leading-7 text-rmigray-700">
+                        <p className="mt-step-2 text-sm leading-7 text-rmigray-700">
                           {role.description}
                         </p>
                       </div>
@@ -229,7 +229,7 @@ const ResourcesUseCasesPage: React.FC = () => {
                   </div>
                 </AudienceCard>
 
-                <div className="grid gap-6">
+                <div className="grid gap-step-4">
                   {audienceCards.map((audience) => (
                     <AudienceCard
                       key={audience.title}
@@ -242,7 +242,7 @@ const ResourcesUseCasesPage: React.FC = () => {
               </div>
             </section>
 
-            <section className="border-b border-neutral-300 py-10">
+            <section className="border-b border-neutral-300 py-step-7 md:py-section-small">
               <div className="max-w-3xl">
                 <h2
                   id="pathway-use-cases"
@@ -250,7 +250,7 @@ const ResourcesUseCasesPage: React.FC = () => {
                 >
                   Pathway use cases
                 </h2>
-                <div className="mt-5 space-y-4 text-rmigray-700 leading-7">
+                <div className="mt-step-4 flex flex-col gap-step-3 text-rmigray-700 leading-7">
                   <p>
                     No one pathway can provide all the information or answer all
                     the questions an analyst might have. Different transition
@@ -273,7 +273,7 @@ const ResourcesUseCasesPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="mt-8 grid grid-cols-1 gap-6 xl:grid-cols-2">
+              <div className="mt-step-5 grid grid-cols-1 gap-gutter xl:grid-cols-2">
                 {useCases.map((useCase) => (
                   <UseCaseCard
                     key={useCase.title}
@@ -288,8 +288,8 @@ const ResourcesUseCasesPage: React.FC = () => {
               </div>
             </section>
 
-            <section className="border-b border-neutral-300 py-10">
-              <div className="grid gap-8 xl:grid-cols-[1.2fr_0.8fr]">
+            <section className="border-b border-neutral-300 py-step-7 md:py-section-small">
+              <div className="grid gap-step-5 xl:grid-cols-[1.2fr_0.8fr]">
                 <div>
                   <h2
                     id="transition-intelligence"
@@ -297,7 +297,7 @@ const ResourcesUseCasesPage: React.FC = () => {
                   >
                     Creating transition intelligence
                   </h2>
-                  <div className="mt-5 space-y-4 text-rmigray-700 leading-7">
+                  <div className="mt-step-4 flex flex-col gap-step-3 text-rmigray-700 leading-7">
                     <p>
                       Corporate transition assessments should not be a simple
                       box-checking exercise. Corporate transition assessments
@@ -332,7 +332,7 @@ const ResourcesUseCasesPage: React.FC = () => {
               </div>
             </section>
 
-            <section className="py-10">
+            <section className="py-step-7 md:py-section-small">
               <div className="max-w-3xl">
                 <h2
                   id="looking-for-more-information"
@@ -340,7 +340,7 @@ const ResourcesUseCasesPage: React.FC = () => {
                 >
                   Looking for more information?
                 </h2>
-                <p className="mt-4 max-w-3xl text-rmigray-700 leading-7">
+                <p className="mt-step-3 max-w-3xl text-rmigray-700 leading-7">
                   Find RMI’s thought leadership related to transition
                   intelligence, pathway selection, and other transition finance
                   topics at RMI’s{" "}

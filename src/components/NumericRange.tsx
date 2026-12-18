@@ -128,13 +128,13 @@ export default function NumericRange({
           typeof min === "number" && typeof max === "number" && max < min;
         return (
           <>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-step-1">
               <input
                 type="number"
                 step={step}
                 value={min ?? ""}
                 onChange={handleMinInput}
-                className="w-28 rounded border px-2 py-1"
+                className="w-28 rounded border px-step-1 py-micro-2"
                 placeholder={`${minBound}`}
                 aria-label={`${label} min`}
                 aria-invalid={inverted ? true : undefined}
@@ -145,7 +145,7 @@ export default function NumericRange({
                 step={step}
                 value={max ?? ""}
                 onChange={handleMaxInput}
-                className="w-28 rounded border px-2 py-1"
+                className="w-28 rounded border px-step-1 py-micro-2"
                 placeholder={`${maxBound}`}
                 aria-label={`${label} max`}
                 aria-invalid={inverted ? true : undefined}
@@ -154,7 +154,7 @@ export default function NumericRange({
             {inverted && (
               <p
                 role="alert"
-                className="text-xs text-red-600"
+                className="text-helper-text-01 text-red-600"
               >
                 End value must be ≥ start value
               </p>
@@ -163,7 +163,7 @@ export default function NumericRange({
         );
       })()}
 
-      <label className="flex items-center gap-2 text-sm">
+      <label className="flex items-center gap-step-1 text-body-compact-01">
         <input
           type="checkbox"
           checked={includeAbsent}

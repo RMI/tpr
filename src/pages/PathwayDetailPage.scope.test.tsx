@@ -329,7 +329,7 @@ async function findFeature(label: string): Promise<HTMLElement> {
   );
   while (
     item.parentElement &&
-    !item.parentElement.classList.contains("space-y-4")
+    !item.parentElement.classList.contains("gap-step-3")
   ) {
     item = item.parentElement;
   }

@@ -108,7 +108,7 @@ export default function MultiSelectDropdown<
       header={
         <>
           {/* Left: actions */}
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <div className="flex flex-wrap items-center gap-x-step-2 gap-y-micro-2">
             <button
               type="button"
               className="underline disabled:opacity-50 whitespace-nowrap"
@@ -131,7 +131,7 @@ export default function MultiSelectDropdown<
             <div className="text-right text-rmigray-500 px-0 py-0 inline-block">
               <div className="whitespace-nowrap">Show pathways matching</div>
               <div
-                className="mt-1 flex items-center justify-end gap-1"
+                className="mt-micro-2 flex items-center justify-end gap-micro-2"
                 data-testid="mode-explainer"
               >
                 <div
@@ -151,7 +151,7 @@ export default function MultiSelectDropdown<
                 >
                   <span
                     className={clsx(
-                      "px-[2px] py-[2px] rounded",
+                      "px-micro-1 py-micro-1 rounded",
                       mode === "ANY" && "bg-energy-100 text-energy-800",
                     )}
                   >
@@ -159,7 +159,7 @@ export default function MultiSelectDropdown<
                   </span>
                   <span
                     className={clsx(
-                      "px-[2px] py-[2px] rounded",
+                      "px-micro-1 py-micro-1 rounded",
                       mode === "ALL" && "bg-energy-100 text-energy-800",
                     )}
                   >
@@ -184,7 +184,7 @@ export default function MultiSelectDropdown<
             return (
               <li key={toKey(o.value)}>
                 <label
-                  className={`flex items-center gap-2 px-2 py-1 ${o.disabled ? "opacity-50" : "cursor-pointer"}`}
+                  className={`flex items-center gap-step-1 px-step-1 py-micro-2 ${o.disabled ? "opacity-50" : "cursor-pointer"}`}
                 >
                   <input
                     type="checkbox"
@@ -195,7 +195,7 @@ export default function MultiSelectDropdown<
                       if (closeOnSelect) api.close();
                     }}
                   />
-                  <span className="text-sm">{o.label}</span>
+                  <span className="text-label-01">{o.label}</span>
                 </label>
               </li>
             );

@@ -221,11 +221,17 @@ export default function MultiLineChart({
     >;
 
     // Update X axis
+    // Type comes from the token variables on :root. It's set on the
+    // selection, not the transition: a transition would tween the string
+    // "var(...)" as if it were a number.
+    select(gx.current)
+      .style("font-size", "var(--text-body-compact-01)")
+      .style("letter-spacing", "var(--text-body-compact-01--letter-spacing)")
+      .style("font-weight", "var(--text-body-compact-01--font-weight)");
     select(gx.current)
       .transition()
       .duration(750)
       .call(axisBottom(x).tickValues(xticks))
-      .style("font-size", "14px")
       .selectAll("text")
       .attr("transform", "rotate(-45)")
       .attr("text-anchor", "end")
@@ -234,10 +240,10 @@ export default function MultiLineChart({
 
     // Update Y axis
     select(gy.current)
-      .transition()
-      .duration(750)
-      .call(axisLeft(y))
-      .style("font-size", "12px");
+      .style("font-size", "var(--text-label-01)")
+      .style("letter-spacing", "var(--text-label-01--letter-spacing)")
+      .style("font-weight", "var(--text-label-01--font-weight)");
+    select(gy.current).transition().duration(750).call(axisLeft(y));
 
     const groupedData = groups(d3data, (d) => d.technology);
     const selectedTech = selectRef;
@@ -298,7 +304,9 @@ export default function MultiLineChart({
       .attr("y", (d) => d.y as number)
       .attr("dx", "18")
       .attr("dy", "5")
-      .attr("font-size", "12px");
+      .style("font-size", "var(--text-label-01)")
+      .style("letter-spacing", "var(--text-label-01--letter-spacing)")
+      .style("font-weight", "var(--text-label-01--font-weight)");
     const linesGroup = lines.current;
     highlightLabel(linesGroup, selectedTech);
 
@@ -366,8 +374,12 @@ export default function MultiLineChart({
           .join("tspan")
           .attr("x", 0)
           .attr("y", (_, i) => `${i * 1.1}em`)
-          .attr("font-size", "12px")
-          .attr("font-weight", (_, i) => (i ? null : "bold"))
+          .style("font-size", "var(--text-label-01)")
+          .style("letter-spacing", "var(--text-label-01--letter-spacing)")
+          .style("font-weight", (_, i) =>
+            // The first line is the emphasised one: label-01 + Medium (500).
+            i ? "var(--text-label-01--font-weight)" : "500",
+          )
           .text((d) => d),
       );
 
@@ -582,7 +594,7 @@ export default function MultiLineChart({
 
   return (
     <div className="flex flex-col items-center">
-      <p className="text-sm font-bold text-center w-full px-2 break-words mb-1">
+      <p className="text-heading-compact-01 text-center w-full px-step-1 break-words mb-micro-2">
         {chartTitle}
       </p>
       <svg

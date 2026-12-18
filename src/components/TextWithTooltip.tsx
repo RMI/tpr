@@ -297,7 +297,7 @@ const TextWithTooltip: React.FC<TextWithTooltipProps> = ({
             className={getTooltipTransformClass()}
           >
             <div
-              className="bg-white text-rmigray-500 text-xs rounded shadow-lg max-w-xs border border-rmigray-100 px-3 py-2 relative opacity-95"
+              className="bg-white text-rmigray-500 text-helper-text-01 rounded shadow-lg max-w-xs border border-rmigray-100 px-step-2 py-step-1 relative opacity-95"
               id={tooltipId}
               role="tooltip"
             >

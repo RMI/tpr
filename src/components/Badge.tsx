@@ -91,7 +91,9 @@ const Badge: React.FC<BadgeProps> = ({
     }
   };
 
-  const badgeStylesBase = `inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${getVariantStyles()} mr-2 mb-1`;
+  // px-step-1 below sm: on a phone's three narrow comparison columns the
+  // set's 12px side padding pushed long badges and pills off the screen.
+  const badgeStylesBase = `inline-flex items-center px-step-1 sm:px-step-2 py-micro-1 rounded-full text-label-01 border ${getVariantStyles()} mr-step-1 mb-micro-2`;
   const badgeStyles = className
     ? `${badgeStylesBase} ${className}`
     : badgeStylesBase;

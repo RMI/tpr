@@ -30,6 +30,7 @@
     "schema:generate:types": "npx ts-node --esm scripts/generate-types.ts && prettier --write \"src/types/**/*.d.ts\"",
     "test": "vitest run",
     "test:watch": "vitest",
+    "spacing:check": "vitest run scripts/spacing-names.test.ts",
     "tokens:build": "npx ts-node --esm scripts/build-design-tokens.ts && prettier --write \"docs/design/tpr-design-tokens.json\""
   },
   "author": "RMI",
