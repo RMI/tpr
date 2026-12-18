@@ -1,0 +1,5016 @@
+{
+  "$schema": "http://pathways.rmi.org/schema/pathwayTimeseries.v2.json",
+  "id": "DESNZ-WEM-2026_timeseries",
+  "pathwayId": ["DESNZ-WEM-2026"],
+  "name": "Existing Policies – With Existing Measures Scenario (WEM) Timeseries Data",
+  "description": "UK pathway accounting for only currently implemented policies.",
+  "publication": {
+    "title": {
+      "full": "Energy and emissions projections 2024 to 2050"
+    },
+    "publisher": {
+      "full": "Department for Energy Security and Net Zero",
+      "short": "DESNZ"
+    },
+    "year": 2026,
+    "license": "Open Government Licence v3.0",
+    "links": [
+      {
+        "description": "Report",
+        "url": "https://assets.publishing.service.gov.uk/media/6981e958015e2ba11991bb7a/energy-emissions-projections-report-2024-2050.pdf"
+      },
+      {
+        "description": "Technical Annex",
+        "url": "https://www.gov.uk/government/publications/energy-and-emissions-projections-2024-to-2050"
+      },
+      {
+        "description": "Dataset",
+        "url": "https://www.gov.uk/government/publications/energy-and-emissions-projections-2024-to-2050"
+      }
+    ]
+  },
+  "pathwayName": "Existing Policies – With Existing Measures Scenario (WEM)",
+  "emissionsScope": "CO2e (Kyoto)",
+  "data": [
+    {
+      "year": 2023,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "absoluteEmissions",
+      "value": 43.9,
+      "unit": "MtCO2e"
+    },
+    {
+      "year": 2024,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "absoluteEmissions",
+      "value": 38.7,
+      "unit": "MtCO2e"
+    },
+    {
+      "year": 2025,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "absoluteEmissions",
+      "value": 26.9,
+      "unit": "MtCO2e"
+    },
+    {
+      "year": 2026,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "absoluteEmissions",
+      "value": 24.6,
+      "unit": "MtCO2e"
+    },
+    {
+      "year": 2027,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "absoluteEmissions",
+      "value": 22.1,
+      "unit": "MtCO2e"
+    },
+    {
+      "year": 2028,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "absoluteEmissions",
+      "value": 21.4,
+      "unit": "MtCO2e"
+    },
+    {
+      "year": 2029,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "absoluteEmissions",
+      "value": 22.8,
+      "unit": "MtCO2e"
+    },
+    {
+      "year": 2030,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "absoluteEmissions",
+      "value": 24.9,
+      "unit": "MtCO2e"
+    },
+    {
+      "year": 2031,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "absoluteEmissions",
+      "value": 25.4,
+      "unit": "MtCO2e"
+    },
+    {
+      "year": 2032,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "absoluteEmissions",
+      "value": 26.3,
+      "unit": "MtCO2e"
+    },
+    {
+      "year": 2033,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "absoluteEmissions",
+      "value": 27.1,
+      "unit": "MtCO2e"
+    },
+    {
+      "year": 2034,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "absoluteEmissions",
+      "value": 28.2,
+      "unit": "MtCO2e"
+    },
+    {
+      "year": 2035,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "absoluteEmissions",
+      "value": 30.8,
+      "unit": "MtCO2e"
+    },
+    {
+      "year": 2036,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "absoluteEmissions",
+      "value": 32.7,
+      "unit": "MtCO2e"
+    },
+    {
+      "year": 2037,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "absoluteEmissions",
+      "value": 34.1,
+      "unit": "MtCO2e"
+    },
+    {
+      "year": 2038,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "absoluteEmissions",
+      "value": 34.7,
+      "unit": "MtCO2e"
+    },
+    {
+      "year": 2039,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "absoluteEmissions",
+      "value": 35.1,
+      "unit": "MtCO2e"
+    },
+    {
+      "year": 2040,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "absoluteEmissions",
+      "value": 35.6,
+      "unit": "MtCO2e"
+    },
+    {
+      "year": 2041,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "absoluteEmissions",
+      "value": 36.9,
+      "unit": "MtCO2e"
+    },
+    {
+      "year": 2042,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "absoluteEmissions",
+      "value": 38.6,
+      "unit": "MtCO2e"
+    },
+    {
+      "year": 2043,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "absoluteEmissions",
+      "value": 39.9,
+      "unit": "MtCO2e"
+    },
+    {
+      "year": 2044,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "absoluteEmissions",
+      "value": 41.1,
+      "unit": "MtCO2e"
+    },
+    {
+      "year": 2045,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "absoluteEmissions",
+      "value": 41.7,
+      "unit": "MtCO2e"
+    },
+    {
+      "year": 2046,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "absoluteEmissions",
+      "value": 42.8,
+      "unit": "MtCO2e"
+    },
+    {
+      "year": 2047,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "absoluteEmissions",
+      "value": 43.8,
+      "unit": "MtCO2e"
+    },
+    {
+      "year": 2048,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "absoluteEmissions",
+      "value": 45.3,
+      "unit": "MtCO2e"
+    },
+    {
+      "year": 2049,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "absoluteEmissions",
+      "value": 43.9,
+      "unit": "MtCO2e"
+    },
+    {
+      "year": 2050,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "absoluteEmissions",
+      "value": 42.2,
+      "unit": "MtCO2e"
+    },
+    {
+      "year": 2024,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "capacity",
+      "value": 4.4,
+      "unit": "GW"
+    },
+    {
+      "year": 2025,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "capacity",
+      "value": 0,
+      "unit": "GW"
+    },
+    {
+      "year": 2026,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "capacity",
+      "value": 0,
+      "unit": "GW"
+    },
+    {
+      "year": 2027,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "capacity",
+      "value": 0,
+      "unit": "GW"
+    },
+    {
+      "year": 2028,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "capacity",
+      "value": 0,
+      "unit": "GW"
+    },
+    {
+      "year": 2029,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "capacity",
+      "value": 0,
+      "unit": "GW"
+    },
+    {
+      "year": 2030,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "capacity",
+      "value": 0,
+      "unit": "GW"
+    },
+    {
+      "year": 2031,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "capacity",
+      "value": 0,
+      "unit": "GW"
+    },
+    {
+      "year": 2032,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "capacity",
+      "value": 0,
+      "unit": "GW"
+    },
+    {
+      "year": 2033,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "capacity",
+      "value": 0,
+      "unit": "GW"
+    },
+    {
+      "year": 2034,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "capacity",
+      "value": 0,
+      "unit": "GW"
+    },
+    {
+      "year": 2035,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "capacity",
+      "value": 0,
+      "unit": "GW"
+    },
+    {
+      "year": 2036,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "capacity",
+      "value": 0,
+      "unit": "GW"
+    },
+    {
+      "year": 2037,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "capacity",
+      "value": 0,
+      "unit": "GW"
+    },
+    {
+      "year": 2038,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "capacity",
+      "value": 0,
+      "unit": "GW"
+    },
+    {
+      "year": 2039,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "capacity",
+      "value": 0,
+      "unit": "GW"
+    },
+    {
+      "year": 2040,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "capacity",
+      "value": 0,
+      "unit": "GW"
+    },
+    {
+      "year": 2041,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "capacity",
+      "value": 0,
+      "unit": "GW"
+    },
+    {
+      "year": 2042,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "capacity",
+      "value": 0,
+      "unit": "GW"
+    },
+    {
+      "year": 2043,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "capacity",
+      "value": 0,
+      "unit": "GW"
+    },
+    {
+      "year": 2044,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "capacity",
+      "value": 0,
+      "unit": "GW"
+    },
+    {
+      "year": 2045,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "capacity",
+      "value": 0,
+      "unit": "GW"
+    },
+    {
+      "year": 2046,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "capacity",
+      "value": 0,
+      "unit": "GW"
+    },
+    {
+      "year": 2047,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "capacity",
+      "value": 0,
+      "unit": "GW"
+    },
+    {
+      "year": 2048,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "capacity",
+      "value": 0,
+      "unit": "GW"
+    },
+    {
+      "year": 2049,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "capacity",
+      "value": 0,
+      "unit": "GW"
+    },
+    {
+      "year": 2050,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "capacity",
+      "value": 0,
+      "unit": "GW"
+    },
+    {
+      "year": 2024,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Energy storage"],
+      "technology": "energyStorage",
+      "metric": "capacity",
+      "value": 7.8,
+      "unit": "GW"
+    },
+    {
+      "year": 2025,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Energy storage"],
+      "technology": "energyStorage",
+      "metric": "capacity",
+      "value": 9.4,
+      "unit": "GW"
+    },
+    {
+      "year": 2026,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Energy storage"],
+      "technology": "energyStorage",
+      "metric": "capacity",
+      "value": 14.5,
+      "unit": "GW"
+    },
+    {
+      "year": 2027,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Energy storage"],
+      "technology": "energyStorage",
+      "metric": "capacity",
+      "value": 20.5,
+      "unit": "GW"
+    },
+    {
+      "year": 2028,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Energy storage"],
+      "technology": "energyStorage",
+      "metric": "capacity",
+      "value": 23.1,
+      "unit": "GW"
+    },
+    {
+      "year": 2029,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Energy storage"],
+      "technology": "energyStorage",
+      "metric": "capacity",
+      "value": 25.2,
+      "unit": "GW"
+    },
+    {
+      "year": 2030,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Energy storage"],
+      "technology": "energyStorage",
+      "metric": "capacity",
+      "value": 27.2,
+      "unit": "GW"
+    },
+    {
+      "year": 2031,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Energy storage"],
+      "technology": "energyStorage",
+      "metric": "capacity",
+      "value": 29.2,
+      "unit": "GW"
+    },
+    {
+      "year": 2032,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Energy storage"],
+      "technology": "energyStorage",
+      "metric": "capacity",
+      "value": 29.7,
+      "unit": "GW"
+    },
+    {
+      "year": 2033,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Energy storage"],
+      "technology": "energyStorage",
+      "metric": "capacity",
+      "value": 29.6,
+      "unit": "GW"
+    },
+    {
+      "year": 2034,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Energy storage"],
+      "technology": "energyStorage",
+      "metric": "capacity",
+      "value": 29.4,
+      "unit": "GW"
+    },
+    {
+      "year": 2035,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Energy storage"],
+      "technology": "energyStorage",
+      "metric": "capacity",
+      "value": 29.4,
+      "unit": "GW"
+    },
+    {
+      "year": 2036,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Energy storage"],
+      "technology": "energyStorage",
+      "metric": "capacity",
+      "value": 29.2,
+      "unit": "GW"
+    },
+    {
+      "year": 2037,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Energy storage"],
+      "technology": "energyStorage",
+      "metric": "capacity",
+      "value": 28.2,
+      "unit": "GW"
+    },
+    {
+      "year": 2038,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Energy storage"],
+      "technology": "energyStorage",
+      "metric": "capacity",
+      "value": 26.8,
+      "unit": "GW"
+    },
+    {
+      "year": 2039,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Energy storage"],
+      "technology": "energyStorage",
+      "metric": "capacity",
+      "value": 25.1,
+      "unit": "GW"
+    },
+    {
+      "year": 2040,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Energy storage"],
+      "technology": "energyStorage",
+      "metric": "capacity",
+      "value": 23.6,
+      "unit": "GW"
+    },
+    {
+      "year": 2041,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Energy storage"],
+      "technology": "energyStorage",
+      "metric": "capacity",
+      "value": 18.5,
+      "unit": "GW"
+    },
+    {
+      "year": 2042,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Energy storage"],
+      "technology": "energyStorage",
+      "metric": "capacity",
+      "value": 12.5,
+      "unit": "GW"
+    },
+    {
+      "year": 2043,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Energy storage"],
+      "technology": "energyStorage",
+      "metric": "capacity",
+      "value": 10,
+      "unit": "GW"
+    },
+    {
+      "year": 2044,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Energy storage"],
+      "technology": "energyStorage",
+      "metric": "capacity",
+      "value": 7.8,
+      "unit": "GW"
+    },
+    {
+      "year": 2045,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Energy storage"],
+      "technology": "energyStorage",
+      "metric": "capacity",
+      "value": 5.8,
+      "unit": "GW"
+    },
+    {
+      "year": 2046,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Energy storage"],
+      "technology": "energyStorage",
+      "metric": "capacity",
+      "value": 3.8,
+      "unit": "GW"
+    },
+    {
+      "year": 2047,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Energy storage"],
+      "technology": "energyStorage",
+      "metric": "capacity",
+      "value": 3.3,
+      "unit": "GW"
+    },
+    {
+      "year": 2048,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Energy storage"],
+      "technology": "energyStorage",
+      "metric": "capacity",
+      "value": 4.6,
+      "unit": "GW"
+    },
+    {
+      "year": 2049,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Energy storage"],
+      "technology": "energyStorage",
+      "metric": "capacity",
+      "value": 4.3,
+      "unit": "GW"
+    },
+    {
+      "year": 2050,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Energy storage"],
+      "technology": "energyStorage",
+      "metric": "capacity",
+      "value": 4.3,
+      "unit": "GW"
+    },
+    {
+      "year": 2024,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "capacity",
+      "value": 35.5,
+      "unit": "GW"
+    },
+    {
+      "year": 2025,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "capacity",
+      "value": 36,
+      "unit": "GW"
+    },
+    {
+      "year": 2026,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "capacity",
+      "value": 32.6,
+      "unit": "GW"
+    },
+    {
+      "year": 2027,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "capacity",
+      "value": 31.1,
+      "unit": "GW"
+    },
+    {
+      "year": 2028,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "capacity",
+      "value": 25.4,
+      "unit": "GW"
+    },
+    {
+      "year": 2029,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "capacity",
+      "value": 28.7,
+      "unit": "GW"
+    },
+    {
+      "year": 2030,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "capacity",
+      "value": 33.3,
+      "unit": "GW"
+    },
+    {
+      "year": 2031,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "capacity",
+      "value": 37.3,
+      "unit": "GW"
+    },
+    {
+      "year": 2032,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "capacity",
+      "value": 42.2,
+      "unit": "GW"
+    },
+    {
+      "year": 2033,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "capacity",
+      "value": 44.5,
+      "unit": "GW"
+    },
+    {
+      "year": 2034,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "capacity",
+      "value": 45.5,
+      "unit": "GW"
+    },
+    {
+      "year": 2035,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "capacity",
+      "value": 50.9,
+      "unit": "GW"
+    },
+    {
+      "year": 2036,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "capacity",
+      "value": 53,
+      "unit": "GW"
+    },
+    {
+      "year": 2037,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "capacity",
+      "value": 56,
+      "unit": "GW"
+    },
+    {
+      "year": 2038,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "capacity",
+      "value": 57,
+      "unit": "GW"
+    },
+    {
+      "year": 2039,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "capacity",
+      "value": 60,
+      "unit": "GW"
+    },
+    {
+      "year": 2040,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "capacity",
+      "value": 59.4,
+      "unit": "GW"
+    },
+    {
+      "year": 2041,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "capacity",
+      "value": 59.1,
+      "unit": "GW"
+    },
+    {
+      "year": 2042,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "capacity",
+      "value": 58.6,
+      "unit": "GW"
+    },
+    {
+      "year": 2043,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "capacity",
+      "value": 61.9,
+      "unit": "GW"
+    },
+    {
+      "year": 2044,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "capacity",
+      "value": 66.2,
+      "unit": "GW"
+    },
+    {
+      "year": 2045,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "capacity",
+      "value": 69.4,
+      "unit": "GW"
+    },
+    {
+      "year": 2046,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "capacity",
+      "value": 71,
+      "unit": "GW"
+    },
+    {
+      "year": 2047,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "capacity",
+      "value": 73.4,
+      "unit": "GW"
+    },
+    {
+      "year": 2048,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "capacity",
+      "value": 73.4,
+      "unit": "GW"
+    },
+    {
+      "year": 2049,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "capacity",
+      "value": 75.8,
+      "unit": "GW"
+    },
+    {
+      "year": 2050,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "capacity",
+      "value": 75.4,
+      "unit": "GW"
+    },
+    {
+      "year": 2024,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "capacity",
+      "value": 5.9,
+      "unit": "GW"
+    },
+    {
+      "year": 2025,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "capacity",
+      "value": 5.9,
+      "unit": "GW"
+    },
+    {
+      "year": 2026,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "capacity",
+      "value": 5.9,
+      "unit": "GW"
+    },
+    {
+      "year": 2027,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "capacity",
+      "value": 5.9,
+      "unit": "GW"
+    },
+    {
+      "year": 2028,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "capacity",
+      "value": 3.6,
+      "unit": "GW"
+    },
+    {
+      "year": 2029,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "capacity",
+      "value": 3.6,
+      "unit": "GW"
+    },
+    {
+      "year": 2030,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "capacity",
+      "value": 2.8,
+      "unit": "GW"
+    },
+    {
+      "year": 2031,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "capacity",
+      "value": 4.5,
+      "unit": "GW"
+    },
+    {
+      "year": 2032,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "capacity",
+      "value": 4.5,
+      "unit": "GW"
+    },
+    {
+      "year": 2033,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "capacity",
+      "value": 4.5,
+      "unit": "GW"
+    },
+    {
+      "year": 2034,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "capacity",
+      "value": 4.5,
+      "unit": "GW"
+    },
+    {
+      "year": 2035,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "capacity",
+      "value": 3.3,
+      "unit": "GW"
+    },
+    {
+      "year": 2036,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "capacity",
+      "value": 3.3,
+      "unit": "GW"
+    },
+    {
+      "year": 2037,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "capacity",
+      "value": 3.3,
+      "unit": "GW"
+    },
+    {
+      "year": 2038,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "capacity",
+      "value": 3.3,
+      "unit": "GW"
+    },
+    {
+      "year": 2039,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "capacity",
+      "value": 3.3,
+      "unit": "GW"
+    },
+    {
+      "year": 2040,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "capacity",
+      "value": 3.3,
+      "unit": "GW"
+    },
+    {
+      "year": 2041,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "capacity",
+      "value": 3.3,
+      "unit": "GW"
+    },
+    {
+      "year": 2042,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "capacity",
+      "value": 3.3,
+      "unit": "GW"
+    },
+    {
+      "year": 2043,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "capacity",
+      "value": 3.3,
+      "unit": "GW"
+    },
+    {
+      "year": 2044,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "capacity",
+      "value": 3.3,
+      "unit": "GW"
+    },
+    {
+      "year": 2045,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "capacity",
+      "value": 3.3,
+      "unit": "GW"
+    },
+    {
+      "year": 2046,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "capacity",
+      "value": 3.3,
+      "unit": "GW"
+    },
+    {
+      "year": 2047,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "capacity",
+      "value": 3.3,
+      "unit": "GW"
+    },
+    {
+      "year": 2048,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "capacity",
+      "value": 3.3,
+      "unit": "GW"
+    },
+    {
+      "year": 2049,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "capacity",
+      "value": 3.3,
+      "unit": "GW"
+    },
+    {
+      "year": 2050,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "capacity",
+      "value": 3.3,
+      "unit": "GW"
+    },
+    {
+      "year": 2024,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "capacity",
+      "value": 1.1,
+      "unit": "GW"
+    },
+    {
+      "year": 2025,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "capacity",
+      "value": 1,
+      "unit": "GW"
+    },
+    {
+      "year": 2026,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "capacity",
+      "value": 1,
+      "unit": "GW"
+    },
+    {
+      "year": 2027,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "capacity",
+      "value": 1,
+      "unit": "GW"
+    },
+    {
+      "year": 2028,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "capacity",
+      "value": 0.9,
+      "unit": "GW"
+    },
+    {
+      "year": 2029,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "capacity",
+      "value": 0.9,
+      "unit": "GW"
+    },
+    {
+      "year": 2030,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "capacity",
+      "value": 0.9,
+      "unit": "GW"
+    },
+    {
+      "year": 2031,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "capacity",
+      "value": 0.9,
+      "unit": "GW"
+    },
+    {
+      "year": 2032,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "capacity",
+      "value": 0.9,
+      "unit": "GW"
+    },
+    {
+      "year": 2033,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "capacity",
+      "value": 0.8,
+      "unit": "GW"
+    },
+    {
+      "year": 2034,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "capacity",
+      "value": 0.7,
+      "unit": "GW"
+    },
+    {
+      "year": 2035,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "capacity",
+      "value": 0.3,
+      "unit": "GW"
+    },
+    {
+      "year": 2036,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "capacity",
+      "value": 0.3,
+      "unit": "GW"
+    },
+    {
+      "year": 2037,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "capacity",
+      "value": 0.3,
+      "unit": "GW"
+    },
+    {
+      "year": 2038,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "capacity",
+      "value": 0.3,
+      "unit": "GW"
+    },
+    {
+      "year": 2039,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "capacity",
+      "value": 0.3,
+      "unit": "GW"
+    },
+    {
+      "year": 2040,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "capacity",
+      "value": 0.3,
+      "unit": "GW"
+    },
+    {
+      "year": 2041,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "capacity",
+      "value": 0.3,
+      "unit": "GW"
+    },
+    {
+      "year": 2042,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "capacity",
+      "value": 0.3,
+      "unit": "GW"
+    },
+    {
+      "year": 2043,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "capacity",
+      "value": 0.2,
+      "unit": "GW"
+    },
+    {
+      "year": 2044,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "capacity",
+      "value": 0.2,
+      "unit": "GW"
+    },
+    {
+      "year": 2045,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "capacity",
+      "value": 0.2,
+      "unit": "GW"
+    },
+    {
+      "year": 2046,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "capacity",
+      "value": 0.2,
+      "unit": "GW"
+    },
+    {
+      "year": 2047,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "capacity",
+      "value": 0.2,
+      "unit": "GW"
+    },
+    {
+      "year": 2048,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "capacity",
+      "value": 0.2,
+      "unit": "GW"
+    },
+    {
+      "year": 2049,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "capacity",
+      "value": 0.2,
+      "unit": "GW"
+    },
+    {
+      "year": 2050,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "capacity",
+      "value": 0.2,
+      "unit": "GW"
+    },
+    {
+      "year": 2024,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "capacity",
+      "value": 56.9,
+      "unit": "GW"
+    },
+    {
+      "year": 2025,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "capacity",
+      "value": 64.3,
+      "unit": "GW"
+    },
+    {
+      "year": 2026,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "capacity",
+      "value": 69.2,
+      "unit": "GW"
+    },
+    {
+      "year": 2027,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "capacity",
+      "value": 74.6,
+      "unit": "GW"
+    },
+    {
+      "year": 2028,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "capacity",
+      "value": 80.9,
+      "unit": "GW"
+    },
+    {
+      "year": 2029,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "capacity",
+      "value": 81.1,
+      "unit": "GW"
+    },
+    {
+      "year": 2030,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "capacity",
+      "value": 80.8,
+      "unit": "GW"
+    },
+    {
+      "year": 2031,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "capacity",
+      "value": 78.4,
+      "unit": "GW"
+    },
+    {
+      "year": 2032,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "capacity",
+      "value": 81.2,
+      "unit": "GW"
+    },
+    {
+      "year": 2033,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "capacity",
+      "value": 83.9,
+      "unit": "GW"
+    },
+    {
+      "year": 2034,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "capacity",
+      "value": 85.1,
+      "unit": "GW"
+    },
+    {
+      "year": 2035,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "capacity",
+      "value": 88.2,
+      "unit": "GW"
+    },
+    {
+      "year": 2036,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "capacity",
+      "value": 90.8,
+      "unit": "GW"
+    },
+    {
+      "year": 2037,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "capacity",
+      "value": 93.1,
+      "unit": "GW"
+    },
+    {
+      "year": 2038,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "capacity",
+      "value": 96,
+      "unit": "GW"
+    },
+    {
+      "year": 2039,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "capacity",
+      "value": 99.3,
+      "unit": "GW"
+    },
+    {
+      "year": 2040,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "capacity",
+      "value": 101.4,
+      "unit": "GW"
+    },
+    {
+      "year": 2041,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "capacity",
+      "value": 102.3,
+      "unit": "GW"
+    },
+    {
+      "year": 2042,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "capacity",
+      "value": 105.1,
+      "unit": "GW"
+    },
+    {
+      "year": 2043,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "capacity",
+      "value": 107.5,
+      "unit": "GW"
+    },
+    {
+      "year": 2044,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "capacity",
+      "value": 109.9,
+      "unit": "GW"
+    },
+    {
+      "year": 2045,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "capacity",
+      "value": 113.3,
+      "unit": "GW"
+    },
+    {
+      "year": 2046,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "capacity",
+      "value": 117.3,
+      "unit": "GW"
+    },
+    {
+      "year": 2047,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "capacity",
+      "value": 119,
+      "unit": "GW"
+    },
+    {
+      "year": 2048,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "capacity",
+      "value": 119.7,
+      "unit": "GW"
+    },
+    {
+      "year": 2049,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "capacity",
+      "value": 125.5,
+      "unit": "GW"
+    },
+    {
+      "year": 2050,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "capacity",
+      "value": 126.2,
+      "unit": "GW"
+    },
+    {
+      "year": 2023,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "emissionsIntensity",
+      "value": 0.157,
+      "unit": "tCO2e/MWh"
+    },
+    {
+      "year": 2024,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "emissionsIntensity",
+      "value": 0.143,
+      "unit": "tCO2e/MWh"
+    },
+    {
+      "year": 2025,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "emissionsIntensity",
+      "value": 0.096,
+      "unit": "tCO2e/MWh"
+    },
+    {
+      "year": 2026,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "emissionsIntensity",
+      "value": 0.085,
+      "unit": "tCO2e/MWh"
+    },
+    {
+      "year": 2027,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "emissionsIntensity",
+      "value": 0.075,
+      "unit": "tCO2e/MWh"
+    },
+    {
+      "year": 2028,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "emissionsIntensity",
+      "value": 0.073,
+      "unit": "tCO2e/MWh"
+    },
+    {
+      "year": 2029,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "emissionsIntensity",
+      "value": 0.077,
+      "unit": "tCO2e/MWh"
+    },
+    {
+      "year": 2030,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "emissionsIntensity",
+      "value": 0.084,
+      "unit": "tCO2e/MWh"
+    },
+    {
+      "year": 2031,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "emissionsIntensity",
+      "value": 0.083,
+      "unit": "tCO2e/MWh"
+    },
+    {
+      "year": 2032,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "emissionsIntensity",
+      "value": 0.084,
+      "unit": "tCO2e/MWh"
+    },
+    {
+      "year": 2033,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "emissionsIntensity",
+      "value": 0.083,
+      "unit": "tCO2e/MWh"
+    },
+    {
+      "year": 2034,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "emissionsIntensity",
+      "value": 0.084,
+      "unit": "tCO2e/MWh"
+    },
+    {
+      "year": 2035,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "emissionsIntensity",
+      "value": 0.091,
+      "unit": "tCO2e/MWh"
+    },
+    {
+      "year": 2036,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "emissionsIntensity",
+      "value": 0.095,
+      "unit": "tCO2e/MWh"
+    },
+    {
+      "year": 2037,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "emissionsIntensity",
+      "value": 0.097,
+      "unit": "tCO2e/MWh"
+    },
+    {
+      "year": 2038,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "emissionsIntensity",
+      "value": 0.097,
+      "unit": "tCO2e/MWh"
+    },
+    {
+      "year": 2039,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "emissionsIntensity",
+      "value": 0.097,
+      "unit": "tCO2e/MWh"
+    },
+    {
+      "year": 2040,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "emissionsIntensity",
+      "value": 0.096,
+      "unit": "tCO2e/MWh"
+    },
+    {
+      "year": 2041,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "emissionsIntensity",
+      "value": 0.098,
+      "unit": "tCO2e/MWh"
+    },
+    {
+      "year": 2042,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "emissionsIntensity",
+      "value": 0.102,
+      "unit": "tCO2e/MWh"
+    },
+    {
+      "year": 2043,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "emissionsIntensity",
+      "value": 0.103,
+      "unit": "tCO2e/MWh"
+    },
+    {
+      "year": 2044,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "emissionsIntensity",
+      "value": 0.105,
+      "unit": "tCO2e/MWh"
+    },
+    {
+      "year": 2045,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "emissionsIntensity",
+      "value": 0.104,
+      "unit": "tCO2e/MWh"
+    },
+    {
+      "year": 2046,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "emissionsIntensity",
+      "value": 0.105,
+      "unit": "tCO2e/MWh"
+    },
+    {
+      "year": 2047,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "emissionsIntensity",
+      "value": 0.106,
+      "unit": "tCO2e/MWh"
+    },
+    {
+      "year": 2048,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "emissionsIntensity",
+      "value": 0.108,
+      "unit": "tCO2e/MWh"
+    },
+    {
+      "year": 2049,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "emissionsIntensity",
+      "value": 0.103,
+      "unit": "tCO2e/MWh"
+    },
+    {
+      "year": 2050,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": null,
+      "metric": "emissionsIntensity",
+      "value": 0.097,
+      "unit": "tCO2e/MWh"
+    },
+    {
+      "year": 2023,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "generation",
+      "value": 3.2,
+      "unit": "TWh"
+    },
+    {
+      "year": 2024,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "generation",
+      "value": 2.5,
+      "unit": "TWh"
+    },
+    {
+      "year": 2025,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2026,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2027,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2028,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2029,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2030,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2031,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2032,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2033,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2034,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2035,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2036,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2037,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2038,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2039,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2040,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2041,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2042,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2043,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2044,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2045,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2046,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2047,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2048,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2049,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2050,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2023,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "generation",
+      "value": 98.9,
+      "unit": "TWh"
+    },
+    {
+      "year": 2024,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "generation",
+      "value": 68.6,
+      "unit": "TWh"
+    },
+    {
+      "year": 2025,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "generation",
+      "value": 62.6,
+      "unit": "TWh"
+    },
+    {
+      "year": 2026,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "generation",
+      "value": 56.2,
+      "unit": "TWh"
+    },
+    {
+      "year": 2027,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "generation",
+      "value": 50.2,
+      "unit": "TWh"
+    },
+    {
+      "year": 2028,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "generation",
+      "value": 46.7,
+      "unit": "TWh"
+    },
+    {
+      "year": 2029,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "generation",
+      "value": 53,
+      "unit": "TWh"
+    },
+    {
+      "year": 2030,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "generation",
+      "value": 60.6,
+      "unit": "TWh"
+    },
+    {
+      "year": 2031,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "generation",
+      "value": 63.2,
+      "unit": "TWh"
+    },
+    {
+      "year": 2032,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "generation",
+      "value": 66.6,
+      "unit": "TWh"
+    },
+    {
+      "year": 2033,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "generation",
+      "value": 68.9,
+      "unit": "TWh"
+    },
+    {
+      "year": 2034,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "generation",
+      "value": 72.7,
+      "unit": "TWh"
+    },
+    {
+      "year": 2035,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "generation",
+      "value": 81.5,
+      "unit": "TWh"
+    },
+    {
+      "year": 2036,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "generation",
+      "value": 87.1,
+      "unit": "TWh"
+    },
+    {
+      "year": 2037,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "generation",
+      "value": 91.9,
+      "unit": "TWh"
+    },
+    {
+      "year": 2038,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "generation",
+      "value": 93.1,
+      "unit": "TWh"
+    },
+    {
+      "year": 2039,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "generation",
+      "value": 94.6,
+      "unit": "TWh"
+    },
+    {
+      "year": 2040,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "generation",
+      "value": 97.7,
+      "unit": "TWh"
+    },
+    {
+      "year": 2041,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "generation",
+      "value": 101.7,
+      "unit": "TWh"
+    },
+    {
+      "year": 2042,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "generation",
+      "value": 106.7,
+      "unit": "TWh"
+    },
+    {
+      "year": 2043,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "generation",
+      "value": 111.4,
+      "unit": "TWh"
+    },
+    {
+      "year": 2044,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "generation",
+      "value": 115.6,
+      "unit": "TWh"
+    },
+    {
+      "year": 2045,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "generation",
+      "value": 119.6,
+      "unit": "TWh"
+    },
+    {
+      "year": 2046,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "generation",
+      "value": 122.5,
+      "unit": "TWh"
+    },
+    {
+      "year": 2047,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "generation",
+      "value": 124.7,
+      "unit": "TWh"
+    },
+    {
+      "year": 2048,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "generation",
+      "value": 129.9,
+      "unit": "TWh"
+    },
+    {
+      "year": 2049,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "generation",
+      "value": 126.9,
+      "unit": "TWh"
+    },
+    {
+      "year": 2050,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "generation",
+      "value": 122.3,
+      "unit": "TWh"
+    },
+    {
+      "year": 2023,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "generation",
+      "value": 37.3,
+      "unit": "TWh"
+    },
+    {
+      "year": 2024,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "generation",
+      "value": 39.8,
+      "unit": "TWh"
+    },
+    {
+      "year": 2025,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "generation",
+      "value": 39.8,
+      "unit": "TWh"
+    },
+    {
+      "year": 2026,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "generation",
+      "value": 39.7,
+      "unit": "TWh"
+    },
+    {
+      "year": 2027,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "generation",
+      "value": 39.8,
+      "unit": "TWh"
+    },
+    {
+      "year": 2028,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "generation",
+      "value": 29.3,
+      "unit": "TWh"
+    },
+    {
+      "year": 2029,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "generation",
+      "value": 25.9,
+      "unit": "TWh"
+    },
+    {
+      "year": 2030,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "generation",
+      "value": 19.2,
+      "unit": "TWh"
+    },
+    {
+      "year": 2031,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "generation",
+      "value": 27.8,
+      "unit": "TWh"
+    },
+    {
+      "year": 2032,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "generation",
+      "value": 34.2,
+      "unit": "TWh"
+    },
+    {
+      "year": 2033,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "generation",
+      "value": 34.2,
+      "unit": "TWh"
+    },
+    {
+      "year": 2034,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "generation",
+      "value": 34.2,
+      "unit": "TWh"
+    },
+    {
+      "year": 2035,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "generation",
+      "value": 29.9,
+      "unit": "TWh"
+    },
+    {
+      "year": 2036,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "generation",
+      "value": 25.7,
+      "unit": "TWh"
+    },
+    {
+      "year": 2037,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "generation",
+      "value": 25.7,
+      "unit": "TWh"
+    },
+    {
+      "year": 2038,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "generation",
+      "value": 25.7,
+      "unit": "TWh"
+    },
+    {
+      "year": 2039,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "generation",
+      "value": 25.7,
+      "unit": "TWh"
+    },
+    {
+      "year": 2040,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "generation",
+      "value": 25.7,
+      "unit": "TWh"
+    },
+    {
+      "year": 2041,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "generation",
+      "value": 25.7,
+      "unit": "TWh"
+    },
+    {
+      "year": 2042,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "generation",
+      "value": 25.7,
+      "unit": "TWh"
+    },
+    {
+      "year": 2043,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "generation",
+      "value": 25.7,
+      "unit": "TWh"
+    },
+    {
+      "year": 2044,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "generation",
+      "value": 25.7,
+      "unit": "TWh"
+    },
+    {
+      "year": 2045,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "generation",
+      "value": 25.7,
+      "unit": "TWh"
+    },
+    {
+      "year": 2046,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "generation",
+      "value": 25.7,
+      "unit": "TWh"
+    },
+    {
+      "year": 2047,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "generation",
+      "value": 25.6,
+      "unit": "TWh"
+    },
+    {
+      "year": 2048,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "generation",
+      "value": 25.7,
+      "unit": "TWh"
+    },
+    {
+      "year": 2049,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "generation",
+      "value": 25.7,
+      "unit": "TWh"
+    },
+    {
+      "year": 2050,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "generation",
+      "value": 25.7,
+      "unit": "TWh"
+    },
+    {
+      "year": 2023,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "generation",
+      "value": 1.7,
+      "unit": "TWh"
+    },
+    {
+      "year": 2024,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2025,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2026,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2027,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2028,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2029,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2030,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2031,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2032,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2033,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2034,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2035,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2036,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2037,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2038,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2039,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2040,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2041,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2042,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2043,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2044,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2045,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2046,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2047,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2048,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2049,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2050,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "generation",
+      "value": 0,
+      "unit": "TWh"
+    },
+    {
+      "year": 2023,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "generation",
+      "value": 138,
+      "unit": "TWh"
+    },
+    {
+      "year": 2024,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "generation",
+      "value": 159.9,
+      "unit": "TWh"
+    },
+    {
+      "year": 2025,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "generation",
+      "value": 176.3,
+      "unit": "TWh"
+    },
+    {
+      "year": 2026,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "generation",
+      "value": 193.4,
+      "unit": "TWh"
+    },
+    {
+      "year": 2027,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "generation",
+      "value": 204.9,
+      "unit": "TWh"
+    },
+    {
+      "year": 2028,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "generation",
+      "value": 214.9,
+      "unit": "TWh"
+    },
+    {
+      "year": 2029,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "generation",
+      "value": 218.3,
+      "unit": "TWh"
+    },
+    {
+      "year": 2030,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "generation",
+      "value": 214.7,
+      "unit": "TWh"
+    },
+    {
+      "year": 2031,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "generation",
+      "value": 215.1,
+      "unit": "TWh"
+    },
+    {
+      "year": 2032,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "generation",
+      "value": 214,
+      "unit": "TWh"
+    },
+    {
+      "year": 2033,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "generation",
+      "value": 221.7,
+      "unit": "TWh"
+    },
+    {
+      "year": 2034,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "generation",
+      "value": 227.5,
+      "unit": "TWh"
+    },
+    {
+      "year": 2035,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "generation",
+      "value": 227.5,
+      "unit": "TWh"
+    },
+    {
+      "year": 2036,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "generation",
+      "value": 232.1,
+      "unit": "TWh"
+    },
+    {
+      "year": 2037,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "generation",
+      "value": 234.5,
+      "unit": "TWh"
+    },
+    {
+      "year": 2038,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "generation",
+      "value": 238.2,
+      "unit": "TWh"
+    },
+    {
+      "year": 2039,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "generation",
+      "value": 243.3,
+      "unit": "TWh"
+    },
+    {
+      "year": 2040,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "generation",
+      "value": 246.9,
+      "unit": "TWh"
+    },
+    {
+      "year": 2041,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "generation",
+      "value": 248.2,
+      "unit": "TWh"
+    },
+    {
+      "year": 2042,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "generation",
+      "value": 248,
+      "unit": "TWh"
+    },
+    {
+      "year": 2043,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "generation",
+      "value": 249.8,
+      "unit": "TWh"
+    },
+    {
+      "year": 2044,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "generation",
+      "value": 251.8,
+      "unit": "TWh"
+    },
+    {
+      "year": 2045,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "generation",
+      "value": 254.7,
+      "unit": "TWh"
+    },
+    {
+      "year": 2046,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "generation",
+      "value": 260.4,
+      "unit": "TWh"
+    },
+    {
+      "year": 2047,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "generation",
+      "value": 264.2,
+      "unit": "TWh"
+    },
+    {
+      "year": 2048,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "generation",
+      "value": 262.4,
+      "unit": "TWh"
+    },
+    {
+      "year": 2049,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "generation",
+      "value": 274.8,
+      "unit": "TWh"
+    },
+    {
+      "year": 2050,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "generation",
+      "value": 287.4,
+      "unit": "TWh"
+    },
+    {
+      "year": 2023,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "technologyMix",
+      "value": 1.13,
+      "unit": "%"
+    },
+    {
+      "year": 2024,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "technologyMix",
+      "value": 0.91,
+      "unit": "%"
+    },
+    {
+      "year": 2025,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2026,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2027,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2028,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2029,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2030,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2031,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2032,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2033,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2034,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2035,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2036,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2037,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2038,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2039,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2040,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2041,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2042,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2043,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2044,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2045,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2046,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2047,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2048,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2049,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2050,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "coal",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2023,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "technologyMix",
+      "value": 35.43,
+      "unit": "%"
+    },
+    {
+      "year": 2024,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "technologyMix",
+      "value": 25.33,
+      "unit": "%"
+    },
+    {
+      "year": 2025,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "technologyMix",
+      "value": 22.45,
+      "unit": "%"
+    },
+    {
+      "year": 2026,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "technologyMix",
+      "value": 19.43,
+      "unit": "%"
+    },
+    {
+      "year": 2027,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "technologyMix",
+      "value": 17.03,
+      "unit": "%"
+    },
+    {
+      "year": 2028,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "technologyMix",
+      "value": 16.04,
+      "unit": "%"
+    },
+    {
+      "year": 2029,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "technologyMix",
+      "value": 17.82,
+      "unit": "%"
+    },
+    {
+      "year": 2030,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "technologyMix",
+      "value": 20.57,
+      "unit": "%"
+    },
+    {
+      "year": 2031,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "technologyMix",
+      "value": 20.65,
+      "unit": "%"
+    },
+    {
+      "year": 2032,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "technologyMix",
+      "value": 21.15,
+      "unit": "%"
+    },
+    {
+      "year": 2033,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "technologyMix",
+      "value": 21.22,
+      "unit": "%"
+    },
+    {
+      "year": 2034,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "technologyMix",
+      "value": 21.74,
+      "unit": "%"
+    },
+    {
+      "year": 2035,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "technologyMix",
+      "value": 24.05,
+      "unit": "%"
+    },
+    {
+      "year": 2036,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "technologyMix",
+      "value": 25.26,
+      "unit": "%"
+    },
+    {
+      "year": 2037,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "technologyMix",
+      "value": 26.1,
+      "unit": "%"
+    },
+    {
+      "year": 2038,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "technologyMix",
+      "value": 26.08,
+      "unit": "%"
+    },
+    {
+      "year": 2039,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "technologyMix",
+      "value": 26.03,
+      "unit": "%"
+    },
+    {
+      "year": 2040,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "technologyMix",
+      "value": 26.38,
+      "unit": "%"
+    },
+    {
+      "year": 2041,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "technologyMix",
+      "value": 27.09,
+      "unit": "%"
+    },
+    {
+      "year": 2042,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "technologyMix",
+      "value": 28.05,
+      "unit": "%"
+    },
+    {
+      "year": 2043,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "technologyMix",
+      "value": 28.79,
+      "unit": "%"
+    },
+    {
+      "year": 2044,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "technologyMix",
+      "value": 29.41,
+      "unit": "%"
+    },
+    {
+      "year": 2045,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "technologyMix",
+      "value": 29.9,
+      "unit": "%"
+    },
+    {
+      "year": 2046,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "technologyMix",
+      "value": 29.99,
+      "unit": "%"
+    },
+    {
+      "year": 2047,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "technologyMix",
+      "value": 30.1,
+      "unit": "%"
+    },
+    {
+      "year": 2048,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "technologyMix",
+      "value": 31.08,
+      "unit": "%"
+    },
+    {
+      "year": 2049,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "technologyMix",
+      "value": 29.69,
+      "unit": "%"
+    },
+    {
+      "year": 2050,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "gas",
+      "metric": "technologyMix",
+      "value": 28.09,
+      "unit": "%"
+    },
+    {
+      "year": 2023,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "technologyMix",
+      "value": 13.36,
+      "unit": "%"
+    },
+    {
+      "year": 2024,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "technologyMix",
+      "value": 14.7,
+      "unit": "%"
+    },
+    {
+      "year": 2025,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "technologyMix",
+      "value": 14.29,
+      "unit": "%"
+    },
+    {
+      "year": 2026,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "technologyMix",
+      "value": 13.73,
+      "unit": "%"
+    },
+    {
+      "year": 2027,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "technologyMix",
+      "value": 13.49,
+      "unit": "%"
+    },
+    {
+      "year": 2028,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "technologyMix",
+      "value": 10.08,
+      "unit": "%"
+    },
+    {
+      "year": 2029,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "technologyMix",
+      "value": 8.72,
+      "unit": "%"
+    },
+    {
+      "year": 2030,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "technologyMix",
+      "value": 6.53,
+      "unit": "%"
+    },
+    {
+      "year": 2031,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "technologyMix",
+      "value": 9.08,
+      "unit": "%"
+    },
+    {
+      "year": 2032,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "technologyMix",
+      "value": 10.86,
+      "unit": "%"
+    },
+    {
+      "year": 2033,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "technologyMix",
+      "value": 10.53,
+      "unit": "%"
+    },
+    {
+      "year": 2034,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "technologyMix",
+      "value": 10.22,
+      "unit": "%"
+    },
+    {
+      "year": 2035,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "technologyMix",
+      "value": 8.84,
+      "unit": "%"
+    },
+    {
+      "year": 2036,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "technologyMix",
+      "value": 7.45,
+      "unit": "%"
+    },
+    {
+      "year": 2037,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "technologyMix",
+      "value": 7.3,
+      "unit": "%"
+    },
+    {
+      "year": 2038,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "technologyMix",
+      "value": 7.2,
+      "unit": "%"
+    },
+    {
+      "year": 2039,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "technologyMix",
+      "value": 7.07,
+      "unit": "%"
+    },
+    {
+      "year": 2040,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "technologyMix",
+      "value": 6.94,
+      "unit": "%"
+    },
+    {
+      "year": 2041,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "technologyMix",
+      "value": 6.84,
+      "unit": "%"
+    },
+    {
+      "year": 2042,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "technologyMix",
+      "value": 6.76,
+      "unit": "%"
+    },
+    {
+      "year": 2043,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "technologyMix",
+      "value": 6.64,
+      "unit": "%"
+    },
+    {
+      "year": 2044,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "technologyMix",
+      "value": 6.54,
+      "unit": "%"
+    },
+    {
+      "year": 2045,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "technologyMix",
+      "value": 6.43,
+      "unit": "%"
+    },
+    {
+      "year": 2046,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "technologyMix",
+      "value": 6.28,
+      "unit": "%"
+    },
+    {
+      "year": 2047,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "technologyMix",
+      "value": 6.17,
+      "unit": "%"
+    },
+    {
+      "year": 2048,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "technologyMix",
+      "value": 6.15,
+      "unit": "%"
+    },
+    {
+      "year": 2049,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "technologyMix",
+      "value": 6.01,
+      "unit": "%"
+    },
+    {
+      "year": 2050,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "nuclear",
+      "metric": "technologyMix",
+      "value": 5.9,
+      "unit": "%"
+    },
+    {
+      "year": 2023,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "technologyMix",
+      "value": 0.62,
+      "unit": "%"
+    },
+    {
+      "year": 2024,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2025,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2026,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2027,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2028,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2029,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2030,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2031,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2032,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2033,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2034,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2035,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2036,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2037,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2038,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2039,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2040,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2041,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2042,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2043,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2044,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2045,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2046,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2047,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2048,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2049,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2050,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "oil",
+      "metric": "technologyMix",
+      "value": 0,
+      "unit": "%"
+    },
+    {
+      "year": 2023,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "technologyMix",
+      "value": 49.45,
+      "unit": "%"
+    },
+    {
+      "year": 2024,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "technologyMix",
+      "value": 59.06,
+      "unit": "%"
+    },
+    {
+      "year": 2025,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "technologyMix",
+      "value": 63.27,
+      "unit": "%"
+    },
+    {
+      "year": 2026,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "technologyMix",
+      "value": 66.84,
+      "unit": "%"
+    },
+    {
+      "year": 2027,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "technologyMix",
+      "value": 69.48,
+      "unit": "%"
+    },
+    {
+      "year": 2028,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "technologyMix",
+      "value": 73.87,
+      "unit": "%"
+    },
+    {
+      "year": 2029,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "technologyMix",
+      "value": 73.46,
+      "unit": "%"
+    },
+    {
+      "year": 2030,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "technologyMix",
+      "value": 72.9,
+      "unit": "%"
+    },
+    {
+      "year": 2031,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "technologyMix",
+      "value": 70.27,
+      "unit": "%"
+    },
+    {
+      "year": 2032,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "technologyMix",
+      "value": 67.99,
+      "unit": "%"
+    },
+    {
+      "year": 2033,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "technologyMix",
+      "value": 68.25,
+      "unit": "%"
+    },
+    {
+      "year": 2034,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "technologyMix",
+      "value": 68.04,
+      "unit": "%"
+    },
+    {
+      "year": 2035,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "technologyMix",
+      "value": 67.11,
+      "unit": "%"
+    },
+    {
+      "year": 2036,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "technologyMix",
+      "value": 67.29,
+      "unit": "%"
+    },
+    {
+      "year": 2037,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "technologyMix",
+      "value": 66.6,
+      "unit": "%"
+    },
+    {
+      "year": 2038,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "technologyMix",
+      "value": 66.72,
+      "unit": "%"
+    },
+    {
+      "year": 2039,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "technologyMix",
+      "value": 66.9,
+      "unit": "%"
+    },
+    {
+      "year": 2040,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "technologyMix",
+      "value": 66.68,
+      "unit": "%"
+    },
+    {
+      "year": 2041,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "technologyMix",
+      "value": 66.07,
+      "unit": "%"
+    },
+    {
+      "year": 2042,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "technologyMix",
+      "value": 65.19,
+      "unit": "%"
+    },
+    {
+      "year": 2043,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "technologyMix",
+      "value": 64.57,
+      "unit": "%"
+    },
+    {
+      "year": 2044,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "technologyMix",
+      "value": 64.05,
+      "unit": "%"
+    },
+    {
+      "year": 2045,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "technologyMix",
+      "value": 63.68,
+      "unit": "%"
+    },
+    {
+      "year": 2046,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "technologyMix",
+      "value": 63.73,
+      "unit": "%"
+    },
+    {
+      "year": 2047,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "technologyMix",
+      "value": 63.74,
+      "unit": "%"
+    },
+    {
+      "year": 2048,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "technologyMix",
+      "value": 62.78,
+      "unit": "%"
+    },
+    {
+      "year": 2049,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "technologyMix",
+      "value": 64.3,
+      "unit": "%"
+    },
+    {
+      "year": 2050,
+      "geography": "GB",
+      "sector": "power",
+      "sectorSegment": ["Power generation"],
+      "technology": "other",
+      "metric": "technologyMix",
+      "value": 66.01,
+      "unit": "%"
+    }
+  ]
+}
