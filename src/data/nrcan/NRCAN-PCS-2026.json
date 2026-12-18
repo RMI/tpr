@@ -258,7 +258,7 @@
         "timeResolution": "Other time resolution",
         "dataFormat": "Text",
         "granularity": ["By sector"],
-        "scopeLimitations": "The scenario uses external sources:  umulative 'over $1 trillion' to 2050, estimated by NRCan from Infrastructure Economic Accounts (constant 2017$, adjusted to 2025$), assuming the stock doubles. CER EF2026 estimate excludes distribution and most transmission. Provincial utility plans (§2.3) are separate and partial."
+        "scopeLimitations": "The scenario uses external sources:  umulative 'over $1 trillion' to 2050, estimated by NRCan from Infrastructure Economic Accounts (constant 2017$, adjusted to 2025$), assuming the stock doubles. CER EF2026 estimate excludes distribution and most transmission. Provincial utility plans are separate and partial."
       },
       {
         "metricName": "Asset lifetime",
