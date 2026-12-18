@@ -240,9 +240,9 @@ const PathwayDetailPage: React.FC = () => {
         />
         {notice ? (
           <>
-            <h2 className="text-2xl font-bold text-rmigray-800 mb-4">
+            <h1 className="text-2xl font-bold text-rmigray-800 mb-4">
               {notice.heading}
-            </h2>
+            </h1>
             <p className="text-rmigray-600 mb-4 max-w-2xl mx-auto">
               {notice.explanation}
             </p>
@@ -261,9 +261,9 @@ const PathwayDetailPage: React.FC = () => {
           </>
         ) : (
           <>
-            <h2 className="text-2xl font-bold text-rmigray-800 mb-4">
+            <h1 className="text-2xl font-bold text-rmigray-800 mb-4">
               Pathway Not Found
-            </h2>
+            </h1>
             <p className="text-rmigray-600 mb-6">
               The pathway you're looking for doesn't exist or has been removed.
             </p>

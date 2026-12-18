@@ -467,9 +467,9 @@ const ComparisonPage: React.FC = () => {
       .join(", ");
     return (
       <div className="container mx-auto px-4 py-8 text-center">
-        <h2 className="text-xl font-semibold text-rmigray-800 mb-2">
+        <h1 className="text-xl font-semibold text-rmigray-800 mb-2">
           These pathways cannot be compared
-        </h2>
+        </h1>
         <p className="text-rmigray-600 mb-4 max-w-xl mx-auto">
           {`${names} shares no sector with the others, and a comparison needs one sector in common.`}
         </p>
@@ -491,6 +491,7 @@ const ComparisonPage: React.FC = () => {
   if (ids.length < 2) {
     return (
       <div className="container mx-auto px-4 py-8 text-center">
+        <h1 className="sr-only">Compare pathways</h1>
         <p className="text-rmigray-600 mb-4">
           Select at least 2 pathways to compare.
         </p>
@@ -733,6 +734,9 @@ const ComparisonPage: React.FC = () => {
 
   return (
     <div className="container mx-auto px-4 py-8">
+      {/* The page's heading, for screen readers and search engines (#1209):
+          the pathway cards below are the visible start of the page. */}
+      <h1 className="sr-only">Compare pathways</h1>
       {/* Back link */}
       <Link
         to="/pathway"

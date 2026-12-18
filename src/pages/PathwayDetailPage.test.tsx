@@ -224,7 +224,11 @@ describe("PathwayDetailPage — unknown pathway", () => {
     async () => {
       await mountDetailPage("no-such-pathway");
 
-      await screen.findByRole("heading", { name: "Pathway Not Found" }, WAIT);
+      await screen.findByRole(
+        "heading",
+        { level: 1, name: "Pathway Not Found" },
+        WAIT,
+      );
       expect(robotsMeta()).toHaveAttribute("content", "noindex");
     },
     TEST_TIMEOUT,
@@ -259,7 +263,11 @@ describe("PathwayDetailPage — unknown pathway", () => {
     async () => {
       await mountDetailPage("old-orphan");
 
-      await screen.findByRole("heading", { name: "Pathway Not Found" }, WAIT);
+      await screen.findByRole(
+        "heading",
+        { level: 1, name: "Pathway Not Found" },
+        WAIT,
+      );
       expect(screen.queryByText("Nothing replaces it here.")).toBeNull();
       expect(robotsMeta()).toHaveAttribute("content", "noindex");
     },
