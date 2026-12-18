@@ -2675,6 +2675,125 @@
             </li>
           </ul>
 
+          <h3 class="sub">How the classes work</h3>
+          <p
+            class="ts-use"
+            style="margin: 0 0 12px; font-size: 14px"
+          >
+            Two layers. A <strong>token</strong> is a CSS variable that holds
+            the value, defined once. A <strong>class</strong> holds no number,
+            only a reference to a token, so changing a token updates every class
+            that uses it.
+          </p>
+          <pre
+            class="code-block"
+            style="margin-bottom: 16px"
+          ><code>/* 1. The token: the value, once (src/index.css) */
+@theme static {
+  --space-step-3: 1rem; /* 16px */
+}
+
+/* 2. The classes: one per family, each pointing at the token */
+@utility p-step-3   { padding: var(--space-step-3); }
+@utility mt-step-3  { margin-top: var(--space-step-3); }
+@utility gap-step-3 { gap: var(--space-step-3); }</code></pre>
+
+          <p
+            class="ts-use"
+            style="margin: 0 0 10px; font-size: 14px"
+          >
+            <strong>Syntax: family, then token.</strong> The family says what to
+            space and where; the token says how much. The families are
+            Tailwind&rsquo;s own, so only the second half is new.
+          </p>
+          <div
+            class="comp-card"
+            style="margin-bottom: 16px"
+          >
+            <div style="padding: 10px 14px; overflow-x: auto">
+              <table class="sp-matrix">
+                <tr>
+                  <th>Class</th>
+                  <th>Family</th>
+                  <th>Token</th>
+                  <th>CSS</th>
+                </tr>
+                <tr>
+                  <td><span class="tag">p-step-3</span></td>
+                  <td>padding, all sides</td>
+                  <td>16px</td>
+                  <td><code>padding</code></td>
+                </tr>
+                <tr>
+                  <td><span class="tag">px-step-2</span></td>
+                  <td>padding, left and right</td>
+                  <td>12px</td>
+                  <td><code>padding-inline</code></td>
+                </tr>
+                <tr>
+                  <td><span class="tag">mb-micro-2</span></td>
+                  <td>margin, bottom</td>
+                  <td>4px</td>
+                  <td><code>margin-bottom</code></td>
+                </tr>
+                <tr>
+                  <td><span class="tag">gap-x-step-1</span></td>
+                  <td>gap between columns</td>
+                  <td>8px</td>
+                  <td><code>column-gap</code></td>
+                </tr>
+                <tr>
+                  <td><span class="tag">py-section-small</span></td>
+                  <td>padding, top and bottom</td>
+                  <td>80px</td>
+                  <td><code>padding-block</code></td>
+                </tr>
+              </table>
+            </div>
+          </div>
+          <ul class="ts-rules">
+            <li>
+              <strong>Families:</strong> padding
+              <span class="tag">p px py pt pb pl pr</span>, margin
+              <span class="tag">m mx my mt mb ml mr</span>, gap
+              <span class="tag">gap gap-x gap-y</span>.
+            </li>
+            <li>
+              <strong>Variants work as on any class:</strong>
+              <span class="tag">md:py-section-small</span>,
+              <span class="tag">hover:px-step-3</span>,
+              <span class="tag">[&amp;&gt;ul]:pl-step-4</span>.
+            </li>
+            <li>
+              <strong
+                >Why <code>--space-*</code>, not
+                <code>--spacing-*</code>:</strong
+              >
+              Tailwind turns any <code>--spacing-&lt;name&gt;</code> into its
+              own padding, margin, width, height, position and translate
+              classes. <code>--space-*</code> creates nothing, so the only
+              classes are the ones defined here, and
+              <span class="tag">p-4</span> stays 16px.
+            </li>
+            <li>
+              <strong>Keys start with a word</strong> (<span class="tag"
+                >step-4</span
+              >, never <span class="tag">4</span>) and avoid Tailwind&rsquo;s
+              size words (<span class="tag">section-small</span>, not
+              <span class="tag">section-sm</span>).
+            </li>
+            <li>
+              <strong>No negative classes.</strong> A negative margin is a
+              deliberate exception, written with Tailwind&rsquo;s own
+              <span class="tag">-mt-*</span> so it stands out in review.
+            </li>
+            <li>
+              <strong>A class that doesn&rsquo;t exist does nothing</strong>
+              (e.g. <span class="tag">mt-section-small</span>). See &ldquo;Where
+              each token can go&rdquo; below.
+            </li>
+          </ul>
+
           <h3 class="sub">The tokens</h3>
           <div class="comp-card">
             <div style="padding: 18px 24px">
@@ -2902,7 +3021,7 @@
 
           <h3 class="sub">Where each token can go</h3>
           <div class="comp-card">
-            <div style="padding: 10px 14px">
+            <div style="padding: 10px 14px; overflow-x: auto">
               <table class="sp-matrix">
                 <tr>
                   <th>Tokens</th>
