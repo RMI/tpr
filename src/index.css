@@ -96,7 +96,11 @@
    a class uses it. The charts (d3) cannot use classes and read these values
    as CSS variables instead, so every type variable is always written.
 
-   heading-06, heading-07 and code-01 have no use on these pages yet. */
+   heading-06, heading-07 and code-01 have no use on these pages yet.
+
+   FIRST VERSION: these values are untested with real users and still need
+   calibrating against the pages they are used on. Expect sizes, line
+   heights and weights to change; change them here, not per element. */
 @theme static {
   --text-label-01: 0.75rem;
   --text-label-01--line-height: 1rem;
@@ -177,7 +181,12 @@
    rules below, one per family and token the rules allow (margins never take
    section tokens, page-margin is left and right padding only). Tailwind's
    numeric scale is unchanged: p-4 is still 16px. scripts/spacing-names.test.ts
-   checks these rules against Tailwind itself. */
+   checks these rules against Tailwind itself.
+
+   FIRST VERSION: these values are untested with real users and still need
+   calibrating. Section sizes, the page margin and the data page padding in
+   particular are starting points. Change a value here, not per element:
+   every class follows its token. */
 @theme static {
   --space-micro-1: 0.125rem; /* 2px */
   --space-micro-2: 0.25rem; /* 4px */
