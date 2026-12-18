@@ -275,6 +275,22 @@ describe("PathwayDetailPage — unknown pathway", () => {
   );
 
   it(
+    "titles a pathway page with its name, publisher and year (#1206)",
+    async () => {
+      await mountDetailPage("detail-a");
+
+      await geographiesPanel();
+      expect(document.title).toBe(
+        "Detail Pathway A (PubA, 2024) | Transition Pathways Repository",
+      );
+      expect(
+        document.head.querySelector('link[rel="canonical"]'),
+      ).toHaveAttribute("href", "https://pathways.rmi.org/pathway/detail-a");
+    },
+    TEST_TIMEOUT,
+  );
+
+  it(
     "leaves a real pathway indexable",
     async () => {
       await mountDetailPage("detail-a");

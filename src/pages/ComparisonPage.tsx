@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { ArrowLeft, ChevronRight, Info } from "lucide-react";
+import PageMeta from "../components/PageMeta";
 import { pathwayMetadata } from "../data/pathwayMetadata";
 import {
   columnGeographyOptions,
@@ -208,6 +209,10 @@ const SectionHeading: React.FC<{ children: React.ReactNode }> = ({
 );
 
 // ── Main page ────────────────────────────────────────────────────────────────
+
+// Search description for every state of the page (#1206).
+const COMPARE_DESCRIPTION =
+  "Compare up to three transition pathways side by side: their assumptions, scope and benchmark data.";
 
 const ComparisonPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -467,6 +472,10 @@ const ComparisonPage: React.FC = () => {
       .join(", ");
     return (
       <div className="container mx-auto px-4 py-8 text-center">
+        <PageMeta
+          title="Compare pathways"
+          description={COMPARE_DESCRIPTION}
+        />
         <h1 className="text-xl font-semibold text-rmigray-800 mb-2">
           These pathways cannot be compared
         </h1>
@@ -492,6 +501,10 @@ const ComparisonPage: React.FC = () => {
     return (
       <div className="container mx-auto px-4 py-8 text-center">
         <h1 className="sr-only">Compare pathways</h1>
+        <PageMeta
+          title="Compare pathways"
+          description={COMPARE_DESCRIPTION}
+        />
         <p className="text-rmigray-600 mb-4">
           Select at least 2 pathways to compare.
         </p>
@@ -737,6 +750,10 @@ const ComparisonPage: React.FC = () => {
       {/* The page's heading, for screen readers and search engines (#1209):
           the pathway cards below are the visible start of the page. */}
       <h1 className="sr-only">Compare pathways</h1>
+      <PageMeta
+        title="Compare pathways"
+        description={COMPARE_DESCRIPTION}
+      />
       {/* Back link */}
       <Link
         to="/pathway"

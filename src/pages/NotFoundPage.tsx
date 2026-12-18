@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router";
 import { ArrowLeft } from "lucide-react";
+import PageMeta from "../components/PageMeta";
 
 /**
  * Shown for any path no route matches. The static host still answers these
@@ -12,6 +13,10 @@ const NotFoundPage: React.FC = () => (
     <meta
       name="robots"
       content="noindex"
+    />
+    <PageMeta
+      title="Page not found"
+      canonical={false}
     />
     <h1 className="text-2xl font-bold text-rmigray-800 mb-4">Page Not Found</h1>
     <p className="text-rmigray-600 mb-6">

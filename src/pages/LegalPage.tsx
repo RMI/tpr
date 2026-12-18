@@ -1,9 +1,14 @@
 // src/pages/LegalPage.tsx
 import React from "react";
+import PageMeta from "../components/PageMeta";
 
 const LegalPage: React.FC = () => {
   return (
     <div className="container mx-auto px-4 py-12">
+      <PageMeta
+        title="Terms of Use"
+        description="Terms of use for the Transition Pathways Repository and the pathway data it presents."
+      />
       <h1 className="text-3xl font-bold mb-6">
         Transition Pathways Repository Terms of Use{" "}
       </h1>
