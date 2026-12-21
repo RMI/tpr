@@ -49,3 +49,5 @@ This is a small edit, so GitHub's website is the simplest way:
 ## Any other text
 
 Text on the landing page, the FAQ, the methodology page or the help texts needs a developer. Use the "Change text on the website" form ([Requesting a change from a developer](request-a-change.md)): say which page, quote the current text, and give the new text.
+
+When a page's subtitle or web address changes, the developer also updates that page's line in [`public/llms.txt`](../../public/llms.txt), the short description of the site for AI tools: its page descriptions repeat the subtitles. A check fails if a link there no longer leads to a page.
