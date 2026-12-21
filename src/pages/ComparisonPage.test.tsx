@@ -248,6 +248,11 @@ describe("ComparisonPage — structured geography", () => {
       await screen.findByText("PubA: Comparison Pathway A", undefined, WAIT),
     ).toBeInTheDocument();
     expect(screen.getByText("PubB: Comparison Pathway B")).toBeInTheDocument();
+    // One page heading, for screen readers and search engines (#1209).
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Compare pathways" }),
+    ).toBeInTheDocument();
 
     /*
       Geography badges reflect the flattened structured object:
@@ -275,6 +280,9 @@ describe("ComparisonPage — structured geography", () => {
         undefined,
         WAIT,
       ),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Compare pathways" }),
     ).toBeInTheDocument();
   });
 });

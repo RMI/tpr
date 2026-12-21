@@ -12,6 +12,8 @@ const Footer: React.FC = () => {
             <img
               src="/RMILogo-white.svg"
               alt="RMI logo"
+              width={93}
+              height={24}
               className="h-6 w-auto mr-2"
             />
             <span className="text-sm font-medium text-white">

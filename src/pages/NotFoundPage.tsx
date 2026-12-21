@@ -13,7 +13,7 @@ const NotFoundPage: React.FC = () => (
       name="robots"
       content="noindex"
     />
-    <h2 className="text-2xl font-bold text-rmigray-800 mb-4">Page Not Found</h2>
+    <h1 className="text-2xl font-bold text-rmigray-800 mb-4">Page Not Found</h1>
     <p className="text-rmigray-600 mb-6">
       The page you're looking for doesn't exist or has moved.
     </p>

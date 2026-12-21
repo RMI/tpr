@@ -14,10 +14,12 @@ describe("Header component", () => {
     );
   };
 
-  it("renders the site title", () => {
+  it("shows the site name, but not as a heading: each page has its own h1 (#1209)", () => {
     renderHeader();
-    // Assuming your Header has a site title text
-    expect(screen.getByRole("heading", { level: 1 })).toBeInTheDocument();
+    expect(
+      screen.getByText("Transition Pathways Repository"),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("heading")).toBeNull();
   });
 
   it("displays the organization name", () => {
@@ -29,6 +31,9 @@ describe("Header component", () => {
     renderHeader();
     const logo = screen.getByAltText("RMI logo");
     expect(logo).toBeInTheDocument();
+    // Sized up front, so the header doesn't shift when the logo loads.
+    expect(logo).toHaveAttribute("width");
+    expect(logo).toHaveAttribute("height");
   });
 
   it("shows Resources dropdown links", async () => {
