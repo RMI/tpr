@@ -11,6 +11,8 @@ A pathway's description says who published it, which sectors and regions it cove
 
 Then download a copy of the workbook, e.g. to your Downloads folder.
 
+**UN SDSN (ASEAN Green Future) pathways end their names with the country's two-letter code,** in both the full and the short name, e.g. `Existing Policy Scenario LA (EP LA)`. The project uses the same scenario names for several countries, and the code tells them apart in search and on the comparison page.
+
 **A value the workbook doesn't offer,** such as a new technology or a new key-feature value, needs a developer first. See [Requesting a change from a developer](request-a-change.md).
 
 ## With Claude
