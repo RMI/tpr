@@ -282,7 +282,7 @@
         "timeResolution": "2050 data point",
         "dataFormat": "Tabular",
         "granularity": ["International and national transmission lines"],
-        "scopeLimitations": "Required new national transmission by 2050, 8.7k km, estimated outside the optimisation by regression on wind and solar additions (Appendix B.6). Interconnectors are ENTSO-E-based inputs, not outputs. Distribution not covered."
+        "scopeLimitations": "Required new national transmission by 2050, 8.7k km, estimated outside the optimisation by regression on wind and solar additions. Interconnectors are ENTSO-E-based inputs, not outputs. Distribution not covered."
       },
       {
         "metricName": "Technology cost",
@@ -314,7 +314,7 @@
         "granularity": [
           "High-carbon assets lifetime face early retirement policy"
         ],
-        "scopeLimitations": "Existing gas CC/OC retire linearly 2035-2045 by assumption, or are retrofitted to CCS. Coal exits by optimisation before 2035. Restarted reactors retire after 2045. Retirement visible in Table 14 existing columns."
+        "scopeLimitations": "Existing gas CC/OC retire linearly 2035-2045 by assumption, or are retrofitted to CCS. Coal exits by optimisation before 2035. Restarted reactors retire after 2045."
       }
     ]
   }
