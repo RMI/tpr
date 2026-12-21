@@ -129,4 +129,59 @@ describe("MultiLineChart", () => {
     // Coal, the first technology, stays selected.
     expect(fills()).toEqual(["var(--color-donate)", null]);
   });
+
+  describe("y-axis", () => {
+    // Default height 400, marginTop 20, marginBottom 55: the y-axis runs from
+    // pixel 345 (its lowest value) up to pixel 20 (its highest).
+    const BOTTOM = 345;
+    const TOP = 20;
+    const MIDDLE = (BOTTOM + TOP) / 2;
+
+    function series(values: number[]) {
+      return {
+        data: values.map((value, i) =>
+          row("coal", String(2020 + i * 10), value),
+        ),
+      };
+    }
+
+    // The y pixel of each point of the (single) line, read from its path.
+    function lineYs(container: HTMLElement) {
+      const d = container.querySelector(".line")?.getAttribute("d") ?? "";
+      return Array.from(d.matchAll(/[ML][^,]+,([^ML]+)/g), (m) => Number(m[1]));
+    }
+
+    it("starts at 0 when every value is positive", () => {
+      const { container } = render(
+        <MultiLineChart data={series([100, 200])} />,
+      );
+      expect(lineYs(container)).toEqual([MIDDLE, TOP]);
+    });
+
+    it("keeps a negative minimum, so 0 stays inside the axis", () => {
+      const { container } = render(
+        <MultiLineChart data={series([-50, 150])} />,
+      );
+      expect(lineYs(container)).toEqual([BOTTOM, TOP]);
+    });
+
+    it("ends at 0 when every value is negative", () => {
+      const { container } = render(
+        <MultiLineChart data={series([-200, -100])} />,
+      );
+      expect(lineYs(container)).toEqual([BOTTOM, MIDDLE]);
+    });
+
+    it("widens bounds passed in to include 0", () => {
+      const { container } = render(
+        <MultiLineChart
+          data={series([100, 200])}
+          yMin={100}
+          yMax={400}
+        />,
+      );
+      // Fits 0..400, not 100..400.
+      expect(lineYs(container)).toEqual([BOTTOM - (BOTTOM - TOP) / 4, MIDDLE]);
+    });
+  });
 });

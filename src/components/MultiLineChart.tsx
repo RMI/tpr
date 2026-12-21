@@ -38,6 +38,8 @@ interface MultiLineChartProps {
   marginLeft?: number;
   sector?: string;
   metric?: string;
+  /** Lowest and highest y-values to fit, e.g. to share one axis across
+   * charts; default to the data's own. The axis is widened to include 0. */
   yMin?: number;
   yMax?: number;
   externalHoveredPoint?: HoveredPoint | null;
@@ -133,17 +135,22 @@ export default function MultiLineChart({
 
     if (!years[0] || !years[1]) return null;
 
-    const domainMin = yMin !== undefined ? yMin : values[0];
-    const domainMax = yMax !== undefined ? yMax : values[1];
+    const lowest = yMin !== undefined ? yMin : values[0];
+    const highest = yMax !== undefined ? yMax : values[1];
 
     if (
-      domainMin === undefined ||
-      domainMin === null ||
-      domainMax === undefined ||
-      domainMax === null
+      lowest === undefined ||
+      lowest === null ||
+      highest === undefined ||
+      highest === null
     ) {
       return null;
     }
+
+    // The y-axis always includes 0: an axis cut off above 0 makes a small
+    // change look like a steep trend.
+    const domainMin = Math.min(0, lowest);
+    const domainMax = Math.max(0, highest);
 
     const { domain, ticks: xticks } = plotXAxis(years[0], years[1]);
 

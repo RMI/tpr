@@ -553,7 +553,9 @@ describe("ComparisonPlots", () => {
     expect(screen.queryByTestId("vertical-bar-chart")).not.toBeInTheDocument();
   });
 
-  it("forces emissions intensity y-axis minimum to 0, synced across pathways", async () => {
+  // The shared bounds are the data's own extent; MultiLineChart widens the
+  // axis to include 0.
+  it("syncs emissions intensity y-axis bounds across pathways", async () => {
     const entries = [
       makeMetricEntry("p1", "emissionsIntensity", [0.6, 0.15]),
       makeMetricEntry("p2", "emissionsIntensity", [0.9, 0.3]),
@@ -564,12 +566,12 @@ describe("ComparisonPlots", () => {
 
     expect(mockedMultiLineChart.mock.calls.length).toBeGreaterThan(0);
     mockedMultiLineChart.mock.calls.forEach(([props]) => {
-      expect(props.yMin).toBe(0);
+      expect(props.yMin).toBe(0.15);
       expect(props.yMax).toBe(0.9);
     });
   });
 
-  it("syncs absolute emissions y-axis to the natural min across pathways (not forced to 0)", async () => {
+  it("syncs absolute emissions y-axis bounds across pathways, keeping a negative minimum", async () => {
     const entries = [
       makeMetricEntry("p1", "absoluteEmissions", [50, 150]),
       makeMetricEntry("p2", "absoluteEmissions", [-20, 300]),
