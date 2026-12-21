@@ -1,0 +1,63 @@
+name: Benchmark data from a new source
+description: The benchmark preparation can't read a publication's data yet, e.g. a new publisher or a new file layout.
+title: "New benchmark source: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A developer adds a script that reads the new data. After that, you can prepare and import it yourself.
+
+        You don't need this to add a pathway description, even from a new publisher: Claude can add the publisher for you.
+  - type: input
+    id: publication
+    attributes:
+      label: Publication
+      description: Title and year, e.g. "The Seventh Carbon Budget (2025)".
+    validations:
+      required: true
+  - type: input
+    id: publisher
+    attributes:
+      label: Publisher
+      description: E.g. "Climate Change Committee (CCC)".
+    validations:
+      required: true
+  - type: input
+    id: data-location
+    attributes:
+      label: Where is the data?
+      description: A link to the data file or download page, or the folder on SharePoint.
+    validations:
+      required: true
+  - type: textarea
+    id: scenarios
+    attributes:
+      label: Which pathways?
+      description: As the source names them, e.g. "Balanced Pathway".
+    validations:
+      required: true
+  - type: textarea
+    id: series
+    attributes:
+      label: Where in the file is each metric?
+      description: For each table or series, which TPR metric and technology it is, and its unit, e.g. "Sheet 7.5.3, Onshore wind - Capacity, Wind, GW".
+    validations:
+      required: true
+  - type: textarea
+    id: geography
+    attributes:
+      label: Which countries or regions?
+    validations:
+      required: true
+  - type: input
+    id: licence
+    attributes:
+      label: Licence
+      description: E.g. "CC BY 4.0". This decides whether we can offer the data for download. Write "unknown" if the publication doesn't say.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else

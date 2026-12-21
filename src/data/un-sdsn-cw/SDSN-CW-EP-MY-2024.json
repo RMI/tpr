@@ -19,7 +19,7 @@
     ]
   },
   "name": {
-    "full": "Existing Policy",
+    "full": "Existing Policy MY",
     "short": "EP MY"
   },
   "description": "Exploratory MY power pathway simulating NETR/MyRER targets as inputs; no emissions constraint.",
@@ -93,11 +93,6 @@
         "sector": "across sectors",
         "geography": "MY",
         "value": "No information"
-      },
-      {
-        "sector": "Power",
-        "geography": "MY",
-        "value": "Not applicable at this scope level"
       }
     ],
     "energyDemand": [

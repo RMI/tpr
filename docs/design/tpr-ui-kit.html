@@ -630,6 +630,11 @@
         border-color: var(--color-energy-100);
         color: var(--color-energy-800);
       }
+      .facet-pill .label {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
       .facet-pill strong {
         font-weight: 700;
       }
@@ -706,50 +711,6 @@
         font-size: 12px;
         line-height: 16px;
         font-weight: 600;
-      }
-
-      /* NumericRangeSlider.tsx */
-      .num-slider {
-        width: 320px;
-        padding-bottom: 20px;
-      }
-      .num-track {
-        position: relative;
-        height: 8px;
-        border-radius: 4px;
-      }
-      .num-track .fill {
-        position: absolute;
-        inset: 0;
-        border-radius: 4px;
-      }
-      .num-track .cover {
-        position: absolute;
-        top: 0;
-        height: 8px;
-        background: rgb(230 236 239); /* hard-coded in the component */
-      }
-      .num-track .handle {
-        position: absolute;
-        top: -4px;
-        height: 16px;
-        width: 16px;
-        border-radius: 9999px;
-        background: #fff;
-        border: 1px solid var(--color-rmiblue-800);
-        box-shadow:
-          0 0 0 2px var(--color-rmiblue-100),
-          0 4px 6px -1px rgb(0 0 0 / 0.1),
-          0 2px 4px -2px rgb(0 0 0 / 0.1);
-      }
-      .num-track .tick {
-        position: absolute;
-        bottom: -20px;
-        transform: translateX(-50%);
-        font-size: 12px;
-        line-height: 16px;
-        color: var(--color-rmigray-500);
-        white-space: nowrap;
       }
 
       /* TextWithTooltip.tsx */
@@ -2066,7 +2027,6 @@
           <a href="#badges">Badges</a>
           <a href="#search">Search box</a>
           <a href="#dropdown">Filter dropdown</a>
-          <a href="#slider">Range slider</a>
           <a href="#scales">Sentiment scales</a>
           <a href="#tooltip">Tooltip &amp; highlight</a>
           <a href="#card">Pathway card</a>
@@ -3784,7 +3744,25 @@
                 style="gap: 12px; flex-wrap: wrap"
               >
                 <div class="facet-pill">
-                  <span>Sector...</span
+                  <span class="label"
+                    ><svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M12 16h.01" />
+                      <path d="M16 16h.01" />
+                      <path
+                        d="M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z"
+                      />
+                      <path d="M8 16h.01" /></svg
+                    >Sector...</span
                   ><span class="icon"
                     ><svg
                       width="16"
@@ -3799,7 +3777,25 @@
                   ></span>
                 </div>
                 <div class="facet-pill active">
-                  <span>Sector<strong>: 3</strong></span
+                  <span class="label"
+                    ><svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M12 16h.01" />
+                      <path d="M16 16h.01" />
+                      <path
+                        d="M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z"
+                      />
+                      <path d="M8 16h.01" /></svg
+                    >Sector<strong>: 3</strong></span
                   ><span class="icon"
                     ><svg
                       width="16"
@@ -3831,7 +3827,9 @@
                 </div>
                 <p class="note">
                   An inactive facet reads "Sector..."; an active one shows its
-                  count in bold. Icons are 16px.
+                  count in bold. A small icon before the label hints at what the
+                  facet is about (Factory for sector, Globe for geography, and
+                  so on). Icons are 16px.
                 </p>
               </div>
             </div>
@@ -3899,107 +3897,6 @@
                   top right, or an italic footnote under the list.
                 </p>
               </div>
-            </div>
-          </div>
-        </section>
-
-        <section
-          class="block"
-          id="slider"
-        >
-          <h2>Numeric range slider</h2>
-          <p class="lede">
-            Used on the step-by-step guide pages to pick a temperature range.
-            The track is a gradient across the warming bands, and the parts
-            outside the selected range are covered in gray. (The search page's
-            temperature filter uses two number fields instead.)
-          </p>
-          <div class="comp-card">
-            <div
-              class="stage"
-              style="flex-direction: column; align-items: flex-start"
-            >
-              <div class="num-slider">
-                <div class="num-track">
-                  <div
-                    class="fill"
-                    style="
-                      background: linear-gradient(
-                        to right,
-                        #2888c9 0%,
-                        #2888c9 20%,
-                        #91cbf2 40%,
-                        #df4e39 60%,
-                        #df4e39 80%,
-                        #df4e39 100%
-                      );
-                    "
-                  ></div>
-                  <div
-                    class="cover"
-                    style="left: 0; width: 14%; border-radius: 4px 0 0 4px"
-                  ></div>
-                  <div
-                    class="cover"
-                    style="left: 62%; width: 38%; border-radius: 0 4px 4px 0"
-                  ></div>
-                  <div
-                    class="handle"
-                    style="left: calc(14% - 8px)"
-                  ></div>
-                  <div
-                    class="handle"
-                    style="left: calc(62% - 8px)"
-                  ></div>
-                  <span
-                    class="tick"
-                    style="left: 0%"
-                    >1.0°C</span
-                  ><span
-                    class="tick"
-                    style="left: 20%"
-                    >1.5°C</span
-                  ><span
-                    class="tick"
-                    style="left: 40%"
-                    >2.0°C</span
-                  ><span
-                    class="tick"
-                    style="left: 60%"
-                    >2.5°C</span
-                  ><span
-                    class="tick"
-                    style="left: 80%"
-                    >3.0°C</span
-                  ><span
-                    class="tick"
-                    style="left: 100%"
-                    >3.5°C</span
-                  >
-                </div>
-              </div>
-            </div>
-            <div class="info">
-              <h4>Temperature range — active</h4>
-              <p class="src">
-                NumericRangeSlider.tsx (via StepPageNumericRange.tsx)
-              </p>
-              <div class="tags">
-                <span class="tag">track: h-2 rounded</span
-                ><span class="tag">handles: h-4 w-4 border bg-white</span
-                ><span class="tag"
-                  >active: border-rmiblue-800 ring-2 ring-rmiblue-100
-                  shadow-md</span
-                ><span class="tag">resting: border-rmigray-400 shadow-sm</span
-                ><span class="tag">ticks: text-[12px] text-rmigray-500</span>
-              </div>
-              <p class="note">
-                Gradient colors come from the component: up to 1.5°C #2888C9, up
-                to 2.0°C #91CBF2, above that #DF4E39 (#AB3C2C beyond 3.5°C),
-                with color stops at each half degree. The covers are a
-                hard-coded rgb(230 236 239), not a theme color. Shown with
-                bounds of 1.0–3.5°C.
-              </p>
             </div>
           </div>
         </section>

@@ -444,8 +444,8 @@ describe("unroutable files (no schema can be chosen)", () => {
   it("treats a shared fragment's $id as unroutable, not as a schema to validate against", () => {
     // The fragments are loaded so $refs resolve. Routing a file to one would
     // validate it against the fragment -- a label object here -- and report
-    // ordinary schema errors (or none), which lenient CI lets through, while
-    // the app skips the file.
+    // errors against the wrong schema, or none at all, so the check could pass
+    // while the app skips the file.
     const label = "http://pathways.rmi.org/schema/common/label.v1.json";
     const { valid, invalid } = validateFilesBySchema(
       [

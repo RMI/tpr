@@ -1,0 +1,32 @@
+name: Add a region to the search filter
+description: Users should be able to filter pathways by a region the search doesn't offer yet.
+title: "Add filter region: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is only for the search filter. A region inside a pathway's description, such as "ASEAN", needs no request: write it in the workbook with its countries.
+  - type: input
+    id: name
+    attributes:
+      label: Region name
+      description: As it should appear in the filter, e.g. "Latin America".
+    validations:
+      required: true
+  - type: textarea
+    id: countries
+    attributes:
+      label: Countries
+      description: Names or two-letter codes, one per line or comma-separated.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source of this definition
+      description: E.g. a UN or World Bank region list.
+  - type: textarea
+    id: reason
+    attributes:
+      label: Why is it needed?

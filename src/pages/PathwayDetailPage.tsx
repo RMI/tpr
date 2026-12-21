@@ -2,6 +2,9 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useParams, Link } from "react-router";
 import Markdown from "../components/Markdown";
 import { pathwayMetadata } from "../data/pathwayMetadata";
+import { RETIRED_PATHWAYS } from "../data/retiredPathways";
+import PageMeta from "../components/PageMeta";
+import { pathwayPageDescription, pathwayPageName } from "../utils/seoMeta";
 import { PathwayMetadataType, PathwayScopeSelection } from "../types";
 import BadgeArray, { BadgeVariant } from "../components/BadgeArray";
 import { Tabs, TabPanel, useActiveTab, TabDef } from "../components/Tabs";
@@ -207,6 +210,10 @@ const PathwayDetailPage: React.FC = () => {
   if (loading) {
     return (
       <div className="container mx-auto px-4 py-8 flex justify-center items-center min-h-[60vh]">
+        {/* Keeps a title in the tab while the pathway loads. */}
+        <PageMeta />
+        {/* The page's heading while it loads; the pathway's own replaces it (#1209). */}
+        <h1 className="sr-only">Loading pathway</h1>
         <div className="animate-pulse">
           <div className="h-8 bg-neutral-100 rounded w-96 mb-4"></div>
           <div className="h-4 bg-neutral-100 rounded w-64 mb-8"></div>
@@ -218,14 +225,60 @@ const PathwayDetailPage: React.FC = () => {
   }
 
   if (!pathway) {
+    // A removed pathway that people may still reach from old links (#1202):
+    // say what happened and offer the pathways that replace it. Only offer
+    // replacements this build shows; with none left, fall back to the plain
+    // not-found message.
+    const retired = id === undefined ? undefined : RETIRED_PATHWAYS.get(id);
+    const replacements = (retired?.replacements ?? []).flatMap((rid) => {
+      const p = pathwayMetadata.find((s) => s.id === rid);
+      return p ? [p] : [];
+    });
+    const notice = replacements.length > 0 ? retired : undefined;
+
     return (
       <div className="container mx-auto px-4 py-8 text-center">
-        <h2 className="text-2xl font-bold text-rmigray-800 mb-4">
-          Pathway Not Found
-        </h2>
-        <p className="text-rmigray-600 mb-6">
-          The pathway you're looking for doesn't exist or has been removed.
-        </p>
+        {/* The host answers with status 200, so keep this out of search
+            results. React hoists the tag into <head>. */}
+        <meta
+          name="robots"
+          content="noindex"
+        />
+        <PageMeta
+          title={notice ? notice.heading : "Pathway not found"}
+          canonical={false}
+        />
+        {notice ? (
+          <>
+            <h1 className="text-2xl font-bold text-rmigray-800 mb-4">
+              {notice.heading}
+            </h1>
+            <p className="text-rmigray-600 mb-4 max-w-2xl mx-auto">
+              {notice.explanation}
+            </p>
+            <ul className="mb-6 space-y-2">
+              {replacements.map((p) => (
+                <li key={p.id}>
+                  <Link
+                    to={`/pathway/${encodeURIComponent(p.id)}`}
+                    className="text-energy-700 underline underline-offset-2 hover:text-energy-800"
+                  >
+                    {p.name.full}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : (
+          <>
+            <h1 className="text-2xl font-bold text-rmigray-800 mb-4">
+              Pathway Not Found
+            </h1>
+            <p className="text-rmigray-600 mb-6">
+              The pathway you're looking for doesn't exist or has been removed.
+            </p>
+          </>
+        )}
         <Link
           to="/pathway"
           className="inline-flex items-center px-4 py-2 bg-energy text-white rounded-md hover:bg-energy-700 transition-colors duration-200"
@@ -476,6 +529,10 @@ const PathwayDetailPage: React.FC = () => {
 
   return (
     <div className="container mx-auto px-4 py-8">
+      <PageMeta
+        title={pathwayPageName(pathway)}
+        description={pathwayPageDescription(pathway)}
+      />
       <Link
         to="/pathway"
         className="inline-flex items-center text-rmigray-600 hover:text-energy-700 mb-6 transition-colors duration-200"
@@ -617,10 +674,7 @@ const PathwayDetailPage: React.FC = () => {
             activeId={activeTab}
             idBase="pathway"
           >
-            <div className="space-y-8">
-              {benchmarkPlots}
-              {supplementalInfo}
-            </div>
+            <div className="space-y-8">{benchmarkPlots}</div>
           </TabPanel>
 
           <TabPanel
@@ -657,6 +711,12 @@ const PathwayDetailPage: React.FC = () => {
               </section>
             </div>
           </TabPanel>
+
+          {/*
+            Outside the panels, so the citation and source links sit under
+            whichever tab is open and are in the page once, on first load.
+          */}
+          <div className="mt-8">{supplementalInfo}</div>
         </div>
       </div>
     </div>

@@ -197,11 +197,19 @@ const FEATURE_DESCRIPTIONS: Record<KeyFeatureKey, React.ReactNode> = {
     </>
   ),
   energyEfficiency: (
-    <p>
-      Describes how energy use per USD of GDP changes between the start year and
-      the end year of the model. Less energy per unit of output counts as an
-      improvement.
-    </p>
+    <>
+      <p>
+        Describes how energy use per USD of GDP changes between the start year
+        and the end year of the model. Less energy per unit of output counts as
+        an improvement.
+      </p>
+      <p>
+        Pathways do not split GDP out by sector, so this is measured across all
+        the sectors a pathway covers, not for each one. Selecting a single
+        sector therefore shows the value across sectors, where the pathway
+        reports one, or “Not applicable.”
+      </p>
+    </>
   ),
 };
 

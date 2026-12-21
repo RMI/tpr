@@ -1,0 +1,275 @@
+{
+  "$schema": "http://pathways.rmi.org/schema/pathwayMetadata.v2.json",
+  "id": "NRCAN-PCS-2026",
+  "publication": {
+    "title": {
+      "full": "Powering Canada Strong: A National Strategy for an Electrified Canadian Economy"
+    },
+    "publisher": {
+      "full": "Natural Resources Canada",
+      "short": "NRCan"
+    },
+    "year": 2026,
+    "links": [
+      {
+        "description": "Report",
+        "url": "https://natural-resources.canada.ca/energy-sources/electricity-infrastructure/powering-canada-strong-national-strategy-electrified-canadian-economy"
+      }
+    ]
+  },
+  "name": {
+    "full": "Powering Canada Strong National Electricity Strategy",
+    "short": "PCS"
+  },
+  "description": "Normative federal strategy: double Canada's power supply and reach a net-zero grid by 2050.",
+  "geography": {
+    "country": {
+      "CA": ["CA"]
+    }
+  },
+  "pathwayType": "Normative",
+  "modelYearStart": 2024,
+  "modelYearEnd": 2050,
+  "modelYearNetzero": 2050,
+  "sectors": [
+    {
+      "name": "Power",
+      "technologies": []
+    }
+  ],
+  "pathwayDescription": "Natural Resources Canada’s national electricity strategy, published in May 2026 as a basis for targeted consultations. Citing a changed global context, it aims to double Canada’s electricity supply by 2050 for industrial growth, AI data centres and electrification, at a cost of over $1 trillion. Levers include interprovincial transmission, SMRs and energy storage, tax credits, public financing, faster permitting and proposed changes to the Clean Electricity Regulations, keeping a net-zero grid by 2050. It has no model of its own. Although the stated ambition and outcome of the pathway is to reach net zero power sector emissions by 2050, the policies described fall within current and drafted policies.",
+  "metric": ["Absolute Emissions", "Generation", "Emissions Intensity"],
+  "keyFeatures": {
+    "emissionsTrajectory": [
+      {
+        "sector": "Power",
+        "geography": "CA",
+        "value": "Significant decrease"
+      }
+    ],
+    "energyEfficiency": [],
+    "energyDemand": [
+      {
+        "sector": "Power",
+        "geography": "CA",
+        "value": "No information"
+      }
+    ],
+    "electrification": [],
+    "policyTypes": [
+      {
+        "sector": "Power",
+        "geography": "CA",
+        "value": ["Subsidies", "Performance standards", "Other"]
+      }
+    ],
+    "technologyCostTrend": [
+      {
+        "sector": "Power",
+        "geography": "CA",
+        "value": "No information"
+      }
+    ],
+    "emissionsScope": [
+      {
+        "sector": "Power",
+        "geography": "CA",
+        "value": "CO2e (unspecified GHGs)"
+      }
+    ],
+    "policyAmbition": [
+      {
+        "sector": "Power",
+        "geography": "CA",
+        "value": "Current and drafted policies"
+      }
+    ],
+    "technologyCostsDetail": [
+      {
+        "sector": "Power",
+        "geography": "CA",
+        "value": "No information"
+      }
+    ],
+    "newTechnologiesIncluded": [
+      {
+        "sector": "Power",
+        "geography": "CA",
+        "value": ["SMR", "Battery storage"]
+      }
+    ],
+    "investmentNeeds": [
+      {
+        "sector": "Power",
+        "geography": "CA",
+        "value": "By sector"
+      }
+    ]
+  },
+  "coreDrivers": {
+    "policies": "Investment Tax Credits, Canada Investment Bank and Canada Growth Funds financing and grants (retrofits for up to 1M homes) underwrite the doubling of supply. The Clean Electricity Regulations cap fossil units at 65 t CO2/GWh (2035-49) and 0 (2050+), with amendments proposed for more flexibility; efficiency standards and building codes manage demand. Faster federal reviews and simpler federal decision aim to speed generation, transmission and nuclear projects.",
+    "emissionsTargets": "Net-zero electricity grid by 2050, set in law by the Clean Electricity Regulations: an annual CO2 limit per fossil unit of 65 t/GWh of capacity for 2035-2049 and 0 t/GWh from 2050, net of offsets (capped at 35 then 42 t/GWh) and compliance credits. PCS plans amendments allowing more offsets while keeping the 2050 goal.",
+    "technologyCosts": null,
+    "investmentChange": null,
+    "macroeconomicDrivers": "Demand doubling is driven by growth assumptions: industrial expansion (critical minerals, batteries, LNG), AI data centres, and population and housing growth. These assumptions are based on Canada's Energy Future 2026 by CER and Statistics Canada population projections.",
+    "behavioralShifts": null,
+    "otherDrivers": "The end-use electrification objective is important in the scenario: switching transport, space heating and industrial processes from fuels to electricity is the strategy's central lever and, with economic growth, the stated reason electricity demand doubles. Transport alone could need 150-215 TWh by 2050."
+  },
+  "dependencies": [
+    {
+      "dependency_name": "Policy strategy",
+      "dependency_description": "The doubling of supply rests on federal support for grid decarbonisation and end-use electrification: tens of billions in ITCs, CIB (≥$20bn clean energy), CGF, Indigenous loan guarantees ($10bn) and Smart Renewables and Electrification Pathways Program ($4.5bn). PCS itself is the policy roadmap and says workforce needs 'cannot be properly addressed without enabling government policies and funding'.",
+      "sector": "Power",
+      "evidence_type": "Qualitative"
+    },
+    {
+      "dependency_name": "Regulatory framework",
+      "dependency_description": "Build speed depends on permitting and market structure. PCS proposes one-year federal reviews, a single federal decision for transmission and nuclear, a Crown Consultation Hub and offshore wind frameworks. Provincial grids differ in ownership and market models (8 of 10 provinces use one vertically integrated utility), which misaligns incentives for interties; a cost allocation mechanism is proposed. CER amendments add offset flexibility.",
+      "sector": "Power",
+      "evidence_type": "Qualitative"
+    },
+    {
+      "dependency_name": "Market and economics",
+      "dependency_description": "Expanding and modernising the grid is forecast to cost over $1tn to 2050, and PCS treats affordability as the core constraint: over half of Canadians are concerned about energy costs, so the ratepayer/taxpayer split and intergenerational financing are open questions. Pension funds and other institutional investors are expected to supply lower-cost capital: Low domestic gas prices (AECO under $5/MMBtu) support gas as a reliability and affordability resource.",
+      "sector": "Power",
+      "evidence_type": "Quantitative"
+    },
+    {
+      "dependency_name": "Public acceptance",
+      "dependency_description": "Projects, especially in the North, can affect Indigenous rights and must proceed in close collaboration with Indigenous Peoples. PCS proposes one consultation per community per project. The concerns around affordability is a further acceptance risk for rate increases. For nuclear, PCS cites a strong regulator and safety record, which lowers acceptance risk for SMRs.",
+      "sector": "Power",
+      "evidence_type": "Anecdotal"
+    },
+    {
+      "dependency_name": "Consumer and client behavior",
+      "dependency_description": "Demand and affordability depend on households and large users adopting heat pumps, EVs, retrofits and active energy management, and on EV batteries and home storage being used flexibly. PCS argues 7 in 10 households could pay less by 2050 (CEAC analysis), so it treats uptake as cost-led rather than a green premium. Retrofits for up to one million homes and demand-side programmes are how it expects uptake to come about.",
+      "sector": "Power",
+      "evidence_type": "Qualitative"
+    },
+    {
+      "dependency_name": "Infrastructure and logistics",
+      "dependency_description": "Doubling supply needs at least double the grid infrastructure. Provincial grids are 'islands' that trade more with the US than each other; interprovincial transmission could rise 27% by 2035 and 70% by 2050. Aging assets, rising winter peaks from heat pumps, EV charging on distribution systems and storage needs all bind. Northern diesel micro-grids pay 6-10x national rates. No hourly dispatch analysis is provided.",
+      "sector": "Power",
+      "evidence_type": "Quantitative"
+    },
+    {
+      "dependency_name": "Technology",
+      "dependency_description": "Two not-yet-scaled technologies feature: SMRs (Darlington, first in the G7, backed by CGF up to $2bn with contracts for difference to derisk first-of-a-kind) and grid-scale battery storage (CIB-financed projects, SREPs). Both support decarbonised firm and flexible supply, but the doubling also relies on mature hydro, wind, solar, conventional nuclear and gas, so neither is the dominant constraint.",
+      "sector": "Power",
+      "evidence_type": "Qualitative"
+    },
+    {
+      "dependency_name": "Resource availability",
+      "dependency_description": "The build depends on imported components: transformers and switchgear face global shortages and multi-year backlogs, US suppliers provide over 50% of many critical imports, and domestic supply fell from 58% (2018) to 52% (2023). Critical minerals for batteries and turbines are a strategic input. Canada is self-sufficient in uranium and low-cost natural gas, which eases fuel supply for nuclear and gas generation.",
+      "sector": "Power",
+      "evidence_type": "Quantitative"
+    },
+    {
+      "dependency_name": "Environmental impacts and ecosystem services",
+      "dependency_description": "Reliability requires grid resilience 'as extreme weather events become more frequent', and interconnection is promoted partly to pool resources during extreme weather. Winter peaks (Yukon exceeded its record twice in December 2025) already strain hydro systems and force diesel and LNG imports. PCS offers resilience investment and interties as the response but no climate-impact analysis.",
+      "sector": "Power",
+      "evidence_type": "Anecdotal"
+    },
+    {
+      "dependency_name": "Labor availability",
+      "dependency_description": "Over 80% of electricity employers name skilled talent as their most pressing constraint. The sector needs 28,000 new workers by 2028 and up to 130,000 openings by 2050 under net zero. PCS warns of bottlenecks, cost overruns and missed timelines without action. Response: Team Canada Strong ($6bn, 80,000-100,000 Red Seal workers in five years), apprenticeships and credential recognition.",
+      "sector": "Power",
+      "evidence_type": "Quantitative"
+    }
+  ],
+  "dataAvailability": {
+    "overall": null,
+    "byMetric": [
+      {
+        "metricName": "Emissions intensity",
+        "sector": "Power",
+        "sectorSegment": ["Not covered"],
+        "geography": ["Not covered"],
+        "timeResolution": "Not covered",
+        "dataFormat": "Not covered",
+        "granularity": ["Not covered"],
+        "scopeLimitations": "Not covered"
+      },
+      {
+        "metricName": "Absolute Emissions",
+        "sector": "Power",
+        "sectorSegment": ["Power generation"],
+        "geography": ["CA"],
+        "timeResolution": "2050 data point",
+        "dataFormat": "Text",
+        "granularity": ["Unspecified"],
+        "scopeLimitations": "Forward value should be understood as a target: net zero in 2050. The report provides only 2050 data."
+      },
+      {
+        "metricName": "Capacity",
+        "sector": "Power",
+        "sectorSegment": ["Not covered"],
+        "geography": ["Not covered"],
+        "timeResolution": "Not covered",
+        "dataFormat": "Not covered",
+        "granularity": ["Not covered"],
+        "scopeLimitations": "Not covered"
+      },
+      {
+        "metricName": "Generation",
+        "sector": "Power",
+        "sectorSegment": ["Power generation"],
+        "geography": ["CA"],
+        "timeResolution": "2050 data point",
+        "dataFormat": "Text",
+        "granularity": ["Unspecified"],
+        "scopeLimitations": "Third-party projection assuming twice today's generation by 2050. Exports are included in base. No technology breakdown, only a total generation figure."
+      },
+      {
+        "metricName": "Technology mix",
+        "sector": "Power",
+        "sectorSegment": ["Not covered"],
+        "geography": ["Not covered"],
+        "timeResolution": "Not covered",
+        "dataFormat": "Not covered",
+        "granularity": ["Not covered"],
+        "scopeLimitations": "Not covered"
+      },
+      {
+        "metricName": "Transmission lines",
+        "sector": "Power",
+        "sectorSegment": ["Transmission and distribution"],
+        "geography": ["CA"],
+        "timeResolution": "Other time resolution",
+        "dataFormat": "Text",
+        "granularity": ["Unspecified"],
+        "scopeLimitations": "Interprovincial transfer capacity only, as % growth based on CER projections. Absolute MW, Canada-US or intra-provincial lines, and distribution are out of scope. Current intertie capabilities in MW are given as a base."
+      },
+      {
+        "metricName": "Technology cost",
+        "sector": "Power",
+        "sectorSegment": ["Not covered"],
+        "geography": ["Not covered"],
+        "timeResolution": "Not covered",
+        "dataFormat": "Not covered",
+        "granularity": ["Not covered"],
+        "scopeLimitations": "Not covered"
+      },
+      {
+        "metricName": "Investment requirement",
+        "sector": "Power",
+        "sectorSegment": ["Power generation", "Transmission and distribution"],
+        "geography": ["CA"],
+        "timeResolution": "Other time resolution",
+        "dataFormat": "Text",
+        "granularity": ["By sector"],
+        "scopeLimitations": "The scenario uses external sources: cumulative 'over $1 trillion' to 2050, estimated by NRCan from Infrastructure Economic Accounts (constant 2017$, adjusted to 2025$), assuming the stock doubles. CER EF2026 estimate excludes distribution and most transmission. Provincial utility plans are separate and partial."
+      },
+      {
+        "metricName": "Asset lifetime",
+        "sector": "Power",
+        "sectorSegment": ["Not covered"],
+        "geography": ["Not covered"],
+        "timeResolution": "Not covered",
+        "dataFormat": "Not covered",
+        "granularity": ["Not covered"],
+        "scopeLimitations": "Not covered"
+      }
+    ]
+  }
+}

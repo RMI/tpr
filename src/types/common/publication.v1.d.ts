@@ -5,9 +5,13 @@
  */
 
 /**
- * Label object with optional abbreviation.
+ * Title of the report or publication.
  */
 export type Label = import("./label.v1").LabelV1;
+/**
+ * Publisher or organization responsible for the publication.
+ */
+export type Publisher = import("./label.v1").LabelV1;
 
 /**
  * Bibliographic information about the report or dataset.
@@ -22,10 +26,7 @@ export interface PublicationV1 {
    * List of authors or contributors.
    */
   author?: string[];
-  /**
-   * Publisher or organization responsible for the publication.
-   */
-  publisher: import("./label.v1").LabelV1;
+  publisher: Publisher;
   /**
    * Year of publication.
    */

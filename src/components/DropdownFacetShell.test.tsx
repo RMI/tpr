@@ -2,10 +2,12 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { Factory, type LucideIcon } from "lucide-react";
 import DropdownFacetShell from "./DropdownFacetShell";
 
 function renderShell(opts?: {
   label?: string;
+  icon?: LucideIcon;
   active?: boolean;
   summary?: string | number | null;
   menuWidthClassName?: string;
@@ -17,6 +19,7 @@ function renderShell(opts?: {
   const utils = render(
     <DropdownFacetShell
       label={opts?.label ?? "Sector"}
+      icon={opts?.icon}
       active={Boolean(opts?.active)}
       summary={opts?.summary ?? "all"}
       onClear={onClear}
@@ -141,6 +144,28 @@ describe("DropdownFacetShell – trigger affordance (ChevronDown vs X)", () => {
     await user.click(clearBtn);
     expect(onClear).toHaveBeenCalled();
     expect(scope.queryByRole("dialog", { name: /sector/i })).toBeNull();
+  });
+});
+
+describe("DropdownFacetShell – label icon", () => {
+  it("shows the icon before the label, hidden from screen readers", () => {
+    const { container } = renderShell({ icon: Factory });
+    const trigger = within(container).getByRole("button", { name: /sector/i });
+    const icon = trigger.querySelector("svg.lucide-factory");
+    expect(icon).toBeTruthy();
+    expect(icon).toHaveAttribute("aria-hidden", "true");
+    // The icon comes before the label text in the trigger.
+    const label = within(trigger).getByText("Sector", { selector: "span" });
+    expect(
+      icon!.compareDocumentPosition(label) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+  });
+
+  it("renders no icon when none is given", () => {
+    const { container } = renderShell();
+    const trigger = within(container).getByRole("button", { name: /sector/i });
+    // Only the ChevronDown affordance remains.
+    expect(trigger.querySelectorAll("svg")).toHaveLength(1);
   });
 });
 

@@ -35,8 +35,31 @@ const fixtures = [
       country: { US: ["US"] },
     },
     keyFeatures: { emissionsTrajectory: "Significant decrease" },
+    // Required by the v2 schema. Every tab's content mounts on load, so the
+    // Assumptions & Dependencies table renders whichever tab is open.
+    dependencies: [],
   },
 ] as const;
+
+const retiredFixtures = new Map([
+  [
+    "old-split",
+    {
+      heading: "This scenario is now published per model",
+      explanation: "Choose a model:",
+      // One replacement the build shows, one it doesn't.
+      replacements: ["detail-a", "not-in-this-build"],
+    },
+  ],
+  [
+    "old-orphan",
+    {
+      heading: "This pathway has been retired",
+      explanation: "Nothing replaces it here.",
+      replacements: ["not-in-this-build"],
+    },
+  ],
+]);
 
 async function mountDetailPage(id: string): Promise<void> {
   // Reset the module graph so the mocks below apply to the next import.
@@ -46,6 +69,10 @@ async function mountDetailPage(id: string): Promise<void> {
   vi.doMock("../data/pathwayMetadata", () => ({ pathwayMetadata: fixtures }), {
     virtual: true,
   });
+  // Fixture retired pathways (#1202), so the tests don't depend on real ids.
+  vi.doMock("../data/retiredPathways", () => ({
+    RETIRED_PATHWAYS: retiredFixtures,
+  }));
   // Keep the timeseries fetch out of the test: no network, no async plot loading.
   // With no datasets, every badge takes its "-pub" (outlined) variant, which does
   // not affect the tooltip wiring under test.
@@ -176,6 +203,118 @@ describe("PathwayDetailPage — region geography tooltips", () => {
           .getByText("United States of America")
           .closest("[tabindex]"),
       ).toBeNull();
+    },
+    TEST_TIMEOUT,
+  );
+});
+
+// The host answers every path with status 200, so an unknown pathway id must
+// tell search engines not to index the page (#1203).
+describe("PathwayDetailPage — unknown pathway", () => {
+  afterEach(() => {
+    vi.resetModules();
+    vi.restoreAllMocks();
+  });
+
+  const robotsMeta = (): Element | null =>
+    document.head.querySelector('meta[name="robots"]');
+
+  it(
+    "shows Pathway Not Found and asks search engines not to index it",
+    async () => {
+      await mountDetailPage("no-such-pathway");
+
+      await screen.findByRole(
+        "heading",
+        { level: 1, name: "Pathway Not Found" },
+        WAIT,
+      );
+      expect(robotsMeta()).toHaveAttribute("content", "noindex");
+    },
+    TEST_TIMEOUT,
+  );
+
+  it(
+    "explains a retired pathway and links only to replacements this build shows (#1202)",
+    async () => {
+      await mountDetailPage("old-split");
+
+      await screen.findByRole(
+        "heading",
+        { name: "This scenario is now published per model" },
+        WAIT,
+      );
+      expect(screen.getByText("Choose a model:")).toBeInTheDocument();
+      const list = screen.getByRole("list");
+      const links = within(list).getAllByRole("link");
+      expect(links).toHaveLength(1);
+      expect(links[0]).toHaveTextContent("Detail Pathway A");
+      expect(links[0]).toHaveAttribute("href", "/pathway/detail-a");
+      expect(
+        screen.queryByRole("heading", { name: "Pathway Not Found" }),
+      ).toBeNull();
+      expect(robotsMeta()).toHaveAttribute("content", "noindex");
+    },
+    TEST_TIMEOUT,
+  );
+
+  it(
+    "falls back to Pathway Not Found when no replacement is in this build",
+    async () => {
+      await mountDetailPage("old-orphan");
+
+      await screen.findByRole(
+        "heading",
+        { level: 1, name: "Pathway Not Found" },
+        WAIT,
+      );
+      expect(screen.queryByText("Nothing replaces it here.")).toBeNull();
+      expect(robotsMeta()).toHaveAttribute("content", "noindex");
+    },
+    TEST_TIMEOUT,
+  );
+
+  it(
+    "titles a pathway page with its name, publisher and year (#1206)",
+    async () => {
+      await mountDetailPage("detail-a");
+
+      await geographiesPanel();
+      expect(document.title).toBe(
+        "Detail Pathway A (PubA, 2024) | Transition Pathways Repository",
+      );
+      expect(
+        document.head.querySelector('link[rel="canonical"]'),
+      ).toHaveAttribute("href", "https://pathways.rmi.org/pathway/detail-a");
+    },
+    TEST_TIMEOUT,
+  );
+
+  it(
+    "has a page heading while the pathway loads (#1209)",
+    async () => {
+      await mountDetailPage("detail-a");
+
+      // The page waits 300 ms before showing the pathway.
+      expect(
+        screen.getByRole("heading", { level: 1, name: "Loading pathway" }),
+      ).toBeInTheDocument();
+      await geographiesPanel();
+      expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+      expect(
+        screen.queryByRole("heading", { name: "Loading pathway" }),
+      ).toBeNull();
+    },
+    TEST_TIMEOUT,
+  );
+
+  it(
+    "leaves a real pathway indexable",
+    async () => {
+      await mountDetailPage("detail-a");
+
+      await geographiesPanel();
+      expect(robotsMeta()).toBeNull();
     },
     TEST_TIMEOUT,
   );

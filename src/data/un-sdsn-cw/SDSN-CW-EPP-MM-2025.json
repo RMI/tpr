@@ -71,13 +71,7 @@
         "value": "Significant decrease"
       }
     ],
-    "energyEfficiency": [
-      {
-        "sector": "Power",
-        "geography": "MM",
-        "value": "Not applicable at this scope level"
-      }
-    ],
+    "energyEfficiency": [],
     "energyDemand": [
       {
         "sector": "Power",

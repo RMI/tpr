@@ -49,29 +49,23 @@ describe("PlotSelector", () => {
     mockedMultiLineChart.mockClear();
   });
 
-  it("forces the emissions intensity line chart's y-axis minimum to 0", async () => {
-    render(
-      <PlotSelector timeseriesdata={makeTimeseries("emissionsIntensity")} />,
-    );
+  // MultiLineChart itself widens every y-axis to include 0, so PlotSelector
+  // passes no bounds of its own.
+  it.each([
+    ["emissionsIntensity", "Emissions Intensity"],
+    ["absoluteEmissions", "Absolute Emissions"],
+  ])(
+    "leaves the %s line chart's y-axis bounds unset",
+    async (metric, label) => {
+      render(<PlotSelector timeseriesdata={makeTimeseries(metric)} />);
 
-    const plotSelect = screen.getByLabelText("Select Plot");
-    await userEvent.setup().selectOptions(plotSelect, "Emissions Intensity");
+      const plotSelect = screen.getByLabelText("Select Plot");
+      await userEvent.setup().selectOptions(plotSelect, label);
 
-    expect(mockedMultiLineChart).toHaveBeenCalled();
-    const props = mockedMultiLineChart.mock.calls.at(-1)?.[0];
-    expect(props?.yMin).toBe(0);
-  });
-
-  it("leaves the absolute emissions line chart's y-axis minimum unset (natural extent)", async () => {
-    render(
-      <PlotSelector timeseriesdata={makeTimeseries("absoluteEmissions")} />,
-    );
-
-    const plotSelect = screen.getByLabelText("Select Plot");
-    await userEvent.setup().selectOptions(plotSelect, "Absolute Emissions");
-
-    expect(mockedMultiLineChart).toHaveBeenCalled();
-    const props = mockedMultiLineChart.mock.calls.at(-1)?.[0];
-    expect(props?.yMin).toBeUndefined();
-  });
+      expect(mockedMultiLineChart).toHaveBeenCalled();
+      const props = mockedMultiLineChart.mock.calls.at(-1)?.[0];
+      expect(props?.yMin).toBeUndefined();
+      expect(props?.yMax).toBeUndefined();
+    },
+  );
 });
