@@ -278,7 +278,10 @@ const ResourcesFaqPage: React.FC = () => {
 
   return (
     <div className="bg-gray-50">
-      <PageHeader title="Frequently Asked Questions">
+      <PageHeader
+        title="Frequently Asked Questions"
+        description="Common questions about the Transition Pathways Repository: what it is for, which pathways and sectors it covers, and how to use them."
+      >
         <p>
           If you can’t find an answer to your question here, we would love to
           hear from you. Reach out to{" "}

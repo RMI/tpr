@@ -20,7 +20,74 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0"
     />
-    <title>Transition Pathways Repository</title>
+    <!--
+      Defaults for tools that don't run JavaScript, such as link previews in
+      LinkedIn, Teams or Slack. Each page sets its own once the app loads
+      (PageMeta), and main.tsx removes these first. No canonical link here:
+      a single one would point every page at the home page.
+    -->
+    <title data-default-meta>Transition Pathways Repository</title>
+    <meta
+      data-default-meta
+      name="description"
+      content="Find and compare transition pathways to support corporate transition assessments."
+    />
+    <meta
+      data-default-meta
+      property="og:type"
+      content="website"
+    />
+    <meta
+      data-default-meta
+      property="og:site_name"
+      content="Transition Pathways Repository"
+    />
+    <meta
+      data-default-meta
+      property="og:title"
+      content="Transition Pathways Repository"
+    />
+    <meta
+      data-default-meta
+      property="og:description"
+      content="Find and compare transition pathways to support corporate transition assessments."
+    />
+    <meta
+      data-default-meta
+      property="og:image"
+      content="https://pathways.rmi.org/og-image.png"
+    />
+    <meta
+      data-default-meta
+      property="og:image:width"
+      content="1200"
+    />
+    <meta
+      data-default-meta
+      property="og:image:height"
+      content="630"
+    />
+    <meta
+      data-default-meta
+      property="og:image:alt"
+      content="Transition Pathways Repository, created by RMI"
+    />
+    <meta
+      data-default-meta
+      name="twitter:card"
+      content="summary_large_image"
+    />
+    <script>
+      // Only pathways.rmi.org belongs in search results. Azure also serves
+      // the site at its own default address, which would show up as a
+      // duplicate (#1206). Preview sites already send a noindex header.
+      if (location.hostname !== "pathways.rmi.org") {
+        const robots = document.createElement("meta");
+        robots.name = "robots";
+        robots.content = "noindex";
+        document.head.appendChild(robots);
+      }
+    </script>
     <link
       rel="icon"
       type="image/png"

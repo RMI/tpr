@@ -3,6 +3,8 @@ import { useParams, Link } from "react-router";
 import Markdown from "../components/Markdown";
 import { pathwayMetadata } from "../data/pathwayMetadata";
 import { RETIRED_PATHWAYS } from "../data/retiredPathways";
+import PageMeta from "../components/PageMeta";
+import { pathwayPageDescription, pathwayPageName } from "../utils/seoMeta";
 import { PathwayMetadataType, PathwayScopeSelection } from "../types";
 import BadgeArray, { BadgeVariant } from "../components/BadgeArray";
 import { Tabs, TabPanel, useActiveTab, TabDef } from "../components/Tabs";
@@ -208,6 +210,8 @@ const PathwayDetailPage: React.FC = () => {
   if (loading) {
     return (
       <div className="container mx-auto px-4 py-8 flex justify-center items-center min-h-[60vh]">
+        {/* Keeps a title in the tab while the pathway loads. */}
+        <PageMeta />
         {/* The page's heading while it loads; the pathway's own replaces it (#1209). */}
         <h1 className="sr-only">Loading pathway</h1>
         <div className="animate-pulse">
@@ -239,6 +243,10 @@ const PathwayDetailPage: React.FC = () => {
         <meta
           name="robots"
           content="noindex"
+        />
+        <PageMeta
+          title={notice ? notice.heading : "Pathway not found"}
+          canonical={false}
         />
         {notice ? (
           <>
@@ -521,6 +529,10 @@ const PathwayDetailPage: React.FC = () => {
 
   return (
     <div className="container mx-auto px-4 py-8">
+      <PageMeta
+        title={pathwayPageName(pathway)}
+        description={pathwayPageDescription(pathway)}
+      />
       <Link
         to="/pathway"
         className="inline-flex items-center text-rmigray-600 hover:text-energy-700 mb-6 transition-colors duration-200"
