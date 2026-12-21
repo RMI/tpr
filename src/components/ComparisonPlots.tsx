@@ -217,11 +217,8 @@ const ComparisonPlots: React.FC<ComparisonPlotsProps> = ({
 
     if (allValues.length === 0) return undefined;
 
-    const yMax = Math.max(...allValues);
-    // Emissions intensity axes always start at 0; other line charts use the natural data min.
-    const yMin =
-      selectedPlot === "emissionsIntensity" ? 0 : Math.min(...allValues);
-    return { yMin, yMax };
+    // The data's own extent: MultiLineChart widens every axis to include 0.
+    return { yMin: Math.min(...allValues), yMax: Math.max(...allValues) };
   }, [entries, selectedPlot, resolutions]);
 
   const [hoveredPoint, setHoveredPoint] = useState<HoveredPoint | null>(null);
