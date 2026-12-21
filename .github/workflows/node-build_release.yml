@@ -59,7 +59,15 @@ jobs:
         run: npm clean-install
 
       - name: Verify the integrity of provenance attestations and registry signatures for installed dependencies
-        run: npm audit signatures
+        # The registry sometimes fails to serve a signing key
+        # (EMISSINGSIGNATUREKEY), so retry once after a pause. The check
+        # itself is unchanged: the job still fails unless a run passes.
+        run: |
+          if ! npm audit signatures; then
+            echo "::warning::npm audit signatures failed; retrying once in 30 seconds"
+            sleep 30
+            npm audit signatures
+          fi
 
       - name: Build & Release
         id: build-release
