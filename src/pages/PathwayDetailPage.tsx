@@ -554,29 +554,36 @@ const PathwayDetailPage: React.FC = () => {
           <div className="mt-2 space-y-4">
             <p className="text-white">{pathway.description}</p>
 
-            <div className="space-y-1 inline-block">
+            {/*
+              Columns are 120px wide but shrink together on narrow phones
+              (max-w-full + min-w-0), so labels stay above their values and the
+              page doesn't scroll sideways (#1132).
+            */}
+            <div className="space-y-1 inline-block max-w-full">
               <div className="flex text-[10px] font-semibold text-white tracking-wider uppercase">
-                <span className="w-30 text-center">Type</span>
+                <span className="w-30 min-w-0 text-center">Type</span>
 
                 {pathway.modelYearNetzero && (
-                  <span className="w-30 text-center">Net zero by</span>
+                  <span className="w-30 min-w-0 text-center">Net zero by</span>
                 )}
 
                 {typeof pathway.modelTempIncrease === "number" && (
-                  <span className="w-30 text-center">Warming by 2100</span>
+                  <span className="w-30 min-w-0 text-center">
+                    Warming by 2100
+                  </span>
                 )}
               </div>
 
               <div className="flex overflow-hidden rounded-full bg-neutral-100/90 text-sm font-medium text-rmigray-800 shadow-sm">
                 <span
-                  className="w-30 px-3 py-1 text-center"
+                  className="w-30 min-w-0 px-2 sm:px-3 py-1 text-center"
                   title={getPathwayTypeTooltip(pathway.pathwayType)}
                 >
                   {pathway.pathwayType}
                 </span>
 
                 {pathway.modelYearNetzero && (
-                  <span className="w-30 px-3 py-1 border-l bg-rmiblue-100 border-white/60 text-center">
+                  <span className="w-30 min-w-0 px-2 sm:px-3 py-1 border-l bg-rmiblue-100 border-white/60 text-center">
                     {pathway.modelYearNetzero}
                   </span>
                 )}
@@ -584,7 +591,7 @@ const PathwayDetailPage: React.FC = () => {
                 {typeof pathway.modelTempIncrease === "number" && (
                   <span
                     className={
-                      "w-30 px-3 py-1 border-l border-white/60 text-center " +
+                      "w-30 min-w-0 px-2 sm:px-3 py-1 border-l border-white/60 text-center " +
                       getTemperatureColor(pathway.modelTempIncrease)
                     }
                   >
