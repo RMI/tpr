@@ -127,6 +127,29 @@ describe("CoverageMap", () => {
     );
   });
 
+  it("gives each tier its own color, never gray, and the same in the legend", async () => {
+    const { container } = render(
+      <CoverageMap pathways={[pathway({ country: { TH: ["TH"] } })]} />,
+    );
+    await screen.findByRole("img", { name: /world map/i });
+
+    const legendColors = [
+      ...container.querySelectorAll<HTMLElement>("figcaption li > span"),
+    ].map((swatch) => swatch.style.backgroundColor);
+    expect(new Set(legendColors).size).toBe(3);
+    for (const color of legendColors) expect(color).not.toMatch(/gray|neutral/);
+
+    // Doesn't expect a planned country: coverage.json may have none.
+    const legendOrder = ["dedicated", "planned", "global"];
+    for (const country of container.querySelectorAll("path[data-tier]")) {
+      const tier = country.getAttribute("data-tier") ?? "";
+      expect(country).toHaveAttribute(
+        "fill",
+        legendColors[legendOrder.indexOf(tier)],
+      );
+    }
+  });
+
   it("names every tier in the legend", () => {
     render(<CoverageMap pathways={[]} />);
 
