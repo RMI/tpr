@@ -25,10 +25,12 @@ export function coverageTiers(
   return tiers;
 }
 
+// Dark to light, from most to least specific coverage. No tier is gray: gray
+// reads as "no data", but global pathways do cover those countries (#1268).
 const TIER_FILL: Record<CoverageTier | "global", string> = {
   dedicated: "var(--color-rmiblue-800)",
   planned: "var(--color-energy)",
-  global: "var(--color-neutral-300)",
+  global: "var(--color-rmiblue-100)",
 };
 
 const LEGEND: { tier: CoverageTier | "global"; label: string }[] = [
