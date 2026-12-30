@@ -40,7 +40,7 @@
     "clsx": "^2.1.1",
     "d3": "^7.9.2",
     "i18n-iso-countries": "^7.14.0",
-    "json-schema-to-typescript": "^16.0.0",
+    "json-schema-to-typescript": "^17.0.2",
     "lucide-react": "^1.94.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
